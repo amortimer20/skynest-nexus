@@ -36,6 +36,348 @@ const Draw = `love.graphics.rectangle(
     CELL - 2,
     CELL - 2
 )`;
+const S1 = `local COLS = 40
+local ROWS = 30
+local CELL = 20
+
+local segX = {5, 4, 3}
+local segY = {15, 15, 15}
+
+local foodX = 20
+local foodY = 10
+
+function love.draw()
+    love.graphics.setColor(0.95, 0.4, 0.35)
+    love.graphics.rectangle(
+        "fill", (foodX - 1) * CELL, (foodY - 1) * CELL, CELL, CELL
+    )
+
+    love.graphics.setColor(0.4, 0.9, 0.5)
+    for i = 1, #segX do
+        love.graphics.rectangle(
+            "fill",
+            (segX[i] - 1) * CELL + 1,
+            (segY[i] - 1) * CELL + 1,
+            CELL - 2,
+            CELL - 2
+        )
+    end
+end
+
+function love.keypressed(key)
+    if key == "escape" then
+        love.event.quit()
+    end
+end`;
+
+const S2 = `local COLS = 40
+local ROWS = 30
+local CELL = 20
+local STEP = 0.12
+
+local segX = {5, 4, 3}
+local segY = {15, 15, 15}
+
+local dirX = 1
+local dirY = 0
+
+local foodX = 20
+local foodY = 10
+
+local timer = 0
+
+function love.update(dt)
+    timer = timer + dt
+
+    if timer < STEP then
+        return
+    end
+
+    timer = 0
+
+    segX[1] = segX[1] + dirX
+    segY[1] = segY[1] + dirY
+end
+
+function love.draw()
+    love.graphics.setColor(0.95, 0.4, 0.35)
+    love.graphics.rectangle(
+        "fill", (foodX - 1) * CELL, (foodY - 1) * CELL, CELL, CELL
+    )
+
+    love.graphics.setColor(0.4, 0.9, 0.5)
+    for i = 1, #segX do
+        love.graphics.rectangle(
+            "fill",
+            (segX[i] - 1) * CELL + 1,
+            (segY[i] - 1) * CELL + 1,
+            CELL - 2,
+            CELL - 2
+        )
+    end
+end
+
+function love.keypressed(key)
+    if key == "escape" then
+        love.event.quit()
+    end
+end`;
+
+const S3 = `math.randomseed(os.time())
+
+local COLS = 40
+local ROWS = 30
+local CELL = 20
+local STEP = 0.12
+
+local segX = {5, 4, 3}
+local segY = {15, 15, 15}
+
+local dirX = 1
+local dirY = 0
+
+local foodX = math.random(1, COLS)
+local foodY = math.random(1, ROWS)
+
+local timer = 0
+
+function love.update(dt)
+    timer = timer + dt
+
+    if timer < STEP then
+        return
+    end
+
+    timer = 0
+
+    local newX = segX[1] + dirX
+    local newY = segY[1] + dirY
+
+    table.insert(segX, 1, newX)
+    table.insert(segY, 1, newY)
+
+    if newX == foodX and newY == foodY then
+        foodX = math.random(1, COLS)
+        foodY = math.random(1, ROWS)
+    else
+        table.remove(segX)
+        table.remove(segY)
+    end
+end
+
+function love.draw()
+    love.graphics.setColor(0.95, 0.4, 0.35)
+    love.graphics.rectangle(
+        "fill", (foodX - 1) * CELL, (foodY - 1) * CELL, CELL, CELL
+    )
+
+    love.graphics.setColor(0.4, 0.9, 0.5)
+    for i = 1, #segX do
+        love.graphics.rectangle(
+            "fill",
+            (segX[i] - 1) * CELL + 1,
+            (segY[i] - 1) * CELL + 1,
+            CELL - 2,
+            CELL - 2
+        )
+    end
+end
+
+function love.keypressed(key)
+    if key == "escape" then
+        love.event.quit()
+    end
+end`;
+
+const S4 = `math.randomseed(os.time())
+
+local COLS = 40
+local ROWS = 30
+local CELL = 20
+local STEP = 0.12
+
+local segX = {5, 4, 3}
+local segY = {15, 15, 15}
+
+local dirX = 1
+local dirY = 0
+
+local foodX = math.random(1, COLS)
+local foodY = math.random(1, ROWS)
+
+local timer = 0
+
+function love.update(dt)
+    timer = timer + dt
+
+    if timer < STEP then
+        return
+    end
+
+    timer = 0
+
+    local newX = segX[1] + dirX
+    local newY = segY[1] + dirY
+
+    table.insert(segX, 1, newX)
+    table.insert(segY, 1, newY)
+
+    if newX == foodX and newY == foodY then
+        foodX = math.random(1, COLS)
+        foodY = math.random(1, ROWS)
+    else
+        table.remove(segX)
+        table.remove(segY)
+    end
+end
+
+function love.draw()
+    love.graphics.setColor(0.95, 0.4, 0.35)
+    love.graphics.rectangle(
+        "fill", (foodX - 1) * CELL, (foodY - 1) * CELL, CELL, CELL
+    )
+
+    love.graphics.setColor(0.4, 0.9, 0.5)
+    for i = 1, #segX do
+        love.graphics.rectangle(
+            "fill",
+            (segX[i] - 1) * CELL + 1,
+            (segY[i] - 1) * CELL + 1,
+            CELL - 2,
+            CELL - 2
+        )
+    end
+end
+
+function love.keypressed(key)
+    if key == "escape" then
+        love.event.quit()
+    end
+
+    if key == "left" and dirX == 0 then
+        dirX = -1
+        dirY = 0
+    end
+
+    if key == "right" and dirX == 0 then
+        dirX = 1
+        dirY = 0
+    end
+
+    if key == "up" and dirY == 0 then
+        dirX = 0
+        dirY = -1
+    end
+
+    if key == "down" and dirY == 0 then
+        dirX = 0
+        dirY = 1
+    end
+end`;
+
+const Full = `math.randomseed(os.time())
+
+local COLS = 40
+local ROWS = 30
+local CELL = 20
+local STEP = 0.12
+
+local segX = {5, 4, 3}
+local segY = {15, 15, 15}
+
+local dirX = 1
+local dirY = 0
+
+local foodX = math.random(1, COLS)
+local foodY = math.random(1, ROWS)
+
+local timer = 0
+
+function love.update(dt)
+    timer = timer + dt
+
+    if timer < STEP then
+        return
+    end
+
+    timer = 0
+
+    local newX = segX[1] + dirX
+    local newY = segY[1] + dirY
+
+    if newX < 1 or newX > COLS or newY < 1 or newY > ROWS then
+        segX = {5, 4, 3}
+        segY = {15, 15, 15}
+        dirX = 1
+        dirY = 0
+        return
+    end
+
+    for i = 1, #segX do
+        if segX[i] == newX and segY[i] == newY then
+            segX = {5, 4, 3}
+            segY = {15, 15, 15}
+            dirX = 1
+            dirY = 0
+            return
+        end
+    end
+
+    table.insert(segX, 1, newX)
+    table.insert(segY, 1, newY)
+
+    if newX == foodX and newY == foodY then
+        foodX = math.random(1, COLS)
+        foodY = math.random(1, ROWS)
+    else
+        table.remove(segX)
+        table.remove(segY)
+    end
+end
+
+function love.draw()
+    love.graphics.setColor(0.95, 0.4, 0.35)
+    love.graphics.rectangle(
+        "fill", (foodX - 1) * CELL, (foodY - 1) * CELL, CELL, CELL
+    )
+
+    love.graphics.setColor(0.4, 0.9, 0.5)
+    for i = 1, #segX do
+        love.graphics.rectangle(
+            "fill",
+            (segX[i] - 1) * CELL + 1,
+            (segY[i] - 1) * CELL + 1,
+            CELL - 2,
+            CELL - 2
+        )
+    end
+end
+
+function love.keypressed(key)
+    if key == "escape" then
+        love.event.quit()
+    end
+
+    if key == "left" and dirX == 0 then
+        dirX = -1
+        dirY = 0
+    end
+
+    if key == "right" and dirX == 0 then
+        dirX = 1
+        dirY = 0
+    end
+
+    if key == "up" and dirY == 0 then
+        dirX = 0
+        dirY = -1
+    end
+
+    if key == "down" and dirY == 0 then
+        dirX = 0
+        dirY = 1
+    end
+end`;
 //#endregion
 ---
 
@@ -111,8 +453,16 @@ const Draw = `love.graphics.rectangle(
           <h2>Build It</h2>
 
           <p>
-            Five stages. <b class="text-sn-theme">Run it after every one.</b> A
-            stage that works is worth more than three stages you cannot test.
+            Five stages, and <b class="text-sn-theme">the whole file is printed
+            at the end of every one.</b> Run it after each stage &mdash; a stage
+            that works is worth more than three stages you cannot test.
+          </p>
+
+          <p class="text-body-secondary">
+            <b>Type it rather than pasting it.</b> The reading you do on the way
+            is the whole point, and pasting skips all of it. When something
+            breaks, the listing at the end of the stage is what your file should
+            look like.
           </p>
 
           <h3 class="mt-4">1. Think in cells, not pixels</h3>
@@ -140,6 +490,18 @@ const Draw = `love.graphics.rectangle(
             a loop that draws them. Three squares in a row. Nothing moves.
           </p>
 
+          <p class="mt-4">
+            <b>The whole file after stage 1:</b>
+          </p>
+
+          <Code
+            code={S1}
+            lang="lua"
+            frame="code"
+            title="main.lua — after stage 1"
+            class="mb-4"
+          />
+
           <h3 class="mt-4">2. A clock, and a direction</h3>
 
           <p>
@@ -156,6 +518,18 @@ const Draw = `love.graphics.rectangle(
             going &mdash; one of them is 1 or &minus;1 and the other is 0. The
             new head is the old head plus the direction.
           </p>
+
+          <p class="mt-4">
+            <b>The whole file after stage 2:</b>
+          </p>
+
+          <Code
+            code={S2}
+            lang="lua"
+            frame="code"
+            title="main.lua — after stage 2"
+            class="mb-4"
+          />
 
           <h3 class="mt-4">3. Move by growing and shrinking</h3>
 
@@ -180,6 +554,18 @@ const Draw = `love.graphics.rectangle(
             <CodeSnippet code="else" lang="lua" inline /> is in the wrong place.
           </div>
 
+          <p class="mt-4">
+            <b>The whole file after stage 3:</b>
+          </p>
+
+          <Code
+            code={S3}
+            lang="lua"
+            frame="code"
+            title="main.lua — after stage 3"
+            class="mb-4"
+          />
+
           <h3 class="mt-4">4. Steering, and the reverse bug</h3>
 
           <Code code={Turn} lang="lua" frame="code" showLineNumbers={false} />
@@ -192,6 +578,18 @@ const Draw = `love.graphics.rectangle(
             instantly. Leave the check out once and try it &mdash; it is the
             fastest death in the project.
           </p>
+
+          <p class="mt-4">
+            <b>The whole file after stage 4:</b>
+          </p>
+
+          <Code
+            code={S4}
+            lang="lua"
+            frame="code"
+            title="main.lua — after stage 4"
+            class="mb-4"
+          />
 
           <h3 class="mt-4">5. Dying</h3>
 
@@ -216,6 +614,27 @@ const Draw = `love.graphics.rectangle(
             are testing against is already in the table and every step is a
             collision.
           </p>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <section id="whole-program">
+          <h2>The Whole Program</h2>
+
+          <p>
+            Every stage above, finished and in one piece.{" "}
+            <b class="text-sn-theme">This is the exact file the picture
+            below came from</b> &mdash; nothing is left out and nothing is
+            abbreviated.
+          </p>
+
+          <Code
+            code={Full}
+            lang="lua"
+            frame="code"
+            title="main.lua"
+            class="mt-3"
+          />
         </section>
 
         <Divider variant="8" classes="my-5" />
@@ -277,9 +696,11 @@ const Draw = `love.graphics.rectangle(
           </ul>
 
           <p class="text-body-secondary">
-            <b>Submit whatever you have.</b> A snake that moves and eats still
-            earns credit, and so does a finished game with a bug you can
-            describe.
+            <b>The walkthrough is not the submission.</b> Getting the program
+            running earns the credit;{" "}
+            <b class="text-sn-theme">what you change afterward is what makes it
+            worth reading.</b> Hand in the folder and a sentence saying what you
+            added, or what broke and what you did about it.
           </p>
         </section>
 

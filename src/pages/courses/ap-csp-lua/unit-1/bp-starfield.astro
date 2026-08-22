@@ -24,6 +24,138 @@ end`;
 
 const Shade = `local shade = starSpeed[i] / 220
 love.graphics.setColor(shade, shade, shade)`;
+const S1 = `math.randomseed(os.time())
+
+local starX = {}
+local starY = {}
+
+for i = 1, 150 do
+    starX[i] = math.random(0, 800)
+    starY[i] = math.random(0, 600)
+end
+
+function love.draw()
+    love.graphics.setColor(1, 1, 1)
+    for i = 1, #starX do
+        love.graphics.rectangle("fill", starX[i], starY[i], 2, 2)
+    end
+end
+
+function love.keypressed(key)
+    if key == "escape" then
+        love.event.quit()
+    end
+end`;
+
+const S2 = `math.randomseed(os.time())
+
+local starX = {}
+local starY = {}
+local starSpeed = {}
+
+for i = 1, 150 do
+    starX[i] = math.random(0, 800)
+    starY[i] = math.random(0, 600)
+    starSpeed[i] = math.random(20, 220)
+end
+
+function love.update(dt)
+    for i = 1, #starX do
+        starX[i] = starX[i] - starSpeed[i] * dt
+
+        if starX[i] < 0 then
+            starX[i] = 800
+            starY[i] = math.random(0, 600)
+        end
+    end
+end
+
+function love.draw()
+    love.graphics.setColor(1, 1, 1)
+    for i = 1, #starX do
+        love.graphics.rectangle("fill", starX[i], starY[i], 2, 2)
+    end
+end
+
+function love.keypressed(key)
+    if key == "escape" then
+        love.event.quit()
+    end
+end`;
+
+const S3 = `math.randomseed(os.time())
+
+local starX = {}
+local starY = {}
+local starSpeed = {}
+
+for i = 1, 150 do
+    starX[i] = math.random(0, 800)
+    starY[i] = math.random(0, 600)
+    starSpeed[i] = math.random(20, 220)
+end
+
+function love.update(dt)
+    for i = 1, #starX do
+        starX[i] = starX[i] - starSpeed[i] * dt
+
+        if starX[i] < 0 then
+            starX[i] = 800
+            starY[i] = math.random(0, 600)
+        end
+    end
+end
+
+function love.draw()
+    for i = 1, #starX do
+        local shade = starSpeed[i] / 220
+        love.graphics.setColor(shade, shade, shade)
+        love.graphics.rectangle("fill", starX[i], starY[i], 2, 2)
+    end
+end
+
+function love.keypressed(key)
+    if key == "escape" then
+        love.event.quit()
+    end
+end`;
+
+const Full = `math.randomseed(os.time())
+
+local starX = {}
+local starY = {}
+local starSpeed = {}
+
+for i = 1, 150 do
+    starX[i] = math.random(0, 800)
+    starY[i] = math.random(0, 600)
+    starSpeed[i] = math.random(20, 220)
+end
+
+function love.update(dt)
+    for i = 1, #starX do
+        starX[i] = starX[i] - starSpeed[i] * dt
+
+        if starX[i] < 0 then
+            starX[i] = 800
+            starY[i] = math.random(0, 600)
+        end
+    end
+end
+
+function love.draw()
+    for i = 1, #starX do
+        local shade = starSpeed[i] / 220
+        love.graphics.setColor(shade, shade, shade)
+        love.graphics.rectangle("fill", starX[i], starY[i], 1 + shade * 3, 2)
+    end
+end
+
+function love.keypressed(key)
+    if key == "escape" then
+        love.event.quit()
+    end
+end`;
 //#endregion
 ---
 
@@ -94,8 +226,16 @@ love.graphics.setColor(shade, shade, shade)`;
           <h2>Build It</h2>
 
           <p>
-            Four stages. <b class="text-sn-theme">Run it after every one.</b> A
-            stage that works is worth more than three stages you cannot test.
+            Four stages, and <b class="text-sn-theme">the whole file is printed
+            at the end of every one.</b> Run it after each stage &mdash; a stage
+            that works is worth more than three stages you cannot test.
+          </p>
+
+          <p class="text-body-secondary">
+            <b>Type it rather than pasting it.</b> The reading you do on the way
+            is the whole point, and pasting skips all of it. When something
+            breaks, the listing at the end of the stage is what your file should
+            look like.
           </p>
 
           <h3 class="mt-4">1. Fill the sky</h3>
@@ -122,6 +262,18 @@ love.graphics.setColor(shade, shade, shade)`;
             moves yet, and it should already look like a sky.
           </p>
 
+          <p class="mt-4">
+            <b>The whole file after stage 1:</b>
+          </p>
+
+          <Code
+            code={S1}
+            lang="lua"
+            frame="code"
+            title="main.lua — after stage 1"
+            class="mb-4"
+          />
+
           <h3 class="mt-4">2. Make them move</h3>
 
           <p>
@@ -137,6 +289,18 @@ love.graphics.setColor(shade, shade, shade)`;
             it is moved back to the right at a new height, and it becomes a
             different star. A hundred and fifty stars, reused forever.
           </p>
+
+          <p class="mt-4">
+            <b>The whole file after stage 2:</b>
+          </p>
+
+          <Code
+            code={S2}
+            lang="lua"
+            frame="code"
+            title="main.lua — after stage 2"
+            class="mb-4"
+          />
 
           <h3 class="mt-4">3. Depth</h3>
 
@@ -160,6 +324,18 @@ love.graphics.setColor(shade, shade, shade)`;
             comes from the brightness, and that is worth seeing back to back.
           </div>
 
+          <p class="mt-4">
+            <b>The whole file after stage 3:</b>
+          </p>
+
+          <Code
+            code={S3}
+            lang="lua"
+            frame="code"
+            title="main.lua — after stage 3"
+            class="mb-4"
+          />
+
           <h3 class="mt-4">4. Size, for free</h3>
 
           <p>
@@ -167,6 +343,27 @@ love.graphics.setColor(shade, shade, shade)`;
             the near stars slightly wider than the far ones. One number, three
             jobs.
           </p>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <section id="whole-program">
+          <h2>The Whole Program</h2>
+
+          <p>
+            Every stage above, finished and in one piece.{" "}
+            <b class="text-sn-theme">This is the exact file the picture
+            below came from</b> &mdash; nothing is left out and nothing is
+            abbreviated.
+          </p>
+
+          <Code
+            code={Full}
+            lang="lua"
+            frame="code"
+            title="main.lua"
+            class="mt-3"
+          />
         </section>
 
         <Divider variant="8" classes="my-5" />
@@ -228,9 +425,11 @@ love.graphics.setColor(shade, shade, shade)`;
           </ul>
 
           <p class="text-body-secondary">
-            <b>Submit whatever you have.</b> A field of stars that moves still
-            earns credit, and so does a finished one with a bug you can
-            describe.
+            <b>The walkthrough is not the submission.</b> Getting the program
+            running earns the credit;{" "}
+            <b class="text-sn-theme">what you change afterward is what makes it
+            worth reading.</b> Hand in the folder and a sentence saying what you
+            added, or what broke and what you did about it.
           </p>
         </section>
 

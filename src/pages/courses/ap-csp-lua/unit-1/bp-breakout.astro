@@ -38,9 +38,492 @@ const RowColor = `local function rowColor(row)
         return 0.95, 0.35, 0.35
     elseif row == 2 then
         return 0.95, 0.65, 0.3
-    -- rows 3, 4 and 5 are yours
+    elseif row == 3 then
+        return 0.95, 0.9, 0.35
+    elseif row == 4 then
+        return 0.4, 0.9, 0.5
     else
-        return 1, 1, 1
+        return 0.4, 0.7, 0.95
+    end
+end`;
+const S1 = `local paddleX = 350
+local paddleY = 560
+local paddleW = 110
+local paddleH = 14
+
+local ballX = 400
+local ballY = 430
+local ballDX = 230
+local ballDY = -280
+local ballR = 8
+
+local lives = 3
+
+function love.update(dt)
+    if love.keyboard.isDown("left") then
+        paddleX = paddleX - 500 * dt
+    end
+
+    if love.keyboard.isDown("right") then
+        paddleX = paddleX + 500 * dt
+    end
+
+    if paddleX < 0 then
+        paddleX = 0
+    end
+
+    if paddleX + paddleW > 800 then
+        paddleX = 800 - paddleW
+    end
+
+    ballX = ballX + ballDX * dt
+    ballY = ballY + ballDY * dt
+
+    if ballX - ballR < 0 or ballX + ballR > 800 then
+        ballDX = -ballDX
+    end
+
+    if ballY - ballR < 0 then
+        ballDY = -ballDY
+    end
+
+    local onPaddle = ballX + ballR > paddleX
+        and ballX - ballR < paddleX + paddleW
+        and ballY + ballR > paddleY
+        and ballY - ballR < paddleY + paddleH
+
+    if onPaddle and ballDY > 0 then
+        ballDY = -ballDY
+    end
+
+    if ballY > 620 then
+        lives = lives - 1
+        ballX = 400
+        ballY = 430
+        ballDY = -280
+    end
+end
+
+function love.draw()
+    love.graphics.setColor(1, 1, 1)
+    love.graphics.rectangle("fill", paddleX, paddleY, paddleW, paddleH)
+    love.graphics.circle("fill", ballX, ballY, ballR)
+end
+
+function love.keypressed(key)
+    if key == "escape" then
+        love.event.quit()
+    end
+end`;
+
+const S2 = `local paddleX = 350
+local paddleY = 560
+local paddleW = 110
+local paddleH = 14
+
+local ballX = 400
+local ballY = 430
+local ballDX = 230
+local ballDY = -280
+local ballR = 8
+
+local lives = 3
+
+local function overlapsBall(x, y, w, h)
+    return ballX + ballR > x
+        and ballX - ballR < x + w
+        and ballY + ballR > y
+        and ballY - ballR < y + h
+end
+
+function love.update(dt)
+    if love.keyboard.isDown("left") then
+        paddleX = paddleX - 500 * dt
+    end
+
+    if love.keyboard.isDown("right") then
+        paddleX = paddleX + 500 * dt
+    end
+
+    if paddleX < 0 then
+        paddleX = 0
+    end
+
+    if paddleX + paddleW > 800 then
+        paddleX = 800 - paddleW
+    end
+
+    ballX = ballX + ballDX * dt
+    ballY = ballY + ballDY * dt
+
+    if ballX - ballR < 0 or ballX + ballR > 800 then
+        ballDX = -ballDX
+    end
+
+    if ballY - ballR < 0 then
+        ballDY = -ballDY
+    end
+
+    if overlapsBall(paddleX, paddleY, paddleW, paddleH) and ballDY > 0 then
+        ballDY = -ballDY
+    end
+
+    if ballY > 620 then
+        lives = lives - 1
+        ballX = 400
+        ballY = 430
+        ballDY = -280
+    end
+end
+
+function love.draw()
+    love.graphics.setColor(1, 1, 1)
+    love.graphics.rectangle("fill", paddleX, paddleY, paddleW, paddleH)
+    love.graphics.circle("fill", ballX, ballY, ballR)
+end
+
+function love.keypressed(key)
+    if key == "escape" then
+        love.event.quit()
+    end
+end`;
+
+const S3 = `local COLS = 10
+local ROWS = 5
+local BW = 64
+local BH = 24
+
+local paddleX = 350
+local paddleY = 560
+local paddleW = 110
+local paddleH = 14
+
+local ballX = 400
+local ballY = 430
+local ballDX = 230
+local ballDY = -280
+local ballR = 8
+
+local brickX = {}
+local brickY = {}
+local brickRow = {}
+local brickAlive = {}
+
+local score = 0
+local lives = 3
+
+local function makeBricks()
+    for row = 1, ROWS do
+        for col = 1, COLS do
+            table.insert(brickX, 44 + (col - 1) * (BW + 8))
+            table.insert(brickY, 60 + (row - 1) * (BH + 8))
+            table.insert(brickRow, row)
+            table.insert(brickAlive, true)
+        end
+    end
+end
+
+local function overlapsBall(x, y, w, h)
+    return ballX + ballR > x
+        and ballX - ballR < x + w
+        and ballY + ballR > y
+        and ballY - ballR < y + h
+end
+
+makeBricks()
+
+function love.update(dt)
+    if love.keyboard.isDown("left") then
+        paddleX = paddleX - 500 * dt
+    end
+
+    if love.keyboard.isDown("right") then
+        paddleX = paddleX + 500 * dt
+    end
+
+    if paddleX < 0 then
+        paddleX = 0
+    end
+
+    if paddleX + paddleW > 800 then
+        paddleX = 800 - paddleW
+    end
+
+    ballX = ballX + ballDX * dt
+    ballY = ballY + ballDY * dt
+
+    if ballX - ballR < 0 or ballX + ballR > 800 then
+        ballDX = -ballDX
+    end
+
+    if ballY - ballR < 0 then
+        ballDY = -ballDY
+    end
+
+    if overlapsBall(paddleX, paddleY, paddleW, paddleH) and ballDY > 0 then
+        ballDY = -ballDY
+    end
+
+    if ballY > 620 then
+        lives = lives - 1
+        ballX = 400
+        ballY = 430
+        ballDY = -280
+    end
+end
+
+function love.draw()
+    for i = 1, #brickX do
+        if brickAlive[i] then
+            love.graphics.setColor(0.5, 0.6, 0.9)
+            love.graphics.rectangle("fill", brickX[i], brickY[i], BW, BH)
+        end
+    end
+
+    love.graphics.setColor(1, 1, 1)
+    love.graphics.rectangle("fill", paddleX, paddleY, paddleW, paddleH)
+    love.graphics.circle("fill", ballX, ballY, ballR)
+end
+
+function love.keypressed(key)
+    if key == "escape" then
+        love.event.quit()
+    end
+end`;
+
+const S4 = `local COLS = 10
+local ROWS = 5
+local BW = 64
+local BH = 24
+
+local paddleX = 350
+local paddleY = 560
+local paddleW = 110
+local paddleH = 14
+
+local ballX = 400
+local ballY = 430
+local ballDX = 230
+local ballDY = -280
+local ballR = 8
+
+local brickX = {}
+local brickY = {}
+local brickRow = {}
+local brickAlive = {}
+
+local score = 0
+local lives = 3
+
+local function makeBricks()
+    for row = 1, ROWS do
+        for col = 1, COLS do
+            table.insert(brickX, 44 + (col - 1) * (BW + 8))
+            table.insert(brickY, 60 + (row - 1) * (BH + 8))
+            table.insert(brickRow, row)
+            table.insert(brickAlive, true)
+        end
+    end
+end
+
+local function overlapsBall(x, y, w, h)
+    return ballX + ballR > x
+        and ballX - ballR < x + w
+        and ballY + ballR > y
+        and ballY - ballR < y + h
+end
+
+makeBricks()
+
+function love.update(dt)
+    if love.keyboard.isDown("left") then
+        paddleX = paddleX - 500 * dt
+    end
+
+    if love.keyboard.isDown("right") then
+        paddleX = paddleX + 500 * dt
+    end
+
+    if paddleX < 0 then
+        paddleX = 0
+    end
+
+    if paddleX + paddleW > 800 then
+        paddleX = 800 - paddleW
+    end
+
+    ballX = ballX + ballDX * dt
+    ballY = ballY + ballDY * dt
+
+    if ballX - ballR < 0 or ballX + ballR > 800 then
+        ballDX = -ballDX
+    end
+
+    if ballY - ballR < 0 then
+        ballDY = -ballDY
+    end
+
+    if overlapsBall(paddleX, paddleY, paddleW, paddleH) and ballDY > 0 then
+        ballDY = -ballDY
+    end
+
+    for i = 1, #brickX do
+        if brickAlive[i] and overlapsBall(brickX[i], brickY[i], BW, BH) then
+            brickAlive[i] = false
+            ballDY = -ballDY
+            score = score + 1
+        end
+    end
+
+    if ballY > 620 then
+        lives = lives - 1
+        ballX = 400
+        ballY = 430
+        ballDY = -280
+    end
+end
+
+function love.draw()
+    for i = 1, #brickX do
+        if brickAlive[i] then
+            love.graphics.setColor(0.5, 0.6, 0.9)
+            love.graphics.rectangle("fill", brickX[i], brickY[i], BW, BH)
+        end
+    end
+
+    love.graphics.setColor(1, 1, 1)
+    love.graphics.rectangle("fill", paddleX, paddleY, paddleW, paddleH)
+    love.graphics.circle("fill", ballX, ballY, ballR)
+end
+
+function love.keypressed(key)
+    if key == "escape" then
+        love.event.quit()
+    end
+end`;
+
+const Full = `local COLS = 10
+local ROWS = 5
+local BW = 64
+local BH = 24
+
+local paddleX = 350
+local paddleY = 560
+local paddleW = 110
+local paddleH = 14
+
+local ballX = 400
+local ballY = 430
+local ballDX = 230
+local ballDY = -280
+local ballR = 8
+
+local brickX = {}
+local brickY = {}
+local brickRow = {}
+local brickAlive = {}
+
+local score = 0
+local lives = 3
+
+local function makeBricks()
+    for row = 1, ROWS do
+        for col = 1, COLS do
+            table.insert(brickX, 44 + (col - 1) * (BW + 8))
+            table.insert(brickY, 60 + (row - 1) * (BH + 8))
+            table.insert(brickRow, row)
+            table.insert(brickAlive, true)
+        end
+    end
+end
+
+local function overlapsBall(x, y, w, h)
+    return ballX + ballR > x
+        and ballX - ballR < x + w
+        and ballY + ballR > y
+        and ballY - ballR < y + h
+end
+
+local function rowColor(row)
+    if row == 1 then
+        return 0.95, 0.35, 0.35
+    elseif row == 2 then
+        return 0.95, 0.65, 0.3
+    elseif row == 3 then
+        return 0.95, 0.9, 0.35
+    elseif row == 4 then
+        return 0.4, 0.9, 0.5
+    else
+        return 0.4, 0.7, 0.95
+    end
+end
+
+makeBricks()
+
+function love.update(dt)
+    if love.keyboard.isDown("left") then
+        paddleX = paddleX - 500 * dt
+    end
+
+    if love.keyboard.isDown("right") then
+        paddleX = paddleX + 500 * dt
+    end
+
+    if paddleX < 0 then
+        paddleX = 0
+    end
+
+    if paddleX + paddleW > 800 then
+        paddleX = 800 - paddleW
+    end
+
+    ballX = ballX + ballDX * dt
+    ballY = ballY + ballDY * dt
+
+    if ballX - ballR < 0 or ballX + ballR > 800 then
+        ballDX = -ballDX
+    end
+
+    if ballY - ballR < 0 then
+        ballDY = -ballDY
+    end
+
+    if overlapsBall(paddleX, paddleY, paddleW, paddleH) and ballDY > 0 then
+        ballDY = -ballDY
+    end
+
+    for i = 1, #brickX do
+        if brickAlive[i] and overlapsBall(brickX[i], brickY[i], BW, BH) then
+            brickAlive[i] = false
+            ballDY = -ballDY
+            score = score + 1
+        end
+    end
+
+    if ballY > 620 then
+        lives = lives - 1
+        ballX = 400
+        ballY = 430
+        ballDY = -280
+    end
+end
+
+function love.draw()
+    for i = 1, #brickX do
+        if brickAlive[i] then
+            love.graphics.setColor(rowColor(brickRow[i]))
+            love.graphics.rectangle("fill", brickX[i], brickY[i], BW, BH)
+        end
+    end
+
+    love.graphics.setColor(1, 1, 1)
+    love.graphics.rectangle("fill", paddleX, paddleY, paddleW, paddleH)
+    love.graphics.circle("fill", ballX, ballY, ballR)
+end
+
+function love.keypressed(key)
+    if key == "escape" then
+        love.event.quit()
     end
 end`;
 //#endregion
@@ -113,8 +596,16 @@ end`;
           <h2>Build It</h2>
 
           <p>
-            Five stages. <b class="text-sn-theme">Run it after every one.</b> A
-            stage that works is worth more than three stages you cannot test.
+            Five stages, and <b class="text-sn-theme">the whole file is printed
+            at the end of every one.</b> Run it after each stage &mdash; a stage
+            that works is worth more than three stages you cannot test.
+          </p>
+
+          <p class="text-body-secondary">
+            <b>Type it rather than pasting it.</b> The reading you do on the way
+            is the whole point, and pasting skips all of it. When something
+            breaks, the listing at the end of the stage is what your file should
+            look like.
           </p>
 
           <h3 class="mt-4">1. Paddle and ball</h3>
@@ -129,6 +620,18 @@ end`;
             If the ball goes past the bottom, take a life and put it back in the
             middle. You now have a one-player Pong, and it already runs.
           </p>
+
+          <p class="mt-4">
+            <b>The whole file after stage 1:</b>
+          </p>
+
+          <Code
+            code={S1}
+            lang="lua"
+            frame="code"
+            title="main.lua — after stage 1"
+            class="mb-4"
+          />
 
           <h3 class="mt-4">2. One function you will use six times</h3>
 
@@ -153,6 +656,18 @@ end`;
             function is right and fifty bricks will not surprise you.
           </p>
 
+          <p class="mt-4">
+            <b>The whole file after stage 2:</b>
+          </p>
+
+          <Code
+            code={S2}
+            lang="lua"
+            frame="code"
+            title="main.lua — after stage 2"
+            class="mb-4"
+          />
+
           <h3 class="mt-4">3. Build the wall</h3>
 
           <p>
@@ -174,6 +689,18 @@ end`;
             Draw them, all one color, and stop. Fifty rectangles on screen and
             the ball passing straight through them is a correct stage 3.
           </p>
+
+          <p class="mt-4">
+            <b>The whole file after stage 3:</b>
+          </p>
+
+          <Code
+            code={S3}
+            lang="lua"
+            frame="code"
+            title="main.lua — after stage 3"
+            class="mb-4"
+          />
 
           <h3 class="mt-4">4. Break them</h3>
 
@@ -198,6 +725,18 @@ end`;
             is the real way.
           </div>
 
+          <p class="mt-4">
+            <b>The whole file after stage 4:</b>
+          </p>
+
+          <Code
+            code={S4}
+            lang="lua"
+            frame="code"
+            title="main.lua — after stage 4"
+            class="mb-4"
+          />
+
           <h3 class="mt-4">5. Color by row</h3>
 
           <Code code={RowColor} lang="lua" frame="code" showLineNumbers={false} />
@@ -209,6 +748,27 @@ end`;
             Session 22 said a function returns a value; it can return several,
             and this is the tidiest use of that you will meet all quarter.
           </p>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <section id="whole-program">
+          <h2>The Whole Program</h2>
+
+          <p>
+            Every stage above, finished and in one piece.{" "}
+            <b class="text-sn-theme">This is the exact file the picture
+            below came from</b> &mdash; nothing is left out and nothing is
+            abbreviated.
+          </p>
+
+          <Code
+            code={Full}
+            lang="lua"
+            frame="code"
+            title="main.lua"
+            class="mt-3"
+          />
         </section>
 
         <Divider variant="8" classes="my-5" />
@@ -272,9 +832,11 @@ end`;
           </ul>
 
           <p class="text-body-secondary">
-            <b>Submit whatever you have.</b> A paddle, a ball and a wall that
-            breaks still earns credit, and so does a finished game with a bug
-            you can describe.
+            <b>The walkthrough is not the submission.</b> Getting the program
+            running earns the credit;{" "}
+            <b class="text-sn-theme">what you change afterward is what makes it
+            worth reading.</b> Hand in the folder and a sentence saying what you
+            added, or what broke and what you did about it.
           </p>
         </section>
 

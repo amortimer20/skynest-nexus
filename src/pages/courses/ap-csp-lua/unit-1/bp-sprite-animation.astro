@@ -33,6 +33,274 @@ const DrawIt = `love.graphics.draw(sheet, frames[frame], x, y, 0, 4 * facing, 4,
 const Preview = `love.graphics.draw(sheet, 20, 20, 0, 2, 2)
 love.graphics.setColor(1, 0.9, 0.2)
 love.graphics.rectangle("line", 20 + (frame - 1) * 128, 20, 128, 128)`;
+const S1 = `local sheet
+local frames = {}
+
+function love.load()
+    sheet = love.graphics.newImage("sprite-sheet.png")
+    sheet:setFilter("nearest", "nearest")
+
+    for i = 1, 4 do
+        frames[i] = love.graphics.newQuad(
+            (i - 1) * 64, 0, 64, 64, sheet:getDimensions()
+        )
+    end
+end
+
+function love.draw()
+    love.graphics.setColor(1, 1, 1)
+    love.graphics.draw(sheet, frames[1], 300, 340, 0, 4, 4, 32, 32)
+end
+
+function love.keypressed(key)
+    if key == "escape" then
+        love.event.quit()
+    end
+end`;
+
+const S2 = `local sheet
+local frames = {}
+local frame = 1
+local timer = 0
+local FRAME_TIME = 0.11
+
+function love.load()
+    sheet = love.graphics.newImage("sprite-sheet.png")
+    sheet:setFilter("nearest", "nearest")
+
+    for i = 1, 4 do
+        frames[i] = love.graphics.newQuad(
+            (i - 1) * 64, 0, 64, 64, sheet:getDimensions()
+        )
+    end
+end
+
+function love.update(dt)
+    timer = timer + dt
+
+    if timer > FRAME_TIME then
+        timer = 0
+        frame = frame + 1
+
+        if frame > 4 then
+            frame = 1
+        end
+    end
+end
+
+function love.draw()
+    love.graphics.setColor(1, 1, 1)
+    love.graphics.draw(sheet, frames[frame], 300, 340, 0, 4, 4, 32, 32)
+end
+
+function love.keypressed(key)
+    if key == "escape" then
+        love.event.quit()
+    end
+end`;
+
+const S3 = `local sheet
+local frames = {}
+local frame = 1
+local timer = 0
+local FRAME_TIME = 0.11
+
+local x = 300
+local y = 340
+local facing = 1
+local walking = false
+
+function love.load()
+    sheet = love.graphics.newImage("sprite-sheet.png")
+    sheet:setFilter("nearest", "nearest")
+
+    for i = 1, 4 do
+        frames[i] = love.graphics.newQuad(
+            (i - 1) * 64, 0, 64, 64, sheet:getDimensions()
+        )
+    end
+end
+
+function love.update(dt)
+    walking = false
+
+    if love.keyboard.isDown("left") then
+        x = x - 220 * dt
+        facing = -1
+        walking = true
+    end
+
+    if love.keyboard.isDown("right") then
+        x = x + 220 * dt
+        facing = 1
+        walking = true
+    end
+
+    timer = timer + dt
+
+    if timer > FRAME_TIME then
+        timer = 0
+        frame = frame + 1
+
+        if frame > 4 then
+            frame = 1
+        end
+    end
+end
+
+function love.draw()
+    love.graphics.setColor(0.3, 0.35, 0.45)
+    love.graphics.rectangle("fill", 0, y + 128, 800, 6)
+
+    love.graphics.setColor(1, 1, 1)
+    love.graphics.draw(sheet, frames[frame], x, y, 0, 4 * facing, 4, 32, 32)
+end
+
+function love.keypressed(key)
+    if key == "escape" then
+        love.event.quit()
+    end
+end`;
+
+const S4 = `local sheet
+local frames = {}
+local frame = 1
+local timer = 0
+local FRAME_TIME = 0.11
+
+local x = 300
+local y = 340
+local facing = 1
+local walking = false
+
+function love.load()
+    sheet = love.graphics.newImage("sprite-sheet.png")
+    sheet:setFilter("nearest", "nearest")
+
+    for i = 1, 4 do
+        frames[i] = love.graphics.newQuad(
+            (i - 1) * 64, 0, 64, 64, sheet:getDimensions()
+        )
+    end
+end
+
+function love.update(dt)
+    walking = false
+
+    if love.keyboard.isDown("left") then
+        x = x - 220 * dt
+        facing = -1
+        walking = true
+    end
+
+    if love.keyboard.isDown("right") then
+        x = x + 220 * dt
+        facing = 1
+        walking = true
+    end
+
+    if not walking then
+        frame = 1
+        return
+    end
+
+    timer = timer + dt
+
+    if timer > FRAME_TIME then
+        timer = 0
+        frame = frame + 1
+
+        if frame > 4 then
+            frame = 1
+        end
+    end
+end
+
+function love.draw()
+    love.graphics.setColor(0.3, 0.35, 0.45)
+    love.graphics.rectangle("fill", 0, y + 128, 800, 6)
+
+    love.graphics.setColor(1, 1, 1)
+    love.graphics.draw(sheet, frames[frame], x, y, 0, 4 * facing, 4, 32, 32)
+end
+
+function love.keypressed(key)
+    if key == "escape" then
+        love.event.quit()
+    end
+end`;
+
+const Full = `local sheet
+local frames = {}
+local frame = 1
+local timer = 0
+local FRAME_TIME = 0.11
+
+local x = 300
+local y = 340
+local facing = 1
+local walking = false
+
+function love.load()
+    sheet = love.graphics.newImage("sprite-sheet.png")
+    sheet:setFilter("nearest", "nearest")
+
+    for i = 1, 4 do
+        frames[i] = love.graphics.newQuad(
+            (i - 1) * 64, 0, 64, 64, sheet:getDimensions()
+        )
+    end
+end
+
+function love.update(dt)
+    walking = false
+
+    if love.keyboard.isDown("left") then
+        x = x - 220 * dt
+        facing = -1
+        walking = true
+    end
+
+    if love.keyboard.isDown("right") then
+        x = x + 220 * dt
+        facing = 1
+        walking = true
+    end
+
+    if not walking then
+        frame = 1
+        return
+    end
+
+    timer = timer + dt
+
+    if timer > FRAME_TIME then
+        timer = 0
+        frame = frame + 1
+
+        if frame > 4 then
+            frame = 1
+        end
+    end
+end
+
+function love.draw()
+    love.graphics.setColor(0.3, 0.35, 0.45)
+    love.graphics.rectangle("fill", 0, y + 128, 800, 6)
+
+    love.graphics.setColor(1, 1, 1)
+    love.graphics.draw(sheet, frames[frame], x, y, 0, 4 * facing, 4, 32, 32)
+
+    love.graphics.draw(sheet, 20, 20, 0, 2, 2)
+    love.graphics.setColor(1, 0.9, 0.2)
+    love.graphics.rectangle("line", 20 + (frame - 1) * 128, 20, 128, 128)
+end
+
+function love.keypressed(key)
+    if key == "escape" then
+        love.event.quit()
+    end
+end`;
 //#endregion
 ---
 
@@ -140,8 +408,16 @@ love.graphics.rectangle("line", 20 + (frame - 1) * 128, 20, 128, 128)`;
           <h2>Build It</h2>
 
           <p>
-            Five stages. <b class="text-sn-theme">Run it after every one.</b> A
-            stage that works is worth more than three stages you cannot test.
+            Five stages, and <b class="text-sn-theme">the whole file is printed
+            at the end of every one.</b> Run it after each stage &mdash; a stage
+            that works is worth more than three stages you cannot test.
+          </p>
+
+          <p class="text-body-secondary">
+            <b>Type it rather than pasting it.</b> The reading you do on the way
+            is the whole point, and pasting skips all of it. When something
+            breaks, the listing at the end of the stage is what your file should
+            look like.
           </p>
 
           <h3 class="mt-4">1. Get one frame on screen</h3>
@@ -164,6 +440,18 @@ love.graphics.rectangle("line", 20 + (frame - 1) * 128, 20, 128, 128)`;
             pixel art.
           </p>
 
+          <p class="mt-4">
+            <b>The whole file after stage 1:</b>
+          </p>
+
+          <Code
+            code={S1}
+            lang="lua"
+            frame="code"
+            title="main.lua — after stage 1"
+            class="mb-4"
+          />
+
           <h3 class="mt-4">2. Cycle the frames</h3>
 
           <Code code={Advance} lang="lua" frame="code" showLineNumbers={false} />
@@ -175,6 +463,18 @@ love.graphics.rectangle("line", 20 + (frame - 1) * 128, 20, 128, 128)`;
             <CodeSnippet code="FRAME_TIME = 0.11" lang="lua" inline /> is about
             nine frames a second, which reads as a walk.
           </p>
+
+          <p class="mt-4">
+            <b>The whole file after stage 2:</b>
+          </p>
+
+          <Code
+            code={S2}
+            lang="lua"
+            frame="code"
+            title="main.lua — after stage 2"
+            class="mb-4"
+          />
 
           <h3 class="mt-4">3. Move, and face the right way</h3>
 
@@ -194,6 +494,18 @@ love.graphics.rectangle("line", 20 + (frame - 1) * 128, 20, 128, 128)`;
             around its own middle rather than swinging off to one side.
           </p>
 
+          <p class="mt-4">
+            <b>The whole file after stage 3:</b>
+          </p>
+
+          <Code
+            code={S3}
+            lang="lua"
+            frame="code"
+            title="main.lua — after stage 3"
+            class="mb-4"
+          />
+
           <h3 class="mt-4">4. Stand still when you are standing still</h3>
 
           <p>
@@ -206,6 +518,18 @@ love.graphics.rectangle("line", 20 + (frame - 1) * 128, 20, 128, 128)`;
             wrong in a way that is hard to name until you fix it.
           </p>
 
+          <p class="mt-4">
+            <b>The whole file after stage 4:</b>
+          </p>
+
+          <Code
+            code={S4}
+            lang="lua"
+            frame="code"
+            title="main.lua — after stage 4"
+            class="mb-4"
+          />
+
           <h3 class="mt-4">5. Show your working</h3>
 
           <Code code={Preview} lang="lua" frame="code" showLineNumbers={false} />
@@ -217,6 +541,27 @@ love.graphics.rectangle("line", 20 + (frame - 1) * 128, 20, 128, 128)`;
             look good</b>, and it makes the thing you cannot otherwise see
             &mdash; which frame is up &mdash; visible.
           </p>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <section id="whole-program">
+          <h2>The Whole Program</h2>
+
+          <p>
+            Every stage above, finished and in one piece.{" "}
+            <b class="text-sn-theme">This is the exact file the picture
+            below came from</b> &mdash; nothing is left out and nothing is
+            abbreviated.
+          </p>
+
+          <Code
+            code={Full}
+            lang="lua"
+            frame="code"
+            title="main.lua"
+            class="mt-3"
+          />
         </section>
 
         <Divider variant="8" classes="my-5" />
@@ -278,9 +623,11 @@ love.graphics.rectangle("line", 20 + (frame - 1) * 128, 20, 128, 128)`;
           </ul>
 
           <p class="text-body-secondary">
-            <b>Submit whatever you have.</b> A character that cycles four frames
-            still earns credit, and so does a finished one with a bug you can
-            describe.
+            <b>The walkthrough is not the submission.</b> Getting the program
+            running earns the credit;{" "}
+            <b class="text-sn-theme">what you change afterward is what makes it
+            worth reading.</b> Hand in the folder and a sentence saying what you
+            added, or what broke and what you did about it.
           </p>
         </section>
 

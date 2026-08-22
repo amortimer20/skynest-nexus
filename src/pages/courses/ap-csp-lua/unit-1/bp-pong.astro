@@ -16,6 +16,298 @@ const DrawScore = `love.graphics.print(leftScore .. "   " .. rightScore, 380, 30
 const BounceTop = `if ballY < 10 then
     ballDY = -ballDY
 end`;
+const S1 = `local leftY = 250
+local rightY = 250
+local paddleW = 16
+local paddleH = 100
+local paddleSpeed = 400
+
+function love.update(dt)
+    if love.keyboard.isDown("w") then
+        leftY = leftY - paddleSpeed * dt
+    end
+
+    if love.keyboard.isDown("s") then
+        leftY = leftY + paddleSpeed * dt
+    end
+
+    if love.keyboard.isDown("up") then
+        rightY = rightY - paddleSpeed * dt
+    end
+
+    if love.keyboard.isDown("down") then
+        rightY = rightY + paddleSpeed * dt
+    end
+end
+
+function love.draw()
+    love.graphics.setColor(1, 1, 1)
+    love.graphics.rectangle("fill", 20, leftY, paddleW, paddleH)
+    love.graphics.rectangle("fill", 764, rightY, paddleW, paddleH)
+end
+
+function love.keypressed(key)
+    if key == "escape" then
+        love.event.quit()
+    end
+end`;
+
+const S2 = `local leftY = 250
+local rightY = 250
+local paddleW = 16
+local paddleH = 100
+local paddleSpeed = 400
+
+local ballX = 400
+local ballY = 300
+local ballDX = 260
+local ballDY = 190
+local ballR = 9
+
+function love.update(dt)
+    if love.keyboard.isDown("w") then
+        leftY = leftY - paddleSpeed * dt
+    end
+
+    if love.keyboard.isDown("s") then
+        leftY = leftY + paddleSpeed * dt
+    end
+
+    if love.keyboard.isDown("up") then
+        rightY = rightY - paddleSpeed * dt
+    end
+
+    if love.keyboard.isDown("down") then
+        rightY = rightY + paddleSpeed * dt
+    end
+
+    ballX = ballX + ballDX * dt
+    ballY = ballY + ballDY * dt
+end
+
+function love.draw()
+    love.graphics.setColor(1, 1, 1)
+    love.graphics.rectangle("fill", 20, leftY, paddleW, paddleH)
+    love.graphics.rectangle("fill", 764, rightY, paddleW, paddleH)
+    love.graphics.circle("fill", ballX, ballY, ballR)
+end
+
+function love.keypressed(key)
+    if key == "escape" then
+        love.event.quit()
+    end
+end`;
+
+const S3 = `local leftY = 250
+local rightY = 250
+local paddleW = 16
+local paddleH = 100
+local paddleSpeed = 400
+
+local ballX = 400
+local ballY = 300
+local ballDX = 260
+local ballDY = 190
+local ballR = 9
+
+function love.update(dt)
+    if love.keyboard.isDown("w") then
+        leftY = leftY - paddleSpeed * dt
+    end
+
+    if love.keyboard.isDown("s") then
+        leftY = leftY + paddleSpeed * dt
+    end
+
+    if love.keyboard.isDown("up") then
+        rightY = rightY - paddleSpeed * dt
+    end
+
+    if love.keyboard.isDown("down") then
+        rightY = rightY + paddleSpeed * dt
+    end
+
+    ballX = ballX + ballDX * dt
+    ballY = ballY + ballDY * dt
+
+    if ballY - ballR < 0 then
+        ballY = ballR
+        ballDY = -ballDY
+    end
+
+    if ballY + ballR > 600 then
+        ballY = 600 - ballR
+        ballDY = -ballDY
+    end
+end
+
+function love.draw()
+    love.graphics.setColor(1, 1, 1)
+    love.graphics.rectangle("fill", 20, leftY, paddleW, paddleH)
+    love.graphics.rectangle("fill", 764, rightY, paddleW, paddleH)
+    love.graphics.circle("fill", ballX, ballY, ballR)
+end
+
+function love.keypressed(key)
+    if key == "escape" then
+        love.event.quit()
+    end
+end`;
+
+const S4 = `local leftY = 250
+local rightY = 250
+local paddleW = 16
+local paddleH = 100
+local paddleSpeed = 400
+
+local ballX = 400
+local ballY = 300
+local ballDX = 260
+local ballDY = 190
+local ballR = 9
+
+function love.update(dt)
+    if love.keyboard.isDown("w") then
+        leftY = leftY - paddleSpeed * dt
+    end
+
+    if love.keyboard.isDown("s") then
+        leftY = leftY + paddleSpeed * dt
+    end
+
+    if love.keyboard.isDown("up") then
+        rightY = rightY - paddleSpeed * dt
+    end
+
+    if love.keyboard.isDown("down") then
+        rightY = rightY + paddleSpeed * dt
+    end
+
+    ballX = ballX + ballDX * dt
+    ballY = ballY + ballDY * dt
+
+    if ballY - ballR < 0 then
+        ballY = ballR
+        ballDY = -ballDY
+    end
+
+    if ballY + ballR > 600 then
+        ballY = 600 - ballR
+        ballDY = -ballDY
+    end
+
+    if ballX - ballR < 20 + paddleW
+        and ballY > leftY
+        and ballY < leftY + paddleH then
+        ballDX = -ballDX
+    end
+
+    if ballX + ballR > 764
+        and ballY > rightY
+        and ballY < rightY + paddleH then
+        ballDX = -ballDX
+    end
+end
+
+function love.draw()
+    love.graphics.setColor(1, 1, 1)
+    love.graphics.rectangle("fill", 20, leftY, paddleW, paddleH)
+    love.graphics.rectangle("fill", 764, rightY, paddleW, paddleH)
+    love.graphics.circle("fill", ballX, ballY, ballR)
+end
+
+function love.keypressed(key)
+    if key == "escape" then
+        love.event.quit()
+    end
+end`;
+
+const Full = `local leftY = 250
+local rightY = 250
+local paddleW = 16
+local paddleH = 100
+local paddleSpeed = 400
+
+local ballX = 400
+local ballY = 300
+local ballDX = 260
+local ballDY = 190
+local ballR = 9
+
+local leftScore = 0
+local rightScore = 0
+
+local function resetBall()
+    ballX = 400
+    ballY = 300
+end
+
+function love.update(dt)
+    if love.keyboard.isDown("w") then
+        leftY = leftY - paddleSpeed * dt
+    end
+
+    if love.keyboard.isDown("s") then
+        leftY = leftY + paddleSpeed * dt
+    end
+
+    if love.keyboard.isDown("up") then
+        rightY = rightY - paddleSpeed * dt
+    end
+
+    if love.keyboard.isDown("down") then
+        rightY = rightY + paddleSpeed * dt
+    end
+
+    ballX = ballX + ballDX * dt
+    ballY = ballY + ballDY * dt
+
+    if ballY - ballR < 0 then
+        ballY = ballR
+        ballDY = -ballDY
+    end
+
+    if ballY + ballR > 600 then
+        ballY = 600 - ballR
+        ballDY = -ballDY
+    end
+
+    if ballX - ballR < 20 + paddleW
+        and ballY > leftY
+        and ballY < leftY + paddleH then
+        ballDX = -ballDX
+    end
+
+    if ballX + ballR > 764
+        and ballY > rightY
+        and ballY < rightY + paddleH then
+        ballDX = -ballDX
+    end
+
+    if ballX < 0 then
+        rightScore = rightScore + 1
+        resetBall()
+    end
+
+    if ballX > 800 then
+        leftScore = leftScore + 1
+        resetBall()
+    end
+end
+
+function love.draw()
+    love.graphics.setColor(1, 1, 1)
+    love.graphics.rectangle("fill", 20, leftY, paddleW, paddleH)
+    love.graphics.rectangle("fill", 764, rightY, paddleW, paddleH)
+    love.graphics.circle("fill", ballX, ballY, ballR)
+    love.graphics.print(leftScore .. "   " .. rightScore, 380, 30)
+end
+
+function love.keypressed(key)
+    if key == "escape" then
+        love.event.quit()
+    end
+end`;
 //#endregion
 ---
 
@@ -87,8 +379,16 @@ end`;
           <h2>Build It</h2>
 
           <p>
-            Five stages. <b class="text-sn-theme">Run it after every one.</b> A
-            stage that works is worth more than three stages you cannot test.
+            Five stages, and <b class="text-sn-theme">the whole file is printed
+            at the end of every one.</b> Run it after each stage &mdash; a stage
+            that works is worth more than three stages you cannot test.
+          </p>
+
+          <p class="text-body-secondary">
+            <b>Type it rather than pasting it.</b> The reading you do on the way
+            is the whole point, and pasting skips all of it. When something
+            breaks, the listing at the end of the stage is what your file should
+            look like.
           </p>
 
           <h3 class="mt-4">1. Two paddles that move</h3>
@@ -114,6 +414,18 @@ end`;
             paddle move at the same speed on every computer.
           </p>
 
+          <p class="mt-4">
+            <b>The whole file after stage 1:</b>
+          </p>
+
+          <Code
+            code={S1}
+            lang="lua"
+            frame="code"
+            title="main.lua — after stage 1"
+            class="mb-4"
+          />
+
           <h3 class="mt-4">2. A ball that moves on its own</h3>
 
           <p>
@@ -124,6 +436,18 @@ end`;
             <CodeSnippet code="ballDY" lang="lua" inline />. Every frame, add
             each direction to its position.
           </p>
+
+          <p class="mt-4">
+            <b>The whole file after stage 2:</b>
+          </p>
+
+          <Code
+            code={S2}
+            lang="lua"
+            frame="code"
+            title="main.lua — after stage 2"
+            class="mb-4"
+          />
 
           <h3 class="mt-4">3. Bounce off the top and bottom</h3>
 
@@ -138,6 +462,18 @@ end`;
             <b>That minus sign is the whole trick.</b> Going down becomes going
             up. Do the same at the bottom of the screen.
           </p>
+
+          <p class="mt-4">
+            <b>The whole file after stage 3:</b>
+          </p>
+
+          <Code
+            code={S3}
+            lang="lua"
+            frame="code"
+            title="main.lua — after stage 3"
+            class="mb-4"
+          />
 
           <h3 class="mt-4">4. Bounce off the paddles</h3>
 
@@ -155,6 +491,18 @@ end`;
             tells you exactly which half of the condition you are missing.
           </p>
 
+          <p class="mt-4">
+            <b>The whole file after stage 4:</b>
+          </p>
+
+          <Code
+            code={S4}
+            lang="lua"
+            frame="code"
+            title="main.lua — after stage 4"
+            class="mb-4"
+          />
+
           <h3 class="mt-4">5. Score</h3>
 
           <p>
@@ -167,13 +515,34 @@ end`;
 
         <Divider variant="8" classes="my-5" />
 
+        <section id="whole-program">
+          <h2>The Whole Program</h2>
+
+          <p>
+            Every stage above, finished and in one piece.{" "}
+            <b class="text-sn-theme">This is the exact file the picture
+            below came from</b> &mdash; nothing is left out and nothing is
+            abbreviated.
+          </p>
+
+          <Code
+            code={Full}
+            lang="lua"
+            frame="code"
+            title="main.lua"
+            class="mt-3"
+          />
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
         <section id="sample-output">
           <h2>What Success Looks Like</h2>
 
           <div class="text-center my-4">
             <Image
               src={TargetImage}
-              alt="A dark 800 by 600 window with a white paddle at the left edge, a white paddle at the right edge, a white ball below center, and the score zero zero at the top"
+              alt="A black 800 by 600 window with a white paddle at the left edge, a white paddle at the right edge, a white ball below and right of center, and the score zero zero at the top"
               width={800}
               class="img-fluid rounded"
             />
@@ -220,9 +589,11 @@ end`;
           </ul>
 
           <p class="text-body-secondary">
-            <b>Submit whatever you have.</b> A working rally with no score still
-            earns credit, and so does a finished game with a bug you can
-            describe.
+            <b>The walkthrough is not the submission.</b> Getting the program
+            running earns the credit;{" "}
+            <b class="text-sn-theme">what you change afterward is what makes it
+            worth reading.</b> Hand in the folder and a sentence saying what you
+            added, or what broke and what you did about it.
           </p>
         </section>
 

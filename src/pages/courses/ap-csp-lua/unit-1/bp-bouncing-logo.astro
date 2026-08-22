@@ -16,6 +16,133 @@ const BounceLeft = `if x < 0 then
     x = 0
     dx = -dx
 end`;
+const S1 = `local x = 320
+local y = 240
+local w = 160
+local h = 80
+
+function love.draw()
+    love.graphics.setColor(0.2, 0.8, 0.9)
+    love.graphics.rectangle("fill", x, y, w, h)
+end
+
+function love.keypressed(key)
+    if key == "escape" then
+        love.event.quit()
+    end
+end`;
+
+const S2 = `local x = 320
+local y = 240
+local dx = 220
+local dy = 160
+local w = 160
+local h = 80
+
+function love.update(dt)
+    x = x + dx * dt
+    y = y + dy * dt
+end
+
+function love.draw()
+    love.graphics.setColor(0.2, 0.8, 0.9)
+    love.graphics.rectangle("fill", x, y, w, h)
+end
+
+function love.keypressed(key)
+    if key == "escape" then
+        love.event.quit()
+    end
+end`;
+
+const S3 = `local x = 320
+local y = 240
+local dx = 220
+local dy = 160
+local w = 160
+local h = 80
+
+function love.update(dt)
+    x = x + dx * dt
+    y = y + dy * dt
+
+    if x < 0 then
+        x = 0
+        dx = -dx
+    end
+
+    if x + w > 800 then
+        x = 800 - w
+        dx = -dx
+    end
+
+    if y < 0 then
+        y = 0
+        dy = -dy
+    end
+
+    if y + h > 600 then
+        y = 600 - h
+        dy = -dy
+    end
+end
+
+function love.draw()
+    love.graphics.setColor(0.2, 0.8, 0.9)
+    love.graphics.rectangle("fill", x, y, w, h)
+end
+
+function love.keypressed(key)
+    if key == "escape" then
+        love.event.quit()
+    end
+end`;
+
+const Full = `local x = 320
+local y = 240
+local dx = 220
+local dy = 160
+local w = 160
+local h = 80
+
+function love.update(dt)
+    x = x + dx * dt
+    y = y + dy * dt
+
+    if x < 0 then
+        x = 0
+        dx = -dx
+    end
+
+    if x + w > 800 then
+        x = 800 - w
+        dx = -dx
+    end
+
+    if y < 0 then
+        y = 0
+        dy = -dy
+    end
+
+    if y + h > 600 then
+        y = 600 - h
+        dy = -dy
+    end
+end
+
+function love.draw()
+    love.graphics.setColor(0.2, 0.8, 0.9)
+    love.graphics.rectangle("fill", x, y, w, h)
+
+    love.graphics.setColor(0, 0, 0)
+    love.graphics.print("AM", x + 60, y + 32)
+end
+
+function love.keypressed(key)
+    if key == "escape" then
+        love.event.quit()
+    end
+end`;
 //#endregion
 ---
 
@@ -86,8 +213,16 @@ end`;
           <h2>Build It</h2>
 
           <p>
-            Four stages. <b class="text-sn-theme">Run it after every one.</b> A
-            stage that works is worth more than three stages you cannot test.
+            Four stages, and <b class="text-sn-theme">the whole file is printed
+            at the end of every one.</b> Run it after each stage &mdash; a stage
+            that works is worth more than three stages you cannot test.
+          </p>
+
+          <p class="text-body-secondary">
+            <b>Type it rather than pasting it.</b> The reading you do on the way
+            is the whole point, and pasting skips all of it. When something
+            breaks, the listing at the end of the stage is what your file should
+            look like.
           </p>
 
           <h3 class="mt-4">1. A rectangle that sits there</h3>
@@ -106,6 +241,18 @@ end`;
             project.
           </p>
 
+          <p class="mt-4">
+            <b>The whole file after stage 1:</b>
+          </p>
+
+          <Code
+            code={S1}
+            lang="lua"
+            frame="code"
+            title="main.lua — after stage 1"
+            class="mb-4"
+          />
+
           <h3 class="mt-4">2. Make it drift</h3>
 
           <p>
@@ -122,6 +269,18 @@ end`;
             It will slide off the screen and never come back. That is correct
             for stage 2.
           </p>
+
+          <p class="mt-4">
+            <b>The whole file after stage 2:</b>
+          </p>
+
+          <Code
+            code={S2}
+            lang="lua"
+            frame="code"
+            title="main.lua — after stage 2"
+            class="mb-4"
+          />
 
           <h3 class="mt-4">3. Bounce off all four edges</h3>
 
@@ -148,6 +307,18 @@ end`;
             around, which is a very easy bug to see and a very easy one to miss.
           </div>
 
+          <p class="mt-4">
+            <b>The whole file after stage 3:</b>
+          </p>
+
+          <Code
+            code={S3}
+            lang="lua"
+            frame="code"
+            title="main.lua — after stage 3"
+            class="mb-4"
+          />
+
           <h3 class="mt-4">4. Put your initials on it</h3>
 
           <p>
@@ -162,6 +333,27 @@ end`;
             That last part is session 3's idea again: one variable moving
             several things at once.
           </p>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <section id="whole-program">
+          <h2>The Whole Program</h2>
+
+          <p>
+            Every stage above, finished and in one piece.{" "}
+            <b class="text-sn-theme">This is the exact file the picture
+            below came from</b> &mdash; nothing is left out and nothing is
+            abbreviated.
+          </p>
+
+          <Code
+            code={Full}
+            lang="lua"
+            frame="code"
+            title="main.lua"
+            class="mt-3"
+          />
         </section>
 
         <Divider variant="8" classes="my-5" />
@@ -218,9 +410,11 @@ end`;
           </ul>
 
           <p class="text-body-secondary">
-            <b>Submit whatever you have.</b> A logo bouncing off two edges still
-            earns credit, and so does a finished one with a bug you can
-            describe.
+            <b>The walkthrough is not the submission.</b> Getting the program
+            running earns the credit;{" "}
+            <b class="text-sn-theme">what you change afterward is what makes it
+            worth reading.</b> Hand in the folder and a sentence saying what you
+            added, or what broke and what you did about it.
           </p>
         </section>
 

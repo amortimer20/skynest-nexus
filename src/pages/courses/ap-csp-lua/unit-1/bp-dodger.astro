@@ -21,6 +21,292 @@ end`;
 const Lives = `for i = 1, lives do
     love.graphics.rectangle("fill", 740 - (i - 1) * 30, 20, 20, 20)
 end`;
+const S1 = `local playerX = 370
+local playerY = 540
+local playerW = 60
+local playerH = 20
+local playerSpeed = 400
+
+function love.update(dt)
+    if love.keyboard.isDown("left") then
+        playerX = playerX - playerSpeed * dt
+    end
+
+    if love.keyboard.isDown("right") then
+        playerX = playerX + playerSpeed * dt
+    end
+
+    if playerX < 0 then
+        playerX = 0
+    end
+
+    if playerX + playerW > 800 then
+        playerX = 800 - playerW
+    end
+end
+
+function love.draw()
+    love.graphics.setColor(0.3, 0.9, 0.5)
+    love.graphics.rectangle("fill", playerX, playerY, playerW, playerH)
+end
+
+function love.keypressed(key)
+    if key == "escape" then
+        love.event.quit()
+    end
+end`;
+
+const S2 = `math.randomseed(os.time())
+
+local playerX = 370
+local playerY = 540
+local playerW = 60
+local playerH = 20
+local playerSpeed = 400
+
+local blockX = math.random(0, 750)
+local blockY = -50
+local blockW = 50
+local blockH = 50
+local blockSpeed = 200
+
+function love.update(dt)
+    if love.keyboard.isDown("left") then
+        playerX = playerX - playerSpeed * dt
+    end
+
+    if love.keyboard.isDown("right") then
+        playerX = playerX + playerSpeed * dt
+    end
+
+    if playerX < 0 then
+        playerX = 0
+    end
+
+    if playerX + playerW > 800 then
+        playerX = 800 - playerW
+    end
+
+    blockY = blockY + blockSpeed * dt
+end
+
+function love.draw()
+    love.graphics.setColor(0.3, 0.9, 0.5)
+    love.graphics.rectangle("fill", playerX, playerY, playerW, playerH)
+
+    love.graphics.setColor(0.95, 0.35, 0.3)
+    love.graphics.rectangle("fill", blockX, blockY, blockW, blockH)
+end
+
+function love.keypressed(key)
+    if key == "escape" then
+        love.event.quit()
+    end
+end`;
+
+const S3 = `math.randomseed(os.time())
+
+local playerX = 370
+local playerY = 540
+local playerW = 60
+local playerH = 20
+local playerSpeed = 400
+
+local blockX = math.random(0, 750)
+local blockY = -50
+local blockW = 50
+local blockH = 50
+local blockSpeed = 200
+
+local score = 0
+local lives = 3
+
+function love.update(dt)
+    if love.keyboard.isDown("left") then
+        playerX = playerX - playerSpeed * dt
+    end
+
+    if love.keyboard.isDown("right") then
+        playerX = playerX + playerSpeed * dt
+    end
+
+    if playerX < 0 then
+        playerX = 0
+    end
+
+    if playerX + playerW > 800 then
+        playerX = 800 - playerW
+    end
+
+    blockY = blockY + blockSpeed * dt
+
+    if blockY > 600 then
+        score = score + 1
+        blockSpeed = blockSpeed + 15
+        blockY = -50
+        blockX = math.random(0, 750)
+    end
+end
+
+function love.draw()
+    love.graphics.setColor(0.3, 0.9, 0.5)
+    love.graphics.rectangle("fill", playerX, playerY, playerW, playerH)
+
+    love.graphics.setColor(0.95, 0.35, 0.3)
+    love.graphics.rectangle("fill", blockX, blockY, blockW, blockH)
+end
+
+function love.keypressed(key)
+    if key == "escape" then
+        love.event.quit()
+    end
+end`;
+
+const S4 = `math.randomseed(os.time())
+
+local playerX = 370
+local playerY = 540
+local playerW = 60
+local playerH = 20
+local playerSpeed = 400
+
+local blockX = math.random(0, 750)
+local blockY = -50
+local blockW = 50
+local blockH = 50
+local blockSpeed = 200
+
+local score = 0
+local lives = 3
+
+function love.update(dt)
+    if love.keyboard.isDown("left") then
+        playerX = playerX - playerSpeed * dt
+    end
+
+    if love.keyboard.isDown("right") then
+        playerX = playerX + playerSpeed * dt
+    end
+
+    if playerX < 0 then
+        playerX = 0
+    end
+
+    if playerX + playerW > 800 then
+        playerX = 800 - playerW
+    end
+
+    blockY = blockY + blockSpeed * dt
+
+    local hit = blockX < playerX + playerW
+        and blockX + blockW > playerX
+        and blockY < playerY + playerH
+        and blockY + blockH > playerY
+
+    if hit then
+        lives = lives - 1
+        blockY = -50
+        blockX = math.random(0, 750)
+    end
+
+    if blockY > 600 then
+        score = score + 1
+        blockSpeed = blockSpeed + 15
+        blockY = -50
+        blockX = math.random(0, 750)
+    end
+end
+
+function love.draw()
+    love.graphics.setColor(0.3, 0.9, 0.5)
+    love.graphics.rectangle("fill", playerX, playerY, playerW, playerH)
+
+    love.graphics.setColor(0.95, 0.35, 0.3)
+    love.graphics.rectangle("fill", blockX, blockY, blockW, blockH)
+end
+
+function love.keypressed(key)
+    if key == "escape" then
+        love.event.quit()
+    end
+end`;
+
+const Full = `math.randomseed(os.time())
+
+local playerX = 370
+local playerY = 540
+local playerW = 60
+local playerH = 20
+local playerSpeed = 400
+
+local blockX = math.random(0, 750)
+local blockY = -50
+local blockW = 50
+local blockH = 50
+local blockSpeed = 200
+
+local score = 0
+local lives = 3
+
+function love.update(dt)
+    if love.keyboard.isDown("left") then
+        playerX = playerX - playerSpeed * dt
+    end
+
+    if love.keyboard.isDown("right") then
+        playerX = playerX + playerSpeed * dt
+    end
+
+    if playerX < 0 then
+        playerX = 0
+    end
+
+    if playerX + playerW > 800 then
+        playerX = 800 - playerW
+    end
+
+    blockY = blockY + blockSpeed * dt
+
+    local hit = blockX < playerX + playerW
+        and blockX + blockW > playerX
+        and blockY < playerY + playerH
+        and blockY + blockH > playerY
+
+    if hit then
+        lives = lives - 1
+        blockY = -50
+        blockX = math.random(0, 750)
+    end
+
+    if blockY > 600 then
+        score = score + 1
+        blockSpeed = blockSpeed + 15
+        blockY = -50
+        blockX = math.random(0, 750)
+    end
+end
+
+function love.draw()
+    love.graphics.setColor(0.3, 0.9, 0.5)
+    love.graphics.rectangle("fill", playerX, playerY, playerW, playerH)
+
+    love.graphics.setColor(0.95, 0.35, 0.3)
+    love.graphics.rectangle("fill", blockX, blockY, blockW, blockH)
+
+    love.graphics.setColor(0.3, 0.9, 0.5)
+    love.graphics.rectangle("fill", 20, 20, score * 20, 14)
+
+    love.graphics.setColor(0.95, 0.85, 0.2)
+    for i = 1, lives do
+        love.graphics.rectangle("fill", 740 - (i - 1) * 30, 20, 20, 20)
+    end
+end
+
+function love.keypressed(key)
+    if key == "escape" then
+        love.event.quit()
+    end
+end`;
 //#endregion
 ---
 
@@ -85,8 +371,16 @@ end`;
           <h2>Build It</h2>
 
           <p>
-            Five stages. <b class="text-sn-theme">Run it after every one.</b> A
-            stage that works is worth more than three stages you cannot test.
+            Five stages, and <b class="text-sn-theme">the whole file is printed
+            at the end of every one.</b> Run it after each stage &mdash; a stage
+            that works is worth more than three stages you cannot test.
+          </p>
+
+          <p class="text-body-secondary">
+            <b>Type it rather than pasting it.</b> The reading you do on the way
+            is the whole point, and pasting skips all of it. When something
+            breaks, the listing at the end of the stage is what your file should
+            look like.
           </p>
 
           <h3 class="mt-4">1. A player you can steer</h3>
@@ -106,6 +400,18 @@ end`;
             than <CodeSnippet code="playerX" lang="lua" inline />.
           </p>
 
+          <p class="mt-4">
+            <b>The whole file after stage 1:</b>
+          </p>
+
+          <Code
+            code={S1}
+            lang="lua"
+            frame="code"
+            title="main.lua — after stage 1"
+            class="mb-4"
+          />
+
           <h3 class="mt-4">2. One block, falling</h3>
 
           <p>
@@ -114,6 +420,18 @@ end`;
             <CodeSnippet code="blockY = -50" lang="lua" inline /> &mdash; so it
             slides into view rather than appearing.
           </p>
+
+          <p class="mt-4">
+            <b>The whole file after stage 2:</b>
+          </p>
+
+          <Code
+            code={S2}
+            lang="lua"
+            frame="code"
+            title="main.lua — after stage 2"
+            class="mb-4"
+          />
 
           <h3 class="mt-4">3. Send it round again</h3>
 
@@ -138,6 +456,18 @@ end`;
             twenty minutes in.
           </div>
 
+          <p class="mt-4">
+            <b>The whole file after stage 3:</b>
+          </p>
+
+          <Code
+            code={S3}
+            lang="lua"
+            frame="code"
+            title="main.lua — after stage 3"
+            class="mb-4"
+          />
+
           <h3 class="mt-4">4. Getting hit</h3>
 
           <p>
@@ -155,6 +485,18 @@ end`;
             the block.
           </p>
 
+          <p class="mt-4">
+            <b>The whole file after stage 4:</b>
+          </p>
+
+          <Code
+            code={S4}
+            lang="lua"
+            frame="code"
+            title="main.lua — after stage 4"
+            class="mb-4"
+          />
+
           <h3 class="mt-4">5. Show the score and the lives</h3>
 
           <p>
@@ -170,6 +512,27 @@ end`;
             you never wrote an <CodeSnippet code="if" lang="lua" inline /> to
             decide which.
           </p>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <section id="whole-program">
+          <h2>The Whole Program</h2>
+
+          <p>
+            Every stage above, finished and in one piece.{" "}
+            <b class="text-sn-theme">This is the exact file the picture
+            below came from</b> &mdash; nothing is left out and nothing is
+            abbreviated.
+          </p>
+
+          <Code
+            code={Full}
+            lang="lua"
+            frame="code"
+            title="main.lua"
+            class="mt-3"
+          />
         </section>
 
         <Divider variant="8" classes="my-5" />
@@ -230,9 +593,11 @@ end`;
           </ul>
 
           <p class="text-body-secondary">
-            <b>Submit whatever you have.</b> A block that falls and a player
-            that dodges still earns credit, and so does a finished game with a
-            bug you can describe.
+            <b>The walkthrough is not the submission.</b> Getting the program
+            running earns the credit;{" "}
+            <b class="text-sn-theme">what you change afterward is what makes it
+            worth reading.</b> Hand in the folder and a sentence saying what you
+            added, or what broke and what you did about it.
           </p>
         </section>
 
