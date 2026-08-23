@@ -1,0 +1,97 @@
+# Content Authoring Conventions
+
+How activity pages, code challenges, and course index pages are structured
+in `src/pages/courses/`. Follow this for new pages; only deviate if asked.
+
+## Activity page skeleton
+
+`Layout` → back-link → `<h1>` → `Divider(variant="8")`, then `<section id="...">`
+blocks separated by `Divider`s, in order:
+
+1. **launch** — a `Presentation` (reveal.js) slide intro
+2. **build** / **activity-tasks** — Task 1, Task 2, … each with bullets and a `<Code>` block
+3. **checkpoint** / **sample-output**
+4. **reflection** — numbered questions
+5. **submit** — ends in an "Activity Complete" `slow-flash` banner
+
+Presentation-only sessions (orientation, lecture days) legitimately drop
+everything but `launch`.
+
+Start a new page from `templates/activity-template.astro` or
+`templates/code-challenge-template.astro` rather than copying an existing
+page — copying carries over whatever that page happened to need.
+
+## `Presentation.astro`
+
+Props-free reveal.js wrapper; slides are raw `<section>` children.
+
+- `data-auto-animate` / `data-auto-animate-restart` — morph code across
+  slides to build up a demo incrementally
+- `class="fragment"` — click-to-reveal
+- Code snippets are always hoisted into named template-literal consts in a
+  `//#region CodeSnippets` frontmatter block and referenced by variable in
+  `<Code code={X}>` — **never inlined as raw strings in markup.**
+
+## Multi-task activities
+
+Each task's code is the *cumulative* program so far. Use Expressive Code's
+`ins={{ range: "..." }}` to highlight additions and `mark={{ label, range: "..." }}`
+to annotate a line. `collapse={[...]}` can fold unchanged boilerplate.
+Optional/bonus tasks appear sometimes, not as a firm rule.
+
+## Code challenges
+
+Follow `templates/code-challenge-template.astro`: Objective → Skills to
+Practice → Tasks → Sample Output, difficulty shown as 1–3 green stars,
+ending in a "Commence Challenge" slow-flash banner. Challenges are filed
+inline inside each course's own folder (`src/pages/courses/foce/cc-*.astro`,
+etc.) rather than a shared top-level section — some duplication across
+courses is accepted as fine.
+
+No template exists yet for debugging challenges or pseudocode challenges as
+their own category, if one of those gets built.
+
+## Key Terms slides
+
+Always `<div class="text-start"><dl>`, one `<dt>` per term and one `<dd>`
+sentence under it, ending in a period — never a `<ul>` of bolded terms with
+an em-dash. Terms are capitalized **except** when the term is a code
+identifier (`return`, `print`, `nil`), which stay lowercase as written in
+code. Copy an existing Key Terms slide rather than writing the markup from
+the term list — nothing validates this shape, so a wrong one ships silently.
+
+## Course index pages (`courses/<course>/index.astro`)
+
+Cross-course consistency is deliberate here — eng-design-fab's pattern is
+the reference:
+
+- Hero section (back button, centered `<h1>` + course icon SVG), then
+  `<h3>Course Content</h3>`.
+- **Each Unit is a plain `<h4 class="mt-2">Unit N: Name</h4>` heading sitting
+  above and outside its own accordion** — Units are not accordion tabs
+  themselves.
+- **One separate `<div class="accordion mb-5" id="...">` per Unit**
+  (`courseAccordion`, `unit2Accordion`, etc.) — not one shared accordion for
+  the whole course.
+- **Accordion tabs are phase/project groupings within a Unit** — a level of
+  hierarchy below the Unit, above individual activities.
+- **`<h6 class="text-sn-theme mt-2">` (first) / `mt-3` (subsequent) sub-headers
+  inside an accordion-body** optionally break a tab's flat activity list into
+  named topic clusters, only when that tab's content genuinely has distinct
+  phases. A tab that's one continuous arc (a capstone project's sessions)
+  skips this.
+- **`flush-collapseN` IDs number sequentially across the whole page**, not
+  restarting per accordion — Bootstrap requires page-unique IDs.
+
+Apply this to any course index page, including ones not yet built this way,
+rather than re-deriving a shape per course.
+
+## A note on `_archives`
+
+Later units in the archived content (e.g. Java module 5, AP CSP's
+Create-PT-prep unit) shed animation, fragments, and even the `Presentation`
+component itself in favor of terser reference pages — that reads as
+time-pressure simplification near a school year's end, not a deliberate
+style shift. Default to the polished early/mid-course conventions above, not
+the late-course drifted-simplified versions, unless asked for something
+lighter. `_archives` itself is otherwise off-limits — see `CLAUDE.md`.

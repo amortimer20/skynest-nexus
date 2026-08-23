@@ -72,6 +72,10 @@ These apply wherever code or course content is written, not just under
   refactor, or QA anything under it, and never use it as a style reference
   for new content — it predates current conventions and isn't representative
   of them.
+- **Page structure, code-snippet conventions, and index-page layout** are
+  documented in [`docs/authoring-conventions.md`](docs/authoring-conventions.md)
+  — read it before building a new activity page, code challenge, or course
+  index page.
 
 ## Git
 
