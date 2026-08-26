@@ -1,0 +1,538 @@
+---
+import { Image } from "astro:assets";
+import Presentation from "../../../../components/Presentation.astro";
+import Divider from "../../../../components/ui/Divider.astro";
+import Layout from "../../../../layouts/Layout.astro";
+import { Code } from "astro-expressive-code/components";
+import { Code as CodeSnippet } from "astro:components";
+
+import RefactorImage from "../../../../assets/courses/ap-csp-csharp/img/1-3-refactor.svg";
+
+//#region CodeSnippets
+const Hardcoded = `Raylib.DrawCircle(400, 190, 35, Color.Red);
+Raylib.DrawCircle(400, 300, 35, Color.Yellow);
+Raylib.DrawCircle(400, 410, 35, Color.Green);`;
+
+const Named = `int lightX = 400;
+int lightY = 190;
+int radius = 35;
+int gap = 110;
+
+Raylib.DrawCircle(lightX, lightY, radius, Color.Red);
+Raylib.DrawCircle(lightX, lightY + gap, radius, Color.Yellow);
+Raylib.DrawCircle(lightX, lightY + gap * 2, radius, Color.Green);`;
+
+const OneCircle = `#:package Raylib-cs@8.0.0
+
+using Raylib_cs;
+
+const int screenWidth = 800;
+const int screenHeight = 600;
+
+int circleX = 400;
+int circleY = 300;
+int radius = 40;
+
+Raylib.InitWindow(screenWidth, screenHeight, "One Circle");
+Raylib.SetTargetFPS(60);
+
+while (!Raylib.WindowShouldClose())
+{
+    Raylib.BeginDrawing();
+    Raylib.ClearBackground(Color.Black);
+    Raylib.DrawCircle(circleX, circleY, radius, Color.SkyBlue);
+    Raylib.EndDrawing();
+}
+
+Raylib.CloseWindow();`;
+
+const FullSignal = `#:package Raylib-cs@8.0.0
+
+using Raylib_cs;
+
+const int screenWidth = 800;
+const int screenHeight = 600;
+
+int lightX = 400;
+int lightY = 190;
+int radius = 35;
+int gap = 110;
+
+Raylib.InitWindow(screenWidth, screenHeight, "Traffic Signal");
+Raylib.SetTargetFPS(60);
+
+while (!Raylib.WindowShouldClose())
+{
+    Raylib.BeginDrawing();
+    Raylib.ClearBackground(Color.Black);
+
+    Raylib.DrawRectangle(lightX - 50, lightY - 60, 100, 340, Color.Gray);
+    Raylib.DrawCircle(lightX, lightY, radius, Color.Red);
+    Raylib.DrawCircle(lightX, lightY + gap, radius, Color.Yellow);
+    Raylib.DrawCircle(lightX, lightY + gap * 2, radius, Color.Green);
+
+    Raylib.EndDrawing();
+}
+
+Raylib.CloseWindow();`;
+
+const MovedValues = `int lightX = 650;
+int lightY = 125;
+int radius = 30;
+int gap = 95;`;
+
+const Reassignment = `int score = 40;
+score = score + 10;`;
+
+const StaticType = `int score = 0;
+score = "ten";`;
+
+const StaticTypeOutput = `error CS0029: Cannot implicitly convert type 'string' to 'int'`;
+
+const Typo = `Raylib.DrawCircle(lightx, lightY, radius, Color.Red);`;
+const TypoOutput = `error CS0103: The name 'lightx' does not exist in the current context`;
+
+const NotationCSharp = `int lives = 3;
+lives = lives - 1;
+Console.WriteLine(lives);`;
+
+const NotationPseudo = `lives ← 3
+lives ← lives - 1
+DISPLAY(lives)`;
+//#endregion
+---
+
+<Layout>
+  <div class="container my-4">
+    <div class="row justify-content-center">
+      <div class="col-sm-12 col-md-10">
+        <a
+          href="/courses/ap-csp-csharp/"
+          class="btn btn-sm btn-outline-light mb-3"
+        >
+          <i class="si-arrow-left"></i> Back
+        </a>
+
+        <h1>Activity 1.3: Variables and Types</h1>
+        <Divider variant="8" classes="mb-5" />
+
+        <section id="launch">
+          <Presentation>
+            <section>
+              <h2>Activity 1.3</h2>
+              <h3 class="text-sn-theme">Variables and Types</h3>
+            </section>
+
+            <section>
+              <h2>Key Concepts</h2>
+              <p>
+                A variable gives a value a useful name. Its type tells C# what
+                kind of value the variable can store.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Where We Left Off</h2>
+              <Code code={Hardcoded} frame="code" lang="csharp" title="Traffic Signal" />
+            </section>
+
+            <section data-auto-animate>
+              <h2>The Problem With Hardcoded Numbers</h2>
+              <Code
+                code={Hardcoded}
+                frame="code"
+                lang="csharp"
+                title="Traffic Signal"
+                mark={[
+                  { label: "same x", range: "1" },
+                  { label: "same x", range: "2" },
+                  { label: "same x", range: "3" }
+                ]}
+              />
+              <p>
+                To move the signal, you must find and change the same idea in
+                several places.
+              </p>
+            </section>
+
+            <section>
+              <h2>Give the Value a Name</h2>
+              <Code
+                code={`int lightX = 400;`}
+                frame="code"
+                lang="csharp"
+                showLineNumbers={false}
+              />
+              <p>Read the declaration in three parts:</p>
+              <ol>
+                <li><CodeSnippet code="int" lang="csharp" inline /> means this variable stores a whole number.</li>
+                <li><CodeSnippet code="lightX" lang="csharp" inline /> is the name.</li>
+                <li><CodeSnippet code="= 400" lang="csharp" inline /> assigns its starting value.</li>
+              </ol>
+            </section>
+
+            <section>
+              <h2>The Type Stays Fixed</h2>
+              <p>
+                A variable's value may change, but its type does not. An{" "}
+                <CodeSnippet code="int" lang="csharp" inline /> variable can
+                store a different whole number, but it cannot store text.
+              </p>
+              <Code code={StaticType} frame="code" lang="csharp" showLineNumbers={false} />
+              <Code
+                code={StaticTypeOutput}
+                frame="terminal"
+                lang="txt"
+                showLineNumbers={false}
+                title="Compiler Output"
+              />
+            </section>
+
+            <section>
+              <h2>Use the Name Wherever the Idea Appears</h2>
+              <Code code={Named} frame="code" lang="csharp" title="Traffic Signal" />
+            </section>
+
+            <section>
+              <h2>Names Can Be Used in Arithmetic</h2>
+              <Code
+                code={`Raylib.DrawCircle(lightX, lightY + gap * 2, radius, Color.Green);`}
+                frame="code"
+                lang="csharp"
+                showLineNumbers={false}
+              />
+              <p>
+                C# calculates each argument before Raylib draws the circle.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Assignment Has a Direction</h2>
+              <Code code={Reassignment} frame="code" lang="csharp" showLineNumbers={false} />
+            </section>
+
+            <section data-auto-animate>
+              <h2>Assignment Has a Direction</h2>
+              <Code
+                code={Reassignment}
+                frame="code"
+                lang="csharp"
+                showLineNumbers={false}
+                mark={{ label: "right side first", range: "2" }}
+              />
+              <p>
+                If <CodeSnippet code="score" lang="csharp" inline /> holds 40,
+                the right side becomes 50. Then 50 goes back into{" "}
+                <CodeSnippet code="score" lang="csharp" inline />.
+              </p>
+            </section>
+
+            <section>
+              <h2>Variables and Constants</h2>
+              <Code
+                code={`const int screenWidth = 800;
+int lightX = 400;`}
+                frame="code"
+                lang="csharp"
+                showLineNumbers={false}
+              />
+              <p>
+                A <b class="text-sn-theme">variable</b> may be assigned a new
+                value. A <b class="text-sn-theme">constant</b> may not.
+              </p>
+              <p>
+                Screen size is fixed; the signal position is meant to change.
+              </p>
+            </section>
+
+            <section>
+              <h2>One Edit Can Move a Whole Scene</h2>
+              <Image
+                src={RefactorImage}
+                alt="A traffic signal moving from the left side to the right after changing lightX"
+                class="img-fluid"
+              />
+            </section>
+
+            <section>
+              <h2>Good Names Are Part of the Program</h2>
+              <p>
+                <CodeSnippet code="lightX" lang="csharp" inline /> tells the
+                reader what 400 means.{" "}
+                <CodeSnippet code="x1" lang="csharp" inline /> only saves typing.
+              </p>
+              <p>
+                Months from now, you will explain your own program on the AP
+                exam. Name values for the idea they represent.
+              </p>
+            </section>
+
+            <section>
+              <h2>Today's Objectives</h2>
+              <ul>
+                <li>Create variables with clear names.</li>
+                <li>Identify <code>int</code> as the whole-number type.</li>
+                <li>Use variables in drawing calls and arithmetic.</li>
+                <li>Distinguish a variable from a constant.</li>
+                <li>Translate assignment into exam notation.</li>
+              </ul>
+            </section>
+
+            <section>
+              <h2>Key Terms</h2>
+              <div class="text-start">
+                <dl>
+                  <dt>Variable</dt>
+                  <dd>A named storage location whose value may change.</dd>
+                  <dt>Assignment</dt>
+                  <dd>The instruction that puts a value into a variable.</dd>
+                  <dt>Type</dt>
+                  <dd>A category that determines what kind of value a variable stores.</dd>
+                  <dt>Integer</dt>
+                  <dd>A whole number. C# uses the type name <code>int</code>.</dd>
+                  <dt>Constant</dt>
+                  <dd>A named value that cannot be assigned a different value.</dd>
+                </dl>
+              </div>
+            </section>
+          </Presentation>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <section id="build">
+          <h2>Build</h2>
+
+          <p>
+            You will make one small program, then refactor yesterday's traffic
+            signal without changing its appearance.
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>Task 1: One Circle, Three Names</h3>
+          <ol>
+            <li>Copy <CodeSnippet code="template-game" lang="txt" inline />.</li>
+            <li>Rename the copy <CodeSnippet code="1-03-circle" lang="txt" inline />.</li>
+            <li>Add <CodeSnippet code="circleX" lang="csharp" inline />,{" "}
+              <CodeSnippet code="circleY" lang="csharp" inline />, and{" "}
+              <CodeSnippet code="radius" lang="csharp" inline /> above the Raylib setup.</li>
+            <li>Use the three names in the circle drawing call.</li>
+            <li>Run the program.</li>
+            <li>Change <CodeSnippet code="circleX" lang="csharp" inline /> to 150 and run again.</li>
+            <li>Change <CodeSnippet code="radius" lang="csharp" inline /> and describe what stays fixed.</li>
+          </ol>
+
+          <Code
+            code={OneCircle}
+            frame="code"
+            lang="csharp"
+            title="VARIABLES AND TYPES"
+            mark={[
+              { label: "names", range: "8-10" },
+              { label: "uses", range: "19" }
+            ]}
+          />
+
+          <hr class="my-4" />
+
+          <h3>Task 2: Name the Signal's Numbers</h3>
+          <ol>
+            <li>Open yesterday's <CodeSnippet code="1-02-signal" lang="txt" inline /> folder.</li>
+            <li>Copy it and rename the copy <CodeSnippet code="1-03-signal" lang="txt" inline />.</li>
+            <li>Add <CodeSnippet code="lightX" lang="csharp" inline />,{" "}
+              <CodeSnippet code="lightY" lang="csharp" inline />,{" "}
+              <CodeSnippet code="radius" lang="csharp" inline />, and{" "}
+              <CodeSnippet code="gap" lang="csharp" inline /> above the setup.</li>
+            <li>
+              Replace one hardcoded number at a time. <b>Run after every
+              replacement.</b>
+            </li>
+            <li>
+              Stop when the picture looks exactly as it did before. An
+              unchanged picture is the success condition.
+            </li>
+          </ol>
+
+          <Code
+            code={FullSignal}
+            frame="code"
+            lang="csharp"
+            title="VARIABLES AND TYPES"
+            mark={[
+              { label: "variables", range: "8-11" },
+              { label: "uses", range: "22-25" }
+            ]}
+          />
+
+          <p>
+            The rectangle uses <CodeSnippet code="lightX - 50" lang="csharp" inline />
+            because rectangles are placed by a corner while circles are placed
+            by their centers.
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>Task 3: Move the Whole Signal</h3>
+          <ol>
+            <li>Change only <CodeSnippet code="lightX" lang="csharp" inline /> and run.</li>
+            <li>Count how many shapes moved.</li>
+            <li>Change only <CodeSnippet code="lightY" lang="csharp" inline /> and run.</li>
+            <li>
+              Try the four values below. Explain why the rectangle leaves extra
+              room at the bottom.
+            </li>
+          </ol>
+
+          <Code
+            code={MovedValues}
+            frame="code"
+            lang="csharp"
+            showLineNumbers={false}
+            title="VARIABLES AND TYPES"
+          />
+
+          <hr class="my-4" />
+
+          <h3>Challenge (Optional): Break the Type</h3>
+          <ol>
+            <li>Add the two lines below anywhere above the Raylib setup.</li>
+            <li>Run and record the error code.</li>
+            <li>
+              Explain how the message shows that an{" "}
+              <CodeSnippet code="int" lang="csharp" inline /> variable can only
+              store whole numbers.
+            </li>
+            <li>Delete both lines.</li>
+          </ol>
+
+          <Code code={StaticType} frame="code" lang="csharp" showLineNumbers={false} />
+          <Code
+            code={StaticTypeOutput}
+            frame="terminal"
+            lang="txt"
+            showLineNumbers={false}
+            title="Compiler Output"
+          />
+
+          <hr class="my-4" />
+
+          <h3>Challenge (Optional): Break the Name</h3>
+          <ol>
+            <li>Change one use of <CodeSnippet code="lightX" lang="csharp" inline /> to lowercase <CodeSnippet code="lightx" lang="csharp" inline />.</li>
+            <li>Run and compare the error with the type error.</li>
+            <li>Repair the capital letter.</li>
+          </ol>
+
+          <Code code={Typo} frame="code" lang="csharp" showLineNumbers={false} />
+          <Code
+            code={TypoOutput}
+            frame="terminal"
+            lang="txt"
+            showLineNumbers={false}
+            title="Compiler Output"
+          />
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <section id="exam-notation">
+          <h2>Same Idea, Exam Notation</h2>
+
+          <p>
+            The AP exam uses an arrow for assignment. It does not include C#'s
+            type declaration because the exam notation does not declare types.
+          </p>
+
+          <div class="row">
+            <div class="col-md-6">
+              <Code
+                code={NotationCSharp}
+                frame="code"
+                lang="csharp"
+                title="C#"
+                showLineNumbers={false}
+              />
+            </div>
+            <div class="col-md-6">
+              <Code
+                code={NotationPseudo}
+                frame="code"
+                lang="txt"
+                title="AP Exam Notation"
+                showLineNumbers={false}
+              />
+            </div>
+          </div>
+
+          <p>
+            On the exam, <CodeSnippet code="=" lang="txt" inline /> means “is
+            equal to.” In C#, <CodeSnippet code="=" lang="csharp" inline /> is
+            assignment. The comparison operator arrives later.
+          </p>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <section id="checkpoint">
+          <h2>Checkpoint</h2>
+
+          <p>Test your final <CodeSnippet code="1-03-signal" lang="txt" inline /> program:</p>
+
+          <ul>
+            <li>Changing <CodeSnippet code="lightX" lang="csharp" inline /> alone moves all four shapes left or right.</li>
+            <li>Changing <CodeSnippet code="lightY" lang="csharp" inline /> alone moves all four shapes up or down.</li>
+            <li>Changing <CodeSnippet code="radius" lang="csharp" inline /> changes all three lights.</li>
+            <li>Changing <CodeSnippet code="gap" lang="csharp" inline /> changes the spacing between the lights.</li>
+            <li>The program compiles without an error.</li>
+          </ul>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <section id="reflection">
+          <h2>Reflection</h2>
+
+          <p>Answer the following questions before submitting your work.</p>
+
+          <ol>
+            <li>
+              The refactored signal initially looked identical to yesterday's
+              version. What did the variables improve if the picture did not
+              change?
+            </li>
+            <li>
+              If <CodeSnippet code="score" lang="csharp" inline /> holds 40,
+              explain how C# evaluates{" "}
+              <CodeSnippet code="score = score + 10;" lang="csharp" inline />
+              and state the final value.
+            </li>
+            <li>
+              Why can a variable declared with{" "}
+              <CodeSnippet code="int score = 0;" lang="csharp" inline /> not
+              later store the text <CodeSnippet code='"ten"' lang="csharp" inline />?
+            </li>
+          </ol>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <section id="submit">
+          <h2>Submit</h2>
+
+          <p>
+            Submit your completed activity sheet. Keep{" "}
+            <CodeSnippet code="1-03-circle" lang="txt" inline /> and{" "}
+            <CodeSnippet code="1-03-signal" lang="txt" inline /> in your workspace.
+          </p>
+
+          <h1
+            class="text-center mt-5 text-sn-theme border border-primary slow-flash"
+          >
+            Activity Complete
+          </h1>
+        </section>
+      </div>
+    </div>
+  </div>
+</Layout>

@@ -1,0 +1,313 @@
+---
+import Layout from "../../../layouts/Layout.astro";
+import Divider from "../../../components/ui/Divider.astro";
+import { Code } from "astro-expressive-code/components";
+import { Code as CodeSnippet } from "astro:components";
+
+//#region CodeSnippets
+const ConsoleProgram = `Console.Write("What is your name? ");
+string name = Console.ReadLine() ?? "Player";
+
+Console.WriteLine($"Nice to meet you, {name}!");`;
+
+const ConsoleOutput = `What is your name? Ada [Enter]
+Nice to meet you, Ada!`;
+
+const GameProgram = `#:package Raylib-cs@8.0.0
+
+using Raylib_cs;
+
+const int screenWidth = 800;
+const int screenHeight = 600;
+
+Raylib.InitWindow(screenWidth, screenHeight, "Hello, Raylib!");
+Raylib.SetTargetFPS(60);
+
+while (!Raylib.WindowShouldClose())
+{
+    Raylib.BeginDrawing();
+    Raylib.ClearBackground(Color.Black);
+    Raylib.DrawText("Hello, World!", 320, 285, 24, Color.SkyBlue);
+    Raylib.EndDrawing();
+}
+
+Raylib.CloseWindow();`;
+
+const CompilerError = `Program.cs(1,19): error CS1010: Newline in constant`;
+//#endregion
+---
+
+<Layout>
+  <div class="container my-4">
+    <div class="row justify-content-center">
+      <div class="col-sm-12 col-md-10">
+        <a
+          href="/courses/ap-csp-csharp/"
+          class="btn btn-sm btn-outline-light mb-3"
+        >
+          <i class="si-arrow-left"></i> Back
+        </a>
+
+        <h1>Setting Up Your Workspace</h1>
+        <Divider variant="8" classes="mb-5" />
+
+        <section id="what-you-need">
+          <h2>What You Need</h2>
+
+          <p>You need three things. All of them are free.</p>
+
+          <ol>
+            <li>
+              <a href="https://code.visualstudio.com/" target="_blank">
+                <b>Visual Studio Code</b>
+              </a>
+              &mdash; the editor where you write and run your programs.
+            </li>
+            <li>
+              <a href="https://dotnet.microsoft.com/download/dotnet/10.0" target="_blank">
+                <b>The .NET 10 SDK</b>
+              </a>
+              &mdash; the software that compiles and runs C#.
+            </li>
+            <li>
+              <b>The course workspace</b> &mdash; the templates, settings, and
+              offline packages used by every activity.
+            </li>
+          </ol>
+
+          <div class="alert alert-warning">
+            <b>Install the SDK, not only the runtime.</b> The runtime can run a
+            finished program. The SDK is what lets you build your own.
+          </div>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <section id="get-the-workspace">
+          <h2>Get the Workspace</h2>
+
+          <ol>
+            <li>
+              <a
+                href="/workspaces/csharp-workspace.zip"
+                class="btn btn-sn-theme"
+                download
+              >
+                <i class="si-download"></i> Download csharp-workspace.zip
+              </a>
+            </li>
+            <li class="mt-3">
+              Extract the ZIP. Do not work from inside the compressed file.
+            </li>
+            <li>
+              Move the extracted <CodeSnippet code="csharp-workspace" lang="txt" inline />
+              folder somewhere you can find again.
+            </li>
+            <li>
+              In VS Code, choose <b>File &gt; Open Folder</b> and open the
+              <i>folder</i>, not one file inside it.
+            </li>
+          </ol>
+
+          <p>
+            VS Code will recommend three extensions. Choose <b>Install</b> or
+            <b>Install All</b>. They provide the Run button, C# error checking,
+            autocomplete, and clearer file icons.
+          </p>
+
+          <div class="alert alert-info">
+            <b>Do not edit the files at the top of the workspace.</b>{" "}
+            <CodeSnippet code="global.json" lang="txt" inline />,{" "}
+            <CodeSnippet code="NuGet.config" lang="txt" inline />, and{" "}
+            <CodeSnippet code="Directory.Build.props" lang="txt" inline />
+            keep every classroom computer on the same toolchain.
+          </div>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <section id="first-program">
+          <h2>Run the Console Template</h2>
+
+          <ol>
+            <li>
+              In the Explorer panel, open{" "}
+              <CodeSnippet code="template-console/Program.cs" lang="txt" inline />.
+            </li>
+            <li>
+              Find the triangle at the top right of the editor. Its tooltip says
+              <b>Run Code</b>.
+            </li>
+            <li>Press it. The terminal panel opens at the bottom.</li>
+            <li>Click inside the terminal, type your name, and press Enter.</li>
+          </ol>
+
+          <Code code={ConsoleProgram} frame="code" lang="csharp" title="Console Template" />
+
+          <Code
+            code={ConsoleOutput}
+            frame="terminal"
+            lang="txt"
+            showLineNumbers={false}
+            title="Example Output"
+          />
+
+          <p>
+            The program waits because{" "}
+            <CodeSnippet code="Console.ReadLine()" lang="csharp" inline />
+            asks for input. A waiting program is not frozen.
+          </p>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <section id="two-templates">
+          <h2>Two Templates</h2>
+
+          <p>
+            The course uses two program shapes. Copy the one named by the
+            activity; they are not interchangeable.
+          </p>
+
+          <h3 class="mt-4">Console programs</h3>
+          <p>
+            A console program runs from top to bottom and then ends. Use it
+            when text, input, arithmetic, or tracing is the point.
+          </p>
+
+          <h3 class="mt-4">Raylib programs</h3>
+          <p>
+            A Raylib program opens a second window and repeats a game loop until
+            you close it. Use it for drawing, motion, interaction, and
+            simulation.
+          </p>
+
+          <Code code={GameProgram} frame="code" lang="csharp" title="Game Template" />
+
+          <ol>
+            <li>
+              Open <CodeSnippet code="template-game/Program.cs" lang="txt" inline />.
+            </li>
+            <li>Press the Run button.</li>
+            <li>Confirm that a window opens and displays blue text.</li>
+            <li>Press Escape or close the window.</li>
+          </ol>
+
+          <p>
+            The first line selects the exact Raylib package used by the course.
+            Raylib is already inside the workspace; there is nothing else to
+            install.
+          </p>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <section id="where-work-goes">
+          <h2>Where Your Work Goes</h2>
+
+          <p>
+            <b>Never edit a template directly.</b> For every activity, copy its
+            folder and rename the copy. Activity 1.1 will begin like this:
+          </p>
+
+          <ol>
+            <li>Right-click <CodeSnippet code="template-console" lang="txt" inline />.</li>
+            <li>Choose Copy, then paste it inside the workspace.</li>
+            <li>Rename the copy <CodeSnippet code="1-01-hello" lang="txt" inline />.</li>
+            <li>Edit only the new folder's <CodeSnippet code="Program.cs" lang="txt" inline />.</li>
+          </ol>
+
+          <p>
+            A clean template gives every new activity the same known-good
+            starting point. If one activity breaks, the next one still starts
+            correctly.
+          </p>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <section id="reading-errors">
+          <h2>Read the First Error</h2>
+
+          <p>
+            C# usually tells you the file, line, error code, and problem. For
+            example, a missing closing quote can produce:
+          </p>
+
+          <Code
+            code={CompilerError}
+            frame="terminal"
+            lang="txt"
+            showLineNumbers={false}
+            title="Compiler Output"
+          />
+
+          <p>Read it from left to right:</p>
+
+          <ul>
+            <li><CodeSnippet code="Program.cs" lang="txt" inline /> is the file.</li>
+            <li><CodeSnippet code="(1,19)" lang="txt" inline /> is line 1, character 19.</li>
+            <li><CodeSnippet code="CS1010" lang="txt" inline /> is a searchable error code.</li>
+            <li><CodeSnippet code="Newline in constant" lang="txt" inline /> describes what the compiler found.</li>
+          </ul>
+
+          <p>
+            The named line is where C# became unable to continue. Start there,
+            then look one line above it too. Fix one thing and run again.
+          </p>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <section id="troubleshooting">
+          <h2>If Something Goes Wrong</h2>
+
+          <h3 class="mt-4">There is no Run button</h3>
+          <p>
+            Open Extensions, type <CodeSnippet code="@recommended" lang="txt" inline />,
+            and install the recommended extensions. Then reopen VS Code.
+          </p>
+
+          <h3 class="mt-4">The terminal says no SDK was found</h3>
+          <p>
+            Install the .NET 10 <b>SDK</b>, then close and reopen VS Code. The
+            runtime by itself is not enough.
+          </p>
+
+          <h3 class="mt-4">The program will not stop</h3>
+          <p>
+            Click the trash-can button in the terminal panel. Its tooltip says
+            <b>Kill Terminal</b>.
+          </p>
+
+          <h3 class="mt-4">The game window opens and closes immediately</h3>
+          <p>
+            Read the terminal. The window disappeared because the program
+            stopped, and the error underneath usually explains why.
+          </p>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <section id="complete">
+          <h2>Setup Check</h2>
+
+          <p>You are ready when all four statements are true:</p>
+
+          <ul>
+            <li>The workspace is extracted and open as a folder in VS Code.</li>
+            <li>The recommended extensions are installed.</li>
+            <li>The console template asks for your name.</li>
+            <li>The game template opens a Raylib window and closes normally.</li>
+          </ul>
+
+          <h1
+            class="text-center mt-5 text-sn-theme border border-primary slow-flash"
+          >
+            Workspace Ready
+          </h1>
+        </section>
+      </div>
+    </div>
+  </div>
+</Layout>
