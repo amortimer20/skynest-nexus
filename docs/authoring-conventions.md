@@ -39,6 +39,22 @@ Each task's code is the *cumulative* program so far. Use Expressive Code's
 to annotate a line. `collapse={[...]}` can fold unchanged boilerplate.
 Optional/bonus tasks appear sometimes, not as a firm rule.
 
+A labeled mark draws its label over the first line in the range. Start a
+labeled range on an intentional blank line immediately before the code, and
+include the code lines in the same range. Otherwise, the label can hide the
+beginning of the first instruction. If a blank line would make the example or
+its reported line numbers misleading, use an unlabeled mark instead.
+
+```csharp
+int score = 40;
+
+score = score + 10;
+```
+
+```astro
+mark={{ label: "right side first", range: "2-3" }}
+```
+
 ## Code challenges
 
 Follow `templates/code-challenge-template.astro`: Objective → Skills to

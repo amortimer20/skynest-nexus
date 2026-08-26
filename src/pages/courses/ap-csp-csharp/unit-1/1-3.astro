@@ -13,6 +13,13 @@ const Hardcoded = `Raylib.DrawCircle(400, 190, 35, Color.Red);
 Raylib.DrawCircle(400, 300, 35, Color.Yellow);
 Raylib.DrawCircle(400, 410, 35, Color.Green);`;
 
+const HardcodedLabeled = `
+Raylib.DrawCircle(400, 190, 35, Color.Red);
+
+Raylib.DrawCircle(400, 300, 35, Color.Yellow);
+
+Raylib.DrawCircle(400, 410, 35, Color.Green);`;
+
 const Named = `int lightX = 400;
 int lightY = 190;
 int radius = 35;
@@ -22,12 +29,10 @@ Raylib.DrawCircle(lightX, lightY, radius, Color.Red);
 Raylib.DrawCircle(lightX, lightY + gap, radius, Color.Yellow);
 Raylib.DrawCircle(lightX, lightY + gap * 2, radius, Color.Green);`;
 
-const OneCircle = `#:package Raylib-cs@8.0.0
+const OneCircle = `using Raylib_cs;
 
-using Raylib_cs;
-
-const int screenWidth = 800;
-const int screenHeight = 600;
+int screenWidth = 800;
+int screenHeight = 600;
 
 int circleX = 400;
 int circleY = 300;
@@ -40,18 +45,17 @@ while (!Raylib.WindowShouldClose())
 {
     Raylib.BeginDrawing();
     Raylib.ClearBackground(Color.Black);
+
     Raylib.DrawCircle(circleX, circleY, radius, Color.SkyBlue);
     Raylib.EndDrawing();
 }
 
 Raylib.CloseWindow();`;
 
-const FullSignal = `#:package Raylib-cs@8.0.0
+const FullSignal = `using Raylib_cs;
 
-using Raylib_cs;
-
-const int screenWidth = 800;
-const int screenHeight = 600;
+int screenWidth = 800;
+int screenHeight = 600;
 
 int lightX = 400;
 int lightY = 190;
@@ -82,6 +86,7 @@ int radius = 30;
 int gap = 95;`;
 
 const Reassignment = `int score = 40;
+
 score = score + 10;`;
 
 const StaticType = `int score = 0;
@@ -139,14 +144,14 @@ DISPLAY(lives)`;
             <section data-auto-animate>
               <h2>The Problem With Hardcoded Numbers</h2>
               <Code
-                code={Hardcoded}
+                code={HardcodedLabeled}
                 frame="code"
                 lang="csharp"
                 title="Traffic Signal"
                 mark={[
-                  { label: "same x", range: "1" },
-                  { label: "same x", range: "2" },
-                  { label: "same x", range: "3" }
+                  { label: "same x", range: "1-2" },
+                  { label: "same x", range: "3-4" },
+                  { label: "same x", range: "5-6" }
                 ]}
               />
               <p>
@@ -218,30 +223,12 @@ DISPLAY(lives)`;
                 frame="code"
                 lang="csharp"
                 showLineNumbers={false}
-                mark={{ label: "right side first", range: "2" }}
+                mark={{ label: "right side first", range: "2-3" }}
               />
               <p>
                 If <CodeSnippet code="score" lang="csharp" inline /> holds 40,
                 the right side becomes 50. Then 50 goes back into{" "}
                 <CodeSnippet code="score" lang="csharp" inline />.
-              </p>
-            </section>
-
-            <section>
-              <h2>Variables and Constants</h2>
-              <Code
-                code={`const int screenWidth = 800;
-int lightX = 400;`}
-                frame="code"
-                lang="csharp"
-                showLineNumbers={false}
-              />
-              <p>
-                A <b class="text-sn-theme">variable</b> may be assigned a new
-                value. A <b class="text-sn-theme">constant</b> may not.
-              </p>
-              <p>
-                Screen size is fixed; the signal position is meant to change.
               </p>
             </section>
 
@@ -273,7 +260,6 @@ int lightX = 400;`}
                 <li>Create variables with clear names.</li>
                 <li>Identify <code>int</code> as the whole-number type.</li>
                 <li>Use variables in drawing calls and arithmetic.</li>
-                <li>Distinguish a variable from a constant.</li>
                 <li>Translate assignment into exam notation.</li>
               </ul>
             </section>
@@ -290,8 +276,6 @@ int lightX = 400;`}
                   <dd>A category that determines what kind of value a variable stores.</dd>
                   <dt>Integer</dt>
                   <dd>A whole number. C# uses the type name <code>int</code>.</dd>
-                  <dt>Constant</dt>
-                  <dd>A named value that cannot be assigned a different value.</dd>
                 </dl>
               </div>
             </section>
@@ -329,8 +313,8 @@ int lightX = 400;`}
             lang="csharp"
             title="VARIABLES AND TYPES"
             mark={[
-              { label: "names", range: "8-10" },
-              { label: "uses", range: "19" }
+              { label: "names", range: "5-8" },
+              { label: "uses", range: "17-18" }
             ]}
           />
 
@@ -360,13 +344,13 @@ int lightX = 400;`}
             lang="csharp"
             title="VARIABLES AND TYPES"
             mark={[
-              { label: "variables", range: "8-11" },
-              { label: "uses", range: "22-25" }
+              { label: "variables", range: "5-9" },
+              { label: "uses", range: "18-22" }
             ]}
           />
 
           <p>
-            The rectangle uses <CodeSnippet code="lightX - 50" lang="csharp" inline />
+            The rectangle uses <CodeSnippet code="lightX - 50" lang="csharp" inline />{" "}
             because rectangles are placed by a corner while circles are placed
             by their centers.
           </p>
@@ -504,7 +488,7 @@ int lightX = 400;`}
             <li>
               If <CodeSnippet code="score" lang="csharp" inline /> holds 40,
               explain how C# evaluates{" "}
-              <CodeSnippet code="score = score + 10;" lang="csharp" inline />
+              <CodeSnippet code="score = score + 10;" lang="csharp" inline />{" "}
               and state the final value.
             </li>
             <li>
