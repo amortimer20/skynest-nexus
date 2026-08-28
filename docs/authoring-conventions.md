@@ -67,6 +67,28 @@ courses is accepted as fine.
 No template exists yet for debugging challenges or pseudocode challenges as
 their own category, if one of those gets built.
 
+## Foundation and enrichment activities
+
+Foundation activities and enrichment activities are both optional, but they
+serve opposite needs and must stay visibly distinct.
+
+- **Foundation activities** provide more practice with required ideas before or
+  beside a core activity. Use the `fb-` prefix and
+  `templates/foundation-activity-template.astro`. Later required work may rely
+  on the core idea, but never on completion of the Foundation page.
+- **Enrichment activities** explore language or library features beyond the
+  required path after students understand the underlying core idea. Use the
+  course-defined prefix (`cx-` for C# Extras) and
+  `templates/enrichment-activity-template.astro`. No later required page may
+  assume students completed one or adopt its alternate syntax without teaching
+  it again.
+
+Enrichment pages follow Launch → Explore → Checkpoint → Reflection → Finish.
+They compare the optional feature with familiar core syntax, include a small
+runnable experiment, carry no gradebook row by default, and end without a
+submission. On an index page, label them **Enrichment** rather than **Optional**
+so they cannot be mistaken for remedial support.
+
 ## Key Terms slides
 
 Always `<div class="text-start"><dl>`, one `<dt>` per term and one `<dd>`
