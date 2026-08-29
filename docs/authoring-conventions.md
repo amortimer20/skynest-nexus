@@ -32,6 +32,15 @@ Props-free reveal.js wrapper; slides are raw `<section>` children.
   `//#region CodeSnippets` frontmatter block and referenced by variable in
   `<Code code={X}>` — **never inlined as raw strings in markup.**
 
+Slides should be concise without feeling skeletal. Use fragments to control
+predictions, explanations, and results, and use auto-animate for genuine staged
+changes rather than treating every slide as an unrelated card. When a code example
+calculates or displays something, show the result so a beginning student does not
+have to infer unseen behavior. Label internal variable snapshots as a **Value Trace**;
+reserve terminal frames for output the program actually emits. When two block-level
+`Code` components are stacked, give the first a small bottom margin such as
+`class="mb-2"` so their frames do not touch.
+
 ## Multi-task activities
 
 Each task's code is the *cumulative* program so far. Use Expressive Code's
