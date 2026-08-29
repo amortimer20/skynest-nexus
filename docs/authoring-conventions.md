@@ -66,15 +66,36 @@ mark={{ label: "right side first", range: "2-3" }}
 
 ## Code challenges
 
-Follow `templates/code-challenge-template.astro`: Objective → Skills to
-Practice → Tasks → Sample Output, difficulty shown as 1–3 green stars,
-ending in a "Commence Challenge" slow-flash banner. Challenges are filed
+Follow `templates/code-challenge-template.astro`: Objective → Brief → Before
+You Code → Sample Output → Test Cases, difficulty shown as 1–3 green stars,
+ending in a "Commence Challenge" slow-flash banner. Homework challenges ask
+students to extract requirements from a brief rather than follow a disguised
+walkthrough. They submit requirements notes with the program and complete a
+short live ownership check. Challenges are filed
 inline inside each course's own folder (`src/pages/courses/foce/cc-*.astro`,
 etc.) rather than a shared top-level section — some duplication across
 courses is accepted as fine.
 
-No template exists yet for debugging challenges or pseudocode challenges as
-their own category, if one of those gets built.
+Code-challenge set pages use `templates/code-challenge-set-template.astro` and
+offer a small pool at mixed difficulty. Required build drops specify how many
+to complete; unused choices are neither missing work nor extra credit.
+
+Debugging challenges use `templates/debug-challenge-template.astro`. Every
+case provides a symptom or expected behavior, then asks students to classify,
+diagnose, repair, and test the fault. Do not reduce debugging to spotting a
+typo without explaining program behavior.
+
+Pseudocode challenges use `templates/pseudocode-challenge-template.astro` and
+the current official exam reference sheet. Include both C# → exam-notation
+translation and exam-notation → trace work. Preserve semantic behavior across
+language mismatches such as C# integer division; character-for-character
+replacement is not translation.
+
+Question sets use `templates/question-set-template.astro`. They are short,
+cumulative, timed, and completed without running code. Across the year they
+must practice single-select, multi-select, and shared-reading-passage formats.
+Never reproduce licensed question-bank or commercial-prep items. Verify exam
+format and timing claims against `course-docs/reference/` before publishing.
 
 ## Foundation and enrichment activities
 
