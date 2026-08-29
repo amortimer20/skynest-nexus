@@ -1,0 +1,389 @@
+---
+import Presentation from "../../../../components/Presentation.astro";
+import Divider from "../../../../components/ui/Divider.astro";
+import Layout from "../../../../layouts/Layout.astro";
+import { Code } from "astro-expressive-code/components";
+import { Code as CodeSnippet } from "astro:components";
+
+//#region CodeSnippets
+const LoopMap = `while (the window is open)
+{
+    UPDATE the program's state
+
+    BEGIN drawing
+    CLEAR the previous frame
+    DRAW the current state
+    END drawing
+}`;
+
+const PositionState = `int ballX = 100;
+int ballY = 300;
+int speed = 3;`;
+
+const Update = `ballX = ballX + speed;`;
+
+const StaticProgram = `#:package Raylib-cs@8.0.0
+
+using Raylib_cs;
+
+int screenWidth = 800;
+int screenHeight = 600;
+int ballX = 100;
+int ballY = 300;
+int radius = 30;
+
+Raylib.InitWindow(screenWidth, screenHeight, "Making It Move");
+Raylib.SetTargetFPS(60);
+
+while (!Raylib.WindowShouldClose())
+{
+    Raylib.BeginDrawing();
+    Raylib.ClearBackground(Color.Black);
+    Raylib.DrawCircle(ballX, ballY, radius, Color.SkyBlue);
+    Raylib.DrawText($"x = {ballX}", 20, 20, 24, Color.White);
+    Raylib.EndDrawing();
+}
+
+Raylib.CloseWindow();`;
+
+const MovingProgram = `#:package Raylib-cs@8.0.0
+
+using Raylib_cs;
+
+int screenWidth = 800;
+int screenHeight = 600;
+int ballX = 100;
+int ballY = 300;
+int radius = 30;
+int speed = 3;
+
+Raylib.InitWindow(screenWidth, screenHeight, "Making It Move");
+Raylib.SetTargetFPS(60);
+
+while (!Raylib.WindowShouldClose())
+{
+    ballX = ballX + speed;
+
+    Raylib.BeginDrawing();
+    Raylib.ClearBackground(Color.Black);
+    Raylib.DrawCircle(ballX, ballY, radius, Color.SkyBlue);
+    Raylib.DrawText($"x = {ballX}", 20, 20, 24, Color.White);
+    Raylib.EndDrawing();
+}
+
+Raylib.CloseWindow();`;
+
+const ResetInside = `while (!Raylib.WindowShouldClose())
+{
+    int ballX = 100;
+    ballX = ballX + speed;
+
+    // drawing code
+}`;
+
+const KeepState = `int ballX = 100;
+
+while (!Raylib.WindowShouldClose())
+{
+    ballX = ballX + speed;
+
+    // drawing code
+}`;
+
+const LeftUpdate = `ballX = ballX - speed;`;
+
+const VerticalChallenge = `int verticalSpeed = 2;
+
+// Inside the game loop, before drawing:
+ballY = ballY - verticalSpeed;`;
+//#endregion
+---
+
+<Layout>
+  <div class="container my-4">
+    <div class="row justify-content-center">
+      <div class="col-sm-12 col-md-10">
+        <a href="/courses/ap-csp-csharp/" class="btn btn-sm btn-outline-light mb-3">
+          <i class="si-arrow-left"></i> Back
+        </a>
+
+        <h1>Activity 1.7: Making It Move</h1>
+        <Divider variant="8" classes="mb-5" />
+
+        <section id="launch">
+          <Presentation>
+            <section>
+              <h2>Activity 1.7</h2>
+              <h3 class="text-sn-theme">Making It Move</h3>
+            </section>
+
+            <section>
+              <h2>Key Concepts</h2>
+              <p>Update State, Then Draw It</p>
+              <p>Small Changes Across Frames Create Motion</p>
+            </section>
+
+            <section>
+              <h2>A Screen Shows One Still Image</h2>
+              <p>A moving circle is really many still images shown quickly.</p>
+              <p class="fragment">Each image is one <b>frame</b>.</p>
+            </section>
+
+            <section>
+              <h2>The Game Loop Builds Every Frame</h2>
+              <Code code={LoopMap} frame="code" lang="txt" title="Game Loop Map" showLineNumbers={false} />
+            </section>
+
+            <section>
+              <h2>State Describes the Current Moment</h2>
+              <Code code={PositionState} frame="code" lang="csharp" title="State" />
+              <p>
+                Position and speed are values the program remembers between frames.
+              </p>
+            </section>
+
+            <section>
+              <h2>One Update Makes One Small Change</h2>
+              <Code code={Update} frame="code" lang="csharp" title="Update" showLineNumbers={false} />
+              <p>
+                Read it right side first: old x plus speed, then back into
+                <CodeSnippet code="ballX" lang="csharp" inline />.
+              </p>
+            </section>
+
+            <section>
+              <h2>Trace the First Four Frames</h2>
+              <table class="table table-dark table-striped">
+                <thead>
+                  <tr><th>Frame</th><th>Before update</th><th>After update</th><th>Draw at x</th></tr>
+                </thead>
+                <tbody>
+                  <tr class="fragment"><td>1</td><td>100</td><td>103</td><td>103</td></tr>
+                  <tr class="fragment"><td>2</td><td>103</td><td>106</td><td>106</td></tr>
+                  <tr class="fragment"><td>3</td><td>106</td><td>109</td><td>109</td></tr>
+                  <tr class="fragment"><td>4</td><td>109</td><td>112</td><td>112</td></tr>
+                </tbody>
+              </table>
+            </section>
+
+            <section>
+              <h2>Update Before Drawing</h2>
+              <ol>
+                <li>Calculate the next state.</li>
+                <li>Clear the previous frame.</li>
+                <li>Draw using the updated state.</li>
+              </ol>
+              <p class="fragment">The picture always represents the current values.</p>
+            </section>
+
+            <section>
+              <h2>Keep State Outside the Loop</h2>
+              <div class="row">
+                <div class="col-md-6">
+                  <Code code={ResetInside} frame="code" lang="csharp" title="Resets Every Frame" showLineNumbers={false} />
+                </div>
+                <div class="col-md-6">
+                  <Code code={KeepState} frame="code" lang="csharp" title="Remembers Between Frames" showLineNumbers={false} />
+                </div>
+              </div>
+            </section>
+
+            <section>
+              <h2>Clearing Prevents a Trail</h2>
+              <p>
+                <CodeSnippet code="Raylib.ClearBackground" lang="csharp" inline />
+                replaces the previous frame before the new circle is drawn.
+              </p>
+              <p class="fragment">
+                Without clearing, old drawings remain visible like paint on paper.
+              </p>
+            </section>
+
+            <section>
+              <h2>Speed Means Pixels per Frame</h2>
+              <p>
+                With <CodeSnippet code="speed = 3" lang="csharp" inline />, the x
+                coordinate increases by 3 during each frame.
+              </p>
+              <p class="fragment">
+                <CodeSnippet code="Raylib.SetTargetFPS(60)" lang="csharp" inline />
+                asks Raylib to produce about 60 frames each second.
+              </p>
+            </section>
+
+            <section>
+              <h2>Add to Move Right</h2>
+              <Code code={Update} frame="code" lang="csharp" title="Right" showLineNumbers={false} />
+              <p class="fragment">A larger x coordinate is farther right.</p>
+            </section>
+
+            <section>
+              <h2>Subtract to Move Left</h2>
+              <Code code={LeftUpdate} frame="code" lang="csharp" title="Left" showLineNumbers={false} />
+              <p class="fragment">A smaller x coordinate is farther left.</p>
+            </section>
+
+            <section>
+              <h2>The Circle Will Leave the Window</h2>
+              <p>Nothing in today's program decides when to change direction.</p>
+              <p class="fragment">
+                That limitation is intentional. Soon, a condition will let the
+                program react to an edge.
+              </p>
+            </section>
+
+            <section>
+              <h2>Today's Objectives</h2>
+              <ul>
+                <li>Describe a frame as one still image.</li>
+                <li>Trace a position variable across repeated updates.</li>
+                <li>Update state before drawing it.</li>
+                <li>Use addition and subtraction to control direction.</li>
+              </ul>
+            </section>
+
+            <section>
+              <h2>Key Terms</h2>
+              <div class="text-start">
+                <dl>
+                  <dt>Frame</dt>
+                  <dd>One complete still image drawn by a graphical program.</dd>
+                  <dt>State</dt>
+                  <dd>The values that describe the program at a particular moment.</dd>
+                  <dt>Update</dt>
+                  <dd>A calculation that changes state for the next frame.</dd>
+                  <dt>Frame Rate</dt>
+                  <dd>The number of frames displayed in one second.</dd>
+                </dl>
+              </div>
+            </section>
+          </Presentation>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <section id="build">
+          <h2>Build</h2>
+
+          <p>
+            Copy <CodeSnippet code="template-game" lang="txt" inline /> and
+            rename the copy <CodeSnippet code="1-07-motion" lang="txt" inline />.
+            Open its <CodeSnippet code="Program.cs" lang="txt" inline /> file.
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>Task 1: Draw From Position State</h3>
+          <ol>
+            <li>Replace the starter code with the program below.</li>
+            <li>Run and confirm that a circle appears at x = 100.</li>
+            <li>Confirm that the coordinate readout also displays 100.</li>
+            <li>Close the window normally.</li>
+          </ol>
+
+          <Code code={StaticProgram} frame="code" lang="csharp" title="MAKING IT MOVE" mark={{ label: "position state", range: "7-9" }} />
+
+          <hr class="my-4" />
+
+          <h3>Task 2: Update Before Drawing</h3>
+          <ol>
+            <li>Add the <CodeSnippet code="speed" lang="csharp" inline /> variable outside the loop.</li>
+            <li>Add the position update as the first instruction inside the loop.</li>
+            <li>Run and watch both the circle and x-coordinate readout change.</li>
+            <li>Let the circle leave the window, then close it.</li>
+          </ol>
+
+          <Code
+            code={MovingProgram}
+            frame="code"
+            lang="csharp"
+            title="MAKING IT MOVE"
+            mark={[
+              { label: "speed", range: "10" },
+              { label: "update", range: "17" }
+            ]}
+          />
+
+          <hr class="my-4" />
+
+          <h3>Task 3: Trace Before You Run</h3>
+          <ol>
+            <li>Stop the program and set <CodeSnippet code="ballX" lang="csharp" inline /> to 100 and <CodeSnippet code="speed" lang="csharp" inline /> to 3.</li>
+            <li>Complete the four-frame trace on your activity sheet.</li>
+            <li>Run and confirm that the readout increases in steps of 3.</li>
+          </ol>
+
+          <hr class="my-4" />
+
+          <h3>Task 4: Test Speed and Direction</h3>
+          <ol>
+            <li>Change <CodeSnippet code="speed" lang="csharp" inline /> to 8 and observe the difference.</li>
+            <li>Restore <CodeSnippet code="speed" lang="csharp" inline /> to 3.</li>
+            <li>Replace addition with subtraction using the line below.</li>
+            <li>Run and explain why the circle now moves left.</li>
+            <li>Restore the addition update for the checkpoint.</li>
+          </ol>
+
+          <Code code={LeftUpdate} frame="code" lang="csharp" title="MOVE LEFT" showLineNumbers={false} />
+
+          <hr class="my-4" />
+
+          <h3>Challenge (Optional): Add Vertical Motion</h3>
+          <ul>
+            <li>Add a named vertical speed outside the loop.</li>
+            <li>Update <CodeSnippet code="ballY" lang="csharp" inline /> before drawing.</li>
+            <li>Predict the diagonal direction before running.</li>
+          </ul>
+
+          <Code code={VerticalChallenge} frame="code" lang="csharp" title="DIAGONAL MOTION" />
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <section id="checkpoint">
+          <h2>Checkpoint</h2>
+
+          <p>Run the finished program with x = 100 and speed = 3.</p>
+
+          <ul>
+            <li>The circle begins near the left side and moves right.</li>
+            <li>The x-coordinate readout increases in steps of 3.</li>
+            <li>The update appears before <CodeSnippet code="Raylib.BeginDrawing" lang="csharp" inline />.</li>
+            <li>The background clears during every frame.</li>
+            <li>The circle eventually leaves the right side of the window.</li>
+            <li>The program compiles without an error.</li>
+          </ul>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <section id="reflection">
+          <h2>Reflection</h2>
+
+          <p>Answer the following questions before submitting your work.</p>
+
+          <ol>
+            <li>Why must <CodeSnippet code="ballX" lang="csharp" inline /> be declared before the game loop instead of reset to 100 inside it?</li>
+            <li>Why does the program update <CodeSnippet code="ballX" lang="csharp" inline /> before drawing the circle?</li>
+            <li>Why does the circle eventually disappear, and what kind of decision will the program need to react to the window edge?</li>
+          </ol>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <section id="submit">
+          <h2>Submit</h2>
+
+          <p>
+            Submit your completed activity sheet. Keep
+            <CodeSnippet code="1-07-motion" lang="txt" inline /> in your workspace.
+          </p>
+
+          <h1 class="text-center mt-5 text-sn-theme border border-primary slow-flash">
+            Activity Complete
+          </h1>
+        </section>
+      </div>
+    </div>
+  </div>
+</Layout>
