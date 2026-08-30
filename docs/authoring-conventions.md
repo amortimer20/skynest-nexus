@@ -69,35 +69,67 @@ Decks are expressive rather than neutral-textbook. The markers:
 - **Close on what is still unsolved**, so the next activity has a reason to
   exist.
 
-### Expressive is not verbose
+### Reveal choreography carries as much as the prose
 
-**This is the standing failure mode.** Writing agents reliably drift toward
-padding slides with explanation — a second paragraph restating the first, a
-worked example the prose did not need, an aside covering a case nobody asked
-about. Voice comes from *what* a sentence says, not from how many follow it.
-A slide earns its words by telling the student something they could not have
-predicted.
+This is the part a flat deck misses first, and the clearest difference between
+these decks and a plain slide dump. The pattern, straight from
+`foce/unit-1/1-8`:
 
-Fundamentals of Computer Engineering is the reference for how a slide should
-**sound**: `foce/unit-2/2-11` and `2-7`. Concrete, consequence-first, and
-short. It is expressive without overtalking, and that balance is the target.
+1. **Concept slide** — `<section data-auto-animate data-auto-animate-restart>`,
+   an `<h2>` naming the idea, and a sentence or two of prose.
+2. **Demo slide** — `<section data-auto-animate>` repeating **the same `<h2>`
+   verbatim**, with the prose replaced by a `<Code>` block.
+3. **The result arrives on click** — the terminal frame or Value Trace under it
+   carries `class="fragment"`.
+
+The repeated heading is what makes it work: reveal.js morphs the title in place
+while the body changes underneath, so the concept visibly turns into its own
+demonstration. `data-auto-animate-restart` on the first slide of each new
+concept stops the morph dragging across unrelated ideas.
+
+Two rules that follow from it:
+
+- **Never show code and its output at the same time.** The output is always a
+  fragment. That gap is where the student predicts, and it costs one attribute.
+- **Build a snippet up across slides** rather than presenting it finished —
+  same heading, same `<Code>` block, one more line or one more `mark` each
+  time.
+
+A deck can be well written and still fall flat if every slide is an unrelated
+finished card. Choreography is not decoration here; it is most of what makes
+these decks work without a narrator.
 
 ### Two registers, on purpose
 
-| Course | Register | Why |
-|---|---|---|
-| `foce/` | Expressive, lean | The instructor narrates live and does not read from the slides, so a deck carries the beats and not the explanation. |
-| `ap-csp*/` | Expressive, self-contained | Students review these decks alone, outside class, so each slide has to explain itself. |
+| Course | Prose | Choreography | Why |
+|---|---|---|---|
+| `foce/` | Lean | Full | The instructor narrates live and does not read from the slides, so the deck carries beats and reveals, not explanation. |
+| `ap-csp*/` | Fuller | Full | Students review these decks alone, outside class, so each slide has to explain itself too. |
 
-Because AP CSP decks are read without a teacher present, every prediction
-needs its answer revealed on the following slide and every callback has to
-name what it refers to ("In Activity 1.7…", never "last time"). FoCE does not
-need either and should not grow them.
+The choreography is the same in both. The prose is not, and that is the
+intended difference — FoCE is expressive **without overtalking** because a
+teacher supplies what the slides leave out.
+
+Because AP CSP decks are read without a teacher present, every prediction needs
+its answer revealed on the following slide and every callback has to name what
+it refers to ("In Activity 1.7…", never "last time"). FoCE needs neither and
+should not grow them.
 
 **Do not expand, revoice, or otherwise "bring FoCE into line."** Its decks are
 deliberately leaner than AP CSP's and are not a defect to fix. The tension
 between the two registers is known and unresolved; the instructor owns that
 call, and no agent should settle it by editing FoCE.
+
+### AP CSP (C#) is deliberately over-explained for its first run
+
+2026–27 is the first time this version of the course is taught, and the
+instructor has asked for **more explanation rather than less** while that is
+true. Err toward the extra sentence in an AP CSP deck.
+
+Trimming happens on the second run, once it is clear from teaching it which
+explanations students never needed. **That is a deliberate later pass and the
+instructor's call — do not pre-emptively tighten these decks, and do not treat
+their length as a defect against FoCE's.**
 
 ### Do not use counts as the target
 
