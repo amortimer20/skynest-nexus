@@ -89,10 +89,20 @@ These apply wherever code or course content is written, not just under
   refactor, or QA anything under it, and never use it as a style reference
   for new content — it predates current conventions and isn't representative
   of them.
-- **Page structure, code-snippet conventions, and index-page layout** are
-  documented in [`docs/authoring-conventions.md`](docs/authoring-conventions.md)
-  — read it before building a new activity page, code challenge, or course
-  index page.
+- **Page structure, code-snippet conventions, slide voice, and index-page
+  layout** are documented in
+  [`docs/authoring-conventions.md`](docs/authoring-conventions.md) — read it
+  before writing or revising an activity page, a slide deck, a code challenge,
+  or a course index page.
+- **Slide decks are written in prose, and concision is not the goal.** Students
+  review them alone, so every slide has to explain itself: a heading that
+  asserts something rather than labeling a topic, a hook naming what the last
+  activity could not do, claims that carry their consequence, and a prediction
+  answered on the following slide. Fundamentals of Computer Engineering is the
+  reference register. **Read the Slide voice section of
+  [`docs/authoring-conventions.md`](docs/authoring-conventions.md) before
+  writing deck content** — a deck written to be brief will be wrong, and
+  fragment count is not a substitute for voice.
 
 ## Git
 
@@ -108,5 +118,5 @@ in-progress edit.
 
 - Don't add a new runtime dependency (npm package, etc.) without being
   asked — the user prefers to own the code running on this site.
-- Don't spawn subagents or run a multi-agent workflow unless the user
-  explicitly asked for one.
+- Don't spawn subagents or fan work out across parallel agents unless the
+  user explicitly asked for it — do the work directly.
