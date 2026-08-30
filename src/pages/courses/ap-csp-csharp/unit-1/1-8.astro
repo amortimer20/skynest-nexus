@@ -6,7 +6,12 @@ import { Code } from "astro-expressive-code/components";
 import { Code as CodeSnippet } from "astro:components";
 
 //#region CodeSnippets
-const PastMidpointDemo = `ballX = ballX + speed;
+const PredictSetup = `int screenWidth = 800;
+int ballX = 100;`;
+
+const PastMidpointDemo = `int screenWidth = 800;
+int ballX = 100;
+
 bool pastMidpoint = ballX > 400;`;
 
 const PastMidpointTrace = `ballX: 100
@@ -155,41 +160,83 @@ touchingRightEdge ← ballX + radius ≥ screenWidth`;
             </section>
 
             <section>
-              <h2>Some Questions Have Only Two Answers</h2>
-              <p>"Is the ball past the midpoint of the window?" is not answered with a number.</p>
-              <p class="fragment">It has exactly two possible answers: <b>true</b> or <b>false</b>.</p>
+              <h2>Last Time, Your Circle Escaped</h2>
+              <p>
+                In Activity 1.7 your circle drifted right until it sailed straight
+                off the edge of the window &mdash; and the program did nothing
+                about it.
+              </p>
+              <p class="fragment">
+                It never noticed. Nothing in that code was watching the edge.
+              </p>
+              <p class="fragment">Today you teach it to watch.</p>
+            </section>
+
+            <section>
+              <h2>Some Questions Only Have Two Answers</h2>
+              <p>
+                Ask your program <i>how far has the ball gone?</i> and you get a
+                number back &mdash; 103, 214, 400.
+              </p>
+              <p class="fragment">
+                Ask <i>has it passed the middle yet?</i> and there are only two
+                answers it could possibly give you.
+              </p>
+              <p class="fragment">
+                C# has a type for exactly that kind of answer.
+              </p>
             </section>
 
             <section data-auto-animate data-auto-animate-restart>
-              <h2><CodeSnippet code="bool" lang="csharp" inline /> Stores One of Two Values</h2>
-              <Code code={PastMidpointDemo} frame="code" lang="csharp" title="Demo" class="mb-2" />
-              <Code code={PastMidpointTrace} frame="code" lang="txt" title="Value Trace" showLineNumbers={false} class="fragment" />
+              <h2>Is the Ball Past the Middle?</h2>
+              <Code code={PredictSetup} frame="code" lang="csharp" title="Where You Start" showLineNumbers={false} />
+              <p class="fragment">
+                The window is 800 wide, so the middle is 400. The ball is at 100.
+              </p>
+              <p class="fragment display-5 text-sn-theme">Make a prediction.</p>
             </section>
 
             <section data-auto-animate>
-              <h2><CodeSnippet code=">" lang="csharp" inline /> Compares Two Values</h2>
-              <p>
-                <CodeSnippet code="ballX > 400" lang="csharp" inline /> reads as
-                "is x greater than 400," and evaluates to <b>false</b> while{" "}
-                <CodeSnippet code="ballX" lang="csharp" inline /> is still 100.
+              <h2>Is the Ball Past the Middle?</h2>
+              <Code code={PastMidpointDemo} frame="code" lang="csharp" title="Ask the Question" class="mb-2" />
+              <Code code={PastMidpointTrace} frame="code" lang="txt" title="Value Trace" showLineNumbers={false} class="fragment" />
+              <p class="fragment">
+                100 is not greater than 400 &mdash; so the answer is
+                <b>&nbsp;false</b>, for now.
               </p>
             </section>
 
             <section>
-              <h2>C# Prints Booleans Capitalized</h2>
+              <h2>A <CodeSnippet code="bool" lang="csharp" inline /> Holds That Answer</h2>
               <p>
-                The keywords <CodeSnippet code="true" lang="csharp" inline /> and{" "}
-                <CodeSnippet code="false" lang="csharp" inline /> are lowercase in code.
+                <CodeSnippet code="ballX > 400" lang="csharp" inline /> is a
+                question written in code. You read it aloud as
+                <i>&nbsp;is x greater than 400?</i>
               </p>
               <p class="fragment">
-                Interpolating a <CodeSnippet code="bool" lang="csharp" inline /> value
-                displays it capitalized: <CodeSnippet code="True" lang="txt" inline /> or{" "}
-                <CodeSnippet code="False" lang="txt" inline />.
+                The answer gets stored just like a number does &mdash; except a{" "}
+                <CodeSnippet code="bool" lang="csharp" inline /> only ever holds
+                one of two values.
+              </p>
+            </section>
+
+            <section>
+              <h2>Watch the Capital Letter</h2>
+              <p>
+                You write <CodeSnippet code="true" lang="csharp" inline /> and{" "}
+                <CodeSnippet code="false" lang="csharp" inline /> in lowercase.
+              </p>
+              <p class="fragment">
+                But when you print one, it comes back capitalized &mdash;{" "}
+                <CodeSnippet code="True" lang="txt" inline /> and{" "}
+                <CodeSnippet code="False" lang="txt" inline />. That surprises
+                almost everyone the first time.
               </p>
             </section>
 
             <section>
               <h2>Six Relational Operators</h2>
+              <p>Each one asks a slightly different question about two values.</p>
               <table class="table table-dark table-striped">
                 <thead>
                   <tr><th>C#</th><th>Read As</th><th>Example</th></tr>
@@ -206,14 +253,18 @@ touchingRightEdge ← ballX + radius ≥ screenWidth`;
             </section>
 
             <section>
-              <h2>Two Equals Signs Compare; One Assigns</h2>
+              <h2>One Equals Sign, or Two?</h2>
               <p>
-                A single <CodeSnippet code="=" lang="csharp" inline /> stores a value.
-                A doubled <CodeSnippet code="==" lang="csharp" inline /> compares two values.
+                A single <CodeSnippet code="=" lang="csharp" inline /> stores a
+                value. A doubled <CodeSnippet code="==" lang="csharp" inline />{" "}
+                asks whether two values match.
               </p>
               <p class="fragment">
-                Writing a single <CodeSnippet code="=" lang="csharp" inline /> where a
-                Boolean is expected produces a compiler error in C#, not a silently wrong answer.
+                You will type the wrong one at some point &mdash; everyone does.
+              </p>
+              <p class="fragment">
+                The good news: C# refuses to compile it rather than quietly
+                giving you a wrong answer.
               </p>
             </section>
 
@@ -224,34 +275,47 @@ touchingRightEdge ← ballX + radius ≥ screenWidth`;
             </section>
 
             <section data-auto-animate>
-              <h2><CodeSnippet code="atStart" lang="csharp" inline /> Is True for Only One Frame</h2>
+              <h2>Blink and You Miss It</h2>
               <p>
-                <CodeSnippet code="ballX" lang="csharp" inline /> equals 100 only before the
-                first update runs.
+                <CodeSnippet code="ballX" lang="csharp" inline /> equals exactly
+                100 only before the very first update runs.
               </p>
               <p class="fragment">
-                <CodeSnippet code="movedFromStart" lang="csharp" inline /> is the mirror
-                question, so it is false on that same one frame.
+                So <CodeSnippet code="atStart" lang="csharp" inline /> is true for
+                a single frame &mdash; about one sixtieth of a second &mdash; and
+                false forever after.
+              </p>
+              <p class="fragment">
+                <CodeSnippet code="movedFromStart" lang="csharp" inline /> asks the
+                mirror question, so it is false on that same one frame.
               </p>
             </section>
 
             <section>
-              <h2>A Boolean Can Compare an Expression, Not Just a Variable</h2>
+              <h2>You Can Compare Math, Not Just Variables</h2>
               <p>
-                <CodeSnippet code="ballX + radius >= screenWidth" lang="csharp" inline />
-                asks whether the circle's right edge has reached the window's edge.
+                The circle is drawn from its center, so its right edge is really{" "}
+                <CodeSnippet code="ballX + radius" lang="csharp" inline />.
               </p>
               <p class="fragment">
-                Both sides of a relational operator can be any expression that produces a
-                comparable value.
+                <CodeSnippet code="ballX + radius >= screenWidth" lang="csharp" inline />{" "}
+                asks whether that edge has reached the wall &mdash; C# works out
+                the left side first, then compares.
               </p>
             </section>
 
             <section>
-              <h2>Nothing Happens Yet When It Becomes True</h2>
-              <p>Today's program only reports the answer to a question.</p>
+              <h2>So What Is a Boolean For?</h2>
+              <p>
+                On its own it isn't much use &mdash; you just printed{" "}
+                <b>True</b> and <b>False</b> into the corner of a window.
+              </p>
               <p class="fragment">
-                The next lesson teaches the decision that responds to it.
+                Its real job is to answer a question your program then{" "}
+                <b class="text-sn-theme">acts on</b>.
+              </p>
+              <p class="fragment">
+                Your circle still escapes today. Next lesson, it stops.
               </p>
             </section>
 
