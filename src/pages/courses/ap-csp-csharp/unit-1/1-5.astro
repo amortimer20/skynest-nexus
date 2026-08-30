@@ -141,13 +141,25 @@ averageShare ← totalSlices / people`;
               <p class="fragment">Let the Numeric Type Explain the Result</p>
             </section>
 
+            <section>
+              <h2>Today C# Disagrees With Your Calculator</h2>
+              <p>
+                You are about to write a division that gives the wrong answer
+                &mdash; and C# will be doing exactly what it is supposed to.
+              </p>
+              <p class="fragment">
+                Once you know why, you will spot the same trap on the AP exam.
+              </p>
+            </section>
+
             <section data-auto-animate data-auto-animate-restart>
               <h2>Last Time: Text Became a Number</h2>
               <Code code={ParsedInput} frame="code" lang="csharp" title="Review" class="mb-2" />
               <Code code={ParsedInputResult} frame="code" lang="txt" title="Value Trace" showLineNumbers={false} class="fragment" />
               <p class="fragment">
-                Once the value is an <CodeSnippet code="int" lang="csharp" inline />,
-                the program can calculate with it.
+                In Activity 1.4 you turned typed text into a real number. Now that
+                it is an <CodeSnippet code="int" lang="csharp" inline />, you can
+                do arithmetic with it.
               </p>
             </section>
 
@@ -162,20 +174,37 @@ averageShare ← totalSlices / people`;
             </section>
 
             <section data-auto-animate data-auto-animate-restart>
-              <h2>Integer Division Produces an Integer</h2>
+              <h2>Seventeen Slices, Five People</h2>
               <Code code={IntegerDivision} frame="code" lang="csharp" title="Demo" class="mb-2" />
-              <Code code={IntegerDivisionOutput} frame="terminal" lang="txt" title="Output" showLineNumbers={false} class="fragment" />
+              <p class="fragment">
+                You know the real answer is 3.4. So does your calculator.
+              </p>
+              <p class="fragment display-5 text-sn-theme">What does C# print?</p>
             </section>
 
             <section data-auto-animate>
-              <h2>The Decimal Part Is Discarded</h2>
+              <h2>Seventeen Slices, Five People</h2>
+              <Code code={IntegerDivision} frame="code" lang="csharp" title="Demo" class="mb-2" />
+              <Code code={IntegerDivisionOutput} frame="terminal" lang="txt" title="Output" showLineNumbers={false} />
+              <p class="fragment">
+                Not 3.4. Not even 3.5 rounded up. Just <b>3</b>.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>C# Threw the Fraction Away</h2>
               <p>
-                Both operands are <CodeSnippet code="int" lang="csharp" inline />
-                values, so <CodeSnippet code="17 / 5" lang="csharp" inline />
-                evaluates to <CodeSnippet code="3" lang="csharp" inline />.
+                Both sides of the division are{" "}
+                <CodeSnippet code="int" lang="csharp" inline /> values, so C#
+                answers with an <CodeSnippet code="int" lang="csharp" inline />{" "}
+                &mdash; and the only way to do that is to drop the .4 entirely.
               </p>
               <p class="fragment">
-                C# does not round the result to the nearest whole number.
+                It does not round. <CodeSnippet code="19 / 5" lang="csharp" inline />{" "}
+                is 3 as well, even though the true answer is 3.8.
+              </p>
+              <p class="fragment">
+                This one catches everybody, and it is on the AP exam.
               </p>
             </section>
 
@@ -188,22 +217,33 @@ averageShare ← totalSlices / people`;
             <section data-auto-animate>
               <h2>A Cast Makes the Conversion Visible</h2>
               <p>
-                <CodeSnippet code="(double)totalSlices" lang="csharp" inline />
-                temporarily treats that value as a decimal-capable number.
+                <CodeSnippet code="(double)totalSlices" lang="csharp" inline />{" "}
+                tells C# to treat that value as a number that can carry decimals.
               </p>
               <p class="fragment">
-                With a <CodeSnippet code="double" lang="csharp" inline /> operand,
-                division keeps the fractional part.
+                Now only one side needs to be a{" "}
+                <CodeSnippet code="double" lang="csharp" inline /> &mdash; give the
+                division one decimal-capable operand and it keeps the fraction.
               </p>
             </section>
 
             <section data-auto-animate data-auto-animate-restart>
-              <h2>Timing Matters</h2>
+              <h2>Where You Put the Cast Decides Everything</h2>
               <Code code={CastTiming} frame="code" lang="csharp" title="Compare" showLineNumbers={false} class="mb-2" />
-              <Code code={CastTimingResults} frame="code" lang="txt" title="Value Trace" showLineNumbers={false} class="fragment" />
               <p class="fragment">
-                Casting after the division cannot restore a decimal part that
-                integer division already discarded.
+                These look almost identical. One is right and one is not.
+              </p>
+              <p class="fragment display-5 text-sn-theme">Which is which?</p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Where You Put the Cast Decides Everything</h2>
+              <Code code={CastTiming} frame="code" lang="csharp" title="Compare" showLineNumbers={false} class="mb-2" />
+              <Code code={CastTimingResults} frame="code" lang="txt" title="Value Trace" showLineNumbers={false} />
+              <p class="fragment">
+                The second one is already too late &mdash; the division ran first,
+                threw the .4 away, and the cast converts a 3 that has nothing left
+                to recover.
               </p>
             </section>
 
@@ -214,22 +254,41 @@ averageShare ← totalSlices / people`;
             </section>
 
             <section data-auto-animate>
-              <h2>Division and Remainder Work Together</h2>
-              <p class="fragment"><CodeSnippet code="17 / 5" lang="csharp" inline /> gives 3 whole slices per person.</p>
-              <p class="fragment"><CodeSnippet code="17 % 5" lang="csharp" inline /> gives 2 slices left over.</p>
-              <p class="fragment">Five groups of 3 use 15 slices, leaving 2.</p>
+              <h2>Together They Tell the Whole Story</h2>
+              <p class="fragment">
+                <CodeSnippet code="17 / 5" lang="csharp" inline /> gives 3 whole
+                slices per person.
+              </p>
+              <p class="fragment">
+                <CodeSnippet code="17 % 5" lang="csharp" inline /> gives the 2
+                slices nobody can split evenly.
+              </p>
+              <p class="fragment">
+                Five people with 3 slices each accounts for 15 &mdash; and 2 are
+                still sitting in the box.
+              </p>
+              <p class="fragment">
+                That is the pair to reach for whenever something has to divide into
+                whole groups: how many each, and what is left over.
+              </p>
             </section>
 
             <section>
-              <h2>The Divisor Cannot Be Zero</h2>
+              <h2>One Number Will Crash Your Program</h2>
               <p>
-                In this activity, the number of people must be a positive
-                whole number.
+                Ask how many people are sharing, and someone will eventually type
+                <b>&nbsp;0</b>.
               </p>
               <p class="fragment">
-                Dividing an <CodeSnippet code="int" lang="csharp" inline /> by
-                zero causes a <CodeSnippet code="DivideByZeroException" lang="txt" inline />
-                while the program is running.
+                Dividing an <CodeSnippet code="int" lang="csharp" inline /> by zero
+                throws a{" "}
+                <CodeSnippet code="DivideByZeroException" lang="txt" inline />{" "}
+                &mdash; the program compiles fine, then stops mid-run, exactly like
+                the bad parse in Activity 1.4.
+              </p>
+              <p class="fragment">
+                For today, just use a positive number of people. Checking input
+                before trusting it needs a decision, and that is coming.
               </p>
             </section>
 

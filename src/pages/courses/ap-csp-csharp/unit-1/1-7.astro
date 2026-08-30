@@ -124,31 +124,66 @@ ballY = ballY - verticalSpeed;`;
             </section>
 
             <section>
-              <h2>A Screen Shows One Still Image</h2>
-              <p>A moving circle is really many still images shown quickly.</p>
-              <p class="fragment">Each image is one <b>frame</b>.</p>
+              <h2>Everything You Have Drawn So Far Is Frozen</h2>
+              <p>
+                Your window has been redrawing the same picture hundreds of times
+                a second &mdash; and you would never know, because nothing in it
+                ever changes.
+              </p>
+              <p class="fragment">Today something moves.</p>
+            </section>
+
+            <section>
+              <h2>Nothing on a Screen Actually Moves</h2>
+              <p>
+                You are watching a flipbook. The screen shows one still picture,
+                wipes it, and shows another &mdash; dozens of times a second.
+              </p>
+              <p class="fragment">
+                Each of those still pictures is one <b>frame</b>.
+              </p>
+              <p class="fragment">
+                Draw the circle a few pixels further right in each one, and your
+                eye reports motion.
+              </p>
             </section>
 
             <section>
               <h2>The Game Loop Builds Every Frame</h2>
+              <p>Your program already does this. Here is the shape of it.</p>
               <Code code={LoopMap} frame="code" lang="txt" title="Game Loop Map" showLineNumbers={false} />
             </section>
 
             <section data-auto-animate data-auto-animate-restart>
-              <h2>State Describes the Current Moment</h2>
+              <h2>State Is What the Program Remembers</h2>
               <Code code={PositionState} frame="code" lang="csharp" title="State" />
               <p class="fragment">
-                Position and speed are values the program remembers between frames.
+                Where the ball is, and how fast it travels &mdash; these survive
+                from one frame to the next.
               </p>
             </section>
 
             <section data-auto-animate>
-              <h2>One Update Makes One Small Change</h2>
+              <h2>One Update, One Small Change</h2>
               <Code code={Update} frame="code" lang="csharp" title="Update" showLineNumbers={false} />
               <p class="fragment">
-                Read it right side first: old x plus speed, then back into{" "}
+                This line looks strange the first time &mdash;{" "}
+                <CodeSnippet code="ballX" lang="csharp" inline /> is on both sides.
+              </p>
+              <p class="fragment">
+                Read the right side first: take the old x, add the speed, then put
+                the answer back into{" "}
                 <CodeSnippet code="ballX" lang="csharp" inline />.
               </p>
+            </section>
+
+            <section>
+              <h2>Where Is the Ball After Four Frames?</h2>
+              <p>
+                It starts at x = 100 and the speed is 3. The update runs once per
+                frame.
+              </p>
+              <p class="fragment display-5 text-sn-theme">Make a prediction.</p>
             </section>
 
             <section>
@@ -177,8 +212,13 @@ ballY = ballY - verticalSpeed;`;
             </section>
 
             <section>
-              <h2>Keep State Outside the Loop</h2>
-              <div class="row">
+              <h2>The Mistake Almost Everyone Makes</h2>
+              <p>
+                Declare the position <i>inside</i> the loop and it is reset to 100
+                at the start of every frame &mdash; so the ball advances to 103,
+                forgets, and does it again forever.
+              </p>
+              <div class="row mt-3">
                 <div class="col-md-6">
                   <Code code={ResetInside} frame="code" lang="csharp" title="Resets Every Frame" showLineNumbers={false} />
                 </div>
@@ -186,28 +226,40 @@ ballY = ballY - verticalSpeed;`;
                   <Code code={KeepState} frame="code" lang="csharp" title="Remembers Between Frames" showLineNumbers={false} />
                 </div>
               </div>
-            </section>
-
-            <section>
-              <h2>Clearing Prevents a Trail</h2>
-              <p>
-                <CodeSnippet code="Raylib.ClearBackground" lang="csharp" inline />
-                replaces the previous frame before the new circle is drawn.
-              </p>
               <p class="fragment">
-                Without clearing, old drawings remain visible like paint on paper.
+                If your ball twitches in place instead of traveling, this is why.
               </p>
             </section>
 
             <section>
-              <h2>Speed Means Pixels per Frame</h2>
+              <h2>Why Clear the Screen Every Frame?</h2>
               <p>
-                With <CodeSnippet code="speed = 3" lang="csharp" inline />, the x
-                coordinate increases by 3 during each frame.
+                <CodeSnippet code="Raylib.ClearBackground" lang="csharp" inline />{" "}
+                wipes the previous picture before the new circle is drawn.
               </p>
               <p class="fragment">
-                <CodeSnippet code="Raylib.SetTargetFPS(60)" lang="csharp" inline />
-                asks Raylib to produce about 60 frames each second.
+                Take it out and nothing gets erased &mdash; each circle stays put
+                like paint on paper, and your ball smears into a long stripe
+                across the window.
+              </p>
+              <p class="fragment">
+                Worth trying on purpose once, just to see it.
+              </p>
+            </section>
+
+            <section>
+              <h2>Speed Is Pixels per Frame</h2>
+              <p>
+                With <CodeSnippet code="speed = 3" lang="csharp" inline />, the ball
+                shifts 3 pixels each time the loop comes around.
+              </p>
+              <p class="fragment">
+                <CodeSnippet code="Raylib.SetTargetFPS(60)" lang="csharp" inline />{" "}
+                asks for about 60 frames a second &mdash; so 3 pixels a frame is
+                roughly 180 pixels a second.
+              </p>
+              <p class="fragment">
+                Want it faster? You can raise the speed, and that is Task 4.
               </p>
             </section>
 
@@ -224,12 +276,20 @@ ballY = ballY - verticalSpeed;`;
             </section>
 
             <section>
-              <h2>The Circle Will Leave the Window</h2>
-              <p>Nothing in today's program decides when to change direction.</p>
-              <p class="fragment">
-                That limitation is intentional. Soon, a condition will let the
-                program react to an edge.
+              <h2>Your Circle Is Going to Escape</h2>
+              <p>
+                Run it long enough and the ball sails off the right edge and never
+                comes back. Nothing in today's program decides to turn it around.
               </p>
+              <p class="fragment">
+                That is not a bug you need to fix &mdash; it is the whole point.
+              </p>
+              <p class="fragment">
+                To stop at the edge, a program first has to <i>ask</i> whether it
+                has reached the edge. You do not have a way to ask a yes-or-no
+                question yet.
+              </p>
+              <p class="fragment">That is Activity 1.8.</p>
             </section>
 
             <section>
