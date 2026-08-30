@@ -76,10 +76,15 @@ These apply wherever code or course content is written, not just under
   `mark` is a text search against the code content and silently matches
   nothing if the text isn't present — no error, just a missing highlight
   that's easy not to notice.
-- **A line break immediately before an inline tag (`<b>`, `<i>`) eats the
-  preceding space** in Astro's compiled output. Guard with `{" "}`, and
-  verify against the built `dist/` output, not just the `.astro` source —
-  the bug doesn't show up in the source itself.
+- **A line break next to an inline tag (`<b>`, `<i>`, an inline
+  `<CodeSnippet />`) eats the adjacent space** in Astro's compiled output —
+  on **either** side. A break before the tag fuses it to the preceding word;
+  a break after it fuses it to the following one. Guard with `{" "}` on
+  whichever side the break falls, and verify against the built `dist/`
+  output, not just the `.astro` source — the bug doesn't show up in the
+  source itself. **Both directions have shipped undetected, and a scan that
+  checks only one misses half of them.** Against `dist/`, `[a-zA-Z,.]<code`
+  finds the break-before kind and `</code>[a-zA-Z]{2,}` the break-after kind.
 - **`src/pages/courses/_archives/` is legacy, pending deletion.** Never fix,
   refactor, or QA anything under it, and never use it as a style reference
   for new content — it predates current conventions and isn't representative
