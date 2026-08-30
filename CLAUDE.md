@@ -33,6 +33,18 @@ inside them shows up in this repo's `git status`, and vice versa.
 working inside it.** This file only covers what's true across all four
 repos, plus what's specific to this one.
 
+## Cross-machine handoffs
+
+When `course-qa/` is available, read `course-qa/handoffs/project.md` and the
+relevant course handoff before resuming substantial course-content work. A
+handoff is current orientation, not authority: verify its branch, commit, and
+worktree claims against Git, and prefer the repository's permanent plans and
+authoring documentation when they disagree.
+
+Keep handoffs in the private `course-qa` repository. Do not copy instructor
+material, answer-key details, personal QA notes, or other private context into
+this public repository.
+
 ## Build and dev commands
 
 ```
