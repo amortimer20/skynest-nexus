@@ -1,0 +1,431 @@
+---
+import Presentation from "../../../../components/Presentation.astro";
+import Divider from "../../../../components/ui/Divider.astro";
+import Layout from "../../../../layouts/Layout.astro";
+import { Code } from "astro-expressive-code/components";
+import { Code as CodeSnippet } from "astro:components";
+
+//#region CodeSnippets
+const PastMidpointDemo = `ballX = ballX + speed;
+bool pastMidpoint = ballX > 400;`;
+
+const PastMidpointTrace = `ballX: 100
+pastMidpoint: False`;
+
+const EqualityDemo = `bool atStart = ballX == 100;
+bool movedFromStart = ballX != 100;`;
+
+const EqualityTrace = `ballX: 100
+atStart: True
+movedFromStart: False`;
+
+const Task1 = `#:package Raylib-cs@8.0.0
+
+using Raylib_cs;
+
+int screenWidth = 800;
+int screenHeight = 600;
+int ballX = 100;
+int ballY = 300;
+int radius = 30;
+int speed = 3;
+
+Raylib.InitWindow(screenWidth, screenHeight, "True or False");
+Raylib.SetTargetFPS(60);
+
+while (!Raylib.WindowShouldClose())
+{
+    ballX = ballX + speed;
+    bool pastMidpoint = ballX > 400;
+
+    Raylib.BeginDrawing();
+    Raylib.ClearBackground(Color.Black);
+    Raylib.DrawCircle(ballX, ballY, radius, Color.SkyBlue);
+    Raylib.DrawText($"x = {ballX}", 20, 20, 24, Color.White);
+    Raylib.DrawText($"past midpoint: {pastMidpoint}", 20, 50, 24, Color.White);
+    Raylib.EndDrawing();
+}
+
+Raylib.CloseWindow();`;
+
+const Task2 = `#:package Raylib-cs@8.0.0
+
+using Raylib_cs;
+
+int screenWidth = 800;
+int screenHeight = 600;
+int ballX = 100;
+int ballY = 300;
+int radius = 30;
+int speed = 3;
+
+Raylib.InitWindow(screenWidth, screenHeight, "True or False");
+Raylib.SetTargetFPS(60);
+
+while (!Raylib.WindowShouldClose())
+{
+    ballX = ballX + speed;
+    bool pastMidpoint = ballX > 400;
+    bool atStart = ballX == 100;
+    bool movedFromStart = ballX != 100;
+
+    Raylib.BeginDrawing();
+    Raylib.ClearBackground(Color.Black);
+    Raylib.DrawCircle(ballX, ballY, radius, Color.SkyBlue);
+    Raylib.DrawText($"x = {ballX}", 20, 20, 24, Color.White);
+    Raylib.DrawText($"past midpoint: {pastMidpoint}", 20, 50, 24, Color.White);
+    Raylib.DrawText($"at start: {atStart}", 20, 80, 24, Color.White);
+    Raylib.DrawText($"moved from start: {movedFromStart}", 20, 110, 24, Color.White);
+    Raylib.EndDrawing();
+}
+
+Raylib.CloseWindow();`;
+
+const Task4 = `#:package Raylib-cs@8.0.0
+
+using Raylib_cs;
+
+int screenWidth = 800;
+int screenHeight = 600;
+int ballX = 100;
+int ballY = 300;
+int radius = 30;
+int speed = 3;
+
+Raylib.InitWindow(screenWidth, screenHeight, "True or False");
+Raylib.SetTargetFPS(60);
+
+while (!Raylib.WindowShouldClose())
+{
+    ballX = ballX + speed;
+    bool pastMidpoint = ballX > 400;
+    bool atStart = ballX == 100;
+    bool movedFromStart = ballX != 100;
+    bool touchingRightEdge = ballX + radius >= screenWidth;
+
+    Raylib.BeginDrawing();
+    Raylib.ClearBackground(Color.Black);
+    Raylib.DrawCircle(ballX, ballY, radius, Color.SkyBlue);
+    Raylib.DrawText($"x = {ballX}", 20, 20, 24, Color.White);
+    Raylib.DrawText($"past midpoint: {pastMidpoint}", 20, 50, 24, Color.White);
+    Raylib.DrawText($"at start: {atStart}", 20, 80, 24, Color.White);
+    Raylib.DrawText($"moved from start: {movedFromStart}", 20, 110, 24, Color.White);
+    Raylib.DrawText($"touching right edge: {touchingRightEdge}", 20, 140, 24, Color.White);
+    Raylib.EndDrawing();
+}
+
+Raylib.CloseWindow();`;
+
+const ChallengeCode = `bool isSmall = radius <= 20;
+
+Raylib.DrawText($"small circle: {isSmall}", 20, 170, 24, Color.White);`;
+
+const NotationCSharp = `bool pastMidpoint = ballX > 400;
+bool atStart = ballX == 100;
+bool touchingRightEdge = ballX + radius >= screenWidth;`;
+
+const NotationPseudo = `pastMidpoint ← ballX > 400
+atStart ← ballX = 100
+touchingRightEdge ← ballX + radius ≥ screenWidth`;
+//#endregion
+---
+
+<Layout>
+  <div class="container my-4">
+    <div class="row justify-content-center">
+      <div class="col-sm-12 col-md-10">
+        <a href="/courses/ap-csp-csharp/" class="btn btn-sm btn-outline-light mb-3">
+          <i class="si-arrow-left"></i> Back
+        </a>
+
+        <h1>Activity 1.8: True or False</h1>
+        <Divider variant="8" classes="mb-5" />
+
+        <section id="launch">
+          <Presentation>
+            <section>
+              <h2>Activity 1.8</h2>
+              <h3 class="text-sn-theme">True or False</h3>
+            </section>
+
+            <section>
+              <h2>Key Concepts</h2>
+              <p class="fragment">A Comparison Produces a Boolean</p>
+              <p class="fragment">Six Relational Operators Ask Yes-or-No Questions</p>
+            </section>
+
+            <section>
+              <h2>Some Questions Have Only Two Answers</h2>
+              <p>"Is the ball past the midpoint of the window?" is not answered with a number.</p>
+              <p class="fragment">It has exactly two possible answers: <b>true</b> or <b>false</b>.</p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2><CodeSnippet code="bool" lang="csharp" inline /> Stores One of Two Values</h2>
+              <Code code={PastMidpointDemo} frame="code" lang="csharp" title="Demo" class="mb-2" />
+              <Code code={PastMidpointTrace} frame="code" lang="txt" title="Value Trace" showLineNumbers={false} class="fragment" />
+            </section>
+
+            <section data-auto-animate>
+              <h2><CodeSnippet code=">" lang="csharp" inline /> Compares Two Values</h2>
+              <p>
+                <CodeSnippet code="ballX > 400" lang="csharp" inline /> reads as
+                "is x greater than 400," and evaluates to <b>false</b> while
+                <CodeSnippet code="ballX" lang="csharp" inline /> is still 100.
+              </p>
+            </section>
+
+            <section>
+              <h2>C# Prints Booleans Capitalized</h2>
+              <p>
+                The keywords <CodeSnippet code="true" lang="csharp" inline /> and
+                <CodeSnippet code="false" lang="csharp" inline /> are lowercase in code.
+              </p>
+              <p class="fragment">
+                Interpolating a <CodeSnippet code="bool" lang="csharp" inline /> value
+                displays it capitalized: <CodeSnippet code="True" lang="txt" inline /> or
+                <CodeSnippet code="False" lang="txt" inline />.
+              </p>
+            </section>
+
+            <section>
+              <h2>Six Relational Operators</h2>
+              <table class="table table-dark table-striped">
+                <thead>
+                  <tr><th>C#</th><th>Read As</th><th>Example</th></tr>
+                </thead>
+                <tbody>
+                  <tr class="fragment"><td><CodeSnippet code=">" lang="csharp" inline /></td><td>greater than</td><td><CodeSnippet code="ballX > 400" lang="csharp" inline /></td></tr>
+                  <tr class="fragment"><td><CodeSnippet code="<" lang="csharp" inline /></td><td>less than</td><td><CodeSnippet code="ballX < 100" lang="csharp" inline /></td></tr>
+                  <tr class="fragment"><td><CodeSnippet code=">=" lang="csharp" inline /></td><td>greater than or equal to</td><td><CodeSnippet code="ballX >= 770" lang="csharp" inline /></td></tr>
+                  <tr class="fragment"><td><CodeSnippet code="<=" lang="csharp" inline /></td><td>less than or equal to</td><td><CodeSnippet code="radius <= 20" lang="csharp" inline /></td></tr>
+                  <tr class="fragment"><td><CodeSnippet code="==" lang="csharp" inline /></td><td>equal to</td><td><CodeSnippet code="ballX == 100" lang="csharp" inline /></td></tr>
+                  <tr class="fragment"><td><CodeSnippet code="!=" lang="csharp" inline /></td><td>not equal to</td><td><CodeSnippet code="ballX != 100" lang="csharp" inline /></td></tr>
+                </tbody>
+              </table>
+            </section>
+
+            <section>
+              <h2>Two Equals Signs Compare; One Assigns</h2>
+              <p>
+                A single <CodeSnippet code="=" lang="csharp" inline /> stores a value.
+                A doubled <CodeSnippet code="==" lang="csharp" inline /> compares two values.
+              </p>
+              <p class="fragment">
+                Writing a single <CodeSnippet code="=" lang="csharp" inline /> where a
+                Boolean is expected produces a compiler error in C#, not a silently wrong answer.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Compare for Exact Equality</h2>
+              <Code code={EqualityDemo} frame="code" lang="csharp" title="Demo" class="mb-2" />
+              <Code code={EqualityTrace} frame="code" lang="txt" title="Value Trace" showLineNumbers={false} class="fragment" />
+            </section>
+
+            <section data-auto-animate>
+              <h2><CodeSnippet code="atStart" lang="csharp" inline /> Is True for Only One Frame</h2>
+              <p>
+                <CodeSnippet code="ballX" lang="csharp" inline /> equals 100 only before the
+                first update runs.
+              </p>
+              <p class="fragment">
+                <CodeSnippet code="movedFromStart" lang="csharp" inline /> is the mirror
+                question, so it is false on that same one frame.
+              </p>
+            </section>
+
+            <section>
+              <h2>A Boolean Can Compare an Expression, Not Just a Variable</h2>
+              <p>
+                <CodeSnippet code="ballX + radius >= screenWidth" lang="csharp" inline />
+                asks whether the circle's right edge has reached the window's edge.
+              </p>
+              <p class="fragment">
+                Both sides of a relational operator can be any expression that produces a
+                comparable value.
+              </p>
+            </section>
+
+            <section>
+              <h2>Nothing Happens Yet When It Becomes True</h2>
+              <p>Today's program only reports the answer to a question.</p>
+              <p class="fragment">
+                The next lesson teaches the decision that responds to it.
+              </p>
+            </section>
+
+            <section>
+              <h2>Today's Objectives</h2>
+              <ul>
+                <li>Declare and display <CodeSnippet code="bool" lang="csharp" inline /> values.</li>
+                <li>Use C#'s six relational operators to compare values.</li>
+                <li>Predict how a Boolean expression changes as a Raylib program runs.</li>
+                <li>Distinguish <CodeSnippet code="==" lang="csharp" inline /> from <CodeSnippet code="=" lang="csharp" inline /> in C# and on the exam reference sheet.</li>
+              </ul>
+            </section>
+
+            <section>
+              <h2>Key Terms</h2>
+              <div class="text-start">
+                <dl>
+                  <dt>bool</dt>
+                  <dd>A type whose only values are true and false.</dd>
+                  <dt>Relational Operator</dt>
+                  <dd>An operator that compares two values and produces a bool.</dd>
+                  <dt>Boolean Expression</dt>
+                  <dd>An expression that evaluates to true or false.</dd>
+                  <dt>Assignment</dt>
+                  <dd>Storing a value in a variable, written with a single = in C#.</dd>
+                </dl>
+              </div>
+            </section>
+          </Presentation>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <section id="build">
+          <h2>Build</h2>
+
+          <p>
+            Copy <CodeSnippet code="template-game" lang="txt" inline /> and
+            rename the copy <CodeSnippet code="1-08-true-or-false" lang="txt" inline />.
+            Open its <CodeSnippet code="Program.cs" lang="txt" inline /> file.
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>Task 1: Ask a Yes-or-No Question</h3>
+          <ol>
+            <li>Replace the starter code with the program below.</li>
+            <li>Run and confirm the readout reports <CodeSnippet code="False" lang="txt" inline /> at first.</li>
+            <li>Watch the readout change to <CodeSnippet code="True" lang="txt" inline /> once the circle passes the midpoint.</li>
+            <li>Close the window normally.</li>
+          </ol>
+
+          <Code code={Task1} frame="code" lang="csharp" title="TRUE OR FALSE" ins={[{ range: "18" }, { range: "24" }]} />
+
+          <hr class="my-4" />
+
+          <h3>Task 2: Compare for Equality</h3>
+          <ol>
+            <li>Add <CodeSnippet code="atStart" lang="csharp" inline /> using <CodeSnippet code="==" lang="csharp" inline />.</li>
+            <li>Add <CodeSnippet code="movedFromStart" lang="csharp" inline /> using <CodeSnippet code="!=" lang="csharp" inline />.</li>
+            <li>Run and watch <CodeSnippet code="atStart" lang="csharp" inline /> read true for exactly one frame.</li>
+          </ol>
+
+          <Code
+            code={Task2}
+            frame="code"
+            lang="csharp"
+            title="TRUE OR FALSE"
+            ins={[{ range: "19-20" }, { range: "27-28" }]}
+          />
+
+          <hr class="my-4" />
+
+          <h3>Task 3: Trace Booleans by Hand</h3>
+          <ol>
+            <li>Stop the program.</li>
+            <li>For <CodeSnippet code="ballX" lang="csharp" inline /> values of 100, 250, 400, and 403, evaluate <CodeSnippet code="pastMidpoint" lang="csharp" inline />, <CodeSnippet code="atStart" lang="csharp" inline />, and <CodeSnippet code="movedFromStart" lang="csharp" inline /> on your activity sheet.</li>
+            <li>Suppose the circle could move left and <CodeSnippet code="ballX" lang="csharp" inline /> became 40. Decide whether <CodeSnippet code="ballX < 100" lang="csharp" inline /> would be true or false.</li>
+            <li>Run and confirm your traced values at the corresponding frames.</li>
+          </ol>
+
+          <hr class="my-4" />
+
+          <h3>Task 4: Preview the Edge Question</h3>
+          <ol>
+            <li>Add <CodeSnippet code="touchingRightEdge" lang="csharp" inline /> using <CodeSnippet code="+" lang="csharp" inline /> and <CodeSnippet code=">=" lang="csharp" inline />.</li>
+            <li>Run and watch it become true just before the circle would leave the window.</li>
+            <li>Confirm that nothing else in the program changes when it becomes true.</li>
+          </ol>
+
+          <Code code={Task4} frame="code" lang="csharp" title="TRUE OR FALSE" ins={[{ range: "21" }, { range: "30" }]} />
+
+          <hr class="my-4" />
+
+          <h3>Challenge (Optional): Compare Circle Size</h3>
+          <ul>
+            <li>Add a <CodeSnippet code="bool" lang="csharp" inline /> named <CodeSnippet code="isSmall" lang="csharp" inline /> using <CodeSnippet code="<=" lang="csharp" inline />.</li>
+            <li>Temporarily change <CodeSnippet code="radius" lang="csharp" inline /> to test both outcomes.</li>
+            <li>Restore <CodeSnippet code="radius" lang="csharp" inline /> to 30 for the checkpoint.</li>
+          </ul>
+
+          <Code code={ChallengeCode} frame="code" lang="csharp" title="CIRCLE SIZE" showLineNumbers={false} />
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <section id="exam-notation">
+          <h2>Same Idea, Exam Notation</h2>
+
+          <p>
+            The exam reference sheet uses <CodeSnippet code="=" lang="txt" inline /> for
+            equality and <CodeSnippet code="←" lang="txt" inline /> for assignment. C#
+            reverses which symbol is doubled: <CodeSnippet code="==" lang="csharp" inline />{" "}
+            compares, and a single <CodeSnippet code="=" lang="csharp" inline /> assigns.
+            The sheet also spells <CodeSnippet code=">=" lang="txt" inline /> as{" "}
+            <CodeSnippet code="≥" lang="txt" inline />.
+          </p>
+
+          <div class="row">
+            <div class="col-md-6">
+              <Code code={NotationCSharp} frame="code" lang="csharp" title="C#" showLineNumbers={false} />
+            </div>
+            <div class="col-md-6">
+              <Code code={NotationPseudo} frame="code" lang="txt" title="AP Exam Notation" showLineNumbers={false} />
+            </div>
+          </div>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <section id="checkpoint">
+          <h2>Checkpoint</h2>
+
+          <p>Run the finished program with x = 100, speed = 3, and radius = 30.</p>
+
+          <ul>
+            <li>The past-midpoint readout reads false until the circle crosses x = 400, then true for the rest of the run.</li>
+            <li>The at-start readout reads true for exactly one frame, then false.</li>
+            <li>The moved-from-start readout is false for that same one frame, then true.</li>
+            <li>The touching-right-edge readout reads false until the circle nears the right side, then true.</li>
+            <li>All four readouts update every frame without a restart.</li>
+            <li>The program compiles without an error.</li>
+          </ul>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <section id="reflection">
+          <h2>Reflection</h2>
+
+          <p>Answer the following questions before submitting your work.</p>
+
+          <ol>
+            <li>Why does <CodeSnippet code="bool pastMidpoint = ballX > 400;" lang="csharp" inline /> read false for many frames and then true for the rest of the run?</li>
+            <li>Why is <CodeSnippet code="atStart" lang="csharp" inline /> true for exactly one frame while <CodeSnippet code="movedFromStart" lang="csharp" inline /> is true for every other frame?</li>
+            <li>What is the difference between <CodeSnippet code="=" lang="csharp" inline /> and <CodeSnippet code="==" lang="csharp" inline /> in C#, and how does that differ from the AP exam reference sheet's <CodeSnippet code="=" lang="txt" inline /> and <CodeSnippet code="←" lang="txt" inline />?</li>
+          </ol>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <section id="submit">
+          <h2>Submit</h2>
+
+          <p>
+            Submit your completed activity sheet. Keep
+            <CodeSnippet code="1-08-true-or-false" lang="txt" inline /> in your workspace.
+          </p>
+
+          <h1 class="text-center mt-5 text-sn-theme border border-primary slow-flash">
+            Activity Complete
+          </h1>
+        </section>
+      </div>
+    </div>
+  </div>
+</Layout>
