@@ -94,15 +94,17 @@ These apply wherever code or course content is written, not just under
   [`docs/authoring-conventions.md`](docs/authoring-conventions.md) — read it
   before writing or revising an activity page, a slide deck, a code challenge,
   or a course index page.
-- **Slide decks are written in prose, and concision is not the goal.** Students
-  review them alone, so every slide has to explain itself: a heading that
-  asserts something rather than labeling a topic, a hook naming what the last
-  activity could not do, claims that carry their consequence, and a prediction
-  answered on the following slide. Fundamentals of Computer Engineering is the
-  reference register. **Read the Slide voice section of
+- **Slide decks are expressive, not neutral-textbook** — headings that assert
+  rather than label, claims that carry their consequence, a hook naming what
+  the last activity could not do, a prediction answered on the following
+  slide. **But expressive is not verbose**, and padding slides with extra
+  explanation is the standing failure mode here. Fundamentals of Computer
+  Engineering is the reference for how a slide should *sound*; its decks are
+  deliberately leaner than AP CSP's because the instructor narrates live, and
+  **FoCE decks are not to be expanded or revoiced**. AP CSP decks carry more
+  because students review them alone. **Read the Slide voice section of
   [`docs/authoring-conventions.md`](docs/authoring-conventions.md) before
-  writing deck content** — a deck written to be brief will be wrong, and
-  fragment count is not a substitute for voice.
+  writing deck content.**
 
 ## Git
 

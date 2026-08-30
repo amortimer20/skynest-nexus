@@ -44,17 +44,9 @@ reserve terminal frames for output the program actually emits. When two block-le
 
 ## Slide voice
 
-**Read this before writing or revising any `<Presentation>` deck.** The
-reference decks are Fundamentals of Computer Engineering — `foce/unit-2/2-11`
-and `2-7` are the clearest examples of the register every course should match.
+**Read this before writing or revising any `<Presentation>` deck.**
 
-The reason is not stylistic. **Students review these decks alone, outside
-class.** A deck that only makes sense with a teacher narrating it fails the
-solo reader, so every slide has to carry its own explanation, every prediction
-needs its answer revealed on the following slide, and every callback has to
-name what it refers to ("In Activity 1.7…", never "last time").
-
-What the register actually looks like:
+Decks are expressive rather than neutral-textbook. The markers:
 
 - **Headings assert or instruct; they do not label.** "Every Reading So Far
   Went to a Laptop", "Somebody Else Wrote the Hard Part", "Wrap It Once" — not
@@ -69,26 +61,58 @@ What the register actually looks like:
   is the classic way to get a blank screen and no error."
 - **Name the failure mode, concretely.** "unplugged cable, wrong port, dead
   board" beats "a device may be unavailable".
-- **Write prose, not bullet fragments.** Full sentences, typically 14–18 words
-  per `<p>`. A deck averaging under 10 has almost certainly been compressed
-  into note form.
+- **Write prose, not bullet fragments.** A deck averaging well under ten words
+  per `<p>` has usually been compressed into note form.
 - **Predict before revealing.** Set up the question on one slide, answer it on
   the next. `data-auto-animate` across the pair keeps the code in place while
   the answer arrives.
 - **Close on what is still unsolved**, so the next activity has a reason to
   exist.
 
-**Do not use counts as the target.** An earlier pass on `ap-csp-csharp` treated
-second-person density and fragment count as the measure of voice and pushed
-both well above FoCE's own numbers — FoCE's median deck uses `you`/`your` about
-four times and four fragments. Reveal machinery is not voice: those decks had
-plenty of both while still reading flat. Words per paragraph is the one count
-worth glancing at, and only as a smoke test.
+### Expressive is not verbose
 
-**Revoicing edits prose only.** Never let a voice pass change code snippets,
-checkpoint values, reflection questions, or objectives — reflection text is
-mirrored into the answer key and assignment sheet and is validated by
-`check-reflections.py`. Rewrite the narration around them, not them.
+**This is the standing failure mode.** Writing agents reliably drift toward
+padding slides with explanation — a second paragraph restating the first, a
+worked example the prose did not need, an aside covering a case nobody asked
+about. Voice comes from *what* a sentence says, not from how many follow it.
+A slide earns its words by telling the student something they could not have
+predicted.
+
+Fundamentals of Computer Engineering is the reference for how a slide should
+**sound**: `foce/unit-2/2-11` and `2-7`. Concrete, consequence-first, and
+short. It is expressive without overtalking, and that balance is the target.
+
+### Two registers, on purpose
+
+| Course | Register | Why |
+|---|---|---|
+| `foce/` | Expressive, lean | The instructor narrates live and does not read from the slides, so a deck carries the beats and not the explanation. |
+| `ap-csp*/` | Expressive, self-contained | Students review these decks alone, outside class, so each slide has to explain itself. |
+
+Because AP CSP decks are read without a teacher present, every prediction
+needs its answer revealed on the following slide and every callback has to
+name what it refers to ("In Activity 1.7…", never "last time"). FoCE does not
+need either and should not grow them.
+
+**Do not expand, revoice, or otherwise "bring FoCE into line."** Its decks are
+deliberately leaner than AP CSP's and are not a defect to fix. The tension
+between the two registers is known and unresolved; the instructor owns that
+call, and no agent should settle it by editing FoCE.
+
+### Do not use counts as the target
+
+An earlier pass on `ap-csp-csharp` treated second-person density and fragment
+count as the measure of voice and pushed both well above FoCE's own numbers —
+FoCE's median deck uses `you`/`your` about four times and four fragments.
+Reveal machinery is not voice: those decks had plenty of both while still
+reading flat. Counts diagnose a suspected problem; they never define the goal.
+
+### Revoicing edits prose only
+
+Never let a voice pass change code snippets, checkpoint values, reflection
+questions, or objectives — reflection text is mirrored into the answer key and
+assignment sheet and is validated by `check-reflections.py`. Rewrite the
+narration around them, not them.
 
 ## Multi-task activities
 
