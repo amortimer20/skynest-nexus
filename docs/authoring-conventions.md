@@ -97,6 +97,13 @@ must practice single-select, multi-select, and shared-reading-passage formats.
 Never reproduce licensed question-bank or commercial-prep items. Verify exam
 format and timing claims against `course-docs/reference/` before publishing.
 
+Optional practice quizzes use `PracticeQuiz.svelte` for immediate-feedback,
+ungraded retrieval at the end of an instructional section. Keep them visibly
+separate from required cumulative question sets: quizzes are untimed, allow
+retries, explain each answer, and report only a local first-try score. Question
+banks live in `public/json/`, use original course material, and cover only ideas
+already taught in that section.
+
 ## Foundation and enrichment activities
 
 Foundation activities and enrichment activities are both optional, but they

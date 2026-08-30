@@ -8,7 +8,7 @@
     correctAnswers: string[];
     questionType: number;
     answerDetail: string;
-    choices: string[];
+    choices?: string[];
   }
 
   let {
@@ -25,11 +25,19 @@
   let questionsAnswered = $state(0);
   let score = $state(0);
   let responseHTML = $state("<p>&nbsp;</p>");
+  let isLoading = $state(true);
+  let loadError = $state("");
   let allQuestionsComplete = $derived(questionsAnswered === questions.length);
 
   onMount(() => {
     fetch(dataUrl)
-      .then((res) => res.json())
+      .then((res) => {
+        if (!res.ok) {
+          throw new Error(`Quiz data returned ${res.status}.`);
+        }
+
+        return res.json();
+      })
       .then((data) => {
         questions = data;
         if (isShuffled) {
@@ -42,7 +50,25 @@
               questions[j] = temp;
             }
           }
+
+          for (const question of questions) {
+            if (question.choices) {
+              for (let i = question.choices.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [question.choices[i], question.choices[j]] = [
+                  question.choices[j],
+                  question.choices[i],
+                ];
+              }
+            }
+          }
         }
+      })
+      .catch(() => {
+        loadError = "The quiz could not be loaded. Refresh the page and try again.";
+      })
+      .finally(() => {
+        isLoading = false;
       });
   });
 
@@ -86,6 +112,12 @@
     if (questions.length === 0) return;
     currentQuestion = questions[0];
   }
+
+  function handleAnswerKeydown(event: KeyboardEvent) {
+    if (event.key === "Enter") {
+      submitAnswer();
+    }
+  }
 </script>
 
 <section>
@@ -93,7 +125,7 @@
     <div class="card">
       <div class="card-header"><p class="h5">&nbsp;</p></div>
       <div class="card-body">
-        <p class="text-center">Score: {score}/{questions.length}</p>
+        <p class="text-center">First-try score: {score}/{questions.length}</p>
       </div>
       <div class="card-footer">
         <button class="btn btn-outline-primary" onclick={restartPractice}>
@@ -104,8 +136,10 @@
   {:else if currentQuestion}
     <div class="card" in:fade>
       <div class="card-header">
-        <p class="h5">
-          #{currentQuestionIndex + 1}&rpar;
+        <p class="small text-secondary mb-1">
+          Question {currentQuestionIndex + 1} of {questions.length}
+        </p>
+        <p class="h5 mb-0">
           {@html currentQuestion.text}
         </p>
       </div>
@@ -116,63 +150,27 @@
             id="answer"
             class="form-control"
             bind:value={submittedAnswer}
+            onkeydown={handleAnswerKeydown}
           />
         {:else}
-          <div class="form-check my-2">
-            <input
-              type="radio"
-              name="choices"
-              id="choiceA"
-              class="form-check-input"
-              value={currentQuestion.choices[0]}
-              bind:group={submittedAnswer}
-            />
-            <label class="form-check-label" for="choiceA"
-              >{@html currentQuestion.choices[0]}</label
-            >
-          </div>
-          <div class="form-check my-2">
-            <input
-              type="radio"
-              name="choices"
-              id="choiceB"
-              class="form-check-input"
-              value={currentQuestion.choices[1]}
-              bind:group={submittedAnswer}
-            />
-            <label class="form-check-label" for="choiceB"
-              >{@html currentQuestion.choices[1]}</label
-            >
-          </div>
-          <div class="form-check my-2">
-            <input
-              type="radio"
-              name="choices"
-              id="choiceC"
-              class="form-check-input"
-              value={currentQuestion.choices[2]}
-              bind:group={submittedAnswer}
-            />
-            <label class="form-check-label" for="choiceC"
-              >{@html currentQuestion.choices[2]}</label
-            >
-          </div>
-          <div class="form-check my-2">
-            <input
-              type="radio"
-              name="choices"
-              id="choiceD"
-              class="form-check-input"
-              value={currentQuestion.choices[3]}
-              bind:group={submittedAnswer}
-            />
-            <label class="form-check-label" for="choiceD"
-              >{@html currentQuestion.choices[3]}</label
-            >
-          </div>
+          {#each currentQuestion.choices ?? [] as choice, index}
+            <div class="form-check my-2">
+              <input
+                type="radio"
+                name="choices"
+                id={`choice-${currentQuestionIndex}-${index}`}
+                class="form-check-input"
+                value={choice}
+                bind:group={submittedAnswer}
+              />
+              <label class="form-check-label" for={`choice-${currentQuestionIndex}-${index}`}
+                >{@html choice}</label
+              >
+            </div>
+          {/each}
         {/if}
-        <p class="text-sn-theme">{@html responseHTML}</p>
-        <p>Score: {score}/{questions.length}</p>
+        <div class="text-sn-theme" aria-live="polite">{@html responseHTML}</div>
+        <p>First-try score: {score}/{questions.length}</p>
       </div>
       <div class="card-footer">
         {#if allQuestionsComplete}
@@ -199,9 +197,15 @@
     <div class="card">
       <div class="card-header"><p class="h5">&nbsp;</p></div>
       <div class="card-body d-grid gap-2 my-5">
-        <button class="btn btn-outline-primary" onclick={beginPractice}>
-          Begin Practice
-        </button>
+        {#if isLoading}
+          <p class="text-center mb-0" aria-live="polite">Loading quiz…</p>
+        {:else if loadError}
+          <p class="text-center text-danger mb-0" role="alert">{loadError}</p>
+        {:else}
+          <button class="btn btn-outline-primary" onclick={beginPractice}>
+            Begin Practice
+          </button>
+        {/if}
       </div>
       <div class="card-footer"><p class="h5">&nbsp;</p></div>
     </div>
