@@ -29,6 +29,46 @@ Raylib.DrawCircle(lightX, lightY, radius, Color.Red);
 Raylib.DrawCircle(lightX, lightY + gap, radius, Color.Yellow);
 Raylib.DrawCircle(lightX, lightY + gap * 2, radius, Color.Green);`;
 
+const LightXBefore = `int lightX = 400;`;
+const LightXAfter = `int lightX = 650;`;
+
+const StaticType = `int score = 0;
+score = "ten";`;
+
+const StaticTypeOutput = `error CS0029: Cannot implicitly convert type 'string' to 'int'`;
+
+const LoopMap = `while (the window is open)
+{
+    UPDATE the program's state
+
+    BEGIN drawing
+    CLEAR the previous frame
+    DRAW the current state
+    END drawing
+}`;
+
+const Reassignment = `int lightX = 120;
+int speed = 3;
+
+lightX = lightX + speed;`;
+
+const ResetInside = `while (!Raylib.WindowShouldClose())
+{
+    int lightX = 120;
+    lightX = lightX + speed;
+
+    // drawing code
+}`;
+
+const KeepState = `int lightX = 120;
+
+while (!Raylib.WindowShouldClose())
+{
+    lightX = lightX + speed;
+
+    // drawing code
+}`;
+
 const OneCircle = `#:package Raylib-cs@8.0.0
 
 using Raylib_cs;
@@ -84,25 +124,47 @@ while (!Raylib.WindowShouldClose())
 
 Raylib.CloseWindow();`;
 
-const LightXBefore = `int lightX = 400;`;
-const LightXAfter = `int lightX = 650;`;
+const MovingSignal = `#:package Raylib-cs@8.0.0
 
-const MovedValues = `int lightX = 650;
-int lightY = 125;
-int radius = 30;
-int gap = 95;`;
+using Raylib_cs;
 
-const Reassignment = `int score = 40;
+int screenWidth = 800;
+int screenHeight = 600;
 
-score = score + 10;`;
+int lightX = 120;
+int lightY = 190;
+int radius = 35;
+int gap = 110;
+int speed = 3;
 
-const StaticType = `int score = 0;
-score = "ten";`;
+Raylib.InitWindow(screenWidth, screenHeight, "Traffic Signal");
+Raylib.SetTargetFPS(60);
 
-const StaticTypeOutput = `error CS0029: Cannot implicitly convert type 'string' to 'int'`;
+while (!Raylib.WindowShouldClose())
+{
+    lightX = lightX + speed;
 
-const Typo = `Raylib.DrawCircle(lightx, lightY, radius, Color.Red);`;
-const TypoOutput = `error CS0103: The name 'lightx' does not exist in the current context`;
+    Raylib.BeginDrawing();
+    Raylib.ClearBackground(Color.Black);
+
+    Raylib.DrawRectangle(lightX - 50, lightY - 60, 100, 340, Color.Gray);
+    Raylib.DrawCircle(lightX, lightY, radius, Color.Red);
+    Raylib.DrawCircle(lightX, lightY + gap, radius, Color.Yellow);
+    Raylib.DrawCircle(lightX, lightY + gap * 2, radius, Color.Green);
+
+    Raylib.DrawText($"lightX = {lightX}", 20, 20, 24, Color.White);
+
+    Raylib.EndDrawing();
+}
+
+Raylib.CloseWindow();`;
+
+const LeftUpdate = `lightX = lightX - speed;`;
+
+const VerticalChallenge = `int verticalSpeed = 2;
+
+// Inside the game loop, beside the lightX update:
+lightY = lightY - verticalSpeed;`;
 
 const NotationCSharp = `int lives = 3;
 lives = lives - 1;
@@ -125,23 +187,23 @@ DISPLAY(lives)`;
           <i class="si-arrow-left"></i> Back
         </a>
 
-        <h1>Activity 1.3: Variables and Types</h1>
+        <h1>Activity 1.3: Variables That Change</h1>
         <Divider variant="8" classes="mb-5" />
 
         <section id="launch">
           <Presentation>
             <section>
               <h2>Activity 1.3</h2>
-              <h3 class="text-sn-theme">Variables and Types</h3>
+              <h3 class="text-sn-theme">Variables That Change</h3>
             </section>
 
             <section>
               <h2>Key Concepts</h2>
               <p class="fragment">A Variable Gives a Value a Useful Name</p>
-              <p class="fragment">A Type Decides What It Can Hold</p>
+              <p class="fragment">A Value That Changes Every Frame Is Motion</p>
             </section>
 
-            <section data-auto-animate>
+            <section data-auto-animate data-auto-animate-restart>
               <h2>You Typed 400 Three Times</h2>
               <Code code={Hardcoded} frame="code" lang="csharp" title="Traffic Signal" />
               <p class="fragment">
@@ -240,33 +302,6 @@ DISPLAY(lives)`;
               </p>
             </section>
 
-            <section data-auto-animate>
-              <h2>Assignment Has a Direction</h2>
-              <Code code={Reassignment} frame="code" lang="csharp" showLineNumbers={false} />
-              <p class="fragment">
-                That second line looks like a math statement that cannot be true.
-              </p>
-            </section>
-
-            <section data-auto-animate>
-              <h2>Assignment Has a Direction</h2>
-              <Code
-                code={Reassignment}
-                frame="code"
-                lang="csharp"
-                showLineNumbers={false}
-                mark={{ label: "right side first", range: "2-3" }}
-              />
-              <p class="fragment">
-                It is not a claim about equality. It is an instruction: work out
-                the right side, then store the result on the left.
-              </p>
-              <p class="fragment">
-                <CodeSnippet code="score" lang="csharp" inline /> holds 40, so the
-                right side becomes 50 &mdash; and 50 goes back in.
-              </p>
-            </section>
-
             <section data-auto-animate data-auto-animate-restart>
               <h2>The Value Can Change. The Type Cannot.</h2>
               <p>
@@ -297,6 +332,124 @@ DISPLAY(lives)`;
             </section>
 
             <section>
+              <h2>One Edit Moved Four Shapes</h2>
+              <p>
+                You changed a single line and the whole signal jumped across the
+                window. Then it sat there, exactly as frozen as before.
+              </p>
+              <p class="fragment">
+                So what happens if you make that same edit again? And again. Sixty
+                times a second.
+              </p>
+            </section>
+
+            <section>
+              <h2>Nothing on a Screen Actually Moves</h2>
+              <p>
+                You are watching a flipbook. The screen shows one still picture,
+                wipes it, and shows another &mdash; dozens of times a second.
+              </p>
+              <p class="fragment">
+                Each of those still pictures is one <b>frame</b>.
+              </p>
+              <p class="fragment">
+                Draw the signal a few pixels further right in each one, and your
+                eye reports motion.
+              </p>
+            </section>
+
+            <section>
+              <h2>Your Program Already Does This</h2>
+              <p>
+                That <CodeSnippet code="while" lang="csharp" inline /> block you
+                copied in Activity 1.2 has been building frames this whole time.
+                Here is the shape of it.
+              </p>
+              <Code code={LoopMap} frame="code" lang="txt" title="Game Loop Map" showLineNumbers={false} />
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Assignment Has a Direction</h2>
+              <Code code={Reassignment} frame="code" lang="csharp" showLineNumbers={false} />
+              <p class="fragment">
+                That last line looks like a math statement that cannot be true.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Assignment Has a Direction</h2>
+              <Code
+                code={Reassignment}
+                frame="code"
+                lang="csharp"
+                showLineNumbers={false}
+                mark={{ label: "right side first", range: "3-4" }}
+              />
+              <p class="fragment">
+                It is not a claim about equality. It is an instruction: work out
+                the right side, then store the result on the left.
+              </p>
+              <p class="fragment">
+                <CodeSnippet code="lightX" lang="csharp" inline /> holds 120, so
+                the right side becomes 123 &mdash; and 123 goes back in.
+              </p>
+            </section>
+
+            <section>
+              <h2>Where Is the Signal After Four Frames?</h2>
+              <p>
+                It starts at <CodeSnippet code="lightX = 120" lang="csharp" inline />{" "}
+                and the speed is 3. The update runs once per frame.
+              </p>
+              <p class="fragment display-5 text-sn-theme">Make a prediction.</p>
+            </section>
+
+            <section>
+              <h2>Trace the First Four Frames</h2>
+              <table class="table table-dark table-striped">
+                <thead>
+                  <tr><th>Frame</th><th>Before update</th><th>After update</th><th>Draw at x</th></tr>
+                </thead>
+                <tbody>
+                  <tr class="fragment"><td>1</td><td>120</td><td>123</td><td>123</td></tr>
+                  <tr class="fragment"><td>2</td><td>123</td><td>126</td><td>126</td></tr>
+                  <tr class="fragment"><td>3</td><td>126</td><td>129</td><td>129</td></tr>
+                  <tr class="fragment"><td>4</td><td>129</td><td>132</td><td>132</td></tr>
+                </tbody>
+              </table>
+            </section>
+
+            <section>
+              <h2>Update Before Drawing</h2>
+              <ol>
+                <li>Calculate the next state.</li>
+                <li>Clear the previous frame.</li>
+                <li>Draw using the updated state.</li>
+              </ol>
+              <p class="fragment">The picture always represents the current values.</p>
+            </section>
+
+            <section>
+              <h2>The Mistake Almost Everyone Makes</h2>
+              <p>
+                Declare the position <i>inside</i> the loop and it is reset to 120
+                at the start of every frame &mdash; so the signal advances to 123,
+                forgets, and does it again forever.
+              </p>
+              <div class="row mt-3">
+                <div class="col-md-6">
+                  <Code code={ResetInside} frame="code" lang="csharp" title="Resets Every Frame" showLineNumbers={false} />
+                </div>
+                <div class="col-md-6 fragment">
+                  <Code code={KeepState} frame="code" lang="csharp" title="Remembers Between Frames" showLineNumbers={false} />
+                </div>
+              </div>
+              <p class="fragment">
+                If your signal twitches in place instead of traveling, this is why.
+              </p>
+            </section>
+
+            <section>
               <h2>Good Names Are Part of the Program</h2>
               <p>
                 <CodeSnippet code="lightX" lang="csharp" inline /> tells the
@@ -315,23 +468,33 @@ DISPLAY(lives)`;
             </section>
 
             <section>
-              <h2>Everything So Far Is Fixed in Advance</h2>
+              <h2>Two Things It Still Cannot Do</h2>
               <p>
-                You can name a value now, and change it yourself &mdash; but you
-                still decide every number when you write the program.
+                Your signal moves, but <b>you</b> still chose every number in it.
+                Nobody else can tell it where to start or how fast to travel.
               </p>
               <p class="fragment">
-                Next time, someone else gets to decide. Your program starts asking
-                questions.
+                And it sails off the right edge and never comes back. Nothing in
+                this program decides to turn it around.
+              </p>
+              <p class="fragment">
+                To stop at the edge, a program first has to <i>ask</i> whether it
+                has reached the edge &mdash; and you have no way to ask a
+                yes-or-no question yet.
+              </p>
+              <p class="fragment">
+                <b class="text-sn-theme">Both of those are coming.</b> Neither one
+                is a bug in what you built today.
               </p>
             </section>
 
             <section>
               <h2>Today's Objectives</h2>
               <ul>
-                <li>Create variables with clear names.</li>
-                <li>Identify <code>int</code> as the whole-number type.</li>
-                <li>Use variables in drawing calls and arithmetic.</li>
+                <li>Create variables with clear names and explicit types.</li>
+                <li>Use one name everywhere the idea appears, and change it once.</li>
+                <li>Reassign a variable based on its own current value.</li>
+                <li>Update state inside the game loop, then draw it.</li>
                 <li>Translate assignment into exam notation.</li>
               </ul>
             </section>
@@ -346,8 +509,10 @@ DISPLAY(lives)`;
                   <dd>The instruction that puts a value into a variable.</dd>
                   <dt>Type</dt>
                   <dd>A category that determines what kind of value a variable stores.</dd>
-                  <dt>Integer</dt>
-                  <dd>A whole number. C# uses the type name <code>int</code>.</dd>
+                  <dt>State</dt>
+                  <dd>The values that describe the program at a particular moment.</dd>
+                  <dt>Frame</dt>
+                  <dd>One complete still image drawn by a graphical program.</dd>
                 </dl>
               </div>
             </section>
@@ -360,8 +525,8 @@ DISPLAY(lives)`;
           <h2>Build</h2>
 
           <p>
-            You will make one small program, then refactor yesterday's traffic
-            signal without changing its appearance.
+            You will name one circle's numbers, then rebuild yesterday's signal
+            out of names &mdash; and then set the whole thing moving.
           </p>
 
           <hr class="my-4" />
@@ -376,14 +541,13 @@ DISPLAY(lives)`;
             <li>Use the three names in the circle drawing call.</li>
             <li>Run the program.</li>
             <li>Change <CodeSnippet code="circleX" lang="csharp" inline /> to 150 and run again.</li>
-            <li>Change <CodeSnippet code="radius" lang="csharp" inline /> and describe what stays fixed.</li>
           </ol>
 
           <Code
             code={OneCircle}
             frame="code"
             lang="csharp"
-            title="VARIABLES AND TYPES"
+            title="VARIABLES THAT CHANGE"
             mark={[
               { label: "names", range: "7-10" },
               { label: "uses", range: "19-20" }
@@ -408,13 +572,17 @@ DISPLAY(lives)`;
               Stop when the picture looks exactly as it did before. An
               unchanged picture is the success condition.
             </li>
+            <li>
+              Now change <CodeSnippet code="lightX" lang="csharp" inline /> alone
+              and run. Count how many shapes moved.
+            </li>
           </ol>
 
           <Code
             code={FullSignal}
             frame="code"
             lang="csharp"
-            title="VARIABLES AND TYPES"
+            title="VARIABLES THAT CHANGE"
             mark={[
               { label: "variables", range: "7-11" },
               { label: "uses", range: "20-24" }
@@ -429,24 +597,43 @@ DISPLAY(lives)`;
 
           <hr class="my-4" />
 
-          <h3>Task 3: Move the Whole Signal</h3>
+          <h3>Task 3: Make the Signal Move</h3>
+
+          <p>
+            Task 2 is what makes this possible. You cannot animate a number you
+            typed in four separate places &mdash; but you can change one name,
+            once per frame.
+          </p>
+
           <ol>
-            <li>Change only <CodeSnippet code="lightX" lang="csharp" inline /> and run.</li>
-            <li>Count how many shapes moved.</li>
-            <li>Change only <CodeSnippet code="lightY" lang="csharp" inline /> and run.</li>
-            <li>
-              Try the four values below. Explain why the rectangle leaves extra
-              room at the bottom.
-            </li>
+            <li>Set <CodeSnippet code="lightX" lang="csharp" inline /> back to 120 so the signal has room to travel.</li>
+            <li>Add the <CodeSnippet code="speed" lang="csharp" inline /> variable outside the loop.</li>
+            <li>Add the position update as the <b>first</b> instruction inside the loop.</li>
+            <li>Add the readout so you can watch the number change.</li>
+            <li>Run, and let the signal travel off the right edge before closing the window.</li>
           </ol>
 
           <Code
-            code={MovedValues}
+            code={MovingSignal}
             frame="code"
             lang="csharp"
-            showLineNumbers={false}
-            title="VARIABLES AND TYPES"
+            title="VARIABLES THAT CHANGE"
+            ins={{ range: "12,19,29" }}
           />
+
+          <hr class="my-4" />
+
+          <h3>Task 4: Test Speed and Direction</h3>
+          <ol>
+            <li>Complete the four-frame trace on your activity sheet before running anything.</li>
+            <li>Run and confirm the readout increases in steps of 3.</li>
+            <li>Change <CodeSnippet code="speed" lang="csharp" inline /> to 8 and observe the difference.</li>
+            <li>Restore <CodeSnippet code="speed" lang="csharp" inline /> to 3.</li>
+            <li>Replace addition with subtraction using the line below, run, and explain why the signal now moves left.</li>
+            <li>Restore the addition update for the checkpoint.</li>
+          </ol>
+
+          <Code code={LeftUpdate} frame="code" lang="csharp" title="MOVE LEFT" showLineNumbers={false} />
 
           <hr class="my-4" />
 
@@ -462,7 +649,7 @@ DISPLAY(lives)`;
             <li>Delete both lines.</li>
           </ol>
 
-          <Code code={StaticType} frame="code" lang="csharp" showLineNumbers={false} />
+          <Code code={StaticType} frame="code" lang="csharp" showLineNumbers={false} class="mb-2" />
           <Code
             code={StaticTypeOutput}
             frame="terminal"
@@ -473,21 +660,14 @@ DISPLAY(lives)`;
 
           <hr class="my-4" />
 
-          <h3>Challenge (Optional): Break the Name</h3>
-          <ol>
-            <li>Change one use of <CodeSnippet code="lightX" lang="csharp" inline /> to lowercase <CodeSnippet code="lightx" lang="csharp" inline />.</li>
-            <li>Run and compare the error with the type error.</li>
-            <li>Repair the capital letter.</li>
-          </ol>
+          <h3>Challenge (Optional): Add Vertical Motion</h3>
+          <ul>
+            <li>Add a named vertical speed outside the loop.</li>
+            <li>Update <CodeSnippet code="lightY" lang="csharp" inline /> before drawing.</li>
+            <li>Predict the diagonal direction before running.</li>
+          </ul>
 
-          <Code code={Typo} frame="code" lang="csharp" showLineNumbers={false} />
-          <Code
-            code={TypoOutput}
-            frame="terminal"
-            lang="txt"
-            showLineNumbers={false}
-            title="Compiler Output"
-          />
+          <Code code={VerticalChallenge} frame="code" lang="csharp" title="DIAGONAL MOTION" />
         </section>
 
         <Divider variant="8" classes="my-5" />
@@ -522,8 +702,14 @@ DISPLAY(lives)`;
           </div>
 
           <p>
-            On the exam, <CodeSnippet code="=" lang="txt" inline /> means “is
-            equal to.” In C#, <CodeSnippet code="=" lang="csharp" inline /> is
+            Both middle lines do what your update line does: work out the right
+            side using the current value, then store the answer back in the same
+            name.
+          </p>
+
+          <p>
+            On the exam, <CodeSnippet code="=" lang="txt" inline /> means &ldquo;is
+            equal to.&rdquo; In C#, <CodeSnippet code="=" lang="csharp" inline /> is
             assignment. The comparison operator arrives later.
           </p>
         </section>
@@ -533,13 +719,18 @@ DISPLAY(lives)`;
         <section id="checkpoint">
           <h2>Checkpoint</h2>
 
-          <p>Test your final <CodeSnippet code="1-03-signal" lang="txt" inline /> program:</p>
+          <p>Run your final <CodeSnippet code="1-03-signal" lang="txt" inline /> program with{" "}
+            <CodeSnippet code="lightX = 120" lang="csharp" inline /> and{" "}
+            <CodeSnippet code="speed = 3" lang="csharp" inline />:</p>
 
           <ul>
-            <li>Changing <CodeSnippet code="lightX" lang="csharp" inline /> alone moves all four shapes left or right.</li>
             <li>Changing <CodeSnippet code="lightY" lang="csharp" inline /> alone moves all four shapes up or down.</li>
-            <li>Changing <CodeSnippet code="radius" lang="csharp" inline /> changes all three lights.</li>
-            <li>Changing <CodeSnippet code="gap" lang="csharp" inline /> changes the spacing between the lights.</li>
+            <li>Changing <CodeSnippet code="gap" lang="csharp" inline /> alone changes the spacing between the lights.</li>
+            <li>The whole signal slides to the right at a steady rate.</li>
+            <li>The readout increases in steps of 3.</li>
+            <li>The update appears before <CodeSnippet code="Raylib.BeginDrawing" lang="csharp" inline />.</li>
+            <li>The signal travels smoothly instead of twitching in place.</li>
+            <li>The signal eventually leaves the right side of the window.</li>
             <li>The program compiles without an error.</li>
           </ul>
         </section>
@@ -553,20 +744,21 @@ DISPLAY(lives)`;
 
           <ol>
             <li>
-              The refactored signal initially looked identical to yesterday's
-              version. What did the variables improve if the picture did not
-              change?
+              Naming the signal's numbers in Task 2 left the picture looking
+              exactly the same. Explain what that change made possible in Task 3
+              that hardcoded numbers could not have supported.
             </li>
             <li>
-              If <CodeSnippet code="score" lang="csharp" inline /> holds 40,
-              explain how C# evaluates{" "}
-              <CodeSnippet code="score = score + 10;" lang="csharp" inline />{" "}
-              and state the final value.
+              If <CodeSnippet code="lightX" lang="csharp" inline /> holds 120 and{" "}
+              <CodeSnippet code="speed" lang="csharp" inline /> holds 3, explain
+              how C# evaluates{" "}
+              <CodeSnippet code="lightX = lightX + speed;" lang="csharp" inline />{" "}
+              and state the value stored afterward.
             </li>
             <li>
-              Why can a variable declared with{" "}
-              <CodeSnippet code="int score = 0;" lang="csharp" inline /> not
-              later store the text <CodeSnippet code='"ten"' lang="csharp" inline />?
+              The signal eventually leaves the window and never returns. Explain
+              why nothing in this program stops it, and describe what kind of
+              instruction the program would need in order to react to the edge.
             </li>
           </ol>
         </section>
