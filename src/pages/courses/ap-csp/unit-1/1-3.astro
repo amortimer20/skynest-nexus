@@ -1,0 +1,521 @@
+---
+import Presentation from "../../../../components/Presentation.astro";
+import Divider from "../../../../components/ui/Divider.astro";
+import Layout from "../../../../layouts/Layout.astro";
+import { Code } from "astro-expressive-code/components";
+
+//#region CodeSnippets
+const Figure1 = `Console.WriteLine("Maya Okonkwo");
+Console.Write("Maya Okonkwo");
+Console.WriteLine(" is on the roster.");`;
+
+const Figure2 = `string playerName = "Maya Okonkwo";
+
+Console.WriteLine(playerName);
+Console.Write(playerName);
+Console.WriteLine(" is on the roster.");`;
+
+const Figure3 = `int screenWidth = 800;`;
+
+const Figure4 = `int jerseyNumber = 24;`;
+
+const Figure5 = `int jerseyNumber = "24";`;
+
+const Figure5Out = `1-3-card.cs(1,20): error CS0029: Cannot implicitly convert type 'string' to 'int'
+The build failed. Fix the build errors and run again.`;
+
+const Figure6 = `int gamesPlayed = 18.4;`;
+
+const Figure6Out = `1-3-card.cs(1,19): error CS0266: Cannot implicitly convert type 'double' to 'int'. An explicit conversion exists (are you missing a cast?)
+The build failed. Fix the build errors and run again.`;
+
+const Figure7 = `int jerseyNumber;
+Console.WriteLine(jerseyNumber);`;
+
+const Figure7Out = `1-3-card.cs(2,19): error CS0165: Use of unassigned local variable 'jerseyNumber'
+The build failed. Fix the build errors and run again.`;
+
+const Figure8 = `double pointsPerGame = 24;
+bool isCaptain = true;
+
+Console.WriteLine(pointsPerGame);
+Console.WriteLine(isCaptain);`;
+
+const Figure8Out = `24
+True`;
+
+const Task1 = `string playerName = "Maya Okonkwo";
+
+Console.WriteLine(playerName);
+Console.Write(playerName);
+Console.WriteLine(" is on the roster.");`;
+
+const Task1Out = `Maya Okonkwo
+Maya Okonkwo is on the roster.`;
+
+const Task2 = `// Who this card is for
+string playerName = "Maya Okonkwo";
+int jerseyNumber = 24;
+double pointsPerGame = 18.4;
+bool isCaptain = true;
+
+// Header
+Console.WriteLine("=============================");
+Console.Write("  ");
+Console.WriteLine(playerName);
+Console.WriteLine("=============================");
+Console.WriteLine();
+
+// Stat lines
+Console.Write("Number:          ");
+Console.WriteLine(jerseyNumber);
+Console.Write("Points per game: ");
+Console.WriteLine(pointsPerGame);
+Console.Write("Team captain:    ");
+Console.WriteLine(isCaptain);
+Console.WriteLine();
+
+// Sign-off, reusing the name
+Console.Write(playerName);
+Console.WriteLine(" is on the roster.");`;
+
+const Task2Out = `=============================
+  Maya Okonkwo
+=============================
+
+Number:          24
+Points per game: 18.4
+Team captain:    True
+
+Maya Okonkwo is on the roster.`;
+
+const Task5 = `// Who this card is for
+string playerName = "Maya Okonkwo";
+int jerseyNumber = 24;
+double pointsPerGame = 18.4;
+bool isCaptain = true;
+
+// Two more facts, each stored as the type that fits it
+string teamName = "Ridge Valley";
+int gamesPlayed = 12;
+
+// Header
+Console.WriteLine("=============================");
+Console.Write("  ");
+Console.WriteLine(playerName);
+Console.Write("  ");
+Console.WriteLine(teamName);
+Console.WriteLine("=============================");
+Console.WriteLine();
+
+// Stat lines
+Console.Write("Number:          ");
+Console.WriteLine(jerseyNumber);
+Console.Write("Games played:    ");
+Console.WriteLine(gamesPlayed);
+Console.Write("Points per game: ");
+Console.WriteLine(pointsPerGame);
+Console.Write("Team captain:    ");
+Console.WriteLine(isCaptain);
+Console.WriteLine();
+
+// Sign-off, reusing the name
+Console.Write(playerName);
+Console.WriteLine(" is on the roster.");`;
+
+const Task5Out = `=============================
+  Maya Okonkwo
+  Ridge Valley
+=============================
+
+Number:          24
+Games played:    12
+Points per game: 18.4
+Team captain:    True
+
+Maya Okonkwo is on the roster.`;
+//#endregion
+---
+
+<Layout>
+  <div class="container my-4">
+    <div class="row justify-content-center">
+      <div class="col-sm-12 col-md-10">
+        <a href="/courses/ap-csp/" class="btn btn-sm btn-outline-light mb-3">
+          <i class="si-arrow-left"></i> Back
+        </a>
+
+        <h1>Activity 1.3: Variables and Explicit Data Types</h1>
+        <Divider variant="8" classes="mb-5" />
+
+        <!-- Launch / Concept -->
+        <section id="launch">
+          <Presentation>
+            <section>
+              <h2>Activity 1.3</h2>
+              <h3 class="text-sn-theme">Variables and Explicit Data Types</h3>
+            </section>
+
+            <section>
+              <h2>Key Concepts</h2>
+              <p>Variables</p>
+              <p>Types</p>
+              <p>Initialization</p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>You Typed It More Than Once</h2>
+              <Code code={Figure1} frame="code" lang="csharp" showLineNumbers={false} />
+              <p class="fragment">The same name, typed twice, in two places.</p>
+              <p class="fragment">Change it and you have to find every copy. The one you miss is a bug nobody notices.</p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Store It Once. Use the Name.</h2>
+              <Code code={Figure2} frame="code" lang="csharp" showLineNumbers={false} />
+              <p class="fragment">The quotes appear once. After that you write the name of the box, not the text.</p>
+              <p class="fragment">
+                That box is a <b class="text-sn-theme">variable</b>.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>This Is the Line From Day One</h2>
+              <Code code={Figure3} frame="code" lang="csharp" showLineNumbers={false} />
+              <p class="fragment">Activity 1.1 told you to leave this alone and promised a session for it.</p>
+              <p class="fragment">
+                <b class="text-sn-theme">This is that session.</b>
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>A Declaration Has Three Parts</h2>
+              <Code code={Figure4} frame="code" lang="csharp" showLineNumbers={false} />
+              <p class="fragment">
+                <code>int</code> is the type. <code>jerseyNumber</code> is the
+                name. <code>24</code> is the value.
+              </p>
+              <p class="fragment">The type comes first, and it never changes afterward.</p>
+            </section>
+
+            <section>
+              <h2>Four Types Cover Today</h2>
+              <div class="text-start">
+                <dl>
+                  <dt><code>string</code></dt>
+                  <dd>Text. <code>"Maya Okonkwo"</code></dd>
+                  <dt><code>int</code></dt>
+                  <dd>A whole number. <code>24</code></dd>
+                  <dt><code>double</code></dt>
+                  <dd>A number with a decimal point. <code>18.4</code></dd>
+                  <dt><code>bool</code></dt>
+                  <dd>True or false. Nothing else.</dd>
+                </dl>
+              </div>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>The Type Is a Promise You Cannot Break</h2>
+              <Code code={Figure5} frame="code" lang="csharp" showLineNumbers={false} class="mb-2" />
+              <Code code={Figure5Out} frame="terminal" lang="txt" showLineNumbers={false} />
+              <p class="fragment">Quotes around 24 make it text. An <code>int</code> box will not take text.</p>
+              <p class="fragment">Refused before the program ever ran.</p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>A Decimal Is Not a Whole Number</h2>
+              <Code code={Figure6} frame="code" lang="csharp" showLineNumbers={false} class="mb-2" />
+              <Code code={Figure6Out} frame="terminal" lang="txt" showLineNumbers={false} />
+              <p class="fragment">It even offers a fix &mdash; &ldquo;are you missing a cast?&rdquo;</p>
+              <p class="fragment">We do not have casts yet. That is session 7, and you will remember this message.</p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Declaring Is Not Filling</h2>
+              <Code code={Figure7} frame="code" lang="csharp" showLineNumbers={false} class="mb-2" />
+              <Code code={Figure7Out} frame="terminal" lang="txt" showLineNumbers={false} />
+              <p class="fragment">A labeled box with nothing in it. The compiler will not let you read it.</p>
+              <p class="fragment">
+                Putting the first value in is called{" "}
+                <b class="text-sn-theme">initializing</b>.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Two Things Worth Seeing Once</h2>
+              <Code code={Figure8} frame="code" lang="csharp" showLineNumbers={false} class="mb-2" />
+              <Code code={Figure8Out} frame="terminal" lang="txt" showLineNumbers={false} />
+              <p class="fragment">A <code>double</code> holding 24 prints <code>24</code>, not 24.0.</p>
+              <p class="fragment">
+                A <code>bool</code> prints <code>True</code>, with a capital T.
+                Neither is a mistake.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>One Edit, Every Line</h2>
+              <p>Change the value in the declaration and every line that used the name changes with it.</p>
+              <p class="fragment">You never touch the output statements.</p>
+              <p class="fragment">
+                <b class="text-sn-theme">That is the whole reason variables
+                exist.</b>
+              </p>
+            </section>
+
+            <section>
+              <h2>Today&#39;s Objectives</h2>
+              <ul>
+                <li>Declaring, initializing, and reading a variable</li>
+                <li>Telling <code>string</code>, <code>int</code>, <code>double</code>, and <code>bool</code> apart</li>
+                <li>Choosing a type from the value a program has to store</li>
+                <li>Storing a value once and using it in several places</li>
+              </ul>
+            </section>
+
+            <section>
+              <h2>Key Terms</h2>
+              <div class="text-start">
+                <dl>
+                  <dt>Variable</dt>
+                  <dd>A named place that holds one value.</dd>
+                  <dt>Type</dt>
+                  <dd>What kind of value a variable is allowed to hold. Written first and fixed.</dd>
+                  <dt>Declare</dt>
+                  <dd>Create the variable by naming its type and its name.</dd>
+                  <dt>Initialize</dt>
+                  <dd>Put the first value into it. Reading one that was never initialized is an error.</dd>
+                </dl>
+              </div>
+            </section>
+          </Presentation>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Build -->
+        <section id="build">
+          <h2>Build</h2>
+
+          <p>
+            Create a new C# program named{" "}
+            <b class="text-sn-theme">1-3-card</b>, starting empty.
+          </p>
+
+          <p>
+            You are building a profile card &mdash; an athlete, a game
+            character, a club officer, a driver, anyone with facts attached to
+            them. Pick your own, and use real facts or invented ones.
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>Task 1: Stored Once, Used Twice</h3>
+          <ul>
+            <li>Declare a <code>string</code> variable holding your subject&#39;s name.</li>
+            <li>Print the name on its own line.</li>
+            <li>Print a sentence that uses the name again, on one line of output.</li>
+            <li>Run it.</li>
+          </ul>
+
+          <p>
+            <b>The quotes appear exactly once in your program.</b> Everywhere
+            else you write the variable&#39;s name.
+          </p>
+
+          <Code code={Task1} frame="code" lang="csharp" title="Variables and Explicit Data Types" class="mb-2" />
+          <Code code={Task1Out} frame="terminal" lang="txt" title="Output" showLineNumbers={false} />
+
+          <hr class="my-4" />
+
+          <h3>Task 2: Four Types, One Card</h3>
+          <ul>
+            <li>Add an <code>int</code>, a <code>double</code>, and a <code>bool</code>, each holding a real fact about your subject.</li>
+            <li>Give every variable a name that says what it holds.</li>
+            <li>Build a card: a border, the name, a blank line, then one labeled line per fact.</li>
+            <li>Keep the labels aligned. Use spaces inside the label strings.</li>
+            <li>Finish with the sentence from Task 1.</li>
+          </ul>
+
+          <p>
+            <b>Each label needs a <code>Console.Write</code> and each value a{" "}
+            <code>Console.WriteLine</code>.</b> That is the pattern from
+            Activity 1.2, and it is how a label and a stored value share one
+            line.
+          </p>
+
+          <Code
+            code={Task2}
+            frame="code"
+            lang="csharp"
+            title="Variables and Explicit Data Types"
+            ins={{ range: "1,3-9,11-23" }}
+            class="mb-2"
+          />
+          <Code code={Task2Out} frame="terminal" lang="txt" title="Output" showLineNumbers={false} />
+
+          <hr class="my-4" />
+
+          <h3>Task 3: One Edit, Every Line</h3>
+          <ul>
+            <li><b>Count how many lines of your output contain the name.</b> Write the number down.</li>
+            <li>Change the name in the declaration &mdash; one line, one edit.</li>
+            <li>Run it. Check that every one of those output lines changed.</li>
+            <li>Do the same with the number: change the declaration only, and confirm the card follows.</li>
+          </ul>
+
+          <p>
+            <b>You did not touch a single output statement.</b> If you had typed
+            the name into each line instead, you would have made that many edits
+            and risked missing one.
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>Task 4: What the Types Refuse</h3>
+          <ul>
+            <li>Put quotation marks around your <code>int</code>&#39;s value. Run it. <b>Copy the error exactly.</b></li>
+            <li>Fix it, then give your <code>int</code> a value with a decimal point. Run it. <b>Copy that error exactly too.</b></li>
+            <li>Fix it. Now delete the <code>= value</code> from one declaration, leaving only the type and name. Run it. <b>Copy the third error.</b></li>
+            <li>Fix it. Then set your <code>double</code> to a whole number and run it. <b>Write down exactly what prints.</b></li>
+            <li>Print your <code>bool</code> and <b>write down exactly what prints</b>, capital letters included.</li>
+          </ul>
+
+          <p>
+            <b>Three of these are refused and two are allowed.</b> The two that
+            are allowed print something slightly different from what you might
+            expect, and neither is a mistake.
+          </p>
+
+          <p>
+            The second error offers you a cast. <b>Ignore it.</b> We do not have
+            casts until session 7, and reaching for one now means guessing at
+            something that has a session of its own.
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>Task 5: Choose the Type</h3>
+          <ul>
+            <li>
+              For each fact below, decide which of the four types fits it.
+              Write your answers down <b>before</b> you write any code.
+            </li>
+            <li>Then add <b>two</b> of them to your card, with labeled output lines.</li>
+          </ul>
+
+          <table class="table table-sm table-dark">
+            <thead>
+              <tr><th>Fact</th><th>Example value</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Height in meters</td><td>1.83</td></tr>
+              <tr><td>Games played this season</td><td>12</td></tr>
+              <tr><td>Nickname</td><td>Mo</td></tr>
+              <tr><td>Currently injured</td><td>no</td></tr>
+              <tr><td>Team or guild name</td><td>Ridge Valley</td></tr>
+              <tr><td>Jersey number</td><td>24</td></tr>
+            </tbody>
+          </table>
+
+          <p>
+            <b>One of these is a trap.</b> A jersey number is written with
+            digits, but nothing about it is ever counted or measured. Decide what
+            you would do, and be ready to defend it either way.
+          </p>
+
+          <Code
+            code={Task5}
+            frame="code"
+            lang="csharp"
+            title="Variables and Explicit Data Types"
+            ins={{ range: "7-9,15-16,23-24" }}
+            class="mb-2"
+          />
+          <Code code={Task5Out} frame="terminal" lang="txt" title="Output" showLineNumbers={false} />
+
+          <hr class="my-4" />
+
+          <h3>Challenge (Optional)</h3>
+          <ul>
+            <li>Add a second card for a different subject, reusing none of the first card&#39;s variables.</li>
+            <li>Find out what happens if two variables are given the same name. Copy the error.</li>
+            <li>Find out whether a variable name can start with a digit, or contain a space. Copy what you get.</li>
+            <li>Store a value in a <code>double</code> with more decimal places than you expect it to keep, and see what prints.</li>
+          </ul>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Checkpoint -->
+        <section id="checkpoint">
+          <h2>Checkpoint</h2>
+
+          <p>Before you submit, check all six:</p>
+
+          <ul>
+            <li>Your card declares at least one <code>string</code>, one <code>int</code>, one <code>double</code>, and one <code>bool</code>.</li>
+            <li>Every variable name says what it holds.</li>
+            <li>One value is used in at least two places, and its quotes or digits appear only once.</li>
+            <li>Changing one declaration changed every output line that used it.</li>
+            <li>Two facts from Task 5 are on the card, stored as the types you chose.</li>
+            <li>All five Task 4 results are written down &mdash; three errors and two printed values.</li>
+          </ul>
+
+          <p>
+            <b>The last one cannot be reconstructed by reading your program.</b>{" "}
+            Three of those results are compiler messages and two are output that
+            differs from what the code looks like it should produce.
+          </p>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Reflection -->
+        <section id="reflection">
+          <h2>Reflection</h2>
+
+          <p>Answer the following questions before submitting your work.</p>
+
+          <ol>
+            <li>
+              Putting quotation marks around a number made your program refuse to
+              run. What does the type tell C# that lets it refuse before running
+              anything at all?
+            </li>
+            <li>
+              Deleting <code>= value</code> from a declaration is an error, but the
+              declaration still named a type and a name. In your own words, what is
+              the difference between declaring a variable and initializing it?
+            </li>
+            <li>
+              How many output lines changed when you edited one declaration in Task
+              3? Why is that better than typing the value into each line?
+            </li>
+          </ol>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Submit -->
+        <section id="submit">
+          <h2>Submit</h2>
+
+          <p>Submit four things to the dropbox:</p>
+
+          <ol>
+            <li>Your <b class="text-sn-theme">1-3-card</b> program file.</li>
+            <li>A copy of your card&#39;s output.</li>
+            <li>Your five Task 4 results, and your type choices from Task 5.</li>
+            <li>Your three reflection answers.</li>
+          </ol>
+
+          <h1
+            class="text-center mt-5 text-sn-theme border border-primary slow-flash"
+          >
+            Activity Complete
+          </h1>
+        </section>
+      </div>
+    </div>
+  </div>
+</Layout>
