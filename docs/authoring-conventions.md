@@ -133,7 +133,7 @@ their length as a defect against FoCE's.**
 
 ### Do not use counts as the target
 
-An earlier pass on `ap-csp-csharp` treated second-person density and fragment
+An earlier pass on `ap-csp` treated second-person density and fragment
 count as the measure of voice and pushed both well above FoCE's own numbers —
 FoCE's median deck uses `you`/`your` about four times and four fragments.
 Reveal machinery is not voice: those decks had plenty of both while still

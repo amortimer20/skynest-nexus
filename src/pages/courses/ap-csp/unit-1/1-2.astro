@@ -1,151 +1,337 @@
 ---
+import { Image } from "astro:assets";
 import Presentation from "../../../../components/Presentation.astro";
 import Divider from "../../../../components/ui/Divider.astro";
 import Layout from "../../../../layouts/Layout.astro";
-import BitToggler from "../../../../components/interactives/BitToggler.svelte";
-import AsciiConverter from "../../../../components/interactives/AsciiConverter.svelte";
-import ColorPicker from "../../../../components/interactives/ColorPicker.svelte";
-import ColorPickerBinary from "../../../../components/interactives/ColorPickerBinary.svelte";
+import { Code } from "astro-expressive-code/components";
+import { Code as CodeSnippet } from "astro:components";
+
+import TargetImage from "../../../../assets/courses/ap-csp/img/1-2-target.svg";
+import CoordinatesImage from "../../../../assets/courses/ap-csp/img/1-2-coordinates.svg";
+
+//#region CodeSnippets
+const Template = `#:package Raylib-cs@8.0.0
+
+using Raylib_cs;
+
+int screenWidth = 800;
+int screenHeight = 600;
+
+Raylib.InitWindow(screenWidth, screenHeight, "Hello, Raylib!");
+Raylib.SetTargetFPS(60);
+
+while (!Raylib.WindowShouldClose())
+{
+    Raylib.BeginDrawing();
+    Raylib.ClearBackground(Color.Black);
+    Raylib.DrawText("Hello, World!", 320, 285, 24, Color.SkyBlue);
+    Raylib.EndDrawing();
+}
+
+Raylib.CloseWindow();`;
+
+const RectangleOnly = `#:package Raylib-cs@8.0.0
+
+using Raylib_cs;
+
+int screenWidth = 800;
+int screenHeight = 600;
+
+Raylib.InitWindow(screenWidth, screenHeight, "Traffic Signal");
+Raylib.SetTargetFPS(60);
+
+while (!Raylib.WindowShouldClose())
+{
+    Raylib.BeginDrawing();
+    Raylib.ClearBackground(Color.Black);
+
+    Raylib.DrawRectangle(350, 130, 100, 340, Color.Gray);
+    Raylib.EndDrawing();
+}
+
+Raylib.CloseWindow();`;
+
+const FullSignal = `#:package Raylib-cs@8.0.0
+
+using Raylib_cs;
+
+int screenWidth = 800;
+int screenHeight = 600;
+
+Raylib.InitWindow(screenWidth, screenHeight, "Traffic Signal");
+Raylib.SetTargetFPS(60);
+
+while (!Raylib.WindowShouldClose())
+{
+    Raylib.BeginDrawing();
+    Raylib.ClearBackground(Color.Black);
+
+    Raylib.DrawRectangle(350, 130, 100, 340, Color.Gray);
+    Raylib.DrawCircle(400, 190, 35, Color.Red);
+    Raylib.DrawCircle(400, 300, 35, Color.Yellow);
+    Raylib.DrawCircle(400, 410, 35, Color.Green);
+
+    Raylib.EndDrawing();
+}
+
+Raylib.CloseWindow();`;
+
+const RectangleCall = `Raylib.DrawRectangle(350, 130, 100, 340, Color.Gray);`;
+const CircleCall = `Raylib.DrawCircle(400, 190, 35, Color.Red);`;
+const CustomColor = `Raylib.DrawCircle(400, 190, 35, new Color(230, 50, 50, 255));`;
+//#endregion
 ---
 
 <Layout>
   <div class="container my-4">
     <div class="row justify-content-center">
       <div class="col-sm-12 col-md-10">
-        <a href="/courses/ap-csp/" class="btn btn-sm btn-outline-light mb-3">
+        <a
+          href="/courses/ap-csp/"
+          class="btn btn-sm btn-outline-light mb-3"
+        >
           <i class="si-arrow-left"></i> Back
         </a>
 
-        <h1>Activity 1.2: Data and What It Costs</h1>
+        <h1>Activity 1.2: Your First Window</h1>
         <Divider variant="8" classes="mb-5" />
 
-        <!-- Launch / Concept -->
         <section id="launch">
           <Presentation>
             <section>
-              <h2>Data</h2>
-              <h3 class="text-sn-theme">And What It Costs</h3>
+              <h2>Activity 1.2</h2>
+              <h3 class="text-sn-theme">Your First Window</h3>
             </section>
 
             <section>
               <h2>Key Concepts</h2>
-              <p>Everything Is Bits</p>
-              <p>Making It Smaller</p>
-              <p>The Data About the Data</p>
+              <p class="fragment">A Raylib Program Draws the Same Picture Over and Over</p>
+              <p class="fragment">Coordinates Decide Where Every Shape Lands</p>
             </section>
 
             <section>
-              <h2>One Question</h2>
+              <h2>Last Time, Your Program Printed Text</h2>
               <p>
-                A photo, a song, and a sentence are all stored on the same
-                drive, in the same way.
+                It ran down the page, said its piece, and closed. Useful &mdash;
+                but nobody ever called it exciting.
               </p>
-              <p class="fragment">How can one thing hold all three?</p>
+              <p class="fragment">Today it gets a window.</p>
             </section>
 
             <section>
-              <h2>A Switch</h2>
-              <p>A computer can only really store one thing: off or on.</p>
-              <p class="fragment">Write that as <b>0</b> or <b>1</b>.</p>
-              <p class="fragment">One of those is a <b>bit</b>.</p>
-            </section>
-
-            <section>
-              <h2>Eight Switches</h2>
-              <p>One bit gives you two options. Not many.</p>
-              <p class="fragment">Two bits give you four.</p>
-              <p class="fragment">Eight bits &mdash; a <b>byte</b> &mdash; give you 256.</p>
-              <p class="fragment text-sn-theme">
-                Every extra bit doubles what you can say.
+              <h2>What You Are Building</h2>
+              <Image
+                src={TargetImage}
+                alt="A traffic signal drawn from a gray rectangle and red, yellow, and green circles"
+                class="img-fluid"
+              />
+              <p class="fragment">
+                Four shapes. No picture file anywhere &mdash; you describe it in
+                code and the computer draws it.
               </p>
             </section>
 
             <section>
-              <h2>Text</h2>
+              <h2>Two Templates, Not One</h2>
+              <div class="row">
+                <div class="col-md-6">
+                  <h3>Console</h3>
+                  <p>Runs top to bottom, then ends.</p>
+                </div>
+                <div class="col-md-6 fragment">
+                  <h3>Game</h3>
+                  <p>Opens a window and repeats until you close it.</p>
+                </div>
+              </div>
+              <p class="fragment">
+                Grab the wrong one and nothing you draw will ever appear. Start
+                from the game template today.
+              </p>
+            </section>
+
+            <section>
+              <h2>One Line Connects Raylib</h2>
+              <Code
+                code={'#:package Raylib-cs@8.0.0'}
+                frame="code"
+                lang="csharp"
+                title="Keep This Line"
+              />
+              <p class="fragment">
+                It tells C# to go fetch the drawing library. Leave it at the very
+                top and never change it.
+              </p>
+              <p class="fragment">
+                You do not have to understand it yet &mdash; but delete it and
+                nothing compiles.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>The Game Template Has Three Regions</h2>
+              <Code
+                code={Template}
+                frame="code"
+                lang="csharp"
+                title="Game Template"
+                mark={{ label: "setup", range: "4-9" }}
+              />
+            </section>
+
+            <section data-auto-animate>
+              <h2>The Game Template Has Three Regions</h2>
+              <Code
+                code={Template}
+                frame="code"
+                lang="csharp"
+                title="Game Template"
+                mark={[
+                  { label: "setup", range: "4-9" },
+                  { label: "repeat", range: "10-17" }
+                ]}
+              />
+            </section>
+
+            <section data-auto-animate>
+              <h2>The Game Template Has Three Regions</h2>
+              <Code
+                code={Template}
+                frame="code"
+                lang="csharp"
+                title="Game Template"
+                mark={[
+                  { label: "setup", range: "4-9" },
+                  { label: "repeat", range: "10-17" },
+                  { label: "cleanup", range: "18-19" }
+                ]}
+              />
+            </section>
+
+            <section>
+              <h2>You Edit Inside the Repeated Region</h2>
               <p>
-                Agree that 65 means <b>A</b>, 66 means <b>B</b>, and so on.
+                The <CodeSnippet code="while" lang="csharp" inline /> line is what
+                makes the middle region run again and again. You will take it
+                apart properly later in the unit.
               </p>
               <p class="fragment">
-                Now a number can be a letter. That agreement is called{" "}
-                <b>ASCII</b> &mdash; a name worth knowing, and not one the exam
-                asks for. <b class="text-sn-theme">The idea is what counts:
-                the same bits mean different things by agreement.</b>
+                Today, leave the region alone and change only the drawing
+                instructions inside it.
               </p>
-              <p class="fragment text-sn-theme">
-                Nothing in the machine knows it is a letter. We decided that.
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Where Is (0, 0)?</h2>
+              <p class="fragment">
+                In math class the origin sits in the middle, and y climbs as you
+                go up.
+              </p>
+              <p class="fragment display-5 text-sn-theme">Make a prediction.</p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Where Is (0, 0)?</h2>
+              <Image
+                src={CoordinatesImage}
+                alt="A window coordinate system with zero zero at the top left, x growing right, and y growing down"
+                class="img-fluid"
+              />
+              <p class="fragment">
+                Top-left corner. And y grows <b class="text-sn-theme">downward</b>.
               </p>
             </section>
 
             <section>
-              <h2>Color</h2>
-              <p>Three numbers: how much red, how much green, how much blue.</p>
-              <p class="fragment">Each from 0 to 255. One byte each.</p>
-              <p class="fragment">
-                Three bytes per dot, and a screen has millions of dots.
-              </p>
-            </section>
-
-            <section>
-              <h2>That Adds Up</h2>
-              <p>A 12-megapixel photo is 12 million dots.</p>
-              <p class="fragment">Three bytes each is about <b>36 MB</b>.</p>
-              <p class="fragment">
-                Your phone says that photo is 3 MB.
-              </p>
-              <p class="fragment text-sn-theme">Where did the other 33 go?</p>
-            </section>
-
-            <section>
-              <h2>Compression</h2>
-              <p>Storing the same information in less space.</p>
-              <p class="fragment">
-                <b>Lossless</b> &mdash; you can rebuild the original exactly.
-              </p>
-              <p class="fragment">
-                <b>Lossy</b> &mdash; you throw some away and cannot get it back.
-              </p>
-            </section>
-
-            <section>
-              <h2>Which One Where</h2>
-              <p>A photo of a beach: lossy. Nobody notices.</p>
-              <p class="fragment">
-                A spreadsheet of grades: <b>never</b> lossy.
-              </p>
-              <p class="fragment text-sn-theme">
-                The question is always: is the thrown-away part one anyone
-                needs?
-              </p>
-            </section>
-
-            <section>
-              <h2>The Data About the Data</h2>
-              <p>That photo also stores when it was taken.</p>
-              <p class="fragment">Which camera. Which settings.</p>
-              <p class="fragment">Often <b>where</b>.</p>
-              <p class="fragment text-sn-theme">
-                That is <b>metadata</b>, and you did not choose to include it.
-              </p>
-            </section>
-
-            <section>
-              <h2>Why It Matters</h2>
+              <h2>Bigger y Means Lower</h2>
               <p>
-                Metadata is small, easy to search, and travels with the file.
+                Screen coordinates measure how far you are from the top-left
+                corner. Larger x moves right; larger y moves <i>down</i>.
               </p>
               <p class="fragment">
-                Which makes it useful &mdash; and makes it the part most worth
-                being careful about.
+                This trips up almost everyone at least once &mdash; you will
+                nudge a shape up by adding to y, and watch it sink.
               </p>
+            </section>
+
+            <section>
+              <h2>Drawing a Rectangle</h2>
+              <Code
+                code={RectangleCall}
+                frame="code"
+                lang="csharp"
+                showLineNumbers={false}
+              />
+              <p class="fragment">Five numbers, and order is everything:</p>
+              <ol>
+                <li class="fragment">350 &mdash; x of the left edge</li>
+                <li class="fragment">130 &mdash; y of the top edge</li>
+                <li class="fragment">100 &mdash; width</li>
+                <li class="fragment">340 &mdash; height</li>
+                <li class="fragment"><CodeSnippet code="Color.Gray" lang="csharp" inline /> &mdash; color</li>
+              </ol>
+            </section>
+
+            <section>
+              <h2>A Circle Is Measured Differently</h2>
+              <Code
+                code={CircleCall}
+                frame="code"
+                lang="csharp"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                A rectangle is placed by its <b>corner</b>. A circle is placed by
+                its <b class="text-sn-theme">center</b>.
+              </p>
+              <ol>
+                <li class="fragment">400 &mdash; x of the center</li>
+                <li class="fragment">190 &mdash; y of the center</li>
+                <li class="fragment">35 &mdash; radius, not diameter</li>
+                <li class="fragment"><CodeSnippet code="Color.Red" lang="csharp" inline /> &mdash; color</li>
+              </ol>
+            </section>
+
+            <section>
+              <h2>Raylib Has Named Colors</h2>
+              <p>
+                <CodeSnippet code="Color.Red" lang="csharp" inline />,{" "}
+                <CodeSnippet code="Color.Yellow" lang="csharp" inline />, and{" "}
+                <CodeSnippet code="Color.Green" lang="csharp" inline /> are
+                already waiting for you.
+              </p>
+              <p class="fragment">
+                Want a shade nobody named? Mix your own from red, green, blue, and
+                opacity &mdash; each from 0 to 255.
+              </p>
+              <Code
+                code={CustomColor}
+                frame="code"
+                lang="csharp"
+                showLineNumbers={false}
+                class="fragment"
+              />
+            </section>
+
+            <section>
+              <h2>Every Number Here Is Typed by Hand</h2>
+              <p>
+                By the end of today your signal will be built from about a dozen
+                numbers scattered across four lines.
+              </p>
+              <p class="fragment">
+                Try moving the whole thing two inches to the right and you will
+                find out why that is a problem.
+              </p>
+              <p class="fragment">Next lesson fixes it.</p>
             </section>
 
             <section>
               <h2>Today's Objectives</h2>
               <ul>
-                <li>Explaining how bits represent numbers, text, and color</li>
-                <li>Describing why more bits means more possible values</li>
-                <li>Choosing between lossy and lossless compression</li>
-                <li>Identifying metadata and what it reveals</li>
+                <li>Copy and run the Raylib game template.</li>
+                <li>Identify setup, repeated drawing, and cleanup.</li>
+                <li>Place rectangles and circles with coordinates.</li>
+                <li>Use named and custom colors.</li>
               </ul>
             </section>
 
@@ -153,18 +339,14 @@ import ColorPickerBinary from "../../../../components/interactives/ColorPickerBi
               <h2>Key Terms</h2>
               <div class="text-start">
                 <dl>
-                  <dt>Bit</dt>
-                  <dd>A single 0 or 1. The smallest piece of data there is.</dd>
-                  <dt>Byte</dt>
-                  <dd>Eight bits, which can represent 256 different values.</dd>
-                  <dt>Compression</dt>
-                  <dd>Storing the same information in less space.</dd>
-                  <dt>Lossless</dt>
-                  <dd>Compression you can fully undo.</dd>
-                  <dt>Lossy</dt>
-                  <dd>Compression that permanently discards some data.</dd>
-                  <dt>Metadata</dt>
-                  <dd>Data about data &mdash; when, where, and how a file was made.</dd>
+                  <dt>Coordinate</dt>
+                  <dd>A number that identifies a position along an axis.</dd>
+                  <dt>Origin</dt>
+                  <dd>The point (0, 0), located at the top left of a Raylib window.</dd>
+                  <dt>Pixel</dt>
+                  <dd>One small colored square in a digital image or display.</dd>
+                  <dt>Game loop</dt>
+                  <dd>The repeated part of a game program that updates and draws each frame.</dd>
                 </dl>
               </div>
             </section>
@@ -173,150 +355,164 @@ import ColorPickerBinary from "../../../../components/interactives/ColorPickerBi
 
         <Divider variant="8" classes="my-5" />
 
-        <!-- Build -->
         <section id="build">
           <h2>Build</h2>
 
           <p>
-            No code today. These are the same tools a computer uses, with the
-            lid off.
+            Create a Raylib program named{" "}
+            <b class="text-sn-theme">1-02-signal</b>.
           </p>
 
-          <h3 class="mt-4">Task 1: Count to 255</h3>
+          <hr class="my-4" />
 
+          <h3>Task 1: Open a Window</h3>
+          <ol>
+            <li>Copy <CodeSnippet code="template-game" lang="txt" inline />.</li>
+            <li>Rename the copy <CodeSnippet code="1-02-signal" lang="txt" inline />.</li>
+            <li>Open its <CodeSnippet code="Program.cs" lang="txt" inline /> and run it.</li>
+            <li>Confirm that the blue message appears.</li>
+            <li>Press Escape to close the window.</li>
+          </ol>
+
+          <Code code={Template} frame="code" lang="csharp" title="YOUR FIRST WINDOW" />
+
+          <hr class="my-4" />
+
+          <h3>Task 2: One Rectangle</h3>
+          <ol>
+            <li>Change the window title to <CodeSnippet code="Traffic Signal" lang="txt" inline />.</li>
+            <li>Delete the <CodeSnippet code="Raylib.DrawText" lang="csharp" inline /> line.</li>
+            <li>Add the rectangle drawing line after the background is cleared.</li>
+            <li>Run the program.</li>
+            <li>
+              Change one number at a time. Record what 350, 130, 100, and 340
+              control, then restore the number.
+            </li>
+          </ol>
+
+          <Code
+            code={RectangleOnly}
+            frame="code"
+            lang="csharp"
+            title="YOUR FIRST WINDOW"
+            mark={{ label: "draw", range: "15-16" }}
+          />
+
+          <hr class="my-4" />
+
+          <h3>Task 3: Three Lights</h3>
+          <ol>
+            <li>Add three circle instructions under the rectangle.</li>
+            <li>Run after adding each circle.</li>
+            <li>
+              Confirm that red is at the top, yellow is in the middle, and
+              green is at the bottom.
+            </li>
+            <li>
+              Explain why changing only each circle's y coordinate keeps them
+              in one vertical column.
+            </li>
+          </ol>
+
+          <Code
+            code={FullSignal}
+            frame="code"
+            lang="csharp"
+            title="YOUR FIRST WINDOW"
+            ins={{ range: "17-19" }}
+          />
+
+          <hr class="my-4" />
+
+          <h3>Challenge (Optional): Make the Colors Yours</h3>
+          <ol>
+            <li>
+              Replace one named color with a{" "}
+              <CodeSnippet code="new Color(red, green, blue, opacity)" lang="csharp" inline />{" "}
+              value.
+            </li>
+            <li>Keep every number between 0 and 255.</li>
+            <li>Change one channel at a time and observe what it controls.</li>
+          </ol>
+
+          <Code
+            code={CustomColor}
+            frame="code"
+            lang="csharp"
+            showLineNumbers={false}
+            title="YOUR FIRST WINDOW"
+          />
+
+          <hr class="my-4" />
+
+          <h3>Challenge (Optional): Make a Scene</h3>
           <p>
-            Flip the switches. Watch the number change. Each switch is one bit.
+            Make a copy named <CodeSnippet code="1-02-scene" lang="txt" inline />.
+            Draw a recognizable picture with at least six shapes and three
+            colors. Use only drawing calls already shown on this page.
           </p>
-
-          <div class="my-4"><BitToggler client:load /></div>
-
-          <ul>
-            <li>Make the number <b>1</b>. Now make it <b>2</b>. Which switch moved?</li>
-            <li>What is the largest number you can make with all eight on?</li>
-            <li>
-              Turn on only the leftmost switch. Then only the rightmost. Why is
-              one worth so much more than the other?
-            </li>
-            <li>
-              <b>Write down:</b> if you had a ninth switch on the left, what
-              would the new largest number be?
-            </li>
-          </ul>
-
-          <h3 class="mt-5">Task 2: Text Is Numbers</h3>
-
-          <p>Type your name. Watch what the machine actually stores.</p>
-
-          <div class="my-4"><AsciiConverter client:load /></div>
-
-          <ul>
-            <li>Type <b>A</b>, then <b>B</b>, then <b>C</b>. What is the pattern?</li>
-            <li>
-              Type <b>a</b> and compare it to <b>A</b>. They are different
-              numbers. Should they be?
-            </li>
-            <li>Type a space. It has a number too. What is it?</li>
-            <li>
-              <b>Write down:</b> how many bytes does your full name take,
-              including the space?
-            </li>
-          </ul>
-
-          <h3 class="mt-5">Task 3: Color Is Three Numbers</h3>
-
-          <p>Move the sliders. Every color on every screen is these three.</p>
-
-          <div class="my-4"><ColorPicker client:load /></div>
-
-          <ul>
-            <li>Make pure red, then pure white, then black. What are the three numbers each time?</li>
-            <li>Make a color you like. Write down its three numbers.</li>
-            <li>
-              <b>Write down:</b> how many different colors are possible with
-              three bytes? You worked out what one byte can do in Task 1.
-            </li>
-          </ul>
-
-          <h3 class="mt-5">Task 4: Throwing Some Away</h3>
-
-          <p>
-            This is the same picker with fewer bits per color. That is lossy
-            compression, made visible.
-          </p>
-
-          <div class="my-4"><ColorPickerBinary client:load bitDepth="8" /></div>
-
-          <ul>
-            <li>
-              Try to make the same color you chose in Task 3. How close can you
-              get?
-            </li>
-            <li>
-              A photo saved this way is much smaller. Name something it would be
-              fine for, and something it would ruin.
-            </li>
-            <li>
-              <b>Write down:</b> is this lossy or lossless? Say how you know.
-            </li>
-          </ul>
-
-          <h3 class="mt-5">Task 5: What Your Photos Know</h3>
-
-          <p>No tool for this one. On your phone, open any photo and find its details or info.</p>
-
-          <ul>
-            <li>List three pieces of metadata you find.</li>
-            <li>Is a location among them?</li>
-            <li>
-              <b>Write down:</b> one situation where that metadata is genuinely
-              useful, and one where you would want it removed before sharing.
-            </li>
-          </ul>
         </section>
 
         <Divider variant="8" classes="my-5" />
 
-        <!-- Checkpoint -->
         <section id="checkpoint">
           <h2>Checkpoint</h2>
 
-          <p>You should be able to answer all five without looking anything up.</p>
+          <p>Your program should produce this picture:</p>
+
+          <Image
+            src={TargetImage}
+            alt="Completed traffic signal with a gray housing and three colored lights"
+            class="img-fluid rounded border"
+          />
+
+          <ul class="mt-3">
+            <li>The window is 800 by 600 pixels.</li>
+            <li>The signal contains one rectangle and three circles.</li>
+            <li>The window remains open until Escape is pressed or it is closed.</li>
+            <li>The terminal contains no error.</li>
+          </ul>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <section id="reflection">
+          <h2>Reflection</h2>
+
+          <p>Answer the following questions before submitting your work.</p>
 
           <ol>
-            <li>How many different values can one byte represent?</li>
-            <li>Adding one bit does what to the number of possible values?</li>
-            <li>Give one example each of when lossy is fine and when it is not.</li>
-            <li>Name two pieces of metadata a photo carries.</li>
             <li>
-              A color needs three bytes. A 12-megapixel photo has 12 million
-              dots. Roughly how large would it be with no compression at all?
+              Why does increasing a shape's y coordinate move it down instead
+              of up in a Raylib window?
+            </li>
+            <li>
+              A rectangle is positioned by its top-left corner, but a circle is
+              positioned by its center. How would you place a circle at the
+              center of a rectangle?
+            </li>
+            <li>
+              Which part of the template repeats, and why must drawing
+              instructions stay inside that part?
             </li>
           </ol>
         </section>
 
         <Divider variant="8" classes="my-5" />
 
-        <!-- Reflection -->
-        <section id="reflection">
-          <h2>Reflection</h2>
+        <section id="submit">
+          <h2>Submit</h2>
 
-          <p>Answer these before submitting your work.</p>
+          <p>
+            Submit your completed activity sheet. Keep{" "}
+            <CodeSnippet code="1-02-signal" lang="txt" inline /> in your workspace.
+          </p>
 
-          <ol>
-            <li>
-              Nothing in a computer knows that 65 means <b>A</b>. People agreed
-              on that. Name one other place where a number only means something
-              because of an agreement.
-            </li>
-            <li>
-              You will write programs that hold numbers and text in the same
-              variable. After today, why is that less strange than it sounds?
-            </li>
-            <li>
-              Metadata is attached without you choosing it. Who benefits from
-              that, and who might not?
-            </li>
-          </ol>
+          <h1
+            class="text-center mt-5 text-sn-theme border border-primary slow-flash"
+          >
+            Activity Complete
+          </h1>
         </section>
       </div>
     </div>

@@ -6,32 +6,35 @@ import { Code } from "astro-expressive-code/components";
 import { Code as CodeSnippet } from "astro:components";
 
 //#region CodeSnippets
-const Figure1 = `console.log("Hello, world!");`;
-const Figure2 = `Hello, world!`;
-const Task1 = `console.log("Hello, world!");
-`;
-const Task2 = `console.log("Hello, world!");
-console.log("My name is Jordan.");
-console.log("This is my first program.");
-`;
-const Task3 = `console.log("Hello, world!");
-console.log("My name is Jordan.");
-console.log("This is my first program.");
-console.log("");
-console.log("Three true things about me:");
-console.log("1. I have never written code before.");
-console.log("2. I am taking this class because it fit my schedule.");
-console.log("3. I once ate an entire pizza by myself.");
-`;
-const ExampleOutput = `Hello, world!
-My name is Jordan.
-This is my first program.
+const Template = `Console.Write("What is your name? ");
+string name = Console.ReadLine();
 
-Three true things about me:
-1. I have never written code before.
-2. I am taking this class because it fit my schedule.
-3. I once ate an entire pizza by myself.
-`;
+Console.WriteLine($"Nice to meet you, {name}!");`;
+
+const TemplateOutput = `What is your name? Sam [Enter]
+Nice to meet you, Sam!`;
+
+const Task2 = `Console.Write("What is your name? ");
+string name = Console.ReadLine();
+
+Console.WriteLine($"Nice to meet you, {name}!");
+Console.WriteLine("Welcome to AP Computer Science Principles.");`;
+
+const Task2Output = `What is your name? Sam [Enter]
+Nice to meet you, Sam!
+Welcome to AP Computer Science Principles.`;
+
+const Task3 = `Console.WriteLine("I am in tenth grade.");
+Console.WriteLine("I have never written a C# program before.");
+Console.WriteLine("I would rather build a game than a website.");`;
+
+const Task3Output = `I am in tenth grade.
+I have never written a C# program before.
+I would rather build a game than a website.`;
+
+const BrokenQuote = `Console.WriteLine("I am in tenth grade.);`;
+
+const BrokenQuoteOutput = `Program.cs(1,19): error CS1010: Newline in constant`;
 //#endregion
 ---
 
@@ -39,14 +42,16 @@ Three true things about me:
   <div class="container my-4">
     <div class="row justify-content-center">
       <div class="col-sm-12 col-md-10">
-        <a href="/courses/ap-csp/" class="btn btn-sm btn-outline-light mb-3">
+        <a
+          href="/courses/ap-csp/"
+          class="btn btn-sm btn-outline-light mb-3"
+        >
           <i class="si-arrow-left"></i> Back
         </a>
 
         <h1>Activity 1.1: Welcome to AP CSP</h1>
         <Divider variant="8" classes="mb-5" />
 
-        <!-- Launch / Concept -->
         <section id="launch">
           <Presentation>
             <section>
@@ -56,168 +61,216 @@ Three true things about me:
 
             <section>
               <h2>Key Concepts</h2>
-              <p>What This Course Is</p>
-              <p>How You Are Assessed</p>
-              <p>Your First Program</p>
+              <p class="fragment">Computer Science Is Bigger Than Programming</p>
+              <p class="fragment">But Today, You Write Code</p>
             </section>
 
             <section data-auto-animate>
               <h2>You Do Not Need Any Experience</h2>
               <p>
-                This course starts from zero. If you have never written a line
-                of code, you are exactly where you are supposed to be.
+                This course begins at the beginning. Nothing in today's program
+                assumes that you have written code before.
               </p>
             </section>
 
             <section data-auto-animate>
               <h2>You Do Not Need Any Experience</h2>
               <p>
-                If you <i>have</i> written code before, good &mdash; you will get
-                to the interesting parts faster. But nothing this year assumes it.
-              </p>
-            </section>
-
-            <section data-auto-animate data-auto-animate-restart>
-              <h2>What Is Computer Science Principles?</h2>
-              <p>
-                It is not only about writing code. It is about how computing
-                works, what it can do, and what it does to people.
-              </p>
-            </section>
-
-            <section data-auto-animate>
-              <h2>The Five Big Ideas</h2>
-              <ul>
-                <li class="fragment"><b>Creative Development</b> &mdash; how programs get built</li>
-                <li class="fragment"><b>Data</b> &mdash; how information is stored and used</li>
-                <li class="fragment">
-                  <b class="text-sn-theme">Algorithms and Programming</b> &mdash; the biggest slice
-                </li>
-                <li class="fragment"><b>Computer Systems and Networks</b> &mdash; how machines talk</li>
-                <li class="fragment">
-                  <b class="text-sn-theme">Impact of Computing</b> &mdash; who it helps and who it hurts
-                </li>
-              </ul>
-            </section>
-
-            <section data-auto-animate data-auto-animate-restart>
-              <h2>How You Are Assessed</h2>
-              <p>Two things, and they are very different.</p>
-            </section>
-
-            <section data-auto-animate>
-              <h2>How You Are Assessed</h2>
-              <div class="text-start">
-                <dl>
-                  <dt>The Exam &mdash; 70%</dt>
-                  <dd>
-                    70 multiple-choice questions in 120 minutes, in May.
-                  </dd>
-                  <dt>The Create Task &mdash; 30%</dt>
-                  <dd>
-                    A program you design and build yourself, during class time.
-                  </dd>
-                </dl>
-              </div>
-            </section>
-
-            <section data-auto-animate data-auto-animate-restart>
-              <h2>The Create Task</h2>
-              <p>
-                You will hear about this all year, so it is worth knowing now
-                what it actually is.
-              </p>
-            </section>
-
-            <section data-auto-animate>
-              <h2>The Create Task</h2>
-              <p>
-                You build a program of your own choosing. It must take{" "}
-                <b class="text-sn-theme">input</b>, store data in a{" "}
-                <b class="text-sn-theme">list</b>, use a{" "}
-                <b class="text-sn-theme">procedure you wrote yourself</b>, and
-                produce <b class="text-sn-theme">output</b>.
+                If you have programmed before, you will recognize some ideas.
               </p>
               <p class="fragment">
-                You get at least <b>nine hours of class time</b> to do it.
+                And if you have not, the gap closes fast &mdash; by the time this
+                course reaches data and algorithms, almost nobody can tell who
+                started where.
               </p>
-            </section>
-
-            <section data-auto-animate>
-              <h2>The Create Task</h2>
-              <p>
-                Every one of those four requirements is something we cover this
-                quarter. By the time you start it, none of it will be new.
-              </p>
-            </section>
-
-            <section data-auto-animate data-auto-animate-restart>
-              <h2>What Is a Program?</h2>
-              <p>
-                A list of instructions, carried out in order, one at a time,
-                exactly as written.
-              </p>
-              <p class="fragment">
-                That last part &mdash; <i>exactly as written</i> &mdash; is
-                where most of your frustration this year will come from.
-              </p>
-            </section>
-
-            <section data-auto-animate data-auto-animate-restart>
-              <h2>Your First Instruction</h2>
-              <p>
-                <CodeSnippet
-                  code="console.log()"
-                  lang={"javascript"}
-                  theme={"material-theme-ocean"}
-                  inline
-                /> displays a message as text.
-              </p>
-            </section>
-
-            <section data-auto-animate>
-              <h2>Your First Instruction</h2>
-              <Code
-                code={Figure1}
-                frame="code"
-                title="Demo"
-                lang="javascript"
-                showLineNumbers={false}
-                class="mb-3"
-              />
-              <Code
-                code={Figure2}
-                frame="terminal"
-                lang="txt"
-                title="Demo"
-                showLineNumbers={false}
-                class="fragment"
-              />
             </section>
 
             <section>
-              <h2>Reading That Line</h2>
-              <div class="text-start">
-                <ul>
-                  <li class="fragment">
-                    The <b>quotes</b> mark where your text starts and ends.
-                  </li>
-                  <li class="fragment">
-                    The <b>parentheses</b> hold what you want displayed.
-                  </li>
-                  <li class="fragment">
-                    The <b>semicolon</b> ends the instruction.
-                  </li>
-                </ul>
-              </div>
+              <h2>What Is Computer Science Principles?</h2>
+              <p>
+                AP CSP studies how programs, data, networks, and computing
+                innovations work &mdash; and how they affect people.
+              </p>
+              <p class="fragment">
+                That second half is not decoration. It is on the exam, and it is
+                the part most people never get taught.
+              </p>
+            </section>
+
+            <section>
+              <h2>The Five Big Ideas</h2>
+              <ol>
+                <li class="fragment">Creative Development</li>
+                <li class="fragment">Data</li>
+                <li class="fragment">Algorithms and Programming</li>
+                <li class="fragment">Computer Systems and Networks</li>
+                <li class="fragment">Impact of Computing</li>
+              </ol>
+              <p class="fragment">
+                Only one of those is <i>writing code</i>. You will spend the year
+                in all five.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>How You Are Assessed</h2>
+              <p><b class="text-sn-theme">70%</b> &mdash; 70 multiple-choice questions in 120 minutes.</p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>How You Are Assessed</h2>
+              <p><b class="text-sn-theme">70%</b> &mdash; 70 multiple-choice questions in 120 minutes.</p>
+              <p><b class="text-sn-theme">30%</b> &mdash; the Create performance task and written responses.</p>
+              <p class="fragment">
+                That 30% is a program <i>you</i> build, during class, and then
+                explain from memory.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>The Create Task</h2>
+              <p>You design and build a program during class in Unit 3.</p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>The Create Task</h2>
+              <p>You design and build a program during class in Unit 3.</p>
+              <p>You submit the program, a video, and a Personalized Project Reference.</p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>The Create Task</h2>
+              <p>You design and build a program during class in Unit 3.</p>
+              <p>You submit the program, a video, and a Personalized Project Reference.</p>
+              <p class="fragment">
+                On exam day, you answer four prompts about your own code with
+                no computer in front of you.
+              </p>
+            </section>
+
+            <section>
+              <h2>Which Is Why the Code Is Yours</h2>
+              <p>
+                Borrowed code is not only dishonest. It is code you will have
+                to explain from memory, months later, under time pressure.
+              </p>
+              <p class="fragment">
+                Writing your own program is genuinely the easier deal.
+              </p>
+            </section>
+
+            <section>
+              <h2>What Is a Program?</h2>
+              <p>
+                A <b class="text-sn-theme">program</b> is a sequence of
+                instructions that a computer follows.
+              </p>
+              <p class="fragment">
+                It follows exactly what you wrote, in exactly the order you wrote
+                it.
+              </p>
+              <p class="fragment">
+                <i>Exactly</i> is the word that will occasionally annoy you.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Your First Program</h2>
+              <Code code={Template} frame="code" lang="csharp" title="Console Template" />
+              <p class="fragment">
+                You are not expected to understand this yet. You are expected to
+                run it.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Your First Program</h2>
+              <Code
+                code={Template}
+                frame="code"
+                lang="csharp"
+                title="Console Template"
+                mark={{ label: "output", range: "3-4" }}
+              />
+              <p class="fragment">
+                For today, one fact is enough:{" "}
+                <CodeSnippet code="Console.WriteLine" lang="csharp" inline />{" "}
+                puts a line of text on screen.
+              </p>
+            </section>
+
+            <section>
+              <h2>Reading One Line</h2>
+              <Code
+                code={`Console.WriteLine("Welcome to AP CSP.");`}
+                frame="code"
+                lang="csharp"
+                showLineNumbers={false}
+              />
+              <ul>
+                <li class="fragment"><CodeSnippet code="Console.WriteLine" lang="csharp" inline /> &mdash; the instruction.</li>
+                <li class="fragment">The text in quotation marks &mdash; what to display.</li>
+                <li class="fragment">The semicolon &mdash; this instruction is finished.</li>
+              </ul>
+              <p class="fragment">
+                Leave off that semicolon and C# will not guess what you meant.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>You Are Going to Break Things</h2>
+              <p>
+                Not maybe. Everyone does, constantly, forever. It is not a sign
+                you are bad at this.
+              </p>
+              <p class="fragment">
+                So the useful skill on day one is not <i>avoiding</i> errors. It
+                is reading them.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>How to Read a Compiler Error</h2>
+              <Code
+                code={BrokenQuoteOutput}
+                frame="terminal"
+                lang="txt"
+                title="Compiler Output"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                <b class="text-sn-theme">Program.cs(1,19)</b> &mdash; the file,
+                then the line and column. That is where to look first.
+              </p>
+              <p class="fragment">
+                <b class="text-sn-theme">CS1010</b> &mdash; a code you can search
+                when the wording means nothing to you.
+              </p>
+              <p class="fragment">
+                The message itself is the part people read first and understand
+                last. Start with the location.
+              </p>
+            </section>
+
+            <section>
+              <h2>Text on a Black Screen</h2>
+              <p>
+                That is all a console program can do. It says things, in order,
+                and then it stops.
+              </p>
+              <p class="fragment">
+                Next lesson you open a window and start drawing &mdash; and this
+                course stops looking like a typing exercise.
+              </p>
             </section>
 
             <section>
               <h2>Today's Objectives</h2>
               <ul>
-                <li>Describing what this course assesses</li>
-                <li>Explaining what the Create task requires</li>
-                <li>Writing and running a first program</li>
+                <li>Copy and rename a course template.</li>
+                <li>Run a C# console program.</li>
+                <li>Change and add output instructions.</li>
+                <li>Read the useful part of a compiler error.</li>
               </ul>
             </section>
 
@@ -226,18 +279,13 @@ Three true things about me:
               <div class="text-start">
                 <dl>
                   <dt>Program</dt>
-                  <dd>
-                    A list of instructions carried out in order, one at a time.
-                  </dd>
-                  <dt>Statement</dt>
-                  <dd>A single instruction in a program.</dd>
+                  <dd>A sequence of instructions that a computer follows.</dd>
+                  <dt>Source code</dt>
+                  <dd>The human-readable instructions written in a programming language.</dd>
+                  <dt>Compiler</dt>
+                  <dd>Software that checks and translates source code before it runs.</dd>
                   <dt>Output</dt>
-                  <dd>Information a program produces.</dd>
-                  <dt>Create Performance Task</dt>
-                  <dd>
-                    A program you build during class that counts for 30% of your
-                    AP score.
-                  </dd>
+                  <dd>Information a program sends to a user or another system.</dd>
                 </dl>
               </div>
             </section>
@@ -246,122 +294,134 @@ Three true things about me:
 
         <Divider variant="8" classes="my-5" />
 
-        <!-- Build -->
         <section id="build">
           <h2>Build</h2>
 
           <p>
-            Create a new <b>JavaScript</b> program named{" "}
-            <b class="text-sn-theme">1-1-hello</b>.
+            Keep <CodeSnippet code="template-console" lang="txt" inline /> clean.
+            Every folder you work in today must be a <b>copy</b>.
           </p>
 
           <hr class="my-4" />
 
-          <h3>Task 1: One Line</h3>
-          <ul>
-            <li>Write the single line below exactly as shown.</li>
-            <li>Run your program.</li>
-            <li>
-              If nothing happens, or you see red text, check your quotes,
-              parentheses, and semicolon before asking for help. Then ask.
-            </li>
-          </ul>
+          <h3>Task 1: Run Something You Did Not Write</h3>
+          <ol>
+            <li>Copy <CodeSnippet code="template-console" lang="txt" inline />.</li>
+            <li>Rename the copy <CodeSnippet code="1-01-hello" lang="txt" inline />.</li>
+            <li>Open its <CodeSnippet code="Program.cs" lang="txt" inline />.</li>
+            <li>Run it, type your name, and press Enter.</li>
+            <li>Record what the program asked and what it said back.</li>
+          </ol>
 
+          <Code code={Template} frame="code" lang="csharp" title="WELCOME TO AP CSP" />
           <Code
-            code={Task1}
-            frame="code"
-            lang="javascript"
-            title="Welcome to AP CSP"
+            code={TemplateOutput}
+            frame="terminal"
+            lang="txt"
+            showLineNumbers={false}
+            title="Example Output"
           />
 
           <hr class="my-4" />
 
-          <h3>Task 2: Introduce Yourself</h3>
-          <ul>
-            <li>Add two more lines so the program says who you are.</li>
-            <li>Run your program after <i>every</i> line you add.</li>
+          <h3>Task 2: Make It Say Something Else</h3>
+          <ol>
+            <li>Add the highlighted line at the bottom.</li>
+            <li>Run the program before changing anything else.</li>
             <li>
-              <b class="text-sn-theme">Note</b>: the green lines with a + sign
-              are new code. Don't type the + sign.
+              Change both displayed messages to your own class-appropriate
+              wording. Leave <CodeSnippet code="{name}" lang="csharp" inline /> intact.
             </li>
-          </ul>
+            <li>Run after each change.</li>
+          </ol>
 
           <Code
             code={Task2}
             frame="code"
-            lang="javascript"
-            title="Welcome to AP CSP"
-            ins={{ range: "2-3" }}
+            lang="csharp"
+            title="WELCOME TO AP CSP"
+            ins={{ range: "5" }}
+          />
+          <Code
+            code={Task2Output}
+            frame="terminal"
+            lang="txt"
+            showLineNumbers={false}
+            title="Example Output"
           />
 
           <hr class="my-4" />
 
           <h3>Task 3: Three True Things</h3>
-          <ul>
+          <ol>
+            <li>Make another copy of <CodeSnippet code="template-console" lang="txt" inline />.</li>
+            <li>Rename it <CodeSnippet code="1-01-about-me" lang="txt" inline />.</li>
+            <li>Delete everything in its <CodeSnippet code="Program.cs" lang="txt" inline />.</li>
             <li>
-              Add a blank line of output, a heading, and three numbered facts
-              about yourself. Keep them school appropriate.
+              Write three <CodeSnippet code="Console.WriteLine" lang="csharp" inline />{" "}
+              instructions containing three true, class-appropriate statements
+              about you.
             </li>
-            <li>
-              A <CodeSnippet
-                code='console.log("");'
-                lang={"javascript"}
-                theme={"material-theme-ocean"}
-                inline
-              /> with nothing between the quotes prints an empty line.
-            </li>
-            <li>Yours should say different things than the example.</li>
-          </ul>
+            <li>Run it and confirm that three lines appear in the same order.</li>
+          </ol>
 
+          <Code code={Task3} frame="code" lang="csharp" title="WELCOME TO AP CSP" />
           <Code
-            code={Task3}
-            frame="code"
-            lang="javascript"
-            title="Welcome to AP CSP"
-            ins={{ range: "4-8" }}
+            code={Task3Output}
+            frame="terminal"
+            lang="txt"
+            showLineNumbers={false}
+            title="Example Output"
           />
 
           <hr class="my-4" />
 
           <h3>Challenge (Optional): Break It on Purpose</h3>
+          <ol>
+            <li>Delete the closing quotation mark from your first line.</li>
+            <li>Predict whether any part of the program will run.</li>
+            <li>Run it and find the first line containing the word <b>error</b>.</li>
+            <li>Record the error code and message, then repair the quote.</li>
+          </ol>
+
+          <Code
+            code={BrokenQuote}
+            frame="code"
+            lang="csharp"
+            title="WELCOME TO AP CSP"
+            mark={{ range: "1" }}
+          />
+          <Code
+            code={BrokenQuoteOutput}
+            frame="terminal"
+            lang="txt"
+            showLineNumbers={false}
+            title="Compiler Output"
+          />
+
+          <p>
+            <b>No output appears.</b> The compiler could not finish translating
+            the program, so the program never started.
+          </p>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <section id="checkpoint">
+          <h2>Checkpoint</h2>
+
+          <p>Before moving on, confirm that:</p>
+
           <ul>
-            <li>
-              Make a copy of one working line, then remove one thing from the
-              copy &mdash; a quote, a parenthesis, or the semicolon.
-            </li>
-            <li>Run it and read the error message.</li>
-            <li>
-              Write down what the error said. You will see these all year, and
-              they are more helpful than they look.
-            </li>
-            <li>Put the line back the way it was before submitting.</li>
+            <li><CodeSnippet code="template-console" lang="txt" inline /> is unchanged.</li>
+            <li><CodeSnippet code="1-01-hello" lang="txt" inline /> asks for a name and uses it in a greeting.</li>
+            <li><CodeSnippet code="1-01-about-me" lang="txt" inline /> displays three separate lines.</li>
+            <li>Both programs run without an error.</li>
           </ul>
         </section>
 
         <Divider variant="8" classes="my-5" />
 
-        <!-- Checkpoint -->
-        <section id="checkpoint">
-          <h2>Checkpoint</h2>
-
-          <p>Verify your program works correctly.</p>
-
-          <Code
-            code={ExampleOutput}
-            frame="terminal"
-            lang="txt"
-            showLineNumbers={false}
-            title="Example Output"
-            mark={{
-              label: "Your facts should be different",
-              range: "6-8",
-            }}
-          />
-        </section>
-
-        <Divider variant="8" classes="my-5" />
-
-        <!-- Reflection -->
         <section id="reflection">
           <h2>Reflection</h2>
 
@@ -369,28 +429,30 @@ Three true things about me:
 
           <ol>
             <li>
-              The Create task requires input, a list, a procedure you wrote, and
-              output. Without knowing what any of those mean yet, which one
-              sounds hardest to you, and why?
+              You will answer questions about your Create program without a
+              computer on exam day. Why does that make using someone else's
+              code a bad deal for you specifically?
             </li>
             <li>
-              A program does exactly what you write, not what you meant. Describe
-              a time something else in your life worked that way.
+              Give one reason copying a template is better than editing the
+              original.
             </li>
             <li>
-              What is one thing you want to be able to build by the end of this
-              year?
+              Describe one thing on your screen today that did not do what you
+              expected and what you did about it.
             </li>
           </ol>
         </section>
 
         <Divider variant="8" classes="my-5" />
 
-        <!-- Submit -->
         <section id="submit">
           <h2>Submit</h2>
 
-          <p>Submit the required files to the appropriate dropbox.</p>
+          <p>
+            Submit your completed activity sheet. Keep both program folders in
+            your workspace.
+          </p>
 
           <h1
             class="text-center mt-5 text-sn-theme border border-primary slow-flash"
