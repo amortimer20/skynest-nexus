@@ -1,0 +1,504 @@
+---
+import Presentation from "../../../../components/Presentation.astro";
+import Divider from "../../../../components/ui/Divider.astro";
+import Layout from "../../../../layouts/Layout.astro";
+import { Image } from "astro:assets";
+import TargetImage from "../../../../assets/courses/ap-csp/img/lab-1-7-target.png";
+import { Code } from "astro-expressive-code/components";
+
+//#region CodeSnippets
+const Figure1 = `Raylib.InitWindow(screenWidth, screenHeight, "Stoplight");
+Raylib.SetTargetFPS(60);
+
+while (!Raylib.WindowShouldClose())
+{
+    Raylib.BeginDrawing();
+    Raylib.ClearBackground(Color.DarkGray);
+    Raylib.EndDrawing();
+}
+
+Raylib.CloseWindow();`;
+
+const Figure2 = `(0, 0)                (400, 0)
+   +-----------------+
+   |                 |
+   |                 |
+   |                 |
+   |   the window    |
+   |                 |
+   |                 |
+   |                 |
+   +-----------------+
+(0, 600)            (400, 600)`;
+
+const Figure3 = `Raylib.DrawRectangle(140, 60, 120, 320, Color.Black);`;
+
+const Figure4 = `Raylib.DrawCircle(200, 120, 40, Color.Red);`;
+
+const Figure5 = `Raylib.DrawCircle(200, 120, 40, Color.Red);
+Raylib.DrawCircle(200, 220, 40, Color.Yellow);
+Raylib.DrawCircle(200, 320, 40, Color.Green);`;
+
+const Figure6 = `Raylib.DrawRectangle(100, 100, 150, 150, Color.Red);
+Raylib.DrawRectangle(160, 160, 150, 150, Color.Blue);`;
+
+const Task1 = `#:package Raylib-cs@8.0.0
+
+using Raylib_cs;
+
+int screenWidth = 400;
+int screenHeight = 600;
+
+Raylib.InitWindow(screenWidth, screenHeight, "Stoplight");
+Raylib.SetTargetFPS(60);
+
+while (!Raylib.WindowShouldClose())
+{
+    Raylib.BeginDrawing();
+    Raylib.ClearBackground(Color.DarkGray);
+    Raylib.EndDrawing();
+}
+
+Raylib.CloseWindow();`;
+
+const Task2 = `#:package Raylib-cs@8.0.0
+
+using Raylib_cs;
+
+int screenWidth = 400;
+int screenHeight = 600;
+
+Raylib.InitWindow(screenWidth, screenHeight, "Stoplight");
+Raylib.SetTargetFPS(60);
+
+while (!Raylib.WindowShouldClose())
+{
+    Raylib.BeginDrawing();
+    Raylib.ClearBackground(Color.DarkGray);
+
+    Raylib.DrawRectangle(140, 60, 120, 320, Color.Black);
+    Raylib.DrawCircle(200, 120, 40, Color.Red);
+    Raylib.DrawCircle(200, 220, 40, Color.Yellow);
+    Raylib.DrawCircle(200, 320, 40, Color.Green);
+
+    Raylib.EndDrawing();
+}
+
+Raylib.CloseWindow();`;
+
+const Task3 = `    Raylib.BeginDrawing();
+    Raylib.ClearBackground(Color.DarkGray);
+
+    Raylib.DrawRectangle(140, 60, 120, 320, Color.Black);
+    Raylib.DrawCircle(200, 120, 40, Color.Red);
+    Raylib.DrawCircle(200, 220, 40, Color.Yellow);
+    Raylib.DrawCircle(200, 320, 40, Color.Green);
+
+    // Add a pole and a street sign below the light:
+    //   a narrow gray rectangle running down from the housing
+    //   a wider sign board below the pole
+    //   the street name, drawn on top of the sign
+
+    Raylib.EndDrawing();`;
+//#endregion
+---
+
+<Layout>
+  <div class="container my-4">
+    <div class="row justify-content-center">
+      <div class="col-sm-12 col-md-10">
+        <a href="/courses/ap-csp/" class="btn btn-sm btn-outline-light mb-3">
+          <i class="si-arrow-left"></i> Back
+        </a>
+
+        <h1>Activity 1.7: Raylib Lab 1 &mdash; The Window</h1>
+        <Divider variant="8" classes="mb-5" />
+
+        <!-- What You're Building -->
+        <section id="target">
+          <h2>What You're Building</h2>
+
+          <div class="text-center my-4">
+            <Image
+              src={TargetImage}
+              alt="A 400 by 600 dark gray window with a black rectangular stoplight housing centered near the top, holding a red, a yellow, and a green circle stacked vertically"
+              width={400}
+              class="img-fluid rounded"
+            />
+          </div>
+
+          <p>
+            By the end of <b>Task 2</b> you will have a stoplight, built from
+            four shapes whose numbers put every one of them exactly where it
+            lands.
+          </p>
+
+          <p class="text-body-secondary">
+            <b>Task 3 is not shown.</b> The pole and the street sign are yours
+            to work out.
+          </p>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Launch / Concept -->
+        <section id="launch">
+          <Presentation>
+            <section>
+              <h2>Activity 1.7</h2>
+              <h3 class="text-sn-theme">Raylib Lab 1 &mdash; The Window</h3>
+            </section>
+
+            <section>
+              <h2>Key Concepts</h2>
+              <p>What a Lab Is</p>
+              <p>The Coordinate System</p>
+              <p>Drawing Shapes</p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>What Is a Lab?</h2>
+              <p>Every few activities we stop printing text and draw instead.</p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>What Is a Lab?</h2>
+              <p>Labs never introduce new logic.</p>
+              <p class="fragment">They take something you already know and make it visible.</p>
+              <p class="fragment text-sn-theme">Today there is no new C# at all. Only a new place to put it.</p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>You Have Run This Before</h2>
+              <Code code={Figure1} frame="code" lang="csharp" showLineNumbers={false} />
+              <p class="fragment">Activity 1.1 told you to leave all of it alone.</p>
+              <p class="fragment text-sn-theme">Today it stops being scenery.</p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Four Lines Do Everything</h2>
+              <div class="text-start">
+                <dl>
+                  <dt><code>InitWindow</code></dt>
+                  <dd>Opens a window of a given width, height, and title.</dd>
+                  <dt><code>BeginDrawing</code></dt>
+                  <dd>Starts a picture.</dd>
+                  <dt><code>EndDrawing</code></dt>
+                  <dd>Shows it.</dd>
+                  <dt><code>CloseWindow</code></dt>
+                  <dd>Shuts everything down at the end.</dd>
+                </dl>
+              </div>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Why Is There a Loop?</h2>
+              <p>A window has to redraw itself constantly, or it goes blank.</p>
+              <p class="fragment">Sixty times a second, the whole picture is painted again.</p>
+              <p class="fragment">
+                <code>WindowShouldClose</code> becomes true when you click the X.
+              </p>
+              <p class="fragment text-sn-theme">
+                You did not write this loop and you will not touch it today.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Where Is (0, 0)?</h2>
+              <p>Not where you expect.</p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Where Is (0, 0)?</h2>
+              <Code code={Figure2} frame="none" lang="txt" showLineNumbers={false} />
+            </section>
+
+            <section>
+              <h2>The Part That Trips Everyone</h2>
+              <p>
+                <code>(0, 0)</code> is the{" "}
+                <b class="text-sn-theme">top left</b>, and{" "}
+                <b class="text-sn-theme">y gets bigger going down</b>.
+              </p>
+              <p class="fragment">In math class y goes up. Here it goes down.</p>
+              <p class="fragment">
+                Every graphics system on every computer works this way, and it
+                catches people every time.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Rectangles</h2>
+              <Code code={Figure3} frame="code" lang="csharp" showLineNumbers={false} />
+              <p class="fragment">x, y, then width, height, then color.</p>
+              <p class="fragment">
+                The x and y are its{" "}
+                <b class="text-sn-theme">top left corner</b>.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Circles</h2>
+              <Code code={Figure4} frame="code" lang="csharp" showLineNumbers={false} />
+              <p class="fragment">
+                x, y, then a <b class="text-sn-theme">radius</b>, then color.
+              </p>
+              <p class="fragment">
+                Here x and y are the <b class="text-sn-theme">center</b>, not a
+                corner.
+              </p>
+            </section>
+
+            <section>
+              <h2>Corner Versus Center</h2>
+              <p>A rectangle is placed by its corner. A circle is placed by its middle.</p>
+              <p class="fragment">There is no good reason. It is just how it is.</p>
+              <p class="fragment">
+                It is the single most common cause of &ldquo;why is my shape in
+                the wrong place?&rdquo;
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>One Number Apart</h2>
+              <Code
+                code={Figure5}
+                frame="code"
+                lang="csharp"
+                showLineNumbers={false}
+                mark={[{ label: "Same x. Same radius. Only y moves", range: "1-3" }]}
+              />
+              <p class="fragment">Three identical circles, stacked, 100 pixels apart.</p>
+              <p class="fragment text-sn-theme">
+                If you can read those three lines, you can read the coordinate
+                system.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Order Decides What You See</h2>
+              <Code code={Figure6} frame="code" lang="csharp" showLineNumbers={false} />
+              <p class="fragment">The blue square covers part of the red one.</p>
+              <p class="fragment">Whatever is drawn later sits on top.</p>
+              <p class="fragment">
+                A picture is a stack, built bottom to top, in the order you
+                wrote it.
+              </p>
+            </section>
+
+            <section>
+              <h2>Today's Objectives</h2>
+              <ul>
+                <li>Opening a window and setting a background color</li>
+                <li>Locating a point using window coordinates</li>
+                <li>Drawing rectangles and circles</li>
+                <li>Controlling color and drawing order</li>
+              </ul>
+            </section>
+
+            <section>
+              <h2>Key Terms</h2>
+              <div class="text-start">
+                <dl>
+                  <dt>Library</dt>
+                  <dd>Code somebody else wrote that your program can use.</dd>
+                  <dt>Coordinate</dt>
+                  <dd>A pair of numbers, x and y, giving a position in the window.</dd>
+                  <dt>Origin</dt>
+                  <dd>
+                    The point <code>(0, 0)</code>, at the top left corner.
+                  </dd>
+                  <dt>Pixel</dt>
+                  <dd>One dot on the screen. Every measurement here is counted in these.</dd>
+                  <dt>Radius</dt>
+                  <dd>The distance from the center of a circle to its edge.</dd>
+                </dl>
+              </div>
+            </section>
+          </Presentation>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Build -->
+        <section id="build">
+          <h2>Build</h2>
+
+          <p>
+            Make your own copy of the game template, named{" "}
+            <b class="text-sn-theme">1-7-stoplight</b>. Never edit a template
+            directly.
+          </p>
+
+          <p>
+            Everything you draw today goes{" "}
+            <b>between <code>BeginDrawing</code> and <code>EndDrawing</code></b>.
+            Nothing moves, so nothing needs to change between one frame and the
+            next.
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>Task 1: An Empty Window</h3>
+          <ul>
+            <li>
+              Delete the template&#39;s <code>DrawText</code> line and make your
+              file match the code below.
+            </li>
+            <li>Run it. A plain dark gray window is the whole result, and it is correct.</li>
+            <li>
+              Change <code>Color.DarkGray</code> to <code>Color.Black</code> and
+              run again. Change <code>screenHeight</code> to 300 and run again.
+              Then set both back.
+            </li>
+          </ul>
+
+          <Code code={Task1} frame="code" lang="csharp" title="Raylib Lab 1 — The Window" />
+
+          <hr class="my-4" />
+
+          <h3>Task 2: The Housing and Three Lamps</h3>
+          <ul>
+            <li>
+              <b>Before you type anything, predict where each shape will land.</b>{" "}
+              Sketch the window on paper if it helps.
+            </li>
+            <li>Then add the four lines and run it.</li>
+            <li>
+              Check your prediction against the result. The rectangle and the
+              circles use their numbers differently, and you should be able to
+              see that.
+            </li>
+            <li>
+              <b class="text-sn-theme">Note</b>: the green lines marked with a
+              + sign are new. Do not type the + sign.
+            </li>
+          </ul>
+
+          <Code
+            code={Task2}
+            frame="code"
+            lang="csharp"
+            title="Raylib Lab 1 — The Window"
+            ins={{ range: "16-19" }}
+          />
+
+          <p class="mt-3">
+            <b>The housing has to be drawn first.</b> Move it below the three
+            circles and run it again to see why, then put it back.
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>Task 3: Plan, Then Add the Pole</h3>
+          <ul>
+            <li>The comments are a plan. Write the drawing code under them.</li>
+            <li>
+              Everything must sit <i>below</i> the housing, which ends at
+              y = 380. Every y you use should be larger than that.
+            </li>
+            <li>
+              The sign board is a rectangle and the street name is{" "}
+              <code>DrawText</code>. Watch your order &mdash; if the name
+              vanishes, you drew the board on top of it.
+            </li>
+            <li>
+              <code>DrawText</code> takes x, y, a size, and a color, and its x
+              and y are its <b>top left corner</b>.
+            </li>
+          </ul>
+
+          <Code
+            code={Task3}
+            frame="code"
+            lang="csharp"
+            title="Raylib Lab 1 — The Window"
+            ins={{ range: "9-12" }}
+          />
+
+          <hr class="my-4" />
+
+          <h3>Challenge (Optional): A Fourth Lamp</h3>
+          <ul>
+            <li>
+              Add a fourth lamp below the green one, evenly spaced with the rest,
+              and make the housing taller so it fits.
+            </li>
+            <li>
+              <b>Work out every number by hand.</b> Count how many you had to
+              change to move one lamp.
+            </li>
+            <li>
+              Remember that number. <b class="text-sn-theme">Lab 2 is about
+              getting rid of it.</b>
+            </li>
+          </ul>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Checkpoint -->
+        <section id="checkpoint">
+          <h2>Checkpoint</h2>
+
+          <ul>
+            <li>Your window is 400 by 600 with a dark gray background.</li>
+            <li>Three lamps sit inside the housing, none of them overlapping it.</li>
+            <li>The pole and the sign are entirely below y = 380.</li>
+            <li>The street name is readable, which means it was drawn after the board.</li>
+            <li>
+              You can point at any number in your program and say what it does.
+            </li>
+          </ul>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Reflection -->
+        <section id="reflection">
+          <h2>Reflection</h2>
+
+          <p>Answer the following questions before submitting your work.</p>
+
+          <ol>
+            <li>
+              The three lamps differ in exactly one number. Which one, and what
+              would happen to the picture if you made all three the same?
+            </li>
+            <li>
+              A rectangle is placed by its corner and a circle by its center.
+              Describe a mistake that difference would cause, and how you would
+              recognize it on screen.
+            </li>
+            <li>
+              You did not write the <code>while</code> loop and did not change
+              it. What do you think would happen if you deleted it and left only
+              the drawing lines?
+            </li>
+          </ol>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Submit -->
+        <section id="submit">
+          <h2>Submit</h2>
+
+          <p>Submit three things to the dropbox:</p>
+
+          <ol>
+            <li>Your <b class="text-sn-theme">1-7-stoplight</b> program file.</li>
+            <li>A screenshot of your finished window.</li>
+            <li>Your three reflection answers.</li>
+          </ol>
+
+          <h1
+            class="text-center mt-5 text-sn-theme border border-primary slow-flash"
+          >
+            Activity Complete
+          </h1>
+        </section>
+      </div>
+    </div>
+  </div>
+</Layout>
