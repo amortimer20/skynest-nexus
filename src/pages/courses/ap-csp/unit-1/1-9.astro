@@ -1,0 +1,421 @@
+---
+import Presentation from "../../../../components/Presentation.astro";
+import Divider from "../../../../components/ui/Divider.astro";
+import Layout from "../../../../layouts/Layout.astro";
+import { Code } from "astro-expressive-code/components";
+
+//#region CodeSnippets
+const Figure1 = `int jerseyNumber = Console.ReadLine();`;
+
+const Figure1Out = `1-8-registration.cs(2,20): error CS0029: Cannot implicitly convert type 'string' to 'int'
+The build failed. Fix the build errors and run again.`;
+
+const Figure2 = `int jerseyNumber = int.Parse(Console.ReadLine());`;
+
+const Figure2Out = `Jersey number: 24 [Enter]
+Next season you could be 25.`;
+
+const Figure3 = `int.Parse(Console.ReadLine())`;
+
+const Figure4 = `double average = double.Parse(Console.ReadLine());`;
+
+const Figure4Out = `Average points per game: 18.4 [Enter]
+Scoring 18.4 a game`;
+
+const Figure5 = `int players = int.Parse(Console.ReadLine());`;
+
+const Figure5Out = `How many players signed up? seven [Enter]
+Unhandled exception. System.FormatException: The input string 'seven' was not in a correct format.
+   at System.Number.ThrowFormatException[TChar](ReadOnlySpan\`1 value)
+   at System.Int32.Parse(String s)
+   at Program.<Main>$(String[] args) in 1-9-planner.cs:line 2`;
+
+const Task1 = `Console.Write("Jersey number: ");
+int jerseyNumber = int.Parse(Console.ReadLine());
+
+Console.WriteLine($"Next season you could be {jerseyNumber + 1}.");`;
+
+const Task1Out = `Jersey number: 24 [Enter]
+Next season you could be 25.`;
+
+const Task2 = `Console.Write("How many players signed up? ");
+int players = int.Parse(Console.ReadLine());
+
+Console.Write("How many to a team? ");
+int perTeam = int.Parse(Console.ReadLine());
+
+int fullTeams = players / perTeam;
+int leftOver = players % perTeam;
+
+Console.WriteLine();
+Console.WriteLine("=== TOURNAMENT PLAN ===");
+Console.WriteLine($"Players:    {players}");
+Console.WriteLine($"Full teams: {fullTeams}");
+Console.WriteLine($"Left over:  {leftOver}");`;
+
+const Task2Out = `How many players signed up? 47 [Enter]
+How many to a team? 6 [Enter]
+
+=== TOURNAMENT PLAN ===
+Players:    47
+Full teams: 7
+Left over:  5`;
+
+const Task3 = `Console.Write("How many players signed up? ");
+int players = int.Parse(Console.ReadLine());
+
+Console.Write("How many to a team? ");
+int perTeam = int.Parse(Console.ReadLine());
+
+Console.Write("Entry fee per team? ");
+int teamFee = int.Parse(Console.ReadLine());
+
+Console.Write("Average points per game? ");
+double average = double.Parse(Console.ReadLine());
+
+int fullTeams = players / perTeam;
+int leftOver = players % perTeam;
+
+Console.WriteLine();
+Console.WriteLine("=== TOURNAMENT PLAN ===");
+Console.WriteLine($"Players:    {players}");
+Console.WriteLine($"Full teams: {fullTeams}");
+Console.WriteLine($"Left over:  {leftOver}");
+Console.WriteLine($"Entry cost: {fullTeams * teamFee}");
+Console.WriteLine($"Scoring:    {average} a game");`;
+
+const ExampleOutput = `How many players signed up? 47 [Enter]
+How many to a team? 6 [Enter]
+Entry fee per team? 25 [Enter]
+Average points per game? 18.4 [Enter]
+
+=== TOURNAMENT PLAN ===
+Players:    47
+Full teams: 7
+Left over:  5
+Entry cost: 175
+Scoring:    18.4 a game`;
+//#endregion
+---
+
+<Layout>
+  <div class="container my-4">
+    <div class="row justify-content-center">
+      <div class="col-sm-12 col-md-10">
+        <a href="/courses/ap-csp/" class="btn btn-sm btn-outline-light mb-3">
+          <i class="si-arrow-left"></i> Back
+        </a>
+
+        <h1>Activity 1.9: Type Conversion</h1>
+        <Divider variant="8" classes="mb-5" />
+
+        <!-- Launch / Concept -->
+        <section id="launch">
+          <Presentation>
+            <section>
+              <h2>Activity 1.9</h2>
+              <h3 class="text-sn-theme">Type Conversion</h3>
+            </section>
+
+            <section>
+              <h2>Key Concepts</h2>
+              <p>Text Into Numbers</p>
+              <p>Reading Inside Out</p>
+              <p>When It Cannot</p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>We Left This Broken</h2>
+              <Code code={Figure1} frame="code" lang="csharp" showLineNumbers={false} class="mb-2" />
+              <Code code={Figure1Out} frame="terminal" lang="txt" showLineNumbers={false} />
+              <p class="fragment">You collected the number. You could not use it.</p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>One Word Fixes It</h2>
+              <Code code={Figure2} frame="code" lang="csharp" showLineNumbers={false} class="mb-2" />
+              <Code code={Figure2Out} frame="terminal" lang="txt" showLineNumbers={false} />
+              <p class="fragment">
+                <code>int.Parse</code> takes text and hands back a number.
+              </p>
+              <p class="fragment text-sn-theme">
+                The text is not changed. A second thing is made from it.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Read It Inside Out</h2>
+              <Code code={Figure3} frame="code" lang="csharp" showLineNumbers={false} />
+              <p class="fragment"><code>Console.ReadLine</code> runs first and hands back text.</p>
+              <p class="fragment"><code>int.Parse</code> takes that text and hands back a number.</p>
+              <p class="fragment">The variable catches the number.</p>
+              <p class="fragment text-sn-theme">Innermost first, then outward.</p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Decimals Have Their Own</h2>
+              <Code code={Figure4} frame="code" lang="csharp" showLineNumbers={false} class="mb-2" />
+              <Code code={Figure4Out} frame="terminal" lang="txt" showLineNumbers={false} />
+              <p class="fragment">
+                <code>int.Parse</code> for whole numbers.{" "}
+                <code>double.Parse</code> for anything with a decimal point.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>What If They Do Not Type a Number?</h2>
+              <Code code={Figure5} frame="code" lang="csharp" showLineNumbers={false} />
+              <p class="fragment">Nothing stops them. The program has already started.</p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>What If They Do Not Type a Number?</h2>
+              <Code code={Figure5Out} frame="terminal" lang="txt" showLineNumbers={false} />
+              <p class="fragment">The program stops where it stood.</p>
+            </section>
+
+            <section>
+              <h2>Read the Last Line First</h2>
+              <p>
+                <code>1-9-planner.cs:line 2</code>
+              </p>
+              <p class="fragment">It names your file and the exact line that failed.</p>
+              <p class="fragment">The lines above it are C#&#39;s own machinery. Ignore them.</p>
+            </section>
+
+            <section>
+              <h2>Two Kinds of Mistake</h2>
+              <div class="text-start">
+                <dl>
+                  <dt>Last session</dt>
+                  <dd>Refused before the program ran. It could never happen to a user.</dd>
+                  <dt>This session</dt>
+                  <dd>Built fine. Ran fine. Stopped when somebody typed the wrong thing.</dd>
+                </dl>
+              </div>
+              <p class="fragment text-sn-theme">The second kind is the dangerous one.</p>
+            </section>
+
+            <section>
+              <h2>Why That Is Worse</h2>
+              <p>A mistake the compiler catches is found by you, once.</p>
+              <p class="fragment">A mistake it cannot catch is found by whoever uses your program.</p>
+              <p class="fragment">Handling it needs a decision, and decisions arrive at session 12.</p>
+            </section>
+
+            <section>
+              <h2>Today's Objectives</h2>
+              <ul>
+                <li>Converting input with <code>int.Parse</code> and <code>double.Parse</code></li>
+                <li>Reading a call inside another call</li>
+                <li>Explaining why input has to be converted at all</li>
+                <li>Recognizing a run-time error and finding the line that caused it</li>
+              </ul>
+            </section>
+
+            <section>
+              <h2>Key Terms</h2>
+              <div class="text-start">
+                <dl>
+                  <dt>Conversion</dt>
+                  <dd>Making a value of one type from a value of another.</dd>
+                  <dt>Compile-time error</dt>
+                  <dd>Found by reading the code, before it runs.</dd>
+                  <dt>Run-time error</dt>
+                  <dd>Found only while the program is running, and only sometimes.</dd>
+                  <dt>Exception</dt>
+                  <dd>A run-time error that stops the program and names its cause.</dd>
+                </dl>
+              </div>
+            </section>
+          </Presentation>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Build -->
+        <section id="build">
+          <h2>Build</h2>
+
+          <p>
+            Open your <b class="text-sn-theme">1-8-registration</b> program for
+            Task 1. Everything after that goes in a new program named{" "}
+            <b class="text-sn-theme">1-9-planner</b>.
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>Task 1: Finish Last Session</h3>
+          <ul>
+            <li>Uncomment the two lines you left broken at the end of Activity 1.8.</li>
+            <li>
+              Add <code>int.Parse</code> around the <code>Console.ReadLine</code>{" "}
+              call and run it.
+            </li>
+            <li>
+              <b>Compare it with the guess you wrote down.</b> Being wrong costs
+              nothing; not having guessed costs the session.
+            </li>
+          </ul>
+
+          <Code code={Task1} frame="code" lang="csharp" title="Type Conversion" class="mb-2" />
+          <Code code={Task1Out} frame="terminal" lang="txt" title="Output" showLineNumbers={false} />
+
+          <hr class="my-4" />
+
+          <h3>Task 2: The Tournament Planner</h3>
+          <ul>
+            <li>
+              Start <b class="text-sn-theme">1-9-planner</b> empty. Ask for the
+              number of players and the team size, then work out the teams.
+            </li>
+            <li>
+              This is Activity 1.6&#39;s tournament with the numbers taken out.{" "}
+              <b>Run it with 47 and 6 first</b> and check you still get 7 and 5.
+            </li>
+            <li>Then run it again with numbers of your own choosing.</li>
+          </ul>
+
+          <Code code={Task2} frame="code" lang="csharp" title="Type Conversion" class="mb-2" />
+          <Code code={Task2Out} frame="terminal" lang="txt" title="Output" showLineNumbers={false} />
+
+          <hr class="my-4" />
+
+          <h3>Task 3: Two More Questions</h3>
+          <ul>
+            <li>Ask for an entry fee per team and compute the total cost.</li>
+            <li>
+              Ask for an average points-per-game, which is <b>not</b> a whole
+              number. Use <code>double.Parse</code> for that one.
+            </li>
+            <li>
+              <b class="text-sn-theme">Note</b>: the green lines marked with a
+              + sign are new. Do not type the + sign.
+            </li>
+          </ul>
+
+          <Code
+            code={Task3}
+            frame="code"
+            lang="csharp"
+            title="Type Conversion"
+            ins={{ range: "7-8,10-11,21-22" }}
+          />
+
+          <hr class="my-4" />
+
+          <h3>Task 4: Break It on Purpose</h3>
+
+          <p>
+            Five runs of your finished planner. <b>Write down exactly what
+            happens each time</b>, copied from the screen.
+          </p>
+
+          <ol>
+            <li>For the number of players, type <code>seven</code> instead of 7.</li>
+            <li>For the number of players, press Enter without typing anything.</li>
+            <li>For the number of players, type <code>3.5</code>.</li>
+            <li>
+              For the number of players, type <code>47</code> with a space before
+              and after it.
+            </li>
+            <li>For the average points, type <code>3.5</code>.</li>
+          </ol>
+
+          <p>
+            <b>Three of these stop the program and two do not.</b> For each one
+            that stops, write down the line number it names.
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>Challenge (Optional): Where Would You Put the Check?</h3>
+          <ul>
+            <li>
+              You cannot fix Task 4 yet. Deciding what to do about bad input
+              needs an <code>if</code>, and that is session 12.
+            </li>
+            <li>
+              Write a comment saying <b>where in your program</b> a check would
+              have to go, and <b>what it would have to ask</b>.
+            </li>
+            <li>Describing it in plain English is the exercise. No code.</li>
+          </ul>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Checkpoint -->
+        <section id="checkpoint">
+          <h2>Checkpoint</h2>
+
+          <p>Your finished planner should run like this.</p>
+
+          <Code
+            code={ExampleOutput}
+            frame="terminal"
+            lang="txt"
+            showLineNumbers={false}
+            title="Example Output"
+            mark={[{ label: "Nothing here was typed into the program", range: "5" }]}
+          />
+
+          <ul class="mt-4">
+            <li>Every number in the summary came from an answer, not from your code.</li>
+            <li>47 and 6 still produce 7 and 5.</li>
+            <li>The average uses <code>double.Parse</code>, and the rest use <code>int.Parse</code>.</li>
+            <li>All five Task 4 results are written down, with line numbers where the program stopped.</li>
+          </ul>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Reflection -->
+        <section id="reflection">
+          <h2>Reflection</h2>
+
+          <p>Answer the following questions before submitting your work.</p>
+
+          <ol>
+            <li>
+              Describe what happens in <code>int.Parse(Console.ReadLine())</code>,
+              in the order it happens. Name what each part hands to the next.
+            </li>
+            <li>
+              Activity 1.8&#39;s mistake was refused before the program ran.
+              This session&#39;s only appears when somebody types the wrong
+              thing. Which is more dangerous, and why?
+            </li>
+            <li>
+              Typing <code>3.5</code> for the number of players stopped the
+              program, even though 3.5 is obviously a number. Explain why{" "}
+              <code>int.Parse</code> refused it.
+            </li>
+          </ol>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Submit -->
+        <section id="submit">
+          <h2>Submit</h2>
+
+          <p>Submit four things to the dropbox:</p>
+
+          <ol>
+            <li>Your <b class="text-sn-theme">1-9-planner</b> program file.</li>
+            <li>A copy of one full run with 47 players and teams of 6.</li>
+            <li>Your five Task 4 results, with the line numbers.</li>
+            <li>Your three reflection answers.</li>
+          </ol>
+
+          <h1
+            class="text-center mt-5 text-sn-theme border border-primary slow-flash"
+          >
+            Activity Complete
+          </h1>
+        </section>
+      </div>
+    </div>
+  </div>
+</Layout>
