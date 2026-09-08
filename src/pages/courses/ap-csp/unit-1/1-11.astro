@@ -1,0 +1,721 @@
+---
+import Presentation from "../../../../components/Presentation.astro";
+import Divider from "../../../../components/ui/Divider.astro";
+import Layout from "../../../../layouts/Layout.astro";
+import { Code } from "astro-expressive-code/components";
+
+//#region CodeSnippets
+const Figure1 = `Console.WriteLine(7 > 3);
+Console.WriteLine(7 < 3);`;
+
+const Figure1Out = `True
+False`;
+
+const Figure2 = `int score = 85;
+bool passed = score >= 60;
+
+Console.WriteLine($"Score: {score}");
+Console.WriteLine($"Passed: {passed}");`;
+
+const Figure2Out = `Score: 85
+Passed: True`;
+
+const Figure3 = `int a = 5;
+
+a = 7;                      // assignment: put 7 into a
+Console.WriteLine(a == 7);  // comparison: is a equal to 7?`;
+
+const Figure3Out = `True`;
+
+const Figure4 = `bool check = temperature = 50;`;
+
+const Figure4Out = `1-11-weather.cs(11,26): error CS0029: Cannot implicitly convert type 'int' to 'bool'
+The build failed. Fix the build errors and run again.`;
+
+const Figure5 = `Console.Write("In open water? (true/false) ");
+bool openWater = bool.Parse(Console.ReadLine());
+
+Console.WriteLine($"Open water: {openWater}");`;
+
+const Figure5Out = `In open water? (true/false) true [Enter]
+Open water: True`;
+
+const Figure6Out = `In open water? (true/false) yes [Enter]
+Unhandled exception. System.FormatException: String 'yes' was not recognized as a valid Boolean.
+   at System.Boolean.Parse(String value)
+   at Program.<Main>$(String[] args) in 1-11-weather.cs:line 29`;
+
+const Figure7 = `string windSpeed = Console.ReadLine();
+
+bool highWind = windSpeed >= 40;`;
+
+const Figure7Out = `1-11-weather.cs(21,17): error CS0019: Operator '>=' cannot be applied to operands of type 'string' and 'int'
+The build failed. Fix the build errors and run again.`;
+
+const NotationCs = `int score = 85;
+bool passed = score >= 60;
+bool perfect = score == 100;
+bool failed = score != 100;`;
+
+const NotationPseudo = `score ← 85
+passed ← score ≥ 60
+perfect ← score = 100
+failed ← score ≠ 100`;
+
+const Task1 = `int temperature = 31;
+
+Console.WriteLine($"Temperature: {temperature}");
+Console.WriteLine($"Above freezing: {temperature > 0}");
+Console.WriteLine($"Below boiling: {temperature < 100}");`;
+
+const Task2 = `int temperature = 31;
+int humidity = 82;
+
+Console.WriteLine($"Temperature: {temperature}");
+Console.WriteLine($"Above freezing: {temperature > 0}");
+Console.WriteLine($"Below boiling: {temperature < 100}");
+Console.WriteLine();
+
+bool isHot = temperature >= 30;
+bool isHumid = humidity >= 70;
+bool isExactlyFreezing = temperature == 0;
+
+Console.WriteLine($"Hot: {isHot}");
+Console.WriteLine($"Humid: {isHumid}");
+Console.WriteLine($"Exactly freezing: {isExactlyFreezing}");`;
+
+const Task3 = `int temperature = 31;
+int humidity = 82;
+
+Console.WriteLine($"Temperature: {temperature}");
+Console.WriteLine($"Above freezing: {temperature > 0}");
+Console.WriteLine($"Below boiling: {temperature < 100}");
+Console.WriteLine();
+
+bool isHot = temperature >= 30;
+bool isHumid = humidity >= 70;
+bool isExactlyFreezing = temperature == 0;
+
+Console.WriteLine($"Hot: {isHot}");
+Console.WriteLine($"Humid: {isHumid}");
+Console.WriteLine($"Exactly freezing: {isExactlyFreezing}");
+Console.WriteLine();
+
+// Ask the user for a wind speed and convert it to a whole number
+// Store whether the wind is at or above 40
+// Store whether the wind is NOT exactly zero
+// Display both results with labels
+
+// Ask whether the boat is in open water
+// That answer is already true or false, so use bool.Parse
+// Display that answer with a label`;
+
+const ExampleOutput = `Temperature: 31
+Above freezing: True
+Below boiling: True
+
+Hot: True
+Humid: True
+Exactly freezing: False
+
+Wind speed? 12 [Enter]
+High wind: False
+Wind is moving: True
+
+In open water? (true/false) true [Enter]
+Open water: True`;
+//#endregion
+---
+
+<Layout>
+  <div class="container my-4">
+    <div class="row justify-content-center">
+      <div class="col-sm-12 col-md-10">
+        <a href="/courses/ap-csp/" class="btn btn-sm btn-outline-light mb-3">
+          <i class="si-arrow-left"></i> Back
+        </a>
+
+        <h1>Activity 1.11: Booleans and Comparison</h1>
+        <Divider variant="8" classes="mb-5" />
+
+        <!-- Launch / Concept -->
+        <section id="launch">
+          <Presentation>
+            <section>
+              <h2>Activity 1.11</h2>
+              <h3 class="text-sn-theme">Booleans and Comparison</h3>
+            </section>
+
+            <section>
+              <h2>Key Concepts</h2>
+              <p>Comparisons Produce Values</p>
+              <p>Storing a Comparison</p>
+              <p>Assignment vs. Equality</p>
+              <p>A Boolean From Outside</p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>A Comparison Asks a Question</h2>
+              <p>And a question has an answer.</p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>A Comparison Asks a Question</h2>
+              <Code code={Figure1} frame="code" lang="csharp" showLineNumbers={false} class="mb-2" />
+              <Code code={Figure1Out} frame="terminal" lang="txt" showLineNumbers={false} class="fragment" />
+              <p class="fragment">
+                You typed <code>true</code> yourself in Activity 1.5. Now C# is
+                producing it.
+              </p>
+            </section>
+
+            <section>
+              <h2>The Six Comparisons</h2>
+              <div class="text-start">
+                <dl>
+                  <dt><code>&gt;</code> and <code>&lt;</code></dt>
+                  <dd>greater than, less than</dd>
+                  <dt><code>&gt;=</code> and <code>&lt;=</code></dt>
+                  <dd>greater or equal, less or equal</dd>
+                  <dt><code>==</code></dt>
+                  <dd>is equal to</dd>
+                  <dt><code>!=</code></dt>
+                  <dd>is not equal to</dd>
+                </dl>
+              </div>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Store the Answer, Not the Data</h2>
+              <Code code={Figure2} frame="code" lang="csharp" showLineNumbers={false} class="mb-2" />
+              <Code code={Figure2Out} frame="terminal" lang="txt" showLineNumbers={false} class="fragment" />
+            </section>
+
+            <section data-auto-animate>
+              <h2>Store the Answer, Not the Data</h2>
+              <p>
+                <code>passed</code> does not hold 85. It holds the{" "}
+                <i>answer to a question about</i> 85.
+              </p>
+              <p class="fragment">
+                Naming these well matters. <code>passed</code>, <code>isHot</code>,{" "}
+                <code>hasKey</code> &mdash; a boolean&#39;s name should read like a
+                yes-or-no question.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>One Equals Sign, or Two?</h2>
+              <Code code={Figure3} frame="code" lang="csharp" showLineNumbers={false} class="mb-2" />
+              <Code code={Figure3Out} frame="terminal" lang="txt" showLineNumbers={false} class="fragment" />
+            </section>
+
+            <section data-auto-animate>
+              <h2>One Equals Sign, or Two?</h2>
+              <div class="text-start">
+                <ul>
+                  <li class="fragment">
+                    <code>=</code> <b>puts a value into</b> a variable
+                  </li>
+                  <li class="fragment">
+                    <code>==</code> <b>asks whether</b> two things are equal
+                  </li>
+                </ul>
+              </div>
+              <p class="fragment">
+                They look similar and do completely unrelated jobs.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>C# Will Not Let You Confuse Them</h2>
+              <Code code={Figure4} frame="code" lang="csharp" showLineNumbers={false} />
+              <p class="fragment">One equals sign, where a question was meant.</p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>C# Will Not Let You Confuse Them</h2>
+              <Code code={Figure4Out} frame="terminal" lang="txt" showLineNumbers={false} />
+              <p class="fragment">
+                A <code>bool</code> holds only <code>true</code> or{" "}
+                <code>false</code>. <code>temperature = 50</code> produces a
+                number, so it does not fit.
+              </p>
+              <p class="fragment text-sn-theme">
+                You met CS0029 in Activity 1.8. Same error, different types.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>A Boolean From Outside the Program</h2>
+              <p>
+                Every boolean so far came out of a comparison you wrote. Input
+                can hand you one directly.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>A Boolean From Outside the Program</h2>
+              <Code code={Figure5} frame="code" lang="csharp" showLineNumbers={false} class="mb-2" />
+              <Code code={Figure5Out} frame="terminal" lang="txt" showLineNumbers={false} class="fragment" />
+              <p class="fragment">
+                <code>int.Parse</code> for whole numbers.{" "}
+                <code>double.Parse</code> for decimals.{" "}
+                <code>bool.Parse</code> for true and false.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>And It Fails the Same Way</h2>
+              <Code code={Figure6Out} frame="terminal" lang="txt" showLineNumbers={false} />
+              <p class="fragment">
+                Only <code>true</code> and <code>false</code> are accepted, in
+                any capitalization. <code>yes</code> is not a Boolean.
+              </p>
+              <p class="fragment text-sn-theme">
+                The same <code>FormatException</code> as Activity 1.9. Every
+                member of the Parse family fails like this.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Parse Before You Compare</h2>
+              <Code code={Figure7} frame="code" lang="csharp" showLineNumbers={false} />
+              <p class="fragment">The wind speed was never converted.</p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Parse Before You Compare</h2>
+              <Code code={Figure7Out} frame="terminal" lang="txt" showLineNumbers={false} />
+              <p class="fragment">
+                C# will not compare text to a number at all.
+              </p>
+              <p class="fragment text-sn-theme">
+                In some languages this quietly returns a wrong answer. Here it
+                does not build.
+              </p>
+            </section>
+
+            <section>
+              <h2>Today&#39;s Objectives</h2>
+              <ul>
+                <li>Writing comparisons with all six operators</li>
+                <li>Storing a comparison&#39;s result in a <code>bool</code></li>
+                <li>Naming boolean variables as questions</li>
+                <li>Telling assignment and equality apart</li>
+                <li>Reading a boolean from input with <code>bool.Parse</code></li>
+              </ul>
+            </section>
+
+            <section>
+              <h2>Key Terms</h2>
+              <div class="text-start">
+                <dl>
+                  <dt>Comparison operator</dt>
+                  <dd>A symbol that compares two values and produces a boolean.</dd>
+                  <dt>Boolean expression</dt>
+                  <dd>
+                    A piece of code that evaluates to <code>true</code> or{" "}
+                    <code>false</code>.
+                  </dd>
+                  <dt>Assignment</dt>
+                  <dd>
+                    Putting a value into a variable, written with a single{" "}
+                    <code>=</code>.
+                  </dd>
+                  <dt>Equality</dt>
+                  <dd>
+                    Asking whether two values match, written with <code>==</code>.
+                  </dd>
+                </dl>
+              </div>
+            </section>
+          </Presentation>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Build -->
+        <section id="build">
+          <h2>Build</h2>
+
+          <p>
+            Everything today goes in a new program named{" "}
+            <b class="text-sn-theme">1-11-weather</b>.
+          </p>
+
+          <div class="alert alert-secondary" role="note">
+            <p class="mb-2">
+              <b class="text-sn-theme">How to read the code blocks.</b> Each
+              task&#39;s code block shows your{" "}
+              <b>whole program, from line 1</b>, as it should look when that
+              task is finished.
+            </p>
+            <p class="mb-0">
+              You never start a new file and you never delete your work. The
+              green lines marked with a <b>+</b> are the ones you add or change
+              for that task &mdash; everything else is already in your file. Do
+              not type the <b>+</b> sign.
+            </p>
+            <p class="mb-0 mt-2">
+              <b>Where a block shows only comments, you write that code
+              yourself.</b> The comments stay in your file.
+            </p>
+          </div>
+
+          <hr class="my-4" />
+
+          <h3>Task 1: Compare Directly</h3>
+          <ul>
+            <li>Write the code below and run it.</li>
+            <li>
+              Both comparisons sit inside the interpolation braces. That is
+              allowed &mdash; a comparison is a value like any other, so it can
+              go anywhere a value can.
+            </li>
+            <li>
+              Change the temperature to a negative number and run it again.{" "}
+              <b>Write down which of the two lines changed and which did
+              not.</b>
+            </li>
+            <li>
+              <b class="text-sn-theme">Both lines still print.</b> A comparison
+              produces a value; it does not stop anything.
+            </li>
+          </ul>
+
+          <Code code={Task1} frame="code" lang="csharp" title="1-11-weather" />
+
+          <hr class="my-4" />
+
+          <h3>Task 2: Store the Answers</h3>
+          <ul>
+            <li>Add a humidity reading and three named boolean variables.</li>
+            <li>
+              Note the names: each one reads like a yes-or-no question about the
+              data.
+            </li>
+            <li>
+              Each is declared <code>bool</code> &mdash; the fourth type from
+              Activity 1.5. You typed those by hand. These are produced by the
+              comparison on the right of the <code>=</code>.
+            </li>
+            <li>
+              <code>isExactlyFreezing</code> uses <b>two</b> equals signs. One
+              would mean something completely different, and Task 4 shows you
+              exactly what.
+            </li>
+          </ul>
+
+          <Code
+            code={Task2}
+            frame="code"
+            lang="csharp"
+            title="1-11-weather"
+            ins={{ range: "2,7-15" }}
+          />
+
+          <hr class="my-4" />
+
+          <h3>Task 3: Plan, Then Compare Some Input</h3>
+          <ul>
+            <li>
+              The comments describe a wind-speed check. Write the code under
+              them.
+            </li>
+            <li>
+              <b>Convert the wind speed before you compare it.</b> Task 4 shows
+              what happens if you forget.
+            </li>
+            <li>
+              &ldquo;NOT exactly zero&rdquo; is <b>one</b> comparison, not two.
+              Look back at the six operators.
+            </li>
+            <li>
+              The open-water answer is already true or false, so it needs{" "}
+              <code>bool.Parse</code> rather than <code>int.Parse</code>. The
+              user has to type <code>true</code> or <code>false</code>, which is
+              why the prompt says so.
+            </li>
+          </ul>
+
+          <Code
+            code={Task3}
+            frame="code"
+            lang="csharp"
+            title="1-11-weather"
+            ins={{ range: "16-25" }}
+          />
+
+          <hr class="my-4" />
+
+          <h3>Task 4: Break It on Purpose</h3>
+
+          <p>
+            Three runs of your finished program. <b>Write down exactly what
+            happens each time</b>, copied from the screen, and change each one
+            back before the next.
+          </p>
+
+          <ol>
+            <li>
+              Run it normally, and type <code>yes</code> when it asks about open
+              water.
+            </li>
+            <li>
+              Change <code>isExactlyFreezing</code> to use a{" "}
+              <b>single equals sign</b>. Try to run it.
+            </li>
+            <li>
+              Store the wind speed as a <code>string</code> instead: change{" "}
+              <code>int</code> to <code>string</code> and remove the{" "}
+              <code>int.Parse(...)</code> wrapper, keeping{" "}
+              <code>Console.ReadLine()</code>. Try to run it.
+            </li>
+          </ol>
+
+          <p>
+            For each one, record the <b>error code</b> &mdash; something like{" "}
+            <code>CS0029</code> &mdash; or the <b>exception name</b>, and the
+            line number it names.
+          </p>
+
+          <p>
+            <b class="text-sn-theme">Two of these never ran at all. One ran,
+            then stopped.</b> Say which is which, and how you can tell from the
+            screen.
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>Challenge (Optional): The Comparison C# Made You Ask For</h3>
+          <ul>
+            <li>
+              Task 4&#39;s third break refused to compare text to a number. But
+              text <i>can</i> be put in order &mdash; C# just will not do it by
+              accident.
+            </li>
+            <li>
+              Add this line and run it:{" "}
+              <code>Console.WriteLine(string.Compare("9", "100") &gt; 0);</code>
+            </li>
+            <li>
+              Write a comment explaining what that answered, and why comparing{" "}
+              <code>"9"</code> and <code>"100"</code> as <i>text</i> gives that
+              result when comparing 9 and 100 as numbers would not.
+            </li>
+          </ul>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Exam Notation -->
+        <section id="exam-notation">
+          <h2>Same Idea, Exam Notation</h2>
+
+          <div class="row g-3 my-4">
+            <div class="col-md-6">
+              <Code
+                code={NotationCs}
+                frame="code"
+                lang="csharp"
+                title="C#"
+                showLineNumbers={false}
+              />
+            </div>
+            <div class="col-md-6">
+              <Code
+                code={NotationPseudo}
+                frame="code"
+                lang="txt"
+                title="Exam Notation"
+                showLineNumbers={false}
+              />
+            </div>
+          </div>
+
+          <p>
+            <b class="text-sn-theme">
+              This is the panel where the two notations disagree most.
+            </b>{" "}
+            Read the middle row carefully.
+          </p>
+
+          <div class="table-responsive">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Meaning</th>
+                  <th>C#</th>
+                  <th>Exam notation</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Put a value into a variable</td>
+                  <td><code>=</code></td>
+                  <td><code>←</code></td>
+                </tr>
+                <tr>
+                  <td><b>Is equal to</b></td>
+                  <td><code>==</code></td>
+                  <td><b><code>=</code></b></td>
+                </tr>
+                <tr>
+                  <td>Is not equal to</td>
+                  <td><code>!=</code></td>
+                  <td><code>≠</code></td>
+                </tr>
+                <tr>
+                  <td>Greater or equal</td>
+                  <td><code>&gt;=</code></td>
+                  <td><code>≥</code></td>
+                </tr>
+                <tr>
+                  <td>Less or equal</td>
+                  <td><code>&lt;=</code></td>
+                  <td><code>≤</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>
+            <b>
+              A single <code>=</code> means assignment in C# and equality on the
+              exam.
+            </b>{" "}
+            The same character, two opposite jobs, depending on which notation
+            you are reading.
+          </p>
+
+          <p>
+            Because the exam uses <code>←</code> for assignment, there is no
+            ambiguity <i>within</i> the notation &mdash; the confusion only
+            happens when you switch between the two. When you see{" "}
+            <code>score = 100</code> on an exam question, it is asking a
+            question, not setting a value.
+          </p>
+
+          <div class="alert alert-secondary mt-4">
+            <p class="mb-2">
+              <b class="text-sn-theme">
+                There is no <code>bool.Parse</code> on the exam.
+              </b>{" "}
+              The reference sheet has exactly one way to get input,{" "}
+              <code>INPUT()</code>, and it is not typed &mdash; it just returns
+              whatever the user gave.
+            </p>
+            <p class="mb-0">
+              So a yes-or-no question on an exam looks like{" "}
+              <code>answer ← INPUT()</code> followed by a comparison, with
+              nothing converted. <b>Converting input is something C# requires
+              and the exam notation does not have.</b>
+            </p>
+          </div>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Checkpoint -->
+        <section id="checkpoint">
+          <h2>Checkpoint</h2>
+
+          <p>Your finished program should run like this.</p>
+
+          <Code
+            code={ExampleOutput}
+            frame="terminal"
+            lang="txt"
+            showLineNumbers={false}
+            title="Example Output"
+            mark={[
+              {
+                label: "Yours depends on the wind speed you enter",
+                range: "8-11",
+              },
+            ]}
+          />
+
+          <ul class="mt-4">
+            <li>
+              Every boolean prints <code>True</code> or <code>False</code>, with
+              a capital letter.
+            </li>
+            <li>
+              The three Task 2 booleans are stored in variables; the two Task 1
+              comparisons are not.
+            </li>
+            <li>
+              A wind speed of 12 gives <code>False</code> for high wind and{" "}
+              <code>True</code> for moving.
+            </li>
+            <li>
+              You have the negative-temperature result from Task 1 written down.
+            </li>
+            <li>
+              All three Task 4 results are written down, with error codes or
+              exception names and their line numbers.
+            </li>
+          </ul>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Reflection -->
+        <section id="reflection">
+          <h2>Reflection</h2>
+
+          <p>Answer the following questions before submitting your work.</p>
+
+          <ol>
+            <li>
+              <code>passed</code> stores the answer to a question rather than a
+              number. Why is that more useful than storing the score again?
+            </li>
+            <li>
+              Explain the difference between <code>=</code> and <code>==</code>{" "}
+              in C#, as if to someone who has never programmed. Then describe a
+              mistake you could make by forgetting that a single{" "}
+              <code>=</code> means &ldquo;is equal to&rdquo; on the exam.
+            </li>
+            <li>
+              Two of Task 4&#39;s three breaks were refused before the program
+              ran. One was not. Which one, and why is that the more dangerous
+              kind?
+            </li>
+          </ol>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Submit -->
+        <section id="submit">
+          <h2>Submit</h2>
+
+          <p>Submit five things to the dropbox:</p>
+
+          <ol>
+            <li>Your <b class="text-sn-theme">1-11-weather</b> program file.</li>
+            <li>
+              A copy of one full run with a wind speed of 12 and open water{" "}
+              <code>true</code>.
+            </li>
+            <li>Your Task 1 negative-temperature result.</li>
+            <li>
+              Your three Task 4 results, with error codes or exception names and
+              line numbers, and which one ran before it stopped.
+            </li>
+            <li>Your three reflection answers.</li>
+          </ol>
+
+          <h1
+            class="text-center mt-5 text-sn-theme border border-primary slow-flash"
+          >
+            Activity Complete
+          </h1>
+        </section>
+      </div>
+    </div>
+  </div>
+</Layout>
