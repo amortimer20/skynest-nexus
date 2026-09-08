@@ -5,6 +5,8 @@ import Layout from "../../../../layouts/Layout.astro";
 import { Image } from "astro:assets";
 import TargetImage from "../../../../assets/courses/ap-csp/img/lab-1-7-target.png";
 import GapImage from "../../../../assets/courses/ap-csp/img/lab-1-10-gap130.png";
+import EscapeImage from "../../../../assets/courses/ap-csp/img/lab-1-10-escape.png";
+import WideImage from "../../../../assets/courses/ap-csp/img/lab-1-10-wide.png";
 import { Code } from "astro-expressive-code/components";
 
 //#region CodeSnippets
@@ -22,12 +24,25 @@ Raylib.DrawCircle(lampX, firstLampY, lampRadius, Color.Red);
 Raylib.DrawCircle(lampX, firstLampY + gap, lampRadius, Color.Yellow);
 Raylib.DrawCircle(lampX, firstLampY + 2 * gap, lampRadius, Color.Green);`;
 
-const Figure3 = `int gap = 100;   // 120, 220, 320
-int gap = 130;   // 120, 250, 380`;
+const Figure3 = `int gap = 130;   // was 100
 
-const Figure4 = `int housingHeight = 2 * gap + 2 * lampRadius + 2 * padding;`;
+Raylib.DrawCircle(lampX, firstLampY, lampRadius, Color.Red);
+Raylib.DrawCircle(lampX, firstLampY + gap, lampRadius, Color.Yellow);
+Raylib.DrawCircle(lampX, firstLampY + 2 * gap, lampRadius, Color.Green);`;
 
-const Figure5 = `int lampX = screenWidth / 2;`;
+const Figure4 = `int gap = 130;
+
+// the housing is still a literal
+Raylib.DrawRectangle(140, 60, 120, 320, Color.Black);`;
+
+const Figure5 = `int housingHeight = 2 * gap + 2 * lampRadius + 2 * padding;
+
+Raylib.DrawRectangle(housingX, housingY, housingWidth, housingHeight, Color.Black);`;
+
+const Figure6 = `int screenWidth = 560;   // was 400
+
+int lampX = screenWidth / 2;
+int housingX = lampX - housingWidth / 2;`;
 
 const Task1 = `#:package Raylib-cs@8.0.0
 
@@ -205,156 +220,169 @@ Raylib.CloseWindow();`;
               <p>Numbers Derived From Other Numbers</p>
             </section>
 
-            <section data-auto-animate data-auto-animate-restart>
+            <section>
               <h2>You Already Found the Problem</h2>
-              <p>
-                Lab 1 ended by asking you to add a fourth lamp, and to count how
-                many numbers you had to change.
-              </p>
-              <p class="fragment">Nobody's count was one.</p>
-              <p class="fragment text-sn-theme">
-                Today is about making it one.
-              </p>
-            </section>
-
-            <section data-auto-animate data-auto-animate-restart>
-              <h2>Twelve Numbers, No Names</h2>
               <Code
                 code={Figure1}
                 frame="code"
+                title="Lab 1"
                 lang="csharp"
                 showLineNumbers={false}
               />
               <p class="fragment">
-                Move the whole light 50 pixels down. Which numbers change?
+                Add a fourth lamp. Move the light 50 pixels down.
               </p>
               <p class="fragment text-sn-theme">
-                All eight of the y values. By hand. Every time.
-              </p>
-            </section>
-
-            <section>
-              <h2>A Number With No Name Is a Guess</h2>
-              <p>
-                Look at <code>320</code> in that first line. Is it a position, a
-                size, or a distance?
-              </p>
-              <p class="fragment">
-                You cannot tell, and neither can anyone reading your program
-                &mdash; including you, next week.
-              </p>
-              <p class="fragment text-sn-theme">
-                A variable is how a number says what it is for.
+                Nobody&#39;s count was one. Today it becomes one.
               </p>
             </section>
 
             <section data-auto-animate data-auto-animate-restart>
               <h2>Same Picture, Different Program</h2>
-              <Code
-                code={Figure1}
-                frame="code"
-                lang="csharp"
-                showLineNumbers={false}
-              />
+              <p>Four names, and two of the three lamps stop being positions at all &mdash; they become offsets.</p>
             </section>
 
             <section data-auto-animate>
               <h2>Same Picture, Different Program</h2>
-              <Code
-                code={Figure2}
-                frame="code"
-                lang="csharp"
-                showLineNumbers={false}
-                mark={[
-                  { label: "One x. One radius. One gap", range: "6-8" },
-                ]}
-              />
-            </section>
-
-            <section>
-              <h2>Nothing on Screen Changed</h2>
-              <p>
-                That is not a disappointing result. It is the{" "}
-                <b class="text-sn-theme">proof</b>.
-              </p>
-              <p class="fragment">
-                If the picture had changed, you would have broken something
-                while rewriting it.
-              </p>
-              <p class="fragment">
-                An identical picture means the rewrite was honest.
+              <div class="row align-items-center g-4">
+                <div class="col-7">
+                  <Code
+                    code={Figure2}
+                    frame="code"
+                    title="Demo"
+                    lang="csharp"
+                    showLineNumbers={false}
+                  />
+                </div>
+                <div class="col-5 fragment">
+                  <Image
+                    src={TargetImage}
+                    alt="The stoplight rendered from the variable version, identical to Lab 1's window"
+                    width={200}
+                    class="img-fluid rounded"
+                  />
+                </div>
+              </div>
+              <p class="fragment mt-3">Nothing moved. That is the result we wanted.</p>
+              <p class="fragment text-sn-theme">
+                A picture that changed would mean the rewrite broke something.
               </p>
             </section>
 
             <section data-auto-animate data-auto-animate-restart>
               <h2>Now One Number Moves Three Lamps</h2>
-              <Code
-                code={Figure3}
-                frame="code"
-                lang="csharp"
-                showLineNumbers={false}
-              />
-              <p class="fragment">
-                <code>firstLampY + gap</code> and{" "}
-                <code>firstLampY + 2 * gap</code> recompute themselves.
-              </p>
-              <p class="fragment text-sn-theme">
-                You changed one character and moved two lamps.
-              </p>
-            </section>
-
-            <section data-auto-animate data-auto-animate-restart>
-              <h2>But the Housing Did Not Grow</h2>
-              <p>
-                Widen the gap far enough and the green lamp slides straight out
-                the bottom of the black box.
-              </p>
-              <p class="fragment">
-                The housing's height is still a literal. It does not know
-                anything moved.
-              </p>
+              <p>Change the gap. Touch no coordinate.</p>
             </section>
 
             <section data-auto-animate>
-              <h2>But the Housing Did Not Grow</h2>
-              <Code
-                code={Figure4}
-                frame="code"
-                lang="csharp"
-                showLineNumbers={false}
-              />
-              <p class="fragment">
-                Two gaps between three lamps, a radius at the top and the
-                bottom, and a little padding at each end.
-              </p>
-              <p class="fragment text-sn-theme">
-                Now the box measures itself.
-              </p>
+              <h2>Now One Number Moves Three Lamps</h2>
+              <div class="row align-items-center g-4">
+                <div class="col-7">
+                  <Code
+                    code={Figure3}
+                    frame="code"
+                    title="Demo"
+                    lang="csharp"
+                    showLineNumbers={false}
+                  />
+                </div>
+                <div class="col-5 fragment">
+                  <Image
+                    src={GapImage}
+                    alt="The stoplight with lamps spread 130 pixels apart and the housing grown to contain them"
+                    width={200}
+                    class="img-fluid rounded"
+                  />
+                </div>
+              </div>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>But the Housing Cannot Count</h2>
+              <p>Its height is still a literal. It does not know anything moved.</p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>But the Housing Cannot Count</h2>
+              <div class="row align-items-center g-4">
+                <div class="col-7">
+                  <Code
+                    code={Figure4}
+                    frame="code"
+                    title="Demo"
+                    lang="csharp"
+                    showLineNumbers={false}
+                  />
+                </div>
+                <div class="col-5 fragment">
+                  <Image
+                    src={EscapeImage}
+                    alt="The same stoplight with the green lamp hanging half outside the bottom of the black housing"
+                    width={200}
+                    class="img-fluid rounded"
+                  />
+                </div>
+              </div>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>So Let It Measure Itself</h2>
+              <p>Two gaps between three lamps, a radius at each end, and a little padding.</p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>So Let It Measure Itself</h2>
+              <div class="row align-items-center g-4">
+                <div class="col-7">
+                  <Code
+                    code={Figure5}
+                    frame="code"
+                    title="Demo"
+                    lang="csharp"
+                    showLineNumbers={false}
+                  />
+                </div>
+                <div class="col-5 fragment">
+                  <Image
+                    src={GapImage}
+                    alt="The stoplight at a 130 pixel gap with the housing correctly grown to contain all three lamps"
+                    width={200}
+                    class="img-fluid rounded"
+                  />
+                </div>
+              </div>
             </section>
 
             <section data-auto-animate data-auto-animate-restart>
               <h2>Centering Without Counting</h2>
-              <Code
-                code={Figure5}
-                frame="code"
-                lang="csharp"
-                showLineNumbers={false}
-              />
-              <p class="fragment">
-                <code>400 / 2</code> is <code>200</code> &mdash; the same number
-                you typed by hand in Lab 1.
-              </p>
-              <p class="fragment">
-                Integer division, and it divides evenly, so nothing is thrown
-                away here.
-              </p>
-              <p class="fragment text-sn-theme">
-                Change the window's width and the light stays centered.
-              </p>
+              <p>Nobody typed 280. The window got wider and the light stayed in the middle.</p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Centering Without Counting</h2>
+              <div class="row align-items-center g-4">
+                <div class="col-7">
+                  <Code
+                    code={Figure6}
+                    frame="code"
+                    title="Demo"
+                    lang="csharp"
+                    showLineNumbers={false}
+                  />
+                </div>
+                <div class="col-5 fragment">
+                  <Image
+                    src={WideImage}
+                    alt="A wider 560 pixel window with the stoplight still centered horizontally"
+                    width={260}
+                    class="img-fluid rounded"
+                  />
+                </div>
+              </div>
             </section>
 
             <section>
-              <h2>Today's Objectives</h2>
+              <h2>Today&#39;s Objectives</h2>
               <ul>
                 <li>Replacing a repeated literal with a named variable</li>
                 <li>Computing one value from another instead of typing it</li>
