@@ -9,9 +9,22 @@ const Figure1 = `string characterName = "Sephiroth";
 int level = 24;`;
 
 const Figure2 = `int score = 0;
-score = 3;`;
+Console.WriteLine(score);
+
+score = 3;
+Console.WriteLine(score);`;
+
+const Figure2Out = `0
+3`;
 
 const Figure3 = `score = score + 2;`;
+
+const Figure3Run = `int score = 3;
+score = score + 2;
+
+Console.WriteLine(score);`;
+
+const Figure3RunOut = `5`;
 
 const Figure4 = `score + 2;`;
 
@@ -49,12 +62,34 @@ Console.WriteLine((2 + 3) * 4);`;
 const Figure9Out = `14
 20`;
 
+const Figure13 = `Console.WriteLine(9 % 2);
+Console.WriteLine(12 % 2);
+Console.WriteLine(14 % 12);`;
+
+const Figure13Out = `1
+0
+2`;
+
+const Figure14 = `Console.WriteLine(20 % 7 * 2);
+Console.WriteLine(20 % (7 * 2));`;
+
+const Figure14Out = `12
+6`;
+
 const Figure10 = `Console.Write("Score: ");
 Console.WriteLine(score);`;
 
+const Figure10Out = `Score: 7`;
+
 const Figure11 = `Console.WriteLine($"Score is {score}.");`;
 
-const Figure12 = `Console.WriteLine($"Two more would put the total at {score + 2}.");`;
+const Figure11Out = `Score is 7.`;
+
+const Figure12 = `Console.WriteLine($"Two more would put the total at {score + 2}.");
+Console.WriteLine($"score is still {score}.");`;
+
+const Figure12Out = `Two more would put the total at 9.
+score is still 7.`;
 
 const Task1 = `string characterName = "Sephiroth";
 int score = 0;
@@ -241,13 +276,27 @@ Total:         210`;
 
             <section data-auto-animate data-auto-animate-restart>
               <h2>Change What Is in the Box</h2>
-              <Code code={Figure2} frame="code" lang="csharp" showLineNumbers={false} />
-              <p class="fragment">
-                The second line has no <code>int</code>. The box already exists.
+              <p>One box, printed twice, holding a different number each time.</p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Change What Is in the Box</h2>
+              <Code code={Figure2} frame="code" lang="csharp" showLineNumbers={false} class="mb-3" />
+              <Code
+                code={Figure2Out}
+                frame="terminal"
+                lang="txt"
+                title="Same variable, twice"
+                showLineNumbers={false}
+                class="fragment"
+              />
+              <p class="fragment mt-3">
+                The second assignment has no <code>int</code>. The box already
+                exists.
               </p>
-              <p class="fragment">
+              <p class="fragment text-sn-theme">
                 Putting a new value in one is called{" "}
-                <b class="text-sn-theme">reassignment</b>.
+                <b>reassignment</b>.
               </p>
             </section>
 
@@ -260,10 +309,27 @@ Total:         210`;
 
             <section data-auto-animate data-auto-animate-restart>
               <h2>Right Side First</h2>
-              <Code code={Figure3} frame="code" lang="csharp" showLineNumbers={false} />
-              <p class="fragment">Work out the right side using the value in the box now.</p>
-              <p class="fragment">Then put the answer back in the same box.</p>
-              <p class="fragment text-sn-theme">Read every assignment right to left.</p>
+              <p>Work out the right side using the value in the box now, then put the answer back in the same box.</p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Right Side First</h2>
+              <Code code={Figure3Run} frame="code" lang="csharp" showLineNumbers={false} class="mb-3" />
+              <Code
+                code={Figure3RunOut}
+                frame="terminal"
+                lang="txt"
+                title="Starting from 3"
+                showLineNumbers={false}
+                class="fragment"
+              />
+              <p class="fragment mt-3">
+                The right side read 3 and produced 5. Only then did the box
+                change.
+              </p>
+              <p class="fragment text-sn-theme">
+                Read every assignment right to left.
+              </p>
             </section>
 
             <section data-auto-animate data-auto-animate-restart>
@@ -280,23 +346,34 @@ Total:         210`;
               <Code code={Figure5Out} frame="terminal" lang="txt" showLineNumbers={false} class="fragment" />
             </section>
 
-            <section>
+            <section data-auto-animate>
               <h2>Look at That Last One</h2>
-              <p>
-                <code>8 / 3</code> printed <code>2</code>.
-              </p>
-              <p class="fragment">Not 2.67. Not 3.</p>
+              <Code
+                code={Figure5Out}
+                frame="terminal"
+                lang="txt"
+                showLineNumbers={false}
+                mark={{ range: "4" }}
+              />
+              <p class="fragment mt-3">Not 2.67. Not 3.</p>
               <p class="fragment text-sn-theme">Where did the rest of it go?</p>
             </section>
 
-            <section>
+            <section data-auto-animate>
               <h2>Two Whole Numbers In, a Whole Number Out</h2>
-              <p>
-                <code>8</code> and <code>3</code> are both <code>int</code>.
+              <Code
+                code={Figure5Out}
+                frame="terminal"
+                lang="txt"
+                showLineNumbers={false}
+                mark={{ range: "4" }}
+              />
+              <p class="fragment mt-3">
+                <code>8</code> and <code>3</code> are both <code>int</code>, so
+                C# keeps only the whole part.
               </p>
-              <p class="fragment">So C# does whole-number division and keeps only the whole part.</p>
-              <p class="fragment">
-                The fraction is <b class="text-sn-theme">discarded</b>, not rounded.
+              <p class="fragment text-sn-theme">
+                The fraction is <b>discarded</b>, not rounded.
               </p>
             </section>
 
@@ -329,16 +406,32 @@ Total:         210`;
               </p>
             </section>
 
-            <section>
+            <section data-auto-animate data-auto-animate-restart>
               <h2>Why Remainder Matters</h2>
-              <div class="text-start">
-                <ul>
-                  <li class="fragment">Is a number even? Check whether <code>n % 2</code> is 0.</li>
-                  <li class="fragment">Splitting people into groups? The remainder is who is left out.</li>
-                  <li class="fragment">Wrapping around a clock or a calendar? Remainder.</li>
-                </ul>
-              </div>
-              <p class="fragment">It appears on the AP exam more than you would expect.</p>
+              <p>Odd or even, and wrapping around a clock. Two of the three things you will use it for.</p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Why Remainder Matters</h2>
+              <Code code={Figure13} frame="code" lang="csharp" showLineNumbers={false} class="mb-3" />
+              <Code
+                code={Figure13Out}
+                frame="terminal"
+                lang="txt"
+                title="Odd, even, and 2 o&#39;clock"
+                showLineNumbers={false}
+                class="fragment"
+              />
+              <p class="fragment mt-3">
+                <code>9 % 2</code> is 1 and <code>12 % 2</code> is 0 &mdash;
+                that is an odd-or-even test.
+              </p>
+              <p class="fragment">
+                <code>14 % 12</code> is 2, which is how 14:00 becomes 2 o&#39;clock.
+              </p>
+              <p class="fragment text-sn-theme">
+                It appears on the AP exam more than you would expect.
+              </p>
             </section>
 
             <section data-auto-animate data-auto-animate-restart>
@@ -348,40 +441,100 @@ Total:         210`;
               <p class="fragment">The same rules as math class. C# did not invent new ones.</p>
             </section>
 
-            <section>
+            <section data-auto-animate data-auto-animate-restart>
               <h2>Where Does % Go?</h2>
-              <p>
-                <code>%</code> has the same priority as <code>*</code> and{" "}
-                <code>/</code>.
+              <p>Same priority as * and /, which means the parentheses change the answer.</p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Where Does % Go?</h2>
+              <Code code={Figure14} frame="code" lang="csharp" showLineNumbers={false} class="mb-3" />
+              <Code
+                code={Figure14Out}
+                frame="terminal"
+                lang="txt"
+                title="Two different answers"
+                showLineNumbers={false}
+                class="fragment"
+              />
+              <p class="fragment mt-3">
+                Left to right without them: <code>20 % 7</code> is 6, times
+                2 is <b>12</b>. With them: <code>20 % 14</code> is <b>6</b>.
               </p>
-              <p class="fragment">When you are unsure, add parentheses.</p>
-              <p class="fragment">They cost nothing and they remove all doubt.</p>
+              <p class="fragment text-sn-theme">
+                When you are unsure, add parentheses. They cost nothing.
+              </p>
             </section>
 
             <section data-auto-animate data-auto-animate-restart>
               <h2>Two Lines to Print One</h2>
-              <Code code={Figure10} frame="code" lang="csharp" showLineNumbers={false} />
-              <p class="fragment">This is how you have joined a label to a value since Activity 1.4.</p>
-              <p class="fragment">It works, and it doubles the length of every program.</p>
+              <p>This is how you have joined a label to a value since Activity 1.4.</p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Two Lines to Print One</h2>
+              <Code code={Figure10} frame="code" lang="csharp" showLineNumbers={false} class="mb-3" />
+              <Code
+                code={Figure10Out}
+                frame="terminal"
+                lang="txt"
+                title="Two lines of code"
+                showLineNumbers={false}
+                class="fragment"
+              />
+              <p class="fragment mt-3">
+                One line of output. It works, and it doubles the length of
+                every program.
+              </p>
             </section>
 
             <section data-auto-animate data-auto-animate-restart>
               <h2>Put the Value in the Sentence</h2>
-              <Code code={Figure11} frame="code" lang="csharp" showLineNumbers={false} />
-              <p class="fragment">
-                The <code>$</code> before the quote turns on the holes.
+              <p>One line this time, and it reads like a sentence.</p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Put the Value in the Sentence</h2>
+              <Code code={Figure11} frame="code" lang="csharp" showLineNumbers={false} class="mb-3" />
+              <Code
+                code={Figure11Out}
+                frame="terminal"
+                lang="txt"
+                title="One line of code"
+                showLineNumbers={false}
+                class="fragment"
+              />
+              <p class="fragment mt-3">
+                The <code>$</code> before the quote turns on the holes. Braces
+                mark a hole, and C# drops the value in.
               </p>
-              <p class="fragment">
-                Braces mark a hole. C# drops the value in. This is{" "}
-                <b class="text-sn-theme">interpolation</b>.
+              <p class="fragment text-sn-theme">
+                This is <b>interpolation</b>.
               </p>
             </section>
 
             <section data-auto-animate data-auto-animate-restart>
               <h2>A Hole Can Hold a Calculation</h2>
-              <Code code={Figure12} frame="code" lang="csharp" showLineNumbers={false} />
-              <p class="fragment">Anything that produces a value fits in a hole.</p>
-              <p class="fragment">The variable itself does not change. It was only read.</p>
+              <p>Anything that produces a value fits in a hole.</p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>A Hole Can Hold a Calculation</h2>
+              <Code code={Figure12} frame="code" lang="csharp" showLineNumbers={false} class="mb-3" />
+              <Code
+                code={Figure12Out}
+                frame="terminal"
+                lang="txt"
+                title="Watch the second line"
+                showLineNumbers={false}
+                class="fragment"
+              />
+              <p class="fragment mt-3">
+                The hole printed 9, and the next line still prints 7.
+              </p>
+              <p class="fragment text-sn-theme">
+                The variable did not change. It was only read.
+              </p>
             </section>
 
             <section>
