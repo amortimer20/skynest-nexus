@@ -153,6 +153,27 @@ Each task's code is the *cumulative* program so far. Use Expressive Code's
 to annotate a line. `collapse={[...]}` can fold unchanged boilerplate.
 Optional/bonus tasks appear sometimes, not as a firm rule.
 
+**Cumulative means the whole program, from line 1, every time — never a
+fragment of it.** A block that starts mid-program leaves a student unable to
+tell whether to append it or start over, and this has been the single biggest
+source of confusion reported from a live lecture. Three related rules follow
+from it:
+
+- **Give the page a standing note** telling students that every block is the
+  whole program and that the `+` lines are what they add. Saying it once per
+  activity beats repeating it per task.
+- **A task that *replaces* code rather than adding it must say so**, because
+  the program gets shorter and `ins` alone cannot express a deletion. State
+  the before and after line counts so the student can check themselves.
+- **A block that genuinely cannot show the whole program** — because the
+  preceding task's code was the student's own to write — stays a fragment, but
+  its `title` must say so (`"Add to the end of 1-8-registration"`), and it is
+  the only case where a fragment is allowed.
+
+**When one activity spans two programs, title every code block with the file
+it belongs to** rather than the activity name. AP CSP `1-9` is the only page
+that does this, and the ambiguity is invisible without it.
+
 A labeled mark draws its label over the first line in the range. Start a
 labeled range on an intentional blank line immediately before the code, and
 include the code lines in the same range. Otherwise, the label can hide the
