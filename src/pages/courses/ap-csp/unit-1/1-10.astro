@@ -1,0 +1,614 @@
+---
+import Presentation from "../../../../components/Presentation.astro";
+import Divider from "../../../../components/ui/Divider.astro";
+import Layout from "../../../../layouts/Layout.astro";
+import { Image } from "astro:assets";
+import TargetImage from "../../../../assets/courses/ap-csp/img/lab-1-7-target.png";
+import GapImage from "../../../../assets/courses/ap-csp/img/lab-1-10-gap130.png";
+import { Code } from "astro-expressive-code/components";
+
+//#region CodeSnippets
+const Figure1 = `Raylib.DrawRectangle(140, 60, 120, 320, Color.Black);
+Raylib.DrawCircle(200, 120, 40, Color.Red);
+Raylib.DrawCircle(200, 220, 40, Color.Yellow);
+Raylib.DrawCircle(200, 320, 40, Color.Green);`;
+
+const Figure2 = `int lampX = 200;
+int firstLampY = 120;
+int lampRadius = 40;
+int gap = 100;
+
+Raylib.DrawCircle(lampX, firstLampY, lampRadius, Color.Red);
+Raylib.DrawCircle(lampX, firstLampY + gap, lampRadius, Color.Yellow);
+Raylib.DrawCircle(lampX, firstLampY + 2 * gap, lampRadius, Color.Green);`;
+
+const Figure3 = `int gap = 100;   // 120, 220, 320
+int gap = 130;   // 120, 250, 380`;
+
+const Figure4 = `int housingHeight = 2 * gap + 2 * lampRadius + 2 * padding;`;
+
+const Figure5 = `int lampX = screenWidth / 2;`;
+
+const Task1 = `#:package Raylib-cs@8.0.0
+
+using Raylib_cs;
+
+int screenWidth = 400;
+int screenHeight = 600;
+
+Raylib.InitWindow(screenWidth, screenHeight, "Stoplight");
+Raylib.SetTargetFPS(60);
+
+while (!Raylib.WindowShouldClose())
+{
+    Raylib.BeginDrawing();
+    Raylib.ClearBackground(Color.DarkGray);
+
+    Raylib.DrawRectangle(140, 60, 120, 320, Color.Black);
+    Raylib.DrawCircle(200, 120, 40, Color.Red);
+    Raylib.DrawCircle(200, 220, 40, Color.Yellow);
+    Raylib.DrawCircle(200, 320, 40, Color.Green);
+
+    Raylib.EndDrawing();
+}
+
+Raylib.CloseWindow();`;
+
+const Task2 = `#:package Raylib-cs@8.0.0
+
+using Raylib_cs;
+
+int screenWidth = 400;
+int screenHeight = 600;
+
+int lampX = 200;
+int firstLampY = 120;
+int lampRadius = 40;
+int gap = 100;
+
+Raylib.InitWindow(screenWidth, screenHeight, "Stoplight");
+Raylib.SetTargetFPS(60);
+
+while (!Raylib.WindowShouldClose())
+{
+    Raylib.BeginDrawing();
+    Raylib.ClearBackground(Color.DarkGray);
+
+    Raylib.DrawRectangle(140, 60, 120, 320, Color.Black);
+    Raylib.DrawCircle(lampX, firstLampY, lampRadius, Color.Red);
+    Raylib.DrawCircle(lampX, firstLampY + gap, lampRadius, Color.Yellow);
+    Raylib.DrawCircle(lampX, firstLampY + 2 * gap, lampRadius, Color.Green);
+
+    Raylib.EndDrawing();
+}
+
+Raylib.CloseWindow();`;
+
+const Task3 = `#:package Raylib-cs@8.0.0
+
+using Raylib_cs;
+
+int screenWidth = 400;
+int screenHeight = 600;
+
+int lampRadius = 40;
+int padding = 20;
+int gap = 100;
+
+int lampX = screenWidth / 2;
+int firstLampY = 120;
+
+int housingWidth = 2 * (lampRadius + padding);
+int housingHeight = 2 * gap + 2 * lampRadius + 2 * padding;
+int housingX = lampX - housingWidth / 2;
+int housingY = firstLampY - lampRadius - padding;
+
+Raylib.InitWindow(screenWidth, screenHeight, "Stoplight");
+Raylib.SetTargetFPS(60);
+
+while (!Raylib.WindowShouldClose())
+{
+    Raylib.BeginDrawing();
+    Raylib.ClearBackground(Color.DarkGray);
+
+    Raylib.DrawRectangle(housingX, housingY, housingWidth, housingHeight, Color.Black);
+    Raylib.DrawCircle(lampX, firstLampY, lampRadius, Color.Red);
+    Raylib.DrawCircle(lampX, firstLampY + gap, lampRadius, Color.Yellow);
+    Raylib.DrawCircle(lampX, firstLampY + 2 * gap, lampRadius, Color.Green);
+
+    Raylib.EndDrawing();
+}
+
+Raylib.CloseWindow();`;
+//#endregion
+---
+
+<Layout>
+  <div class="container my-4">
+    <div class="row justify-content-center">
+      <div class="col-sm-12 col-md-10">
+        <a href="/courses/ap-csp/" class="btn btn-sm btn-outline-light mb-3">
+          <i class="si-arrow-left"></i> Back
+        </a>
+
+        <h1>Activity 1.10: Raylib Lab 2 &mdash; Variables Driving a Drawing</h1>
+
+        <p>
+          <span class="badge text-bg-secondary">Homework</span>
+          <span class="ms-2 text-body-secondary"
+            >Built at home. Verified in class at the start of the next
+            session.</span
+          >
+        </p>
+
+        <Divider variant="8" classes="mb-5" />
+
+        <!-- What You're Building -->
+        <section id="target">
+          <h2>What You're Building</h2>
+
+          <div class="row g-4 my-4 justify-content-center">
+            <div class="col-6 text-center">
+              <Image
+                src={TargetImage}
+                alt="A 400 by 600 dark gray window with a black rectangular stoplight housing centered near the top, holding a red, a yellow, and a green circle stacked 100 pixels apart"
+                width={280}
+                class="img-fluid rounded"
+              />
+              <p class="text-body-secondary mt-2 mb-0">
+                <code>gap = 100</code>
+              </p>
+            </div>
+            <div class="col-6 text-center">
+              <Image
+                src={GapImage}
+                alt="The same stoplight with the three lamps spread further apart and the black housing grown taller to contain them"
+                width={280}
+                class="img-fluid rounded"
+              />
+              <p class="text-body-secondary mt-2 mb-0">
+                <code>gap = 130</code>
+              </p>
+            </div>
+          </div>
+
+          <p>
+            <b>The picture on the left is Lab 1's stoplight.</b> Not a redrawing
+            of it &mdash; the same image file, because the program you finish
+            today produces it pixel for pixel.
+          </p>
+
+          <p>
+            <b class="text-sn-theme">The picture on the right is the point.</b>{" "}
+            It is the same program after <b>one number</b> changed. Every lamp
+            moved and the housing grew to fit, and you will not have touched a
+            single coordinate to do it.
+          </p>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Launch / Concept -->
+        <section id="launch">
+          <Presentation>
+            <section>
+              <h2>Activity 1.10</h2>
+              <h3 class="text-sn-theme">
+                Raylib Lab 2 &mdash; Variables Driving a Drawing
+              </h3>
+            </section>
+
+            <section>
+              <h2>Key Concepts</h2>
+              <p>What a Literal Costs You</p>
+              <p>One Name, Many Places</p>
+              <p>Numbers Derived From Other Numbers</p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>You Already Found the Problem</h2>
+              <p>
+                Lab 1 ended by asking you to add a fourth lamp, and to count how
+                many numbers you had to change.
+              </p>
+              <p class="fragment">Nobody's count was one.</p>
+              <p class="fragment text-sn-theme">
+                Today is about making it one.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Twelve Numbers, No Names</h2>
+              <Code
+                code={Figure1}
+                frame="code"
+                lang="csharp"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                Move the whole light 50 pixels down. Which numbers change?
+              </p>
+              <p class="fragment text-sn-theme">
+                All eight of the y values. By hand. Every time.
+              </p>
+            </section>
+
+            <section>
+              <h2>A Number With No Name Is a Guess</h2>
+              <p>
+                Look at <code>320</code> in that first line. Is it a position, a
+                size, or a distance?
+              </p>
+              <p class="fragment">
+                You cannot tell, and neither can anyone reading your program
+                &mdash; including you, next week.
+              </p>
+              <p class="fragment text-sn-theme">
+                A variable is how a number says what it is for.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Same Picture, Different Program</h2>
+              <Code
+                code={Figure1}
+                frame="code"
+                lang="csharp"
+                showLineNumbers={false}
+              />
+            </section>
+
+            <section data-auto-animate>
+              <h2>Same Picture, Different Program</h2>
+              <Code
+                code={Figure2}
+                frame="code"
+                lang="csharp"
+                showLineNumbers={false}
+                mark={[
+                  { label: "One x. One radius. One gap", range: "6-8" },
+                ]}
+              />
+            </section>
+
+            <section>
+              <h2>Nothing on Screen Changed</h2>
+              <p>
+                That is not a disappointing result. It is the{" "}
+                <b class="text-sn-theme">proof</b>.
+              </p>
+              <p class="fragment">
+                If the picture had changed, you would have broken something
+                while rewriting it.
+              </p>
+              <p class="fragment">
+                An identical picture means the rewrite was honest.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Now One Number Moves Three Lamps</h2>
+              <Code
+                code={Figure3}
+                frame="code"
+                lang="csharp"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                <code>firstLampY + gap</code> and{" "}
+                <code>firstLampY + 2 * gap</code> recompute themselves.
+              </p>
+              <p class="fragment text-sn-theme">
+                You changed one character and moved two lamps.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>But the Housing Did Not Grow</h2>
+              <p>
+                Widen the gap far enough and the green lamp slides straight out
+                the bottom of the black box.
+              </p>
+              <p class="fragment">
+                The housing's height is still a literal. It does not know
+                anything moved.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>But the Housing Did Not Grow</h2>
+              <Code
+                code={Figure4}
+                frame="code"
+                lang="csharp"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                Two gaps between three lamps, a radius at the top and the
+                bottom, and a little padding at each end.
+              </p>
+              <p class="fragment text-sn-theme">
+                Now the box measures itself.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Centering Without Counting</h2>
+              <Code
+                code={Figure5}
+                frame="code"
+                lang="csharp"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                <code>400 / 2</code> is <code>200</code> &mdash; the same number
+                you typed by hand in Lab 1.
+              </p>
+              <p class="fragment">
+                Integer division, and it divides evenly, so nothing is thrown
+                away here.
+              </p>
+              <p class="fragment text-sn-theme">
+                Change the window's width and the light stays centered.
+              </p>
+            </section>
+
+            <section>
+              <h2>Today's Objectives</h2>
+              <ul>
+                <li>Replacing a repeated literal with a named variable</li>
+                <li>Computing one value from another instead of typing it</li>
+                <li>
+                  Verifying a rewrite by confirming the output did{" "}
+                  <i>not</i> change
+                </li>
+                <li>Making a single edit change the whole drawing</li>
+              </ul>
+            </section>
+
+            <section>
+              <h2>Key Terms</h2>
+              <div class="text-start">
+                <dl>
+                  <dt>Literal</dt>
+                  <dd>
+                    A value typed directly into the program, like{" "}
+                    <code>320</code>.
+                  </dd>
+                  <dt>Magic number</dt>
+                  <dd>
+                    A literal whose meaning is not written down anywhere. The
+                    thing you are removing today.
+                  </dd>
+                  <dt>Derived value</dt>
+                  <dd>
+                    A value calculated from other values rather than typed in.
+                  </dd>
+                  <dt>Single source of truth</dt>
+                  <dd>
+                    One place a fact is written, so it can never disagree with
+                    itself.
+                  </dd>
+                </dl>
+              </div>
+            </section>
+          </Presentation>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Build -->
+        <section id="build">
+          <h2>Build</h2>
+
+          <p>
+            Make a copy of your finished Lab 1 program, named{" "}
+            <b class="text-sn-theme">1-10-stoplight</b>. Work in the copy. You
+            will want the original to compare against.
+          </p>
+
+          <p>
+            <b>Run your program after every task.</b> For Tasks 1 through 3 the
+            window should look <i>exactly</i> the same every single time. That
+            is how you know each step was correct.
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>Task 1: The Starting Point</h3>
+          <ul>
+            <li>
+              Strip your copy back to the housing and the three lamps, matching
+              the code below. Leave out the pole and the sign from Lab 1's Task
+              3 &mdash; they come back at the end if you want them.
+            </li>
+            <li>Run it. Confirm you get the picture at the top of this page.</li>
+            <li>
+              Count the numbers between <code>BeginDrawing</code> and{" "}
+              <code>EndDrawing</code>. Write the count down. You are going to
+              compare against it later.
+            </li>
+          </ul>
+
+          <Code
+            code={Task1}
+            frame="code"
+            lang="csharp"
+            title="Raylib Lab 2 — Variables Driving a Drawing"
+          />
+
+          <hr class="my-4" />
+
+          <h3>Task 2: Name the Lamps</h3>
+          <ul>
+            <li>
+              Add the four declarations, then rewrite the three{" "}
+              <code>DrawCircle</code> calls to use them.
+            </li>
+            <li>
+              <b>The housing keeps its literal numbers for now.</b> One thing at
+              a time.
+            </li>
+            <li>
+              Run it. <b class="text-sn-theme">The picture must not change.</b>{" "}
+              If it did, one of your four numbers is wrong &mdash; and because
+              the old version is still on disk, you can compare directly.
+            </li>
+            <li>
+              Only <code>firstLampY</code> appears as a bare number in a{" "}
+              <code>DrawCircle</code> call. The other two lamps are{" "}
+              <i>calculated</i>.
+            </li>
+          </ul>
+
+          <Code
+            code={Task2}
+            frame="code"
+            lang="csharp"
+            title="Raylib Lab 2 — Variables Driving a Drawing"
+            ins={{ range: "8-11" }}
+            mark={[{ range: "22-24" }]}
+          />
+
+          <hr class="my-4" />
+
+          <h3>Task 3: Let the Housing Measure Itself</h3>
+          <ul>
+            <li>
+              Add <code>padding</code>, then the four housing values, then
+              rewrite <code>DrawRectangle</code> to use them.
+            </li>
+            <li>
+              Replace <code>lampX</code>'s literal <code>200</code> with{" "}
+              <code>screenWidth / 2</code> while you are here.
+            </li>
+            <li>
+              Run it. <b>Still identical.</b> Every one of those four
+              expressions has to come out to the number it replaced: 120, 320,
+              140, and 60.
+            </li>
+            <li>
+              <b class="text-sn-theme">Now the payoff.</b> Change{" "}
+              <code>gap</code> to 130 and run it. Compare against the second
+              picture at the top of this page.
+            </li>
+            <li>
+              Set <code>gap</code> back to 100 before you submit.
+            </li>
+          </ul>
+
+          <Code
+            code={Task3}
+            frame="code"
+            lang="csharp"
+            title="Raylib Lab 2 — Variables Driving a Drawing"
+            ins={{ range: "15-18" }}
+            mark={[{ range: "28" }]}
+          />
+
+          <hr class="my-4" />
+
+          <h3>Challenge (Optional): The Fourth Lamp, Again</h3>
+          <ul>
+            <li>
+              Add a fourth lamp below the green one, evenly spaced with the rest,
+              and make the housing grow to hold it.
+            </li>
+            <li>
+              You will need one new <code>DrawCircle</code> line, and{" "}
+              <code>housingHeight</code> will need to account for three gaps
+              instead of two.
+            </li>
+            <li>
+              <b>Compare that against the count you wrote down in Lab 1.</b>{" "}
+              That difference is the entire reason this lab exists.
+            </li>
+          </ul>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Checkpoint -->
+        <section id="checkpoint">
+          <h2>Checkpoint</h2>
+
+          <ul>
+            <li>
+              With <code>gap</code> at 100, your window is identical to the
+              first picture on this page.
+            </li>
+            <li>
+              No <code>DrawCircle</code> or <code>DrawRectangle</code> call
+              contains a bare coordinate number any more.
+            </li>
+            <li>
+              Changing <code>gap</code> alone moves the lamps{" "}
+              <b>and</b> resizes the housing.
+            </li>
+            <li>
+              You can name what every one of your variables is measuring.
+            </li>
+            <li>
+              <b class="text-sn-theme">Be ready for this in class:</b> you will
+              be asked to make one small change to the drawing on the spot.
+            </li>
+          </ul>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Reflection -->
+        <section id="reflection">
+          <h2>Reflection</h2>
+
+          <p>Answer the following questions before submitting your work.</p>
+
+          <ol>
+            <li>
+              Tasks 2 and 3 both left the picture exactly as it was. Explain why
+              an unchanged picture was the result you wanted, and what it would
+              have meant if the picture <i>had</i> changed.
+            </li>
+            <li>
+              Changing <code>gap</code> by itself moves two lamps and resizes
+              the housing. Trace that chain: name every value that recalculates
+              as a result, and say why each one had to.
+            </li>
+            <li>
+              In Lab 1 you counted the numbers you had to change to add a fourth
+              lamp. What would that count be now? Describe one situation outside
+              of this stoplight where the same argument would apply.
+            </li>
+          </ol>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Submit -->
+        <section id="submit">
+          <h2>Submit</h2>
+
+          <p>Submit three things to the dropbox:</p>
+
+          <ol>
+            <li>
+              Your <b class="text-sn-theme">1-10-stoplight</b> program file,
+              with <code>gap</code> set back to 100.
+            </li>
+            <li>
+              Two screenshots: your window at <code>gap = 100</code> and at{" "}
+              <code>gap = 130</code>.
+            </li>
+            <li>Your three reflection answers.</li>
+          </ol>
+
+          <h1
+            class="text-center mt-5 text-sn-theme border border-primary slow-flash"
+          >
+            Activity Complete
+          </h1>
+        </section>
+      </div>
+    </div>
+  </div>
+</Layout>
