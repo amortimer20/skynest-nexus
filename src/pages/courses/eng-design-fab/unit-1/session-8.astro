@@ -2,6 +2,29 @@
 import Presentation from "../../../../components/Presentation.astro";
 import Divider from "../../../../components/ui/Divider.astro";
 import Layout from "../../../../layouts/Layout.astro";
+
+//#region MathSnippets
+// KaTeX, rendered by the Reveal math plugin. Two rules for editing these:
+//
+//   1. `String.raw` is required. In a normal template literal `\frac` and
+//      `\text` would be read as the escape sequences \f (form feed) and \t
+//      (tab), silently corrupting the formula.
+//   2. They have to live up here, not inline in the markup. KaTeX's braces
+//      are JSX expressions to the Astro compiler -- `\frac{12}{1}` inline is
+//      a build error, not a formula.
+//
+// Math also only renders *inside* <Presentation>; the plugin walks the Reveal
+// slides element only. And it skips <code> and <pre>, so never wrap it.
+const ChainSetup = String.raw`$$8\ \text{ft} \times \frac{12\ \text{in}}{1\ \text{ft}} \times \frac{25.4\ \text{mm}}{1\ \text{in}}$$`;
+
+const ChainCancelled = String.raw`$$8\ \cancel{\text{ft}} \times \frac{12\ \cancel{\text{in}}}{1\ \cancel{\text{ft}}} \times \frac{25.4\ \text{mm}}{1\ \cancel{\text{in}}} = 2438.4\ \text{mm}$$`;
+
+const MixedStep1 = String.raw`$$5\ \cancel{\text{ft}} \times \frac{12\ \text{in}}{1\ \cancel{\text{ft}}} = 60\ \text{in}$$`;
+
+const MixedStep2 = String.raw`$$60\ \text{in} + 6\ \text{in} = 66\ \text{in}$$`;
+
+const MixedStep3 = String.raw`$$66\ \cancel{\text{in}} \times \frac{25.4\ \text{mm}}{1\ \cancel{\text{in}}} = 1676.4\ \text{mm}$$`;
+//#endregion
 ---
 
 <Layout>
@@ -64,17 +87,16 @@ import Layout from "../../../../layouts/Layout.astro";
 
             <section data-auto-animate>
               <h2>Worked Example: 8 Feet to Millimeters</h2>
-              <p>
-                <code>8 ft &times; (12 in / 1 ft) &times; (25.4 mm / 1 in)</code>
-              </p>
+              <p>{ChainSetup}</p>
             </section>
 
             <section data-auto-animate data-auto-animate-restart>
               <h2>Worked Example: 8 Feet to Millimeters</h2>
-              <p>
-                <code>8 <s>ft</s> &times; (12 <s>in</s> / 1 <s>ft</s>) &times; (25.4 mm / 1 <s>in</s>) = 2438.4 mm</code>
+              <p>{ChainCancelled}</p>
+              <p class="fragment">
+                &ldquo;ft&rdquo; cancels first, then &ldquo;in&rdquo; cancels.
+                Only &ldquo;mm&rdquo; is left.
               </p>
-              <p class="fragment">"ft" cancels first, then "in" cancels. Only "mm" is left.</p>
             </section>
 
             <section>
@@ -88,14 +110,14 @@ import Layout from "../../../../layouts/Layout.astro";
             <section data-auto-animate>
               <h2>Worked Example: 5 ft 6 in to Millimeters</h2>
               <p>Step 1: convert the feet part to inches.</p>
-              <p><code>5 ft &times; (12 in / 1 ft) = 60 in</code></p>
+              <p>{MixedStep1}</p>
             </section>
 
             <section data-auto-animate data-auto-animate-restart>
               <h2>Worked Example: 5 ft 6 in to Millimeters</h2>
               <p>Step 2: add the leftover 6 inches, then convert the total.</p>
-              <p><code>60 in + 6 in = 66 in</code></p>
-              <p class="fragment"><code>66 in &times; (25.4 mm / 1 in) = 1676.4 mm</code></p>
+              <p>{MixedStep2}</p>
+              <p class="fragment">{MixedStep3}</p>
             </section>
 
             <section data-auto-animate data-auto-animate-restart>
