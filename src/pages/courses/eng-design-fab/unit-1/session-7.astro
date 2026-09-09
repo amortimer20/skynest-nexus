@@ -2,6 +2,34 @@
 import Presentation from "../../../../components/Presentation.astro";
 import Divider from "../../../../components/ui/Divider.astro";
 import Layout from "../../../../layouts/Layout.astro";
+
+//#region MathSnippets
+// KaTeX, rendered by the Reveal math plugin. Two rules for editing these:
+//
+//   1. `String.raw` is required. In a normal template literal `\frac` and
+//      `\text` would be read as the escape sequences \f (form feed) and \t
+//      (tab), silently corrupting the formula.
+//   2. They have to live up here, not inline in the markup. KaTeX's braces
+//      are JSX expressions to the Astro compiler -- `\frac{25.4}{1}` inline
+//      is a build error, not a formula.
+//
+// Math also only renders *inside* <Presentation>; the plugin walks the Reveal
+// slides element only, which is why the Build tables below stay <code>. And it
+// skips <code> and <pre>, so never wrap it.
+const FactorDisplay = String.raw`$$\frac{25.4\ \text{mm}}{1\ \text{in}}$$`;
+
+const FracToDecimal = String.raw`$$\frac{3}{8}\ \text{in} \;\rightarrow\; 3 \div 8 = 0.375\ \text{in}$$`;
+
+// Inline, so the two-kinds-of-fraction contrast lands inside the sentence
+// that draws it.
+const MeasurementInline = String.raw`$\frac{3}{8}\ \text{in}$`;
+
+const FactorInline = String.raw`$\frac{25.4\ \text{mm}}{1\ \text{in}}$`;
+
+const WorkedSetup = String.raw`$$0.375\ \text{in} \times \frac{25.4\ \text{mm}}{1\ \text{in}}$$`;
+
+const WorkedCancelled = String.raw`$$0.375\ \cancel{\text{in}} \times \frac{25.4\ \text{mm}}{1\ \cancel{\text{in}}} = 9.525\ \text{mm}$$`;
+//#endregion
 ---
 
 <Layout>
@@ -54,10 +82,8 @@ import Layout from "../../../../layouts/Layout.astro";
 
             <section>
               <h2>The Conversion Factor</h2>
-              <p>
-                A fraction that equals <b class="text-sn-theme">1</b> &mdash;
-                like <code>25.4 mm / 1 in</code>.
-              </p>
+              <p>A fraction that equals <b class="text-sn-theme">1</b>.</p>
+              <p>{FactorDisplay}</p>
               <p class="fragment">
                 Multiplying by it changes the units, not the actual size.
               </p>
@@ -86,7 +112,7 @@ import Layout from "../../../../layouts/Layout.astro";
                 A fraction <i>is</i> a division problem. Top divided by
                 bottom.
               </p>
-              <p class="fragment"><code>3/8 in &rarr; 3 &divide; 8 = 0.375 in</code></p>
+              <p class="fragment">{FracToDecimal}</p>
               <p class="fragment">
                 Do this before you touch the conversion factor, not in your
                 head halfway through.
@@ -99,12 +125,12 @@ import Layout from "../../../../layouts/Layout.astro";
                 Today has two kinds, and they behave differently.
               </p>
               <p class="fragment">
-                The <b class="text-sn-theme">measurement</b> fraction
-                (3/8 in) gets divided out into a decimal.
+                The <b class="text-sn-theme">measurement</b> fraction{" "}
+                {MeasurementInline} gets divided out into a decimal.
               </p>
               <p class="fragment">
-                The <b class="text-sn-theme">conversion factor</b> fraction
-                (25.4 mm / 1 in) <i>stays</i> a fraction &mdash; that's how
+                The <b class="text-sn-theme">conversion factor</b> fraction{" "}
+                {FactorInline} <i>stays</i> a fraction &mdash; that&#39;s how
                 its units cancel.
               </p>
             </section>
@@ -120,18 +146,17 @@ import Layout from "../../../../layouts/Layout.astro";
 
             <section data-auto-animate>
               <h2>Worked Example</h2>
-              <p><code>3/8 in &rarr; 3 &divide; 8 = 0.375 in</code></p>
-              <p class="fragment">
-                <code>0.375 in &times; (25.4 mm / 1 in)</code>
-              </p>
+              <p>{FracToDecimal}</p>
+              <p class="fragment">{WorkedSetup}</p>
             </section>
 
             <section data-auto-animate data-auto-animate-restart>
               <h2>Worked Example</h2>
-              <p>
-                <code>0.375 <s>in</s> &times; (25.4 mm / 1 <s>in</s>) = 9.525 mm</code>
+              <p>{WorkedCancelled}</p>
+              <p class="fragment">
+                The &ldquo;in&rdquo; units cancel. Only &ldquo;mm&rdquo; is
+                left.
               </p>
-              <p class="fragment">The "in" units cancel. Only "mm" is left.</p>
             </section>
 
             <section>
