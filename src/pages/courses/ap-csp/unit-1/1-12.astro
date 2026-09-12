@@ -1,0 +1,959 @@
+---
+import Presentation from "../../../../components/Presentation.astro";
+import Divider from "../../../../components/ui/Divider.astro";
+import Layout from "../../../../layouts/Layout.astro";
+import { Code } from "astro-expressive-code/components";
+
+//#region CodeSnippets
+const Figure1 = `int temperature = 31;
+
+if (temperature > 30)
+{
+    Console.WriteLine("Heat warning.");
+}
+
+Console.WriteLine("Report complete.");`;
+
+const Figure1Out = `Heat warning.
+Report complete.`;
+
+const Figure1Out2 = `Report complete.`;
+
+const Figure2 = `int age = 12;
+
+if (age >= 13)
+{
+    Console.WriteLine("Access granted.");
+}
+else
+{
+    Console.WriteLine("Access denied.");
+}`;
+
+const Figure2Out = `Access denied.`;
+
+const Figure3 = `bool isRaining = true;
+
+if (isRaining)
+{
+    Console.WriteLine("Take an umbrella.");
+}`;
+
+const Figure3Out = `Take an umbrella.`;
+
+const Figure4 = `int fuelPercent = 12;
+
+if (fuelPercent)
+{
+    Console.WriteLine("Fuel!");
+}`;
+
+const Figure4Out = `1-12-launch.cs(3,5): error CS0029: Cannot implicitly convert type 'int' to 'bool'
+The build failed. Fix the build errors and run again.`;
+
+const Figure5 = `bool isLaunchReady = false;
+
+if (isLaunchReady = true)
+{
+    Console.WriteLine("Cleared for launch.");
+}
+else
+{
+    Console.WriteLine("Hold.");
+}
+
+Console.WriteLine($"Ready: {isLaunchReady}");`;
+
+const Figure5Out = `1-12-launch.cs(3,5): warning CS0665: Assignment in conditional expression is always constant; did you mean to use == instead of = ?
+Cleared for launch.
+Ready: True`;
+
+const NotationCs = `if (score >= 60)
+{
+    Console.WriteLine("Pass");
+}
+else
+{
+    Console.WriteLine("Fail");
+}`;
+
+const NotationPseudo = `IF(score ≥ 60)
+{
+  DISPLAY("Pass")
+}
+ELSE
+{
+  DISPLAY("Fail")
+}`;
+
+const Task1 = `int fuelPercent = 12;
+
+Console.WriteLine($"Fuel: {fuelPercent}");
+
+if (fuelPercent < 20)
+{
+    Console.WriteLine("WARNING: fuel low.");
+}
+
+Console.WriteLine("Check complete.");`;
+
+const Task2 = `int fuelPercent = 12;
+int crewCount = 7;
+
+Console.WriteLine($"Fuel: {fuelPercent}");
+
+if (fuelPercent < 20)
+{
+    Console.WriteLine("WARNING: fuel low.");
+}
+else
+{
+    Console.WriteLine("Fuel level nominal.");
+}
+
+Console.WriteLine($"Crew: {crewCount}");
+
+if (crewCount >= 5)
+{
+    Console.WriteLine("Full crew aboard.");
+}
+else
+{
+    Console.WriteLine("Running short-handed.");
+}
+
+Console.WriteLine("Check complete.");`;
+
+const Task3 = `int fuelPercent = 12;
+int crewCount = 7;
+
+Console.WriteLine($"Fuel: {fuelPercent}");
+
+if (fuelPercent < 20)
+{
+    Console.WriteLine("WARNING: fuel low.");
+}
+else
+{
+    Console.WriteLine("Fuel level nominal.");
+}
+
+Console.WriteLine($"Crew: {crewCount}");
+
+if (crewCount >= 5)
+{
+    Console.WriteLine("Full crew aboard.");
+}
+else
+{
+    Console.WriteLine("Running short-handed.");
+}
+
+Console.WriteLine("Check complete.");
+Console.WriteLine();
+
+// Ask the user for a cargo mass and convert it to a whole number
+// If the mass is over 500, refuse the launch
+// Otherwise approve it, and show the mass in the message`;
+
+const ExampleOutput = `Fuel: 12
+WARNING: fuel low.
+Crew: 7
+Full crew aboard.
+Check complete.
+
+Cargo mass? 620 [Enter]
+LAUNCH REFUSED: cargo too heavy.`;
+
+const StyleAllman = `if (score >= 60)
+{
+    Console.WriteLine("Pass");
+}
+else
+{
+    Console.WriteLine("Fail");
+}`;
+
+const StyleKandR = `if (score >= 60) {
+    Console.WriteLine("Pass");
+} else {
+    Console.WriteLine("Fail");
+}`;
+
+const StylePython = `if score >= 60:
+    print("Pass")
+else:
+    print("Fail")`;
+
+const StyleEnd = `if score >= 60 then
+  print("Pass")
+else
+  print("Fail")
+end`;
+//#endregion
+---
+
+<Layout>
+  <div class="container my-4">
+    <div class="row justify-content-center">
+      <div class="col-sm-12 col-md-10">
+        <a href="/courses/ap-csp/" class="btn btn-sm btn-outline-light mb-3">
+          <i class="si-arrow-left"></i> Back
+        </a>
+
+        <h1>Activity 1.12: Making Decisions</h1>
+        <Divider variant="8" classes="mb-5" />
+
+        <!-- Launch / Concept -->
+        <section id="launch">
+          <Presentation>
+            <section>
+              <h2>Activity 1.12</h2>
+              <h3 class="text-sn-theme">Making Decisions</h3>
+            </section>
+
+            <section>
+              <h2>Key Concepts</h2>
+              <p>Running Code Only Sometimes</p>
+              <p>The Other Path</p>
+              <p>A Condition Must Be a Question</p>
+              <p>Selection</p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Every Program You Have Written Ran Every Line</h2>
+              <p>
+                Top to bottom, every single time. Nothing was ever skipped, and
+                nothing was ever chosen.
+              </p>
+              <p class="fragment">
+                Today that changes, and it is the biggest step the course has
+                taken so far.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Every Program You Have Written Ran Every Line</h2>
+              <p>
+                Activity 1.11 gave you comparisons that produce{" "}
+                <code>true</code> and <code>false</code>. You stored them and
+                printed them, and that was all they did.
+              </p>
+              <p class="fragment text-sn-theme">
+                Those booleans were built to be used here. This is what they
+                were for.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>if Makes a Block Optional</h2>
+              <Code
+                code={Figure1}
+                frame="code"
+                lang="csharp"
+                showLineNumbers={false}
+              />
+            </section>
+
+            <section data-auto-animate>
+              <h2>if Makes a Block Optional</h2>
+              <Code
+                code={Figure1Out}
+                frame="terminal"
+                lang="txt"
+                title="temperature is 31"
+                showLineNumbers={false}
+                class="mb-2"
+              />
+              <Code
+                code={Figure1Out2}
+                frame="terminal"
+                lang="txt"
+                title="temperature is 18"
+                showLineNumbers={false}
+                class="fragment"
+              />
+              <p class="fragment">
+                Same program, two different outputs.{" "}
+                <b class="text-sn-theme">The last line ran both times</b>{" "}
+                &mdash; only the block inside the braces was skipped.
+              </p>
+            </section>
+
+            <section>
+              <h2>Three Things to Read in That Shape</h2>
+              <div class="text-start">
+                <ul>
+                  <li class="fragment">
+                    The <b>condition</b> in the parentheses has to be something
+                    that is already <code>true</code> or <code>false</code>
+                  </li>
+                  <li class="fragment">
+                    The <b>braces</b> mark exactly which lines are optional
+                  </li>
+                  <li class="fragment">
+                    Everything <b>outside</b> the braces runs no matter what
+                  </li>
+                </ul>
+              </div>
+              <p class="fragment">
+                Miss the third one and you will spend an hour wondering why a
+                line you thought was part of the decision keeps printing.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>else Supplies the Other Path</h2>
+              <Code
+                code={Figure2}
+                frame="code"
+                lang="csharp"
+                showLineNumbers={false}
+              />
+            </section>
+
+            <section data-auto-animate>
+              <h2>else Supplies the Other Path</h2>
+              <Code
+                code={Figure2Out}
+                frame="terminal"
+                lang="txt"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                <b class="text-sn-theme">Exactly one</b> of the two blocks runs.
+                Never both. Never neither.
+              </p>
+              <p class="fragment">
+                <code>else</code> has no condition of its own, because it does
+                not need one. It means &ldquo;in every other case.&rdquo;
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>A bool Is Already a Condition</h2>
+              <Code
+                code={Figure3}
+                frame="code"
+                lang="csharp"
+                showLineNumbers={false}
+              />
+            </section>
+
+            <section data-auto-animate>
+              <h2>A bool Is Already a Condition</h2>
+              <Code
+                code={Figure3Out}
+                frame="terminal"
+                lang="txt"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                No comparison needed. <code>isRaining</code> is already{" "}
+                <code>true</code> or <code>false</code>, which is the whole of
+                what a condition has to be.
+              </p>
+              <p class="fragment text-sn-theme">
+                Writing <code>if (isRaining == true)</code> asks whether{" "}
+                <code>true</code> equals <code>true</code>. It works, and it is
+                noise. This is why naming booleans as questions pays off.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>C# Will Not Guess What You Meant</h2>
+              <Code
+                code={Figure4}
+                frame="code"
+                lang="csharp"
+                showLineNumbers={false}
+              />
+              <p class="fragment">A fuel level is a number, not a question.</p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>C# Will Not Guess What You Meant</h2>
+              <Code
+                code={Figure4Out}
+                frame="terminal"
+                lang="txt"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                Some languages treat any non-zero number as &ldquo;true
+                enough&rdquo; and run the block. <b>C# refuses to build.</b> A
+                condition must be a <code>bool</code> and nothing else.
+              </p>
+              <p class="fragment text-sn-theme">
+                CS0029 again &mdash; the same error from Activity 1.8 and
+                Activity 1.11, arriving in a third place.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>The One C# Lets Through</h2>
+              <Code
+                code={Figure5}
+                frame="code"
+                lang="csharp"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                One equals sign, inside a condition, on a variable that starts
+                out <code>false</code>.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>The One C# Lets Through</h2>
+              <Code
+                code={Figure5Out}
+                frame="terminal"
+                lang="txt"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                <b class="text-sn-theme">
+                  That is a warning, not an error, and the program ran.
+                </b>{" "}
+                It printed the launch clearance for a vehicle that was not
+                ready.
+              </p>
+              <p class="fragment">
+                <code>isLaunchReady = true</code> put <code>true</code> into the
+                variable and then handed that <code>true</code> to the{" "}
+                <code>if</code>. The condition could not have come out any other
+                way &mdash; and the variable is now permanently changed.
+              </p>
+            </section>
+
+            <section>
+              <h2>Read CS0665 Out Loud Once</h2>
+              <p>
+                <i>
+                  &ldquo;Assignment in conditional expression is always
+                  constant; did you mean to use == instead of = ?&rdquo;
+                </i>
+              </p>
+              <p class="fragment">
+                The compiler worked out what you probably meant and told you so.
+                It still built the program, because assigning inside a condition
+                is legal C#.
+              </p>
+              <p class="fragment text-sn-theme">
+                Activity 1.11 said <code>=</code> and <code>==</code> do
+                unrelated jobs. This is the place where getting them backwards
+                costs you a wrong answer instead of a build error.
+              </p>
+            </section>
+
+            <section>
+              <h2>You Have Just Learned Selection</h2>
+              <p>
+                Choosing between paths is called{" "}
+                <b class="text-sn-theme">selection</b>, and it is one of the
+                three building blocks every algorithm is made of.
+              </p>
+              <p class="fragment">
+                You already had <b>sequencing</b> &mdash; one statement after
+                another, which is every program you wrote before today.
+                Selection is the second. The third arrives in Activity 1.17.
+              </p>
+              <p class="fragment">
+                The exam expects you to name all three and say what each one
+                lets a program do.
+              </p>
+            </section>
+
+            <section>
+              <h2>Today&#39;s Objectives</h2>
+              <ul>
+                <li>Running a block of code only when a condition holds</li>
+                <li>
+                  Supplying the alternative path with <code>else</code>
+                </li>
+                <li>
+                  Using a <code>bool</code> variable directly as a condition
+                </li>
+                <li>
+                  Explaining why a condition in C# must be a <code>bool</code>
+                </li>
+                <li>Naming selection as an algorithm building block</li>
+              </ul>
+            </section>
+
+            <section>
+              <h2>Key Terms</h2>
+              <div class="text-start">
+                <dl>
+                  <dt>Selection</dt>
+                  <dd>Choosing which code to run based on a condition.</dd>
+                  <dt>Condition</dt>
+                  <dd>
+                    The boolean expression that decides which path is taken.
+                  </dd>
+                  <dt>Block</dt>
+                  <dd>The group of statements inside a pair of braces.</dd>
+                  <dt>Sequencing</dt>
+                  <dd>Running statements one after another, in order.</dd>
+                </dl>
+              </div>
+            </section>
+          </Presentation>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Build -->
+        <section id="build">
+          <h2>Build</h2>
+
+          <p>
+            Everything today goes in a new program named{" "}
+            <b class="text-sn-theme">1-12-launch</b>.
+          </p>
+
+          <div class="alert alert-secondary" role="note">
+            <p class="mb-2">
+              <b class="text-sn-theme">How to read the code blocks.</b> Each
+              task&#39;s code block shows your{" "}
+              <b>whole program, from line 1</b>, as it should look when that
+              task is finished.
+            </p>
+            <p class="mb-0">
+              You never start a new file and you never delete your work. The
+              green lines marked with a <b>+</b> are the ones you add or change
+              for that task &mdash; everything else is already in your file. Do
+              not type the <b>+</b> sign.
+            </p>
+            <p class="mb-0 mt-2">
+              <b>
+                Where a block shows only comments, you write that code yourself.
+              </b>{" "}
+              The comments stay in your file.
+            </p>
+          </div>
+
+          <hr class="my-4" />
+
+          <h3>Task 1: One Optional Line</h3>
+          <ul>
+            <li>Write the code below and run it. The warning should appear.</li>
+            <li>
+              Change <code>fuelPercent</code> to 80 and run it again. The
+              warning should vanish &mdash; but{" "}
+              <b class="text-sn-theme">
+                <i>Check complete</i> has to print both times.
+              </b>{" "}
+              If it does not, your last line is inside the braces.
+            </li>
+            <li>Set it back to 12 before you continue.</li>
+            <li>
+              Note the indentation: the brace lines up under the <code>if</code>
+              , and the line it controls is indented four spaces. C# does not
+              require this. Your reader does.
+            </li>
+          </ul>
+
+          <Code code={Task1} frame="code" lang="csharp" title="1-12-launch" />
+
+          <hr class="my-4" />
+
+          <h3>Task 2: Two Decisions, Both With Alternatives</h3>
+          <ul>
+            <li>
+              Add an <code>else</code> to the fuel check, then a second decision
+              for the crew count.
+            </li>
+            <li>
+              <b>Run all four combinations</b> by editing the two numbers: low
+              fuel with a full crew, low fuel with a small crew, good fuel with
+              a full crew, good fuel with a small crew.
+            </li>
+            <li>
+              <b class="text-sn-theme">Write down the four outputs.</b> Two
+              decisions with two paths each is four possible runs, and you
+              should be able to produce every one of them on purpose.
+            </li>
+            <li>Set the numbers back to 12 and 7 before you continue.</li>
+          </ul>
+
+          <Code
+            code={Task2}
+            frame="code"
+            lang="csharp"
+            title="1-12-launch"
+            ins={{ range: "2,10-13,15-24" }}
+          />
+
+          <hr class="my-4" />
+
+          <h3>Task 3: Plan, Then Decide on Input</h3>
+          <ul>
+            <li>
+              The three comments describe a cargo check. Write the code under
+              them, leaving the comments where they are.
+            </li>
+            <li>
+              <b>Convert the input before you compare it.</b> Activity 1.11
+              showed you what happens if you forget &mdash; C# will not compare
+              text to a number at all.
+            </li>
+            <li>
+              The approval message has to show the mass. The refusal does not
+              need to.
+            </li>
+            <li>
+              <b class="text-sn-theme">Test both paths before you submit</b>{" "}
+              &mdash; once with a mass over 500, once under. A branch you never
+              ran is a branch you have not checked.
+            </li>
+          </ul>
+
+          <Code
+            code={Task3}
+            frame="code"
+            lang="csharp"
+            title="1-12-launch"
+            ins={{ range: "27-31" }}
+          />
+
+          <hr class="my-4" />
+
+          <h3>Task 4: Break It on Purpose</h3>
+
+          <p>
+            Three more runs of your finished program.{" "}
+            <b>Write down exactly what happens each time</b>, copied from the
+            screen, and change each one back before you try the next.
+          </p>
+
+          <ol>
+            <li>
+              Change the cargo comparison to just the variable:{" "}
+              <code>if (cargoMass)</code>. Try to run it.
+            </li>
+            <li>
+              Put the comparison back. Now add a line above the cargo check that
+              declares <code>bool isHeavy = false;</code>, and change the check
+              to <code>if (isHeavy = true)</code>. Run it and enter a mass of
+              100.
+            </li>
+            <li>
+              Change that one equals sign to two &mdash;{" "}
+              <code>if (isHeavy == true)</code> &mdash; and run it again with a
+              mass of 100. Then{" "}
+              <b class="text-sn-theme">run it once more with a mass of 9000</b>{" "}
+              and write down what it says.
+            </li>
+          </ol>
+
+          <p>
+            For each one, record the <b>error code</b> &mdash; something like{" "}
+            <code>CS0029</code> &mdash; or the <b>warning code</b>, and the line
+            number it names.
+          </p>
+
+          <p>
+            <b class="text-sn-theme">
+              One of these never ran. The other two both ran, and neither of
+              them ever looked at the cargo mass.
+            </b>{" "}
+            Number 2 refuses every load. Number 3 approves every load &mdash;
+            which is why 100 kg looked fine and 9000 kg did not.
+          </p>
+
+          <p>
+            Say how a person reading only the 100 kg output could have caught
+            number 2, and why the same person would have had no way at all to
+            catch number 3.
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>Challenge (Optional): The Boundary</h3>
+          <ul>
+            <li>
+              Your cargo check uses &ldquo;over 500.&rdquo; Run it with exactly
+              500 and write down which path it took.
+            </li>
+            <li>
+              Change the comparison from <code>&gt;</code> to <code>&gt;=</code>{" "}
+              and run it with exactly 500 again.
+            </li>
+            <li>
+              Write a comment saying which version you think is right for a
+              cargo limit, and why.{" "}
+              <b>There is a defensible answer either way</b> &mdash; what
+              matters is that you picked one on purpose rather than finding out
+              later which one you happened to type.
+            </li>
+          </ul>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Exam Notation -->
+        <section id="exam-notation">
+          <h2>Same Idea, Exam Notation</h2>
+
+          <div class="row g-3 my-4">
+            <div class="col-md-6">
+              <Code
+                code={NotationCs}
+                frame="code"
+                lang="csharp"
+                title="C#"
+                showLineNumbers={false}
+              />
+            </div>
+            <div class="col-md-6">
+              <Code
+                code={NotationPseudo}
+                frame="code"
+                lang="txt"
+                title="Exam Notation"
+                showLineNumbers={false}
+              />
+            </div>
+          </div>
+
+          <p>
+            <b>Look at the shape before you read the words.</b> The braces sit
+            in the same places in both, and <code>else</code> is on a line of
+            its own in both. That is not a coincidence &mdash; this course
+            writes C# the way the reference sheet writes pseudocode, so you are
+            learning one layout instead of two.
+          </p>
+
+          <p>Only two things actually differ:</p>
+
+          <ul>
+            <li>
+              <code>IF</code> and <code>ELSE</code> are capitalized.
+            </li>
+            <li>
+              There is no space before the parenthesis &mdash;{" "}
+              <code>IF(condition)</code>, not <code>IF (condition)</code>.
+            </li>
+          </ul>
+
+          <p>
+            The condition itself uses the operators from Activity 1.11:{" "}
+            <code>≥</code> rather than <code>&gt;=</code>, and a single{" "}
+            <code>=</code> where C# needs <code>==</code>.
+          </p>
+
+          <div class="alert alert-secondary mt-4">
+            <p class="mb-2">
+              <b class="text-sn-theme">
+                What is missing from the reference sheet matters too.
+              </b>{" "}
+              There is no <code>ELSE IF</code> anywhere in the exam notation.
+            </p>
+            <p class="mb-0">
+              C# has one, and you will meet it next activity. Activity 1.13 is
+              about what the exam notation does instead &mdash; and about why
+              the shape it forces you into is worth seeing before you reach for
+              the shortcut.
+            </p>
+          </div>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Aside: Block Styles -->
+        <section id="block-styles">
+          <h2>Aside: Where Does a Block End?</h2>
+
+          <p>
+            Today is the first time your code has had a block in it, so it is
+            worth knowing that every language has to answer one question:{" "}
+            <b>where does this block stop?</b> Nothing about the answer is
+            obvious, and the people who designed these languages did not agree.
+          </p>
+
+          <div class="row g-3 my-4">
+            <div class="col-md-6">
+              <Code
+                code={StyleAllman}
+                frame="code"
+                lang="csharp"
+                title="C# — brace on its own line"
+                showLineNumbers={false}
+              />
+            </div>
+            <div class="col-md-6">
+              <Code
+                code={StyleKandR}
+                frame="code"
+                lang="csharp"
+                title="C# — brace on the same line"
+                showLineNumbers={false}
+              />
+            </div>
+            <div class="col-md-6">
+              <Code
+                code={StylePython}
+                frame="code"
+                lang="python"
+                title="Python — indentation"
+                showLineNumbers={false}
+              />
+            </div>
+            <div class="col-md-6">
+              <Code
+                code={StyleEnd}
+                frame="code"
+                lang="lua"
+                title="Lua — the word end"
+                showLineNumbers={false}
+              />
+            </div>
+          </div>
+
+          <p>
+            <b>All four programs do exactly the same thing.</b> The first two
+            are the same language, and only the position of one character
+            changed. Python throws the braces away and uses the indentation you
+            were going to write anyway. Lua, and Ruby, and old versions of
+            BASIC, spell the end of a block as a word.
+          </p>
+
+          <p>
+            <b>This course writes the first one</b>, with the brace on its own
+            line. Two separate reasons point the same way here, which is not
+            usually how style arguments go: it is what the exam reference sheet
+            does, and it is also the ordinary convention for C# itself &mdash;
+            Visual Studio formats your code that way by default, and
+            Microsoft&#39;s own documentation is written in it.
+          </p>
+
+          <p>
+            <b>You will still meet the second one constantly</b>, just not in
+            C#. It is the dominant style in JavaScript, Java, C, and C++, so a
+            great deal of the code you find online looks like that. Read it
+            without flinching. To the compiler the two are identical; a machine
+            reading your code does not care where the newlines are.
+          </p>
+
+          <p>
+            <b>Worth knowing why anyone argues about it.</b> Braces on their own
+            lines put every opening and closing brace in the same column, so a
+            missing one is easy to spot &mdash; which is exactly the error you
+            are most likely to make this week. Braces on the same line fit more
+            code on a screen. Python&#39;s answer ends the argument and starts a
+            different one, because now an invisible character &mdash; a space
+            &mdash; changes what your program does.
+          </p>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Checkpoint -->
+        <section id="checkpoint">
+          <h2>Checkpoint</h2>
+
+          <p>Your finished program should run like this.</p>
+
+          <Code
+            code={ExampleOutput}
+            frame="terminal"
+            lang="txt"
+            showLineNumbers={false}
+            title="Example Output"
+            mark={[
+              {
+                label: "Yours depends on the mass you enter",
+                range: "6-8",
+              },
+            ]}
+          />
+
+          <ul class="mt-4">
+            <li>
+              <i>Check complete</i> prints on every run, whatever the fuel level
+              is.
+            </li>
+            <li>
+              You can produce a run where the fuel line says <i>nominal</i>, the
+              crew line says <i>short-handed</i>, and the launch is approved. If
+              any one of those cannot happen, that branch has a problem.
+            </li>
+            <li>You have all four Task 2 combinations written down.</li>
+            <li>
+              You have run the cargo check with a mass over 500 <b>and</b> under
+              it.
+            </li>
+            <li>
+              All three Task 4 results are written down, with their error or
+              warning codes and line numbers, including the 9000 kg run.
+            </li>
+            <li>
+              You have said which break never ran, and explained why the two
+              that did run were both broken even though one of them printed the
+              right answer for 100 kg.
+            </li>
+          </ul>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Reflection -->
+        <section id="reflection">
+          <h2>Reflection</h2>
+
+          <p>Answer the following questions before submitting your work.</p>
+
+          <ol>
+            <li>
+              With <code>if</code> and <code>else</code>, exactly one of the two
+              blocks runs. What would it mean for a program if <i>both</i> could
+              run?
+            </li>
+            <li>
+              Task 4 produced one refusal to build and one program that ran and
+              gave a wrong answer. Which of those two would you rather have in a
+              program that controls a real launch, and why?
+            </li>
+            <li>
+              You now know two of the three algorithm building blocks. Name
+              them, and describe what each one lets a program do.
+            </li>
+          </ol>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Submit -->
+        <section id="submit">
+          <h2>Submit</h2>
+
+          <p>Submit four things to the dropbox:</p>
+
+          <ol>
+            <li>
+              Your <b class="text-sn-theme">1-12-launch</b> program file.
+            </li>
+            <li>
+              Your four Task 2 outputs, and one full run of the finished program
+              with a cargo mass over 500.
+            </li>
+            <li>
+              Your three Task 4 results, with error or warning codes and line
+              numbers, the 9000 kg run, and your explanation of why both of the
+              breaks that ran were broken.
+            </li>
+            <li>Your three reflection answers.</li>
+          </ol>
+
+          <h1
+            class="text-center mt-5 text-sn-theme border border-primary slow-flash"
+          >
+            Activity Complete
+          </h1>
+        </section>
+      </div>
+    </div>
+  </div>
+</Layout>
