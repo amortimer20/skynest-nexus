@@ -1,0 +1,814 @@
+---
+import Presentation from "../../../../components/Presentation.astro";
+import Divider from "../../../../components/ui/Divider.astro";
+import Layout from "../../../../layouts/Layout.astro";
+import { Code } from "astro-expressive-code/components";
+
+//#region CodeSnippets
+const Figure1 = `int score = 85;
+
+if (score >= 90)
+{
+    Console.WriteLine("Grade: A");
+}
+else if (score >= 80)
+{
+    Console.WriteLine("Grade: B");
+}
+else
+{
+    Console.WriteLine("Grade: C or below");
+}`;
+
+const Figure1Out = `Grade: B`;
+
+const Figure2 = `int score = 95;
+
+if (score >= 60)
+{
+    Console.WriteLine("Grade: D or better");
+}
+else if (score >= 90)
+{
+    Console.WriteLine("Grade: A");
+}`;
+
+const Figure2Out = `Grade: D or better`;
+
+const Figure3 = `if (false)
+{
+    Console.WriteLine("never");
+}
+
+Console.WriteLine("done");`;
+
+const Figure3Out = `1-13-storm.cs(3,5): warning CS0162: Unreachable code detected
+done`;
+
+const Figure4 = `int score = 95;
+
+if (score >= 90)
+{
+    Console.WriteLine("A");
+}
+if (score >= 80)
+{
+    Console.WriteLine("B");
+}
+if (score >= 60)
+{
+    Console.WriteLine("D or better");
+}`;
+
+const Figure4Out = `A
+B
+D or better`;
+
+const NotationCs = `if (score >= 90)
+{
+    Console.WriteLine("A");
+}
+else if (score >= 80)
+{
+    Console.WriteLine("B");
+}
+else
+{
+    Console.WriteLine("C");
+}`;
+
+const NotationPseudo = `IF(score ≥ 90)
+{
+  DISPLAY("A")
+}
+ELSE
+{
+  IF(score ≥ 80)
+  {
+    DISPLAY("B")
+  }
+  ELSE
+  {
+    DISPLAY("C")
+  }
+}`;
+
+const Task1 = `int windSpeed = 46;
+
+Console.WriteLine($"Wind speed: {windSpeed}");
+
+if (windSpeed >= 74)
+{
+    Console.WriteLine("Category: hurricane");
+}
+else if (windSpeed >= 39)
+{
+    Console.WriteLine("Category: tropical storm");
+}
+else
+{
+    Console.WriteLine("Category: calm");
+}`;
+
+const Task2 = `int windSpeed = 46;
+
+Console.WriteLine($"Wind speed: {windSpeed}");
+
+if (windSpeed >= 157)
+{
+    Console.WriteLine("Category: 5 - catastrophic");
+}
+else if (windSpeed >= 130)
+{
+    Console.WriteLine("Category: 4 - extreme");
+}
+else if (windSpeed >= 111)
+{
+    Console.WriteLine("Category: 3 - devastating");
+}
+else if (windSpeed >= 96)
+{
+    Console.WriteLine("Category: 2 - extensive");
+}
+else if (windSpeed >= 74)
+{
+    Console.WriteLine("Category: 1 - dangerous");
+}
+else if (windSpeed >= 39)
+{
+    Console.WriteLine("Category: tropical storm");
+}
+else
+{
+    Console.WriteLine("Category: calm");
+}`;
+
+const Task3 = `int windSpeed = 46;
+
+Console.WriteLine($"Wind speed: {windSpeed}");
+
+if (windSpeed >= 157)
+{
+    Console.WriteLine("Category: 5 - catastrophic");
+}
+else if (windSpeed >= 130)
+{
+    Console.WriteLine("Category: 4 - extreme");
+}
+else if (windSpeed >= 111)
+{
+    Console.WriteLine("Category: 3 - devastating");
+}
+else if (windSpeed >= 96)
+{
+    Console.WriteLine("Category: 2 - extensive");
+}
+else if (windSpeed >= 74)
+{
+    Console.WriteLine("Category: 1 - dangerous");
+}
+else if (windSpeed >= 39)
+{
+    Console.WriteLine("Category: tropical storm");
+}
+else
+{
+    Console.WriteLine("Category: calm");
+}
+
+Console.WriteLine();
+
+// Ask the user for a rainfall total in millimeters and convert it
+// 200 or more is "flood risk"
+// 50 or more is "heavy"
+// 10 or more is "moderate"
+// anything else is "light"
+// Display the rainfall, then its single category`;
+
+const ExampleOutput = `Wind speed: 46
+Category: tropical storm
+
+Rainfall in mm? 64 [Enter]
+Rainfall: 64
+Category: heavy`;
+//#endregion
+---
+
+<Layout>
+  <div class="container my-4">
+    <div class="row justify-content-center">
+      <div class="col-sm-12 col-md-10">
+        <a href="/courses/ap-csp/" class="btn btn-sm btn-outline-light mb-3">
+          <i class="si-arrow-left"></i> Back
+        </a>
+
+        <h1>Activity 1.13: Chains of Decisions</h1>
+        <Divider variant="8" classes="mb-5" />
+
+        <!-- Launch / Concept -->
+        <section id="launch">
+          <Presentation>
+            <section>
+              <h2>Activity 1.13</h2>
+              <h3 class="text-sn-theme">Chains of Decisions</h3>
+            </section>
+
+            <section>
+              <h2>Key Concepts</h2>
+              <p>More Than Two Paths</p>
+              <p>First Match Wins</p>
+              <p>Unreachable Code</p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Two Paths Is Not Enough</h2>
+              <p>
+                Activity 1.12 gave you a decision with exactly two outcomes.
+                Approved or refused. Warning or nominal.
+              </p>
+              <p class="fragment">
+                A grade is not pass or fail. A storm is not calm or hurricane.
+                <b class="text-sn-theme">
+                  {" "}Most real decisions have more than two answers.
+                </b>
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>else if Adds a Branch</h2>
+              <Code
+                code={Figure1}
+                frame="code"
+                lang="csharp"
+                showLineNumbers={false}
+              />
+            </section>
+
+            <section data-auto-animate>
+              <h2>else if Adds a Branch</h2>
+              <Code
+                code={Figure1Out}
+                frame="terminal"
+                lang="txt"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                One answer, out of three possible ones. You can add as many{" "}
+                <code>else if</code> branches as the problem needs.
+              </p>
+            </section>
+
+            <section>
+              <h2>How a Chain Runs</h2>
+              <div class="text-start">
+                <ul>
+                  <li class="fragment">
+                    Conditions are checked <b>top to bottom</b>
+                  </li>
+                  <li class="fragment">
+                    The <b class="text-sn-theme">first one that is true</b> wins
+                  </li>
+                  <li class="fragment">
+                    Everything below it is skipped{" "}
+                    <i>without even being checked</i>
+                  </li>
+                  <li class="fragment">
+                    The final <code>else</code> catches whatever is left over
+                  </li>
+                </ul>
+              </div>
+              <p class="fragment">
+                85 is also greater than 60, and greater than 0. Neither mattered
+                &mdash; the chain stopped at the first match and never looked
+                further.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Order Is Not Optional</h2>
+              <Code
+                code={Figure2}
+                frame="code"
+                lang="csharp"
+                showLineNumbers={false}
+              />
+              <p class="fragment">A 95 should be an A. Predict what prints.</p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Order Is Not Optional</h2>
+              <Code
+                code={Figure2Out}
+                frame="terminal"
+                lang="txt"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                A 95 was reported as <i>D or better</i>. Both conditions were
+                true, and the loosest one came first and swallowed everything
+                behind it.
+              </p>
+              <p class="fragment text-sn-theme">
+                <b>
+                  That second branch can never run. Not for a 95, not for a 100,
+                  not for any score at all.
+                </b>
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>C# Has a Warning for Dead Code</h2>
+              <Code
+                code={Figure3}
+                frame="code"
+                lang="csharp"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                This block can never run, and C# says so.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>C# Has a Warning for Dead Code</h2>
+              <Code
+                code={Figure3Out}
+                frame="terminal"
+                lang="txt"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                <code>CS0162</code>, and it is the right warning for exactly the
+                bug you just saw.
+              </p>
+              <p class="fragment text-sn-theme">
+                <b>It did not fire on the grade chain.</b> Not one warning. The
+                dead branch compiled silently.
+              </p>
+            </section>
+
+            <section>
+              <h2>Why the Compiler Could Not Help You</h2>
+              <p>
+                <code>false</code> is <i>provably</i> never true, so C# can see
+                the block is dead by reading it.
+              </p>
+              <p class="fragment">
+                <code>score &gt;= 90</code> is a perfectly reachable condition.
+                It is only dead <b>because of the branch above it</b> &mdash;
+                and working that out means reasoning about what the numbers can
+                be, which the compiler does not do.
+              </p>
+              <p class="fragment text-sn-theme">
+                <b>
+                  Ordering a chain correctly is your job. Nothing is going to
+                  check it for you.
+                </b>
+              </p>
+            </section>
+
+            <section>
+              <h2>The Rule</h2>
+              <p>
+                In a chain of overlapping conditions, put the{" "}
+                <b class="text-sn-theme">most specific first</b> and the loosest
+                last.
+              </p>
+              <p class="fragment">
+                For numeric ranges that means starting at the extreme end and
+                working inward &mdash; highest threshold first, counting down.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>A Chain Is Not Three Separate Ifs</h2>
+              <Code
+                code={Figure4}
+                frame="code"
+                lang="csharp"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                Same three conditions. No <code>else</code> anywhere.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>A Chain Is Not Three Separate Ifs</h2>
+              <Code
+                code={Figure4Out}
+                frame="terminal"
+                lang="txt"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                Three separate <code>if</code> statements are three separate
+                decisions. Every one gets checked, so every one can fire.
+              </p>
+              <p class="fragment">
+                <b class="text-sn-theme">A chain gives you exactly one answer.</b>{" "}
+                Separate ifs give you any number, including none. Neither is
+                wrong &mdash; they answer different questions, and picking the
+                wrong one is a real bug.
+              </p>
+            </section>
+
+            <section>
+              <h2>Today&#39;s Objectives</h2>
+              <ul>
+                <li>
+                  Writing a chain with several <code>else if</code> branches
+                </li>
+                <li>Ordering conditions so every branch is reachable</li>
+                <li>
+                  Recognizing unreachable code, and why <code>CS0162</code> will
+                  not catch it
+                </li>
+                <li>Choosing between a chain and separate ifs</li>
+              </ul>
+            </section>
+
+            <section>
+              <h2>Key Terms</h2>
+              <div class="text-start">
+                <dl>
+                  <dt>Chain</dt>
+                  <dd>
+                    A series of conditions where the first true one runs and the
+                    rest are skipped.
+                  </dd>
+                  <dt>Branch</dt>
+                  <dd>One possible path through a decision.</dd>
+                  <dt>Unreachable code</dt>
+                  <dd>Code that can never run, no matter what the input is.</dd>
+                  <dt>Mutually exclusive</dt>
+                  <dd>Outcomes where only one can happen at a time.</dd>
+                </dl>
+              </div>
+            </section>
+          </Presentation>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Build -->
+        <section id="build">
+          <h2>Build</h2>
+
+          <p>
+            Everything today goes in a new program named{" "}
+            <b class="text-sn-theme">1-13-storm</b>.
+          </p>
+
+          <div class="alert alert-secondary" role="note">
+            <p class="mb-2">
+              <b class="text-sn-theme">How to read the code blocks.</b> Each
+              task&#39;s code block shows your{" "}
+              <b>whole program, from line 1</b>, as it should look when that
+              task is finished.
+            </p>
+            <p class="mb-0">
+              You never start a new file and you never delete your work. The
+              green lines marked with a <b>+</b> are the ones you add or change
+              for that task &mdash; everything else is already in your file. Do
+              not type the <b>+</b> sign.
+            </p>
+            <p class="mb-0 mt-2">
+              <b>
+                Where a block shows only comments, you write that code yourself.
+              </b>{" "}
+              The comments stay in your file.
+            </p>
+          </div>
+
+          <hr class="my-4" />
+
+          <h3>Task 1: Three Branches</h3>
+          <ul>
+            <li>Write the code below and run it.</li>
+            <li>
+              <b>Test all three branches</b> by editing <code>windSpeed</code>:
+              try 80, then 46, then 5. Write down what each one prints.
+            </li>
+            <li>
+              <b class="text-sn-theme">Exactly one category prints every time.</b>{" "}
+              That is the chain doing its job &mdash; 80 is also greater than
+              39, and the tropical-storm branch was never even checked.
+            </li>
+            <li>Set it back to 46 before you continue.</li>
+          </ul>
+
+          <Code code={Task1} frame="code" lang="csharp" title="1-13-storm" />
+
+          <hr class="my-4" />
+
+          <h3>Task 2: The Full Scale</h3>
+
+          <div class="alert alert-secondary" role="note">
+            <p class="mb-0">
+              <b class="text-sn-theme">This task rewrites the chain, it does not
+              add to it.</b>{" "}
+              Your program goes from <b>16 lines to 32</b>, and the{" "}
+              <code>hurricane</code> branch becomes{" "}
+              <code>1 - dangerous</code>. The two bottom branches &mdash;
+              tropical storm and calm &mdash; are the only ones that survive
+              unchanged.
+            </p>
+          </div>
+
+          <ul>
+            <li>Expand the chain to all seven branches.</li>
+            <li>
+              <b>Notice the order: highest threshold first, working down.</b>{" "}
+              That is not a style choice. Reverse it and almost every branch
+              becomes unreachable.
+            </li>
+            <li>
+              Test at least four different speeds, including one above 157 and
+              one below 39.
+            </li>
+          </ul>
+
+          <Code
+            code={Task2}
+            frame="code"
+            lang="csharp"
+            title="1-13-storm"
+            ins={{ range: "5-24" }}
+          />
+
+          <hr class="my-4" />
+
+          <h3>Task 3: Plan, Then Classify Some Input</h3>
+          <ul>
+            <li>
+              The comments describe a rainfall scale with four categories. Write
+              the code under them, leaving the comments where they are.
+            </li>
+            <li>
+              <b>Convert the input before you compare it.</b> Same as Activity
+              1.12.
+            </li>
+            <li>
+              <b class="text-sn-theme">Exactly one category must print</b>, so
+              this needs a chain and not separate ifs.
+            </li>
+            <li>
+              Work out your ordering before you type it. Writing the four
+              thresholds down on paper first is not cheating.
+            </li>
+          </ul>
+
+          <Code
+            code={Task3}
+            frame="code"
+            lang="csharp"
+            title="1-13-storm"
+            ins={{ range: "34-41" }}
+          />
+
+          <hr class="my-4" />
+
+          <h3>Task 4: Kill a Branch on Purpose</h3>
+
+          <p>
+            Reorder your rainfall chain so that the <i>flood risk</i> branch can
+            never run, no matter what the user types.{" "}
+            <b>You are allowed to move lines, not to delete them.</b>
+          </p>
+
+          <ol>
+            <li>
+              Run it with a rainfall of <b>400</b> and write down what it says
+              instead.
+            </li>
+            <li>
+              <b class="text-sn-theme">
+                Write down every warning the compiler gave you.
+              </b>{" "}
+              If there were none, write &ldquo;none&rdquo; &mdash; that is the
+              answer this task is looking for.
+            </li>
+            <li>
+              Write a comment in your file naming{" "}
+              <b>which line made the branch dead</b>, and why the program still
+              built.
+            </li>
+            <li>Put the chain back in working order before you submit.</li>
+          </ol>
+
+          <hr class="my-4" />
+
+          <h3>Challenge (Optional): Two Answers at Once</h3>
+          <ul>
+            <li>
+              At the very bottom of your program, add a second copy of the
+              rainfall chain with every <code>else</code> removed &mdash; so it
+              becomes three or four separate <code>if</code> statements.
+            </li>
+            <li>Run it with a rainfall of 400 and note how many lines print.</li>
+            <li>
+              Write a comment describing a rainfall report where you would{" "}
+              <i>want</i> that behavior instead of a single category.
+            </li>
+            <li>Delete the extra copy before submitting.</li>
+          </ul>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Exam Notation -->
+        <section id="exam-notation">
+          <h2>Same Idea, Exam Notation</h2>
+
+          <p>
+            <b class="text-sn-theme">
+              This is the biggest difference between the two notations in the
+              whole course
+            </b>{" "}
+            &mdash; and it is the one Activity 1.12 promised you.
+          </p>
+
+          <p>
+            <b>
+              The exam reference sheet has no <code>ELSE IF</code>.
+            </b>{" "}
+            It offers <code>IF</code> and it offers <code>IF</code>/
+            <code>ELSE</code>, and that is all. A chain has to be built by
+            putting a whole new <code>IF</code> <i>inside</i> the{" "}
+            <code>ELSE</code> block.
+          </p>
+
+          <div class="row g-3 my-4">
+            <div class="col-md-6">
+              <Code
+                code={NotationCs}
+                frame="code"
+                lang="csharp"
+                title="C#"
+                showLineNumbers={false}
+              />
+            </div>
+            <div class="col-md-6">
+              <Code
+                code={NotationPseudo}
+                frame="code"
+                lang="txt"
+                title="Exam Notation"
+                showLineNumbers={false}
+              />
+            </div>
+          </div>
+
+          <p>
+            Read the right-hand side carefully. The second <code>IF</code> is{" "}
+            <b>not</b> a sibling of the first &mdash; it lives inside the first
+            one&#39;s <code>ELSE</code>, indented a level deeper. The closing
+            braces stack up at the bottom.
+          </p>
+
+          <h4 class="mt-4">Why This Matters on Exam Day</h4>
+
+          <ul>
+            <li>
+              <b>The nesting grows with every branch.</b> Three branches means
+              two levels. Seven branches, like your Task 2, would mean six
+              levels and a wall of closing braces at the end.
+            </li>
+            <li>
+              <b>Exam questions look harder than they are.</b> When you meet a
+              deeply indented block of <code>IF</code>/<code>ELSE</code>, it is
+              very often just a chain, written the only way the notation allows.
+            </li>
+            <li>
+              <b>The logic is identical.</b> First match wins, exactly as in C#.
+              Read it as a chain even though it is drawn as a nest.
+            </li>
+          </ul>
+
+          <p>
+            A useful trick when you are tracing one of these: find the deepest{" "}
+            <code>ELSE</code> and read it as{" "}
+            <i>&ldquo;none of the conditions above were true.&rdquo;</i>
+          </p>
+
+          <div class="alert alert-secondary mt-4">
+            <p class="mb-0">
+              <b class="text-sn-theme">
+                The ordering rule survives the translation.
+              </b>{" "}
+              A nested exam-notation chain has exactly the same dead-branch
+              problem, in exactly the same way, and the reference sheet will not
+              warn you either. If the loosest condition is at the top, the
+              branches underneath it are unreachable whichever notation you
+              wrote them in.
+            </p>
+          </div>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Checkpoint -->
+        <section id="checkpoint">
+          <h2>Checkpoint</h2>
+
+          <p>Your finished program should run like this.</p>
+
+          <Code
+            code={ExampleOutput}
+            frame="terminal"
+            lang="txt"
+            showLineNumbers={false}
+            title="Example Output"
+            mark={[
+              {
+                label: "Exactly one category, never two",
+                range: "3-6",
+              },
+            ]}
+          />
+
+          <ul class="mt-4">
+            <li>
+              <b>
+                Test your rainfall chain at 4, 25, 120, and 400.
+              </b>{" "}
+              Each one should give a different category. If two of them agree,
+              one of your branches is unreachable.
+            </li>
+            <li>
+              All three Task 1 speeds are written down, and each printed exactly
+              one category.
+            </li>
+            <li>
+              Four different wind speeds were tested in Task 2, including one
+              above 157 and one below 39.
+            </li>
+            <li>
+              Task 4&#39;s dead-branch result is written down,{" "}
+              <b>including the number of warnings the compiler gave</b>.
+            </li>
+            <li>Your rainfall chain is back in working order.</li>
+          </ul>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Reflection -->
+        <section id="reflection">
+          <h2>Reflection</h2>
+
+          <p>Answer the following questions before submitting your work.</p>
+
+          <ol>
+            <li>
+              A score of 95 was reported as &ldquo;D or better.&rdquo; Explain
+              what went wrong, and why C# gave no warning even though it has one
+              for unreachable code.
+            </li>
+            <li>
+              Describe a situation where you would <i>want</i> separate{" "}
+              <code>if</code> statements instead of a chain.
+            </li>
+            <li>
+              The exam notation has no <code>else if</code>, so chains are
+              written as nested blocks. Does that change what the program does?
+              Explain your answer.
+            </li>
+          </ol>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Submit -->
+        <section id="submit">
+          <h2>Submit</h2>
+
+          <p>Submit four things to the dropbox:</p>
+
+          <ol>
+            <li>
+              Your <b class="text-sn-theme">1-13-storm</b> program file, with the
+              rainfall chain working.
+            </li>
+            <li>
+              Your Task 1 and Task 2 test results, and one full run of the
+              finished program.
+            </li>
+            <li>
+              Your Task 4 result: what a rainfall of 400 reported, how many
+              warnings you got, and which line killed the branch.
+            </li>
+            <li>Your three reflection answers.</li>
+          </ol>
+
+          <h1
+            class="text-center mt-5 text-sn-theme border border-primary slow-flash"
+          >
+            Activity Complete
+          </h1>
+        </section>
+      </div>
+    </div>
+  </div>
+</Layout>
