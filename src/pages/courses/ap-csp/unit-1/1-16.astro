@@ -1,0 +1,725 @@
+---
+import Presentation from "../../../../components/Presentation.astro";
+import Divider from "../../../../components/ui/Divider.astro";
+import Layout from "../../../../layouts/Layout.astro";
+import { Code } from "astro-expressive-code/components";
+
+//#region CodeSnippets
+const Figure1 = `if (crewSize >= 2 && cargoMass < 500)
+{
+    Console.WriteLine("LAUNCH APPROVED");
+}
+else
+{
+    Console.WriteLine("LAUNCH DENIED");
+}`;
+
+const Figure1Out = `LAUNCH DENIED`;
+
+const Figure2 = `if (crewSize >= 2 && cargoMass < 500)
+{
+    Console.WriteLine("LAUNCH APPROVED");
+}
+else
+{
+    if (crewSize < 2)
+    {
+        Console.WriteLine("DENIED: crew too small");
+    }
+    else
+    {
+        Console.WriteLine("DENIED: cargo too heavy");
+    }
+}`;
+
+const Figure2Out = `DENIED: crew too small`;
+
+const Figure3 = `int roll = Random.Shared.Next(1, 7);
+
+Console.WriteLine($"You rolled: {roll}");`;
+
+const Figure3Out = `You rolled: 4`;
+
+const Figure4 = `int roll = Random.Shared.Next(1, 6);`;
+
+const Figure4Out = `1: 11794
+2: 12071
+3: 12154
+4: 12101
+5: 11880
+6: 0`;
+
+const Figure5 = `int roll = Random.Shared.Next(7, 1);`;
+
+const Figure5Out = `Unhandled exception. System.ArgumentOutOfRangeException: 'minValue' cannot be greater than maxValue. (Parameter 'minValue')`;
+
+const NextCall = String.raw`Random.Shared.Next(1, 7)`;
+const NextLow = String.raw`Random.Shared.Next(1, 6)`;
+const ForceRoll = String.raw`int roll = 6;`;
+
+const Task1 = `int crewSize = 1;
+int cargoMass = 300;
+
+if (crewSize >= 2 && cargoMass < 500)
+{
+    Console.WriteLine("LAUNCH APPROVED");
+}
+else
+{
+    if (crewSize < 2)
+    {
+        Console.WriteLine("DENIED: crew too small");
+    }
+    else
+    {
+        Console.WriteLine("DENIED: cargo too heavy");
+    }
+}`;
+
+const Task2 = `int crewSize = 1;
+int cargoMass = 300;
+
+if (crewSize >= 2 && cargoMass < 500)
+{
+    Console.WriteLine("LAUNCH APPROVED");
+}
+else
+{
+    if (crewSize < 2)
+    {
+        Console.WriteLine("DENIED: crew too small");
+    }
+    else
+    {
+        Console.WriteLine("DENIED: cargo too heavy");
+    }
+}
+
+Console.WriteLine();
+
+int roll = Random.Shared.Next(1, 7);
+Console.WriteLine($"Solar flare check, rolled: {roll}");
+
+if (roll >= 5)
+{
+    Console.WriteLine("Flare detected.");
+}
+else
+{
+    Console.WriteLine("Skies clear.");
+}`;
+
+const Task3 = `int crewSize = 1;
+int cargoMass = 300;
+
+if (crewSize >= 2 && cargoMass < 500)
+{
+    Console.WriteLine("LAUNCH APPROVED");
+}
+else
+{
+    if (crewSize < 2)
+    {
+        Console.WriteLine("DENIED: crew too small");
+    }
+    else
+    {
+        Console.WriteLine("DENIED: cargo too heavy");
+    }
+}
+
+Console.WriteLine();
+
+int roll = Random.Shared.Next(1, 7);
+Console.WriteLine($"Solar flare check, rolled: {roll}");
+
+if (roll >= 5)
+{
+    Console.WriteLine("Flare detected.");
+}
+else
+{
+    Console.WriteLine("Skies clear.");
+}
+
+Console.WriteLine();
+
+// Roll a second die, 1 to 6, into its own variable
+// Show the second die
+// If the two dice match, it is a critical event
+//     inside that, if the matched value is 6, say "CRITICAL: total systems failure"
+//     otherwise say "CRITICAL: minor fault" and show the value
+// If they do not match, say "No event."`;
+
+const ExampleOutput = `DENIED: crew too small
+
+Solar flare check, rolled: 6
+Flare detected.
+
+Second die: 6
+CRITICAL: total systems failure`;
+//#endregion
+---
+
+<Layout>
+  <div class="container my-4">
+    <div class="row justify-content-center">
+      <div class="col-sm-12 col-md-10">
+        <a href="/courses/ap-csp/" class="btn btn-sm btn-outline-light mb-3">
+          <i class="si-arrow-left"></i> Back
+        </a>
+
+        <h1>Activity 1.16: Nested Conditions and Randomness</h1>
+        <Divider variant="8" classes="mb-5" />
+
+        <!-- Launch / Concept -->
+        <section id="launch">
+          <Presentation>
+            <section>
+              <h2>Activity 1.16</h2>
+              <h3 class="text-sn-theme">Nested Conditions and Randomness</h3>
+            </section>
+
+            <section>
+              <h2>Key Concepts</h2>
+              <p>A Decision Inside a Decision</p>
+              <p>Nest, or Use AND</p>
+              <p>Random Numbers</p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>DENIED Does Not Say What to Fix</h2>
+              <Code
+                code={Figure1}
+                frame="code"
+                lang="csharp"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                This is where Activity 1.15 left the launch check, and it is
+                correct. With a crew of 1 and a mass of 300, predict what the
+                crew is told.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>DENIED Does Not Say What to Fix</h2>
+              <Code
+                code={Figure1Out}
+                frame="terminal"
+                lang="txt"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                Two rules were checked and the crew learns only that one of
+                them failed.{" "}
+                <b class="text-sn-theme">
+                  The <code>&amp;&amp;</code> threw away which one.
+                </b>{" "}
+                That is what it is for &mdash; it turns several facts into one
+                answer, and one answer cannot name a reason.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>A Decision Inside a Decision</h2>
+              <Code
+                code={Figure2}
+                frame="code"
+                lang="csharp"
+                showLineNumbers={false}
+              />
+            </section>
+
+            <section data-auto-animate>
+              <h2>A Decision Inside a Decision</h2>
+              <Code
+                code={Figure2Out}
+                frame="terminal"
+                lang="txt"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                The inner <code>if</code> sits in the outer one&#39;s{" "}
+                <code>else</code> block, so it is{" "}
+                <b>only ever asked once the launch has already been denied</b>.
+                By then the question is no longer <i>whether</i> something is
+                wrong &mdash; it is which thing.
+              </p>
+            </section>
+
+            <section>
+              <h2>An Inner Condition Is Only Asked If the Outer One Led There</h2>
+              <div class="text-start">
+                <ul>
+                  <li class="fragment">
+                    <b>Indentation shows the depth.</b> Each level in is four
+                    more spaces, the same as every block you have written.
+                  </li>
+                  <li class="fragment">
+                    <b>Every opening brace needs its partner</b>, and at the
+                    bottom of a nest they stack up several deep.
+                  </li>
+                  <li class="fragment">
+                    <b>Read a nest from the outside in.</b> The inner question
+                    already knows everything the outer one decided.
+                  </li>
+                </ul>
+              </div>
+              <p class="fragment text-sn-theme">
+                If your braces stop matching, your indentation was lying to you
+                before the compiler noticed.
+              </p>
+            </section>
+
+            <section>
+              <h2>Nest, or Use AND?</h2>
+              <div class="text-start">
+                <ul>
+                  <li class="fragment">
+                    <b>Use <code>&amp;&amp;</code></b> when you only care
+                    whether everything passed &mdash; one answer, one message.
+                  </li>
+                  <li class="fragment">
+                    <b>Nest</b> when you have to respond differently to each
+                    reason it failed.
+                  </li>
+                </ul>
+              </div>
+              <p class="fragment">
+                <b class="text-sn-theme">Both are correct code.</b> They answer
+                different questions, and which one you want depends entirely on
+                what the program has to say next. A launch check that prints one
+                word does not need a nest; one that tells the crew what to
+                unload does.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Randomness Arrives in One Call</h2>
+              <Code
+                code={Figure3}
+                frame="code"
+                lang="csharp"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                Every program you have written so far gave the same answer every
+                time you ran it. This one will not.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Randomness Arrives in One Call</h2>
+              <Code
+                code={Figure3Out}
+                frame="terminal"
+                lang="txt"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                Run it again and you get something else.{" "}
+                <b>Activity 1.6 promised you this one.</b> The exam sheet writes
+                it <code>RANDOM(1, 6)</code>, and back then the honest answer was
+                that C# needed more than you had. It does not need much.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>The Second Number Is Not the Number You Want</h2>
+              <p>
+                <code>RANDOM(1, 6)</code> on the exam sheet includes both ends
+                &mdash; it can give a 1 and it can give a 6.
+              </p>
+              <p class="fragment">
+                <b class="text-sn-theme">
+                  <code>{NextCall}</code> is how you say that in C#.
+                </b>{" "}
+                The first number is included. The second one is{" "}
+                <b>where it stops</b>, and stopping at 7 is how you get a 6.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>The Second Number Is Not the Number You Want</h2>
+              <Code
+                code={Figure4}
+                frame="code"
+                lang="csharp"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                So this is the mistake everyone makes once. It is a die that
+                looks right, compiles clean, and runs forever. Predict what is
+                wrong with it.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>A Die That Never Rolls a Six</h2>
+              <Code
+                code={Figure4Out}
+                frame="terminal"
+                lang="txt"
+                title="60,000 rolls"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                <b class="text-sn-theme">Sixty thousand rolls and not one 6.</b>{" "}
+                Not rare &mdash; impossible. And nothing anywhere said so: no
+                error, no warning, and five of the six faces behaving perfectly.
+              </p>
+              <p class="fragment">
+                <b>You could not have caught this by running it.</b> Roll it ten
+                times and getting no 6 is ordinary luck. That is what makes this
+                different from every bug so far.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Backwards It Does Catch</h2>
+              <Code
+                code={Figure5}
+                frame="code"
+                lang="csharp"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                Same two numbers, the wrong way round. Predict whether this one
+                is silent too.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Backwards It Does Catch</h2>
+              <Code
+                code={Figure5Out}
+                frame="terminal"
+                lang="txt"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                It stops the program on the spot.{" "}
+                <b class="text-sn-theme">
+                  The obvious mistake is caught and the subtle one is not
+                </b>{" "}
+                &mdash; which is usually the way round it goes, and the reason
+                testing is a skill rather than a formality.
+              </p>
+            </section>
+
+            <section>
+              <h2>Today&#39;s Objectives</h2>
+              <ul>
+                <li>Placing a conditional inside another conditional</li>
+                <li>
+                  Choosing between nesting and <code>&amp;&amp;</code>
+                </li>
+                <li>Generating a random whole number in a range</li>
+                <li>Testing a program whose output changes every run</li>
+              </ul>
+            </section>
+
+            <section>
+              <h2>Key Terms</h2>
+              <div class="text-start">
+                <dl>
+                  <dt>Nested conditional</dt>
+                  <dd>
+                    A conditional written inside another conditional&#39;s
+                    block.
+                  </dd>
+                  <dt>Nesting depth</dt>
+                  <dd>How many levels deep a piece of code sits.</dd>
+                  <dt>Exclusive upper bound</dt>
+                  <dd>
+                    A range that stops <i>before</i> its second number rather
+                    than including it.
+                  </dd>
+                  <dt>Deterministic</dt>
+                  <dd>
+                    Giving the same result every run. Everything before today
+                    was.
+                  </dd>
+                </dl>
+              </div>
+            </section>
+          </Presentation>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Build -->
+        <section id="build">
+          <h2>Build</h2>
+
+          <p>
+            Everything today goes in a new program named{" "}
+            <b class="text-sn-theme">1-16-nested</b>.
+          </p>
+
+          <div class="alert alert-secondary" role="note">
+            <p class="mb-2">
+              <b class="text-sn-theme">How to read the code blocks.</b> Each
+              task&#39;s code block shows your{" "}
+              <b>whole program, from line 1</b>, as it should look when that
+              task is finished.
+            </p>
+            <p class="mb-0">
+              The green lines marked with a <b>+</b> are the ones you add or
+              change for that task &mdash; everything else is already in your
+              file. Do not type the <b>+</b> sign.
+            </p>
+            <p class="mb-0 mt-2">
+              <b>
+                Where a block shows only comments, you write that code yourself.
+              </b>{" "}
+              The comments stay in your file.
+            </p>
+          </div>
+
+          <hr class="my-4" />
+
+          <h3>Task 1: Say Which One Failed</h3>
+          <ul>
+            <li>
+              Write the code below and run it. This is Activity 1.15&#39;s
+              launch check with a decision added inside the <code>else</code>.
+            </li>
+            <li>
+              <b class="text-sn-theme">Produce all three messages</b> by editing
+              the two numbers: an approval, a crew failure, and a cargo failure.
+            </li>
+            <li>
+              Then try <b>crew 1 and mass 900</b>, where both rules are broken.
+              Write down what it reports, and whether you think that is
+              acceptable.
+            </li>
+          </ul>
+
+          <Code code={Task1} frame="code" lang="csharp" title="1-16-nested" />
+
+          <hr class="my-4" />
+
+          <h3>Task 2: Add a Die Roll</h3>
+          <ul>
+            <li>
+              Set the crew and mass back to <b>1 and 300</b>, then add the roll
+              and the decision that reads it.
+            </li>
+            <li>
+              <b class="text-sn-theme">Run it five or six times</b> and write
+              down what you rolled each time. Nothing you have written before
+              today could do this.
+            </li>
+            <li>
+              <code>{NextCall}</code> gives a whole number from{" "}
+              <b>1 to 6</b>. The 7 is where it stops, not a face on the die.
+            </li>
+          </ul>
+
+          <Code
+            code={Task2}
+            frame="code"
+            lang="csharp"
+            title="1-16-nested"
+            ins={{ range: "19-32" }}
+          />
+
+          <hr class="my-4" />
+
+          <h3>Task 3: Plan, Then Roll Two Dice</h3>
+          <ul>
+            <li>
+              The comments describe a doubles check with another decision inside
+              it. Write the code under them, leaving the comments where they
+              are.
+            </li>
+            <li>
+              <b class="text-sn-theme">
+                The indentation in the comments is telling you the shape.
+              </b>{" "}
+              Two of those lines are pushed further right because they belong
+              inside the match check, not beside it.
+            </li>
+            <li>
+              <b>Run it until you see a match.</b> It takes about six tries on
+              average, which is worth noticing on its own.
+            </li>
+          </ul>
+
+          <Code
+            code={Task3}
+            frame="code"
+            lang="csharp"
+            title="1-16-nested"
+            ins={{ range: "33-41" }}
+          />
+
+          <hr class="my-4" />
+
+          <h3>Task 4: Break It on Purpose</h3>
+
+          <p>
+            Two changes, one at a time. <b>Write down exactly what happens</b>,
+            and put each back before the next.
+          </p>
+
+          <ol>
+            <li>
+              Change your first roll to <code>{NextLow}</code>. Run the program{" "}
+              <b>twenty times</b> and tally every value you get.
+            </li>
+            <li>
+              Put it back. Now change it to{" "}
+              <code>Random.Shared.Next(7, 1)</code> &mdash; the same two numbers,
+              the wrong way round &mdash; and run it once.
+            </li>
+          </ol>
+
+          <p>
+            For number 1, record your <b>twenty values and the highest one you
+            saw</b>. For number 2, record the <b>error</b> and the line it names.
+          </p>
+
+          <p>
+            <b class="text-sn-theme">
+              One of these stopped the program immediately. The other ran
+              perfectly twenty times in a row and is still wrong.
+            </b>{" "}
+            Say which is which, and how many more runs you would want before
+            you would be willing to call the first one broken.
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>Challenge (Optional): Switch the Randomness Off</h3>
+          <ul>
+            <li>
+              A program that behaves differently every run is hard to test. Near
+              the top, replace the random roll with{" "}
+              <code>{ForceRoll}</code> so you can choose the value yourself.
+            </li>
+            <li>
+              <b>Use it to reach your total systems failure branch</b> without
+              waiting for double sixes. You will need to force the second die
+              too.
+            </li>
+            <li>
+              Write a comment explaining why a programmer might turn randomness
+              off on purpose, then put the random version back before you
+              submit.
+            </li>
+          </ul>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Checkpoint -->
+        <section id="checkpoint">
+          <h2>Checkpoint</h2>
+
+          <p>
+            Your finished program should run like this &mdash; though{" "}
+            <b class="text-sn-theme">yours will not match, and should not</b>.
+            The two dice are different every run, and this particular one is a
+            double six.
+          </p>
+
+          <Code
+            code={ExampleOutput}
+            frame="terminal"
+            lang="txt"
+            showLineNumbers={false}
+            title="Example Output"
+            mark={[
+              {
+                label: "Different every run",
+                range: "3-7",
+              },
+            ]}
+          />
+
+          <ul class="mt-4">
+            <li>
+              All three Task 1 messages were produced, and you recorded what
+              crew 1 with mass 900 reports
+            </li>
+            <li>
+              Your six Task 2 rolls are written down, and they are not all the
+              same number
+            </li>
+            <li>
+              Task 3&#39;s doubles check is nested inside the match check, not
+              beside it
+            </li>
+            <li>
+              You ran the program until you saw a match at least once
+            </li>
+            <li>
+              Both Task 4 results are recorded &mdash; twenty values and a
+              highest for one, an error and a line number for the other
+            </li>
+          </ul>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Reflection -->
+        <section id="reflection">
+          <h2>Reflection</h2>
+
+          <p>Answer the following questions before submitting your work.</p>
+
+          <ol>
+            <li>
+              Task 1 reports only one reason even when both rules are broken.
+              Explain why the nest behaves that way, and describe a situation
+              where reporting only the first problem would be the wrong choice.
+            </li>
+            <li>
+              <code>{NextLow}</code> never produces a 6, and nothing warns you.
+              Explain why running the program a few times is not enough to catch
+              that, and what you would do instead.
+            </li>
+            <li>
+              You could write Task 1&#39;s check with <code>&amp;&amp;</code> or
+              with a nest. Describe what each one is better at, and what the
+              program has to do for the difference to matter.
+            </li>
+          </ol>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Submit -->
+        <section id="submit">
+          <h2>Submit</h2>
+
+          <p>Submit four things to the dropbox:</p>
+
+          <ol>
+            <li>
+              Your <b class="text-sn-theme">1-16-nested</b> program file.
+            </li>
+            <li>
+              Your Task 1 answer for crew 1 with mass 900, and your six Task 2
+              rolls.
+            </li>
+            <li>
+              Your Task 4 tally of twenty values with its highest, and the error
+              and line number from the second change.
+            </li>
+            <li>Your three reflection answers.</li>
+          </ol>
+
+          <h1
+            class="text-center mt-5 text-sn-theme border border-primary slow-flash"
+          >
+            Activity Complete
+          </h1>
+        </section>
+      </div>
+    </div>
+  </div>
+</Layout>
