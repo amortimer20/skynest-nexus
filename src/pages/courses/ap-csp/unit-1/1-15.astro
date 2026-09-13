@@ -1,0 +1,796 @@
+---
+import Presentation from "../../../../components/Presentation.astro";
+import Divider from "../../../../components/ui/Divider.astro";
+import Layout from "../../../../layouts/Layout.astro";
+import { Code } from "astro-expressive-code/components";
+
+//#region CodeSnippets
+const Figure1 = `int oxygen = 88;
+int coolant = 18;
+int power = 132;
+
+bool anyLow = oxygen < 25 || coolant < 25 || power < 25;
+
+Console.WriteLine($"Any system low: {anyLow}");`;
+
+const Figure1Out = `Any system low: True`;
+
+const Figure2 = `bool allFine = oxygen >= 25 && coolant >= 25 && power >= 25;
+
+Console.WriteLine($"All systems fine: {allFine}");`;
+
+const Figure2Out = `All systems fine: False`;
+
+const Figure3 = `bool isWeekend = false;
+
+if (!isWeekend)
+{
+    Console.WriteLine("Go to school.");
+}`;
+
+const Figure3Out = `Go to school.`;
+
+const Figure4 = `int age = 16;
+bool hasPermit = true;
+
+if (age >= 16 && hasPermit)
+{
+    Console.WriteLine("May drive.");
+}
+else
+{
+    Console.WriteLine("May not drive.");
+}`;
+
+const Figure4Out = `May drive.`;
+
+const Figure5 = `int day = 3;
+
+if (day == 6 || 7)
+{
+    Console.WriteLine("Weekend!");
+}`;
+
+const Figure5Out = `1-15-systems.cs(3,5): error CS0019: Operator '||' cannot be applied to operands of type 'bool' and 'int'
+The build failed. Fix the build errors and run again.`;
+
+const Figure6 = `int oxygen = 18;
+int coolant = 88;
+int power = 132;
+
+bool a = oxygen < 25 || coolant < 25 && power < 25;
+bool b = (oxygen < 25 || coolant < 25) && power < 25;`;
+
+const Figure6Out = `a is True
+b is False`;
+
+const NotationCs = `bool canLaunch = fuelOk && crewOk;
+bool anyFault = fuelLow || powerLow;
+bool allClear = !anyFault;`;
+
+const NotationPseudo = `canLaunch ← fuelOk AND crewOk
+anyFault ← fuelLow OR powerLow
+allClear ← NOT anyFault`;
+
+const Task1 = `int oxygen = 88;
+int coolant = 18;
+int power = 132;
+
+bool anyLow = oxygen < 25 || coolant < 25 || power < 25;
+bool allFine = oxygen >= 25 && coolant >= 25 && power >= 25;
+
+Console.WriteLine($"Any system low: {anyLow}");
+Console.WriteLine($"All systems fine: {allFine}");
+Console.WriteLine($"Not all fine: {!allFine}");`;
+
+const Task2 = `int oxygen = 88;
+int coolant = 18;
+int power = 132;
+
+bool anyLow = oxygen < 25 || coolant < 25 || power < 25;
+bool allFine = oxygen >= 25 && coolant >= 25 && power >= 25;
+
+Console.WriteLine($"Any system low: {anyLow}");
+Console.WriteLine($"All systems fine: {allFine}");
+Console.WriteLine($"Not all fine: {!allFine}");
+Console.WriteLine();
+
+if (anyLow)
+{
+    Console.WriteLine("STATUS: attention required");
+}
+else
+{
+    Console.WriteLine("STATUS: nominal");
+}
+
+if (oxygen >= 25 && power >= 130)
+{
+    Console.WriteLine("Cleared for long haul.");
+}
+else
+{
+    Console.WriteLine("Short trips only.");
+}`;
+
+const Task3 = `int oxygen = 88;
+int coolant = 18;
+int power = 132;
+
+bool anyLow = oxygen < 25 || coolant < 25 || power < 25;
+bool allFine = oxygen >= 25 && coolant >= 25 && power >= 25;
+
+Console.WriteLine($"Any system low: {anyLow}");
+Console.WriteLine($"All systems fine: {allFine}");
+Console.WriteLine($"Not all fine: {!allFine}");
+Console.WriteLine();
+
+if (anyLow)
+{
+    Console.WriteLine("STATUS: attention required");
+}
+else
+{
+    Console.WriteLine("STATUS: nominal");
+}
+
+if (oxygen >= 25 && power >= 130)
+{
+    Console.WriteLine("Cleared for long haul.");
+}
+else
+{
+    Console.WriteLine("Short trips only.");
+}
+
+Console.WriteLine();
+
+// Ask for a crew size and convert it
+// Ask for a cargo mass and convert it
+// Store whether the crew is at least 2, and whether the mass is under 500
+// A launch is allowed only if both are true -- approve it, or deny it`;
+
+const ExampleOutput = `Any system low: True
+All systems fine: False
+Not all fine: True
+
+STATUS: attention required
+Cleared for long haul.
+
+Crew size? 1 [Enter]
+Cargo mass? 300 [Enter]
+LAUNCH DENIED`;
+//#endregion
+---
+
+<Layout>
+  <div class="container my-4">
+    <div class="row justify-content-center">
+      <div class="col-sm-12 col-md-10">
+        <a href="/courses/ap-csp/" class="btn btn-sm btn-outline-light mb-3">
+          <i class="si-arrow-left"></i> Back
+        </a>
+
+        <h1>Activity 1.15: Combining Conditions</h1>
+        <Divider variant="8" classes="mb-5" />
+
+        <!-- Launch / Concept -->
+        <section id="launch">
+          <Presentation>
+            <section>
+              <h2>Activity 1.15</h2>
+              <h3 class="text-sn-theme">Combining Conditions</h3>
+            </section>
+
+            <section>
+              <h2>Key Concepts</h2>
+              <p>Many Facts, One Answer</p>
+              <p>AND, OR, NOT</p>
+              <p>Precedence</p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>A Chain Asks One Question at a Time</h2>
+              <p>
+                Activity 1.13 gave you a way to pick between many outcomes
+                &mdash; but every condition in that chain looked at{" "}
+                <b>one</b> thing.
+              </p>
+              <p class="fragment">
+                &ldquo;Old enough <i>and</i> has a permit.&rdquo; &ldquo;Any one
+                of three tanks running low.&rdquo;{" "}
+                <b class="text-sn-theme">
+                  Some questions need more than one fact before they have an
+                  answer.
+                </b>
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>OR Is True When Any Part Is</h2>
+              <Code
+                code={Figure1}
+                frame="code"
+                lang="csharp"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                Only the coolant is low. Predict what prints.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>OR Is True When Any Part Is</h2>
+              <Code
+                code={Figure1Out}
+                frame="terminal"
+                lang="txt"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                One out of three is enough. <code>||</code> asks{" "}
+                <i>&ldquo;is at least one of these true?&rdquo;</i>
+              </p>
+              <p class="fragment">
+                Three comparisons, three booleans, and{" "}
+                <b class="text-sn-theme">one answer stored in one variable</b>{" "}
+                &mdash; which is the whole reason these operators exist.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>AND Needs Every Part</h2>
+              <Code
+                code={Figure2}
+                frame="code"
+                lang="csharp"
+                showLineNumbers={false}
+              />
+            </section>
+
+            <section data-auto-animate>
+              <h2>AND Needs Every Part</h2>
+              <Code
+                code={Figure2Out}
+                frame="terminal"
+                lang="txt"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                The coolant is 18, so one part is false, so the whole thing is
+                false. <code>&amp;&amp;</code> asks{" "}
+                <i>&ldquo;are all of these true?&rdquo;</i>
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>NOT Flips It</h2>
+              <Code
+                code={Figure3}
+                frame="code"
+                lang="csharp"
+                showLineNumbers={false}
+              />
+            </section>
+
+            <section data-auto-animate>
+              <h2>NOT Flips It</h2>
+              <Code
+                code={Figure3Out}
+                frame="terminal"
+                lang="txt"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                <code>!</code> takes one boolean and gives you the opposite.
+                Read <code>!isWeekend</code> out loud as{" "}
+                <i>&ldquo;not weekend.&rdquo;</i>
+              </p>
+              <p class="fragment text-sn-theme">
+                This is why Activity 1.11 told you to name booleans as
+                questions. <code>!isWeekend</code> reads like English.{" "}
+                <code>!w</code> does not.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Straight Into an if</h2>
+              <Code
+                code={Figure4}
+                frame="code"
+                lang="csharp"
+                showLineNumbers={false}
+              />
+            </section>
+
+            <section data-auto-animate>
+              <h2>Straight Into an if</h2>
+              <Code
+                code={Figure4Out}
+                frame="terminal"
+                lang="txt"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                A combined condition is still just a condition. Anywhere an{" "}
+                <code>if</code> took one comparison, it takes this too.
+              </p>
+              <p class="fragment">
+                Note <code>hasPermit</code> sits there on its own, with no{" "}
+                <code>== true</code> after it. Activity 1.12 said why.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>OR Does Not Spread</h2>
+              <Code
+                code={Figure5}
+                frame="code"
+                lang="csharp"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                Meant as &ldquo;day is 6 or 7.&rdquo; Read it the way C# will.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>OR Does Not Spread</h2>
+              <Code
+                code={Figure5Out}
+                frame="terminal"
+                lang="txt"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                <code>||</code> joins <b>two booleans</b>. On the left is{" "}
+                <code>day == 6</code>, which is one. On the right is{" "}
+                <code>7</code>, which is a number.
+              </p>
+              <p class="fragment text-sn-theme">
+                You have to say it twice:{" "}
+                <code>day == 6 || day == 7</code>. In some languages this
+                compiles and is quietly always true &mdash; C# will not build
+                it.
+              </p>
+              <p class="fragment">
+                <b>CS0019 again</b>, the same error as Activity 1.11&#39;s
+                text-versus-number comparison.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>AND Binds Tighter Than OR</h2>
+              <Code
+                code={Figure6}
+                frame="code"
+                lang="csharp"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                Same three numbers. Same three comparisons. Only the
+                parentheses differ.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>AND Binds Tighter Than OR</h2>
+              <Code
+                code={Figure6Out}
+                frame="terminal"
+                lang="txt"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                Without parentheses, <code>&amp;&amp;</code> goes first &mdash;
+                so <code>a</code> really reads{" "}
+                <code>oxygen &lt; 25 || (coolant &lt; 25 &amp;&amp; power &lt; 25)</code>.
+              </p>
+              <p class="fragment text-sn-theme">
+                <b>You have met this before.</b> Activity 1.6:{" "}
+                <code>*</code> binds tighter than <code>+</code>, so{" "}
+                <code>2 + 6 / 2</code> is 5 and not 4. Same rule, different
+                operators.
+              </p>
+              <p class="fragment">
+                <b>Write the parentheses.</b> They cost nothing and they say
+                what you meant.
+              </p>
+            </section>
+
+            <section>
+              <h2>Today&#39;s Objectives</h2>
+              <ul>
+                <li>
+                  Combining comparisons with <code>&amp;&amp;</code>,{" "}
+                  <code>||</code>, and <code>!</code>
+                </li>
+                <li>Storing a combined answer in one named boolean</li>
+                <li>
+                  Writing each side of an <code>||</code> out in full
+                </li>
+                <li>
+                  Using parentheses so precedence never decides for you
+                </li>
+              </ul>
+            </section>
+
+            <section>
+              <h2>Key Terms</h2>
+              <div class="text-start">
+                <dl>
+                  <dt>Logical operator</dt>
+                  <dd>
+                    <code>&amp;&amp;</code>, <code>||</code>, or <code>!</code>{" "}
+                    &mdash; combines booleans into one boolean.
+                  </dd>
+                  <dt>Compound condition</dt>
+                  <dd>A condition built from more than one comparison.</dd>
+                  <dt>Precedence</dt>
+                  <dd>Which operator is applied first when you do not say.</dd>
+                  <dt>Negation</dt>
+                  <dd>
+                    Flipping a boolean to its opposite, written <code>!</code>.
+                  </dd>
+                </dl>
+              </div>
+            </section>
+          </Presentation>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Build -->
+        <section id="build">
+          <h2>Build</h2>
+
+          <p>
+            Everything today goes in a new program named{" "}
+            <b class="text-sn-theme">1-15-systems</b>.
+          </p>
+
+          <div class="alert alert-secondary" role="note">
+            <p class="mb-2">
+              <b class="text-sn-theme">How to read the code blocks.</b> Each
+              task&#39;s code block shows your{" "}
+              <b>whole program, from line 1</b>, as it should look when that
+              task is finished.
+            </p>
+            <p class="mb-0">
+              The green lines marked with a <b>+</b> are the ones you add or
+              change for that task &mdash; everything else is already in your
+              file. Do not type the <b>+</b> sign.
+            </p>
+            <p class="mb-0 mt-2">
+              <b>
+                Where a block shows only comments, you write that code yourself.
+              </b>{" "}
+              The comments stay in your file.
+            </p>
+          </div>
+
+          <hr class="my-4" />
+
+          <h3>Task 1: Three Readings, Two Answers</h3>
+          <ul>
+            <li>Write the code below and run it.</li>
+            <li>
+              <b>Only the coolant is low</b>, and that is enough to make{" "}
+              <code>anyLow</code> true and <code>allFine</code> false. Make sure
+              you can say why for both.
+            </li>
+            <li>
+              <b class="text-sn-theme">Now set all three readings above 25</b>{" "}
+              and run it again. Write down all three printed values.
+            </li>
+            <li>Set the coolant back to 18 before you continue.</li>
+          </ul>
+
+          <Code code={Task1} frame="code" lang="csharp" title="1-15-systems" />
+
+          <hr class="my-4" />
+
+          <h3>Task 2: Put Them to Work</h3>
+          <ul>
+            <li>
+              Add two decisions. The first uses a boolean you already stored;
+              the second combines two comparisons on the spot.
+            </li>
+            <li>
+              <b>Both are valid.</b> Storing the answer first is better when you
+              need it more than once or the name explains something; combining
+              inline is fine for a one-off.
+            </li>
+            <li>
+              <b class="text-sn-theme">
+                Find readings that give &ldquo;STATUS: nominal&rdquo; and
+                &ldquo;Short trips only&rdquo; at the same time.
+              </b>{" "}
+              Write them down. It is possible, and working out how is the task.
+            </li>
+          </ul>
+
+          <Code
+            code={Task2}
+            frame="code"
+            lang="csharp"
+            title="1-15-systems"
+            ins={{ range: "11-29" }}
+          />
+
+          <hr class="my-4" />
+
+          <h3>Task 3: Plan, Then Decide on Two Inputs</h3>
+          <ul>
+            <li>
+              The four comments describe a launch check. Write the code under
+              them, leaving the comments where they are.
+            </li>
+            <li>
+              <b>Store the two answers in named booleans first</b>, then combine
+              them. The names are the point &mdash; a reader should not have to
+              work out what <code>crewSize &gt;= 2</code> was for.
+            </li>
+            <li>
+              <b class="text-sn-theme">Test all four combinations</b>: both good,
+              crew bad, mass bad, both bad. Only one of the four should approve.
+            </li>
+            <li>
+              Then try <b>exactly 2 crew and exactly 499 mass</b>, and say
+              whether your boundaries are the ones you meant.
+            </li>
+          </ul>
+
+          <Code
+            code={Task3}
+            frame="code"
+            lang="csharp"
+            title="1-15-systems"
+            ins={{ range: "30-36" }}
+          />
+
+          <hr class="my-4" />
+
+          <h3>Task 4: Break It on Purpose</h3>
+
+          <p>
+            Two changes, one at a time. <b>Write down exactly what happens</b>,
+            and put each back before the next.
+          </p>
+
+          <ol>
+            <li>
+              In your launch check, replace <code>massOk</code> with{" "}
+              <code>cargoMass &lt; 500 || 2</code>. Try to run it.
+            </li>
+            <li>
+              Put it back. Now change <code>anyLow</code> to read{" "}
+              <code>oxygen &lt; 25 || coolant &lt; 25 &amp;&amp; power &lt; 25</code>{" "}
+              &mdash; no parentheses &mdash; and run it with{" "}
+              <b>oxygen 18, coolant 88, power 132</b>.
+            </li>
+          </ol>
+
+          <p>
+            For each one, record the <b>error code</b> if there was one, and the
+            line it names.
+          </p>
+
+          <p>
+            <b class="text-sn-theme">
+              One of these will not build. The other builds, runs, and gives a
+              different answer than the version with parentheses.
+            </b>{" "}
+            Say which is which, and what the second one printed instead.
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>Challenge (Optional): Say the Same Thing Backwards</h3>
+          <ul>
+            <li>
+              <code>allFine</code> and <code>anyLow</code> look like opposites.
+              Add a line that stores <code>!anyLow</code> and print it next to{" "}
+              <code>allFine</code>.
+            </li>
+            <li>
+              <b>Try several sets of readings</b>, including ones where two
+              systems are low. Do the two values ever disagree?
+            </li>
+            <li>
+              Write a comment saying whether <code>!anyLow</code> and{" "}
+              <code>allFine</code> mean the same thing, and how you convinced
+              yourself.
+            </li>
+          </ul>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Exam Notation -->
+        <section id="exam-notation">
+          <h2>Same Idea, Exam Notation</h2>
+
+          <div class="row g-3 my-4">
+            <div class="col-md-6">
+              <Code
+                code={NotationCs}
+                frame="code"
+                lang="csharp"
+                title="C#"
+                showLineNumbers={false}
+              />
+            </div>
+            <div class="col-md-6">
+              <Code
+                code={NotationPseudo}
+                frame="code"
+                lang="txt"
+                title="Exam Notation"
+                showLineNumbers={false}
+              />
+            </div>
+          </div>
+
+          <p>
+            <b>This is one of the easy panels.</b> The exam writes the operators
+            as words, and the words are exactly what the symbols mean.
+          </p>
+
+          <div class="table-responsive">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Meaning</th>
+                  <th>C#</th>
+                  <th>Exam notation</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Both must be true</td>
+                  <td><code>&amp;&amp;</code></td>
+                  <td><code>AND</code></td>
+                </tr>
+                <tr>
+                  <td>At least one must be true</td>
+                  <td><code>||</code></td>
+                  <td><code>OR</code></td>
+                </tr>
+                <tr>
+                  <td>Flip it</td>
+                  <td><code>!</code></td>
+                  <td><code>NOT</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>
+            <b class="text-sn-theme">
+              Reading them aloud is a genuine exam technique.
+            </b>{" "}
+            <code>NOT anyFault</code> says what it does. <code>!anyFault</code>{" "}
+            says the same thing, and the exclamation mark is easy to miss in a
+            long line &mdash; which is exactly how it gets misread under time
+            pressure.
+          </p>
+
+          <div class="alert alert-secondary mt-4">
+            <p class="mb-0">
+              <b>The precedence rule is the same in both.</b> The reference sheet
+              applies <code>NOT</code> first, then <code>AND</code>, then{" "}
+              <code>OR</code> &mdash; which is C#&#39;s order exactly.{" "}
+              <b class="text-sn-theme">
+                An exam question that omits the parentheses is testing whether
+                you know that.
+              </b>
+            </p>
+          </div>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Checkpoint -->
+        <section id="checkpoint">
+          <h2>Checkpoint</h2>
+
+          <p>Your finished program should run like this.</p>
+
+          <Code
+            code={ExampleOutput}
+            frame="terminal"
+            lang="txt"
+            showLineNumbers={false}
+            title="Example Output"
+            mark={[
+              {
+                label: "Yours depends on what you enter",
+                range: "7-10",
+              },
+            ]}
+          />
+
+          <ul class="mt-4">
+            <li>
+              Every boolean prints <code>True</code> or <code>False</code>, with
+              a capital letter
+            </li>
+            <li>
+              You have the three printed values from Task 1 with all readings
+              above 25
+            </li>
+            <li>
+              You found readings that give <i>nominal</i> and{" "}
+              <i>short trips only</i> together, and wrote them down
+            </li>
+            <li>
+              All four Task 3 combinations were tested, and exactly one
+              approves
+            </li>
+            <li>
+              Both Task 4 results are recorded &mdash; which one refused to
+              build, and what the other one printed instead
+            </li>
+          </ul>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Reflection -->
+        <section id="reflection">
+          <h2>Reflection</h2>
+
+          <p>Answer the following questions before submitting your work.</p>
+
+          <ol>
+            <li>
+              <code>day == 6 || 7</code> reads like correct English but will not
+              compile. Explain what <code>||</code> actually needs on each side.
+            </li>
+            <li>
+              Task 4&#39;s second change built and ran without a single warning,
+              and gave a different answer. Whose job is it to catch that kind of
+              mistake, and what is the cheapest way to avoid it?
+            </li>
+            <li>
+              You could write <code>anyLow</code> as one combined condition, or
+              as three separate <code>if</code> statements. What does storing it
+              in a named boolean give you that neither of those does?
+            </li>
+          </ol>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Submit -->
+        <section id="submit">
+          <h2>Submit</h2>
+
+          <p>Submit four things to the dropbox:</p>
+
+          <ol>
+            <li>
+              Your <b class="text-sn-theme">1-15-systems</b> program file.
+            </li>
+            <li>
+              Your Task 1 all-above-25 values, and the readings that gave{" "}
+              <i>nominal</i> and <i>short trips only</i> together.
+            </li>
+            <li>
+              Your four Task 3 combinations, and both Task 4 results with error
+              codes and line numbers.
+            </li>
+            <li>Your three reflection answers.</li>
+          </ol>
+
+          <h1
+            class="text-center mt-5 text-sn-theme border border-primary slow-flash"
+          >
+            Activity Complete
+          </h1>
+        </section>
+      </div>
+    </div>
+  </div>
+</Layout>
