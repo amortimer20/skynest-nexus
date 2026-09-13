@@ -1,0 +1,839 @@
+---
+import Presentation from "../../../../components/Presentation.astro";
+import Divider from "../../../../components/ui/Divider.astro";
+import Layout from "../../../../layouts/Layout.astro";
+import { Image } from "astro:assets";
+import TargetImage from "../../../../assets/courses/ap-csp/img/lab-1-14-target.png";
+import YellowImage from "../../../../assets/courses/ap-csp/img/lab-1-14-yellow.png";
+import GreenImage from "../../../../assets/courses/ap-csp/img/lab-1-14-green.png";
+// Lab 1's target is the all-lamps-lit picture, pixel for pixel -- which is exactly
+// the point the checkpoint makes. Reuse that file rather than shipping a duplicate.
+import AllLitImage from "../../../../assets/courses/ap-csp/img/lab-1-7-target.png";
+import NoneImage from "../../../../assets/courses/ap-csp/img/lab-1-14-none.png";
+import { Code } from "astro-expressive-code/components";
+
+//#region CodeSnippets
+const Figure1 = `Raylib.DrawCircle(lampX, firstLampY, lampRadius, Color.Red);`;
+
+const Figure2 = `Color redLamp = Color.DarkGray;
+
+Raylib.DrawCircle(lampX, firstLampY, lampRadius, redLamp);`;
+
+const Figure3 = `Color redLamp = Color.DarkGray;
+
+if (state == 1)
+{
+    redLamp = Color.Red;
+}
+
+Raylib.DrawCircle(lampX, firstLampY, lampRadius, redLamp);`;
+
+const Figure4 = `Color redLamp = Color.DarkGray;
+Color yellowLamp = Color.DarkGray;
+Color greenLamp = Color.DarkGray;
+
+if (state == 1)
+{
+    redLamp = Color.Red;
+}
+else if (state == 2)
+{
+    yellowLamp = Color.Yellow;
+}
+else
+{
+    greenLamp = Color.Green;
+}`;
+
+const Figure5 = `if (state == 1)
+{
+    redLamp = Color.Red;
+}
+if (state == 2)
+{
+    yellowLamp = Color.Yellow;
+}
+if (state == 3)
+{
+    greenLamp = Color.Green;
+}`;
+
+const StateProbe = String.raw`Console.WriteLine($"state = {state}");`;
+
+const Figure6 = `if (Raylib.IsKeyPressed(KeyboardKey.Space))
+{
+    state = state + 1;
+}
+
+if (state > 3)
+{
+    state = 1;
+}`;
+
+const Task1 = `#:package Raylib-cs@8.0.0
+
+using Raylib_cs;
+
+int screenWidth = 400;
+int screenHeight = 600;
+
+int lampRadius = 40;
+int padding = 20;
+int gap = 100;
+
+int lampX = screenWidth / 2;
+int firstLampY = 120;
+
+int housingWidth = 2 * (lampRadius + padding);
+int housingHeight = 2 * gap + 2 * lampRadius + 2 * padding;
+int housingX = lampX - housingWidth / 2;
+int housingY = firstLampY - lampRadius - padding;
+
+int state = 1;
+
+Raylib.InitWindow(screenWidth, screenHeight, "Stoplight");
+Raylib.SetTargetFPS(60);
+
+while (!Raylib.WindowShouldClose())
+{
+    Color redLamp = Color.DarkGray;
+    Color yellowLamp = Color.DarkGray;
+    Color greenLamp = Color.DarkGray;
+
+    if (state == 1)
+    {
+        redLamp = Color.Red;
+    }
+
+    Raylib.BeginDrawing();
+    Raylib.ClearBackground(Color.DarkGray);
+
+    Raylib.DrawRectangle(housingX, housingY, housingWidth, housingHeight, Color.Black);
+    Raylib.DrawCircle(lampX, firstLampY, lampRadius, redLamp);
+    Raylib.DrawCircle(lampX, firstLampY + gap, lampRadius, yellowLamp);
+    Raylib.DrawCircle(lampX, firstLampY + 2 * gap, lampRadius, greenLamp);
+
+    Raylib.EndDrawing();
+}
+
+Raylib.CloseWindow();`;
+
+const Task2 = `#:package Raylib-cs@8.0.0
+
+using Raylib_cs;
+
+int screenWidth = 400;
+int screenHeight = 600;
+
+int lampRadius = 40;
+int padding = 20;
+int gap = 100;
+
+int lampX = screenWidth / 2;
+int firstLampY = 120;
+
+int housingWidth = 2 * (lampRadius + padding);
+int housingHeight = 2 * gap + 2 * lampRadius + 2 * padding;
+int housingX = lampX - housingWidth / 2;
+int housingY = firstLampY - lampRadius - padding;
+
+int state = 1;
+
+Raylib.InitWindow(screenWidth, screenHeight, "Stoplight");
+Raylib.SetTargetFPS(60);
+
+while (!Raylib.WindowShouldClose())
+{
+    Color redLamp = Color.DarkGray;
+    Color yellowLamp = Color.DarkGray;
+    Color greenLamp = Color.DarkGray;
+
+    if (state == 1)
+    {
+        redLamp = Color.Red;
+    }
+    else if (state == 2)
+    {
+        yellowLamp = Color.Yellow;
+    }
+    else
+    {
+        greenLamp = Color.Green;
+    }
+
+    Raylib.BeginDrawing();
+    Raylib.ClearBackground(Color.DarkGray);
+
+    Raylib.DrawRectangle(housingX, housingY, housingWidth, housingHeight, Color.Black);
+    Raylib.DrawCircle(lampX, firstLampY, lampRadius, redLamp);
+    Raylib.DrawCircle(lampX, firstLampY + gap, lampRadius, yellowLamp);
+    Raylib.DrawCircle(lampX, firstLampY + 2 * gap, lampRadius, greenLamp);
+
+    Raylib.EndDrawing();
+}
+
+Raylib.CloseWindow();`;
+
+const Task3 = `#:package Raylib-cs@8.0.0
+
+using Raylib_cs;
+
+int screenWidth = 400;
+int screenHeight = 600;
+
+int lampRadius = 40;
+int padding = 20;
+int gap = 100;
+
+int lampX = screenWidth / 2;
+int firstLampY = 120;
+
+int housingWidth = 2 * (lampRadius + padding);
+int housingHeight = 2 * gap + 2 * lampRadius + 2 * padding;
+int housingX = lampX - housingWidth / 2;
+int housingY = firstLampY - lampRadius - padding;
+
+int state = 1;
+
+Raylib.InitWindow(screenWidth, screenHeight, "Stoplight");
+Raylib.SetTargetFPS(60);
+
+while (!Raylib.WindowShouldClose())
+{
+    if (Raylib.IsKeyPressed(KeyboardKey.Space))
+    {
+        state = state + 1;
+    }
+
+    if (state > 3)
+    {
+        state = 1;
+    }
+
+    Color redLamp = Color.DarkGray;
+    Color yellowLamp = Color.DarkGray;
+    Color greenLamp = Color.DarkGray;
+
+    if (state == 1)
+    {
+        redLamp = Color.Red;
+    }
+    else if (state == 2)
+    {
+        yellowLamp = Color.Yellow;
+    }
+    else
+    {
+        greenLamp = Color.Green;
+    }
+
+    Raylib.BeginDrawing();
+    Raylib.ClearBackground(Color.DarkGray);
+
+    Raylib.DrawRectangle(housingX, housingY, housingWidth, housingHeight, Color.Black);
+    Raylib.DrawCircle(lampX, firstLampY, lampRadius, redLamp);
+    Raylib.DrawCircle(lampX, firstLampY + gap, lampRadius, yellowLamp);
+    Raylib.DrawCircle(lampX, firstLampY + 2 * gap, lampRadius, greenLamp);
+
+    Raylib.EndDrawing();
+}
+
+Raylib.CloseWindow();`;
+//#endregion
+---
+
+<Layout>
+  <div class="container my-4">
+    <div class="row justify-content-center">
+      <div class="col-sm-12 col-md-10">
+        <a href="/courses/ap-csp/" class="btn btn-sm btn-outline-light mb-3">
+          <i class="si-arrow-left"></i> Back
+        </a>
+
+        <h1>Activity 1.14: Raylib Lab 3 &mdash; Decisions You Can See</h1>
+        <Divider variant="8" classes="mb-5" />
+
+        <!-- Target -->
+        <section id="target">
+          <h2>What You&#39;re Building</h2>
+
+          <div class="row g-4 my-4 justify-content-center">
+            <div class="col-4 text-center">
+              <Image
+                src={TargetImage}
+                alt="The stoplight with the top lamp bright red and the lower two a dull dark gray"
+                width={200}
+                class="img-fluid rounded"
+              />
+              <p class="text-body-secondary mt-2 mb-0">
+                <code>state = 1</code>
+              </p>
+            </div>
+            <div class="col-4 text-center">
+              <Image
+                src={YellowImage}
+                alt="The same stoplight with the middle lamp bright yellow and the other two dark gray"
+                width={200}
+                class="img-fluid rounded"
+              />
+              <p class="text-body-secondary mt-2 mb-0">
+                <code>state = 2</code>
+              </p>
+            </div>
+            <div class="col-4 text-center">
+              <Image
+                src={GreenImage}
+                alt="The same stoplight with the bottom lamp bright green and the upper two dark gray"
+                width={200}
+                class="img-fluid rounded"
+              />
+              <p class="text-body-secondary mt-2 mb-0">
+                <code>state = 3</code>
+              </p>
+            </div>
+          </div>
+
+          <p>
+            <b>One program. Three pictures.</b> Nothing about the drawing code
+            changes between them &mdash; the lamps are in the same places, the
+            housing is the same size, and every circle is drawn every single
+            time.
+          </p>
+
+          <p>
+            <b class="text-sn-theme">What changes is one number, and an if.</b>{" "}
+            Lab 2 let one variable move every lamp. Lab 3 lets one variable
+            decide which lamp is <i>on</i>, and by the end you will be changing
+            it with the spacebar while the program runs.
+          </p>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Launch / Concept -->
+        <section id="launch">
+          <Presentation>
+            <section>
+              <h2>Activity 1.14</h2>
+              <h3 class="text-sn-theme">Raylib Lab 3 &mdash; Decisions You Can See</h3>
+            </section>
+
+            <section>
+              <h2>Key Concepts</h2>
+              <p>A Color Can Be Stored</p>
+              <p>Decide First, Draw Second</p>
+              <p>State</p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Every Lamp Has Been On Since Lab 1</h2>
+              <p>
+                Three circles, three colors, drawn the same way every frame. A
+                real stoplight has never once looked like that.
+              </p>
+              <p class="fragment">
+                You have had <code>if</code> for three sessions. Today it
+                finally changes something you can see.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>The Color Is Just an Argument</h2>
+              <Code
+                code={Figure1}
+                frame="code"
+                lang="csharp"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                <code>Color.Red</code> sits in the last slot like any other
+                value. Nothing says it has to be written there literally.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>The Color Is Just an Argument</h2>
+              <Code
+                code={Figure2}
+                frame="code"
+                lang="csharp"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                <code>Color</code> is a type, the same way <code>int</code> and{" "}
+                <code>bool</code> are. You can declare one, store a value in it,
+                and hand it to <code>DrawCircle</code>.
+              </p>
+              <p class="fragment text-sn-theme">
+                And a variable you can store into is a variable an{" "}
+                <code>if</code> can change.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Decide First, Draw Second</h2>
+              <Code
+                code={Figure3}
+                frame="code"
+                lang="csharp"
+                showLineNumbers={false}
+              />
+            </section>
+
+            <section data-auto-animate>
+              <h2>Decide First, Draw Second</h2>
+              <p>
+                The lamp starts dark. The <code>if</code> might brighten it. Then
+                it gets drawn &mdash; <b>once</b>, whichever way the decision
+                went.
+              </p>
+              <p class="fragment">
+                This is the shape to keep: <b class="text-sn-theme">the
+                decision picks a value, and the drawing happens afterward.</b>
+              </p>
+              <p class="fragment">
+                Putting a <code>DrawCircle</code> inside each branch works too,
+                and it means writing the same call twice with one word
+                different.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Three Lamps, One Chain</h2>
+              <Code
+                code={Figure4}
+                frame="code"
+                lang="csharp"
+                showLineNumbers={false}
+              />
+            </section>
+
+            <section data-auto-animate>
+              <h2>Three Lamps, One Chain</h2>
+              <p>
+                All three start dark. The chain brightens{" "}
+                <b class="text-sn-theme">exactly one</b> of them, because that is
+                what a chain does.
+              </p>
+              <p class="fragment">
+                Activity 1.13 said a chain gives you one answer. Here that
+                promise is the difference between a stoplight and a Christmas
+                decoration.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>What Separate Ifs Would Do</h2>
+              <Code
+                code={Figure5}
+                frame="code"
+                lang="csharp"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                Same three conditions. No <code>else</code>. Predict the
+                picture.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>What Separate Ifs Would Do</h2>
+              <p>
+                For any one <code>state</code> it behaves identically &mdash;
+                only one condition is true, so only one lamp lights.
+              </p>
+              <p class="fragment text-sn-theme">
+                <b>It is not identical. It is one typo away from being wrong.</b>{" "}
+                Set two of those conditions true and the chain still lights one
+                lamp. Separate ifs light both.
+              </p>
+              <p class="fragment">
+                You will see exactly that picture in Task 4.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>A Number That Remembers</h2>
+              <Code
+                code={Figure6}
+                frame="code"
+                lang="csharp"
+                showLineNumbers={false}
+              />
+            </section>
+
+            <section data-auto-animate>
+              <h2>A Number That Remembers</h2>
+              <p>
+                <code>state</code> survives from one frame to the next. Press
+                space, it goes up. Pass 3, it wraps to 1.
+              </p>
+              <p class="fragment">
+                <b class="text-sn-theme">That is what state means</b> &mdash; a
+                value the program carries forward, which decides what it does
+                next.
+              </p>
+              <p class="fragment">
+                Two separate <code>if</code> statements here, and this time that
+                is right: <i>did they press space</i> and <i>have we run off
+                the end</i> are different questions.
+              </p>
+              <p class="fragment text-sn-theme">
+                Chain them and the light still looks perfect. Task 3 shows you
+                where the damage hides.
+              </p>
+            </section>
+
+            <section>
+              <h2>Today&#39;s Objectives</h2>
+              <ul>
+                <li>
+                  Storing a <code>Color</code> in a variable and drawing with it
+                </li>
+                <li>Letting a chain choose a value before anything is drawn</li>
+                <li>
+                  Seeing why a chain and separate ifs are not the same promise
+                </li>
+                <li>
+                  Changing <b>state</b> while the program runs, and keeping it in
+                  range
+                </li>
+              </ul>
+            </section>
+
+            <section>
+              <h2>Key Terms</h2>
+              <div class="text-start">
+                <dl>
+                  <dt>State</dt>
+                  <dd>
+                    A value the program carries from one frame to the next, which
+                    decides what it does now.
+                  </dd>
+                  <dt>Frame</dt>
+                  <dd>One pass through the drawing loop.</dd>
+                  <dt>Argument</dt>
+                  <dd>
+                    A value handed to something like <code>DrawCircle</code>.
+                  </dd>
+                </dl>
+              </div>
+            </section>
+          </Presentation>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Build -->
+        <section id="build">
+          <h2>Build</h2>
+
+          <p>
+            <b class="text-sn-theme">
+              Start from your finished Lab 2 program, not an empty file.
+            </b>{" "}
+            Save a copy named <b class="text-sn-theme">1-14-stoplight</b> so Lab
+            2 stays intact &mdash; you will want it again.
+          </p>
+
+          <div class="alert alert-secondary" role="note">
+            <p class="mb-2">
+              <b class="text-sn-theme">How to read the code blocks.</b> Each
+              task&#39;s code block shows your{" "}
+              <b>whole program, from line 1</b>, as it should look when that
+              task is finished.
+            </p>
+            <p class="mb-0">
+              The green lines marked with a <b>+</b> are the ones you add or
+              change for that task &mdash; everything else is already in your
+              file. Do not type the <b>+</b> sign.
+            </p>
+          </div>
+
+          <hr class="my-4" />
+
+          <h3>Task 1: One Lamp That Can Be Off</h3>
+          <ul>
+            <li>
+              Add the <code>state</code> variable, the three <code>Color</code>{" "}
+              variables, and one <code>if</code>.
+            </li>
+            <li>
+              <b class="text-sn-theme">
+                Then change all three <code>DrawCircle</code> calls
+              </b>{" "}
+              so their last argument is the matching variable &mdash;{" "}
+              <code>redLamp</code>, <code>yellowLamp</code>,{" "}
+              <code>greenLamp</code> &mdash; instead of{" "}
+              <code>Color.Red</code> and friends. Miss this and nothing you do
+              to the variables will show up.
+            </li>
+            <li>
+              <b>Run it.</b> The red lamp is on, and the other two are dark
+              because nothing ever brightens them.
+            </li>
+            <li>
+              <b class="text-sn-theme">Change <code>state</code> to 2 and run
+              again.</b> All three lamps go dark. That is correct for now
+              &mdash; there is only one <code>if</code>, and its condition is
+              false.
+            </li>
+            <li>Set it back to 1 before you continue.</li>
+          </ul>
+
+          <Code
+            code={Task1}
+            frame="code"
+            lang="csharp"
+            title="1-14-stoplight"
+            ins={{ range: "20-21,27-35,40-42" }}
+          />
+
+          <hr class="my-4" />
+
+          <h3>Task 2: The Chain</h3>
+          <ul>
+            <li>
+              Turn the single <code>if</code> into a three-branch chain.
+            </li>
+            <li>
+              <b>Test all three states</b> by editing <code>state</code>: 1,
+              then 2, then 3. Each should light exactly one lamp, and your
+              screen should match the three pictures at the top of this page.
+            </li>
+            <li>
+              <b class="text-sn-theme">Now try <code>state = 7</code>.</b> Write
+              down which lamp lights, and why. It is not a bug, and it is not
+              nothing.
+            </li>
+            <li>Set it back to 1.</li>
+          </ul>
+
+          <Code
+            code={Task2}
+            frame="code"
+            lang="csharp"
+            title="1-14-stoplight"
+            ins={{ range: "35-42" }}
+          />
+
+          <hr class="my-4" />
+
+          <h3>Task 3: Make It Change</h3>
+          <ul>
+            <li>
+              Add the two <code>if</code> statements that advance{" "}
+              <code>state</code> and wrap it back around.
+            </li>
+            <li>
+              <b>Run it and press space.</b> Red, yellow, green, red again.
+            </li>
+            <li>
+              <b>
+                Add <code>{StateProbe}</code> just below the wrap
+              </b>, so you can watch the number as well as the light.
+            </li>
+            <li>
+              <b class="text-sn-theme">
+                These two ifs are deliberately not a chain.
+              </b>{" "}
+              Make the second one an <code>else if</code>, run it, and press
+              space past green a few times.
+            </li>
+            <li>
+              <b class="text-sn-theme">
+                The light will look completely fine. Watch the console instead.
+              </b>{" "}
+              Write down the one number that appears there and never appeared
+              before, then put the <code>else if</code> back to an{" "}
+              <code>if</code>.
+            </li>
+          </ul>
+
+          <Code
+            code={Task3}
+            frame="code"
+            lang="csharp"
+            title="1-14-stoplight"
+            ins={{ range: "27-36" }}
+          />
+
+          <hr class="my-4" />
+
+          <h3>Task 4: Break It on Purpose</h3>
+
+          <p>
+            Two changes, one at a time. <b>Screenshot or describe what you see
+            each time</b>, and put it back before the next.
+          </p>
+
+          <ol>
+            <li>
+              <b>Delete every <code>else</code></b> from the color chain, so it
+              becomes three separate <code>if</code> statements. Then change the
+              second condition to <code>state == 1</code> as well, and run it
+              with <code>state = 1</code>.
+            </li>
+            <li>
+              Put the chain back. Now <b>delete the final <code>else</code>{" "}
+              block only</b> &mdash; keep the first two branches as{" "}
+              <code>if</code> and <code>else if</code> &mdash; and run it with{" "}
+              <code>state = 3</code>.
+            </li>
+          </ol>
+
+          <p>
+            <b>For each one, say what a driver at this intersection would do</b>{" "}
+            if a real light looked like that. One of the two is dangerous in a
+            way the other is not.
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>Challenge (Optional): The Fourth State</h3>
+          <ul>
+            <li>
+              Real lights have a flashing-red mode. Add <code>state = 4</code>{" "}
+              as a fourth case that lights the red lamp, and change the wrap so
+              4 is reachable.
+            </li>
+            <li>
+              <b>Do not add a fourth <code>Color</code> variable.</b> Two
+              different states can brighten the same lamp.
+            </li>
+            <li>
+              Write a comment saying which line you had to change to make 4
+              reachable, and what would have happened if you had forgotten it.
+            </li>
+          </ul>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Checkpoint -->
+        <section id="checkpoint">
+          <h2>Checkpoint</h2>
+
+          <p>
+            Your two broken versions from Task 4 should look like this. If yours
+            looked different, you changed something else as well.
+          </p>
+
+          <div class="row g-4 my-4 justify-content-center">
+            <div class="col-6 text-center">
+              <Image
+                src={AllLitImage}
+                alt="The stoplight with all three lamps lit bright red, yellow, and green at the same time"
+                width={200}
+                class="img-fluid rounded"
+              />
+              <p class="text-body-secondary mt-2 mb-0">
+                Task 4, change 1 &mdash; separate ifs
+              </p>
+            </div>
+            <div class="col-6 text-center">
+              <Image
+                src={NoneImage}
+                alt="The stoplight with all three lamps a dull dark gray and none of them lit"
+                width={200}
+                class="img-fluid rounded"
+              />
+              <p class="text-body-secondary mt-2 mb-0">
+                Task 4, change 2 &mdash; no final else
+              </p>
+            </div>
+          </div>
+
+          <p>
+            <b class="text-sn-theme">
+              Look hard at the one on the left, because you have seen it before.
+            </b>{" "}
+            It is not a redrawing of Lab 1's stoplight &mdash; it is the same
+            image file. The picture you were proud of in Activity 1.7 is what a
+            broken Lab 3 looks like, and the only thing that changed in between
+            is that a stoplight is now supposed to <i>decide</i>.
+          </p>
+
+          <ul class="mt-4">
+            <li>
+              Each of states 1, 2, and 3 lights <b>exactly one</b> lamp, and the
+              other two are dark gray
+            </li>
+            <li>
+              Space advances the light and it wraps from green back to red
+            </li>
+            <li>
+              You have written down which lamp <code>state = 7</code> lit, and
+              why
+            </li>
+            <li>
+              You have written down the number that appeared in the console with
+              the <code>else if</code> wrap, and can say why the light still
+              looked right
+            </li>
+            <li>
+              Both Task 4 pictures are recorded, with what a driver would do at
+              each
+            </li>
+          </ul>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Reflection -->
+        <section id="reflection">
+          <h2>Reflection</h2>
+
+          <p>Answer these on your own before submitting your work.</p>
+
+          <ol>
+            <li>
+              The three lamps are drawn on every frame no matter what. So what is
+              the <code>if</code> actually changing?
+            </li>
+            <li>
+              A chain and three separate <code>if</code> statements gave the same
+              picture for every valid state. Explain why the chain is still the
+              better choice here.
+            </li>
+            <li>
+              <code>state</code> is an ordinary <code>int</code>, but the program
+              behaves differently depending on what it holds. What does that let
+              this program do that Lab 2's could not?
+            </li>
+          </ol>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Submit -->
+        <section id="submit">
+          <h2>Submit</h2>
+
+          <p>Submit four things to the dropbox:</p>
+
+          <ol>
+            <li>
+              Your <b class="text-sn-theme">1-14-stoplight</b> program file, with
+              the spacebar working.
+            </li>
+            <li>
+              Your <code>state = 7</code> answer, and the number the console
+              showed when the wrap became an <code>else if</code>.
+            </li>
+            <li>
+              Your two Task 4 results, with what a driver would do at each.
+            </li>
+            <li>Your three reflection answers.</li>
+          </ol>
+
+          <h1
+            class="text-center mt-5 text-sn-theme border border-primary slow-flash"
+          >
+            Activity Complete
+          </h1>
+        </section>
+      </div>
+    </div>
+  </div>
+</Layout>
