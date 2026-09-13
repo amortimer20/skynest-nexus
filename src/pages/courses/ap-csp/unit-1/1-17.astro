@@ -1,0 +1,790 @@
+---
+import Presentation from "../../../../components/Presentation.astro";
+import Divider from "../../../../components/ui/Divider.astro";
+import Layout from "../../../../layouts/Layout.astro";
+import { Code } from "astro-expressive-code/components";
+
+//#region CodeSnippets
+const Figure1 = `Console.WriteLine(5);
+Console.WriteLine(4);
+Console.WriteLine(3);
+Console.WriteLine(2);
+Console.WriteLine(1);`;
+
+const Figure2 = `int count = 5;
+
+while (count > 0)
+{
+    Console.WriteLine(count);
+    count = count - 1;
+}
+
+Console.WriteLine("Liftoff!");`;
+
+const Figure2Out = `5
+4
+3
+2
+1
+Liftoff!`;
+
+const Figure3 = `int count = 5;
+
+while (count > 0)
+{
+    Console.WriteLine(count);
+}`;
+
+const Figure3Out = `5
+5
+5
+5
+5
+... and it never stops`;
+
+const Figure4 = `int total = 0;
+int n = 1;
+
+while (n <= 4)
+{
+    total = total + n;
+    n = n + 1;
+}
+
+Console.WriteLine($"Total: {total}");`;
+
+const Figure4Out = `Total: 10`;
+
+const Figure5 = `int fuel = 0;
+
+while (fuel < 500)
+{
+    fuel = fuel + 120;
+}
+
+Console.WriteLine(fuel);`;
+
+const Figure5Out = `600`;
+
+const NotationCs = `int count = 5;
+
+while (count > 0)
+{
+    Console.WriteLine(count);
+    count = count - 1;
+}`;
+
+const NotationPseudo = `count ← 5
+
+REPEAT UNTIL(count ≤ 0)
+{
+  DISPLAY(count)
+  count ← count - 1
+}`;
+
+const Task1 = `int count = 10;
+
+while (count > 0)
+{
+    Console.WriteLine(count);
+    count = count - 2;
+}
+
+Console.WriteLine("Liftoff!");`;
+
+const Task2 = `int count = 10;
+
+while (count > 0)
+{
+    Console.WriteLine(count);
+    count = count - 2;
+}
+
+Console.WriteLine("Liftoff!");
+Console.WriteLine();
+
+int fuel = 0;
+int tanks = 0;
+
+while (fuel < 500)
+{
+    fuel = fuel + 120;
+    tanks = tanks + 1;
+    Console.WriteLine($"Tank {tanks} loaded, fuel now {fuel}");
+}
+
+Console.WriteLine($"Tanks used: {tanks}");`;
+
+const Task3 = `int count = 10;
+
+while (count > 0)
+{
+    Console.WriteLine(count);
+    count = count - 2;
+}
+
+Console.WriteLine("Liftoff!");
+Console.WriteLine();
+
+int fuel = 0;
+int tanks = 0;
+
+while (fuel < 500)
+{
+    fuel = fuel + 120;
+    tanks = tanks + 1;
+    Console.WriteLine($"Tank {tanks} loaded, fuel now {fuel}");
+}
+
+Console.WriteLine($"Tanks used: {tanks}");
+Console.WriteLine();
+
+// Ask the user for a crew size and convert it
+// While the answer is below 1 or above 8, say it is invalid and ask again
+// Once it is valid, display the crew size`;
+
+const ExampleOutput = `10
+8
+6
+4
+2
+Liftoff!
+
+Tank 1 loaded, fuel now 120
+Tank 2 loaded, fuel now 240
+Tank 3 loaded, fuel now 360
+Tank 4 loaded, fuel now 480
+Tank 5 loaded, fuel now 600
+Tanks used: 5
+
+Crew size? 12 [Enter]
+Invalid. Enter a number from 1 to 8.
+Crew size? 4 [Enter]
+Crew of 4 confirmed.`;
+
+const TryParseLine = String.raw`int.TryParse(Console.ReadLine(), out crewSize)`;
+//#endregion
+---
+
+<Layout>
+  <div class="container my-4">
+    <div class="row justify-content-center">
+      <div class="col-sm-12 col-md-10">
+        <a href="/courses/ap-csp/" class="btn btn-sm btn-outline-light mb-3">
+          <i class="si-arrow-left"></i> Back
+        </a>
+
+        <h1>Activity 1.17: Repeating With while</h1>
+        <Divider variant="8" classes="mb-5" />
+
+        <!-- Launch / Concept -->
+        <section id="launch">
+          <Presentation>
+            <section>
+              <h2>Activity 1.17</h2>
+              <h3 class="text-sn-theme">Repeating With while</h3>
+            </section>
+
+            <section>
+              <h2>Key Concepts</h2>
+              <p>Repeating a Block</p>
+              <p>Start, Condition, Change</p>
+              <p>Loops That Never Stop</p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Twenty Runs, By Hand</h2>
+              <p>
+                Activity 1.16 asked you to run a program{" "}
+                <b>twenty times</b> to decide whether a die that never rolled a
+                6 was broken. Your honest answer was that you still could not
+                prove it.
+              </p>
+              <p class="fragment">
+                <b class="text-sn-theme">
+                  You were right, and the reason was that twenty is a small
+                  number.
+                </b>{" "}
+                Ten thousand runs would have settled it, and clicking ten
+                thousand times is not an option.
+              </p>
+              <p class="fragment">
+                Today is the first thing in this course that can do something
+                more than once.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Five Lines to Count to Five</h2>
+              <Code
+                code={Figure1}
+                frame="code"
+                lang="csharp"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                This works. Now count down from a thousand.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>A Loop Says It Once</h2>
+              <Code
+                code={Figure2}
+                frame="code"
+                lang="csharp"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                Predict what prints, and how many lines.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>A Loop Says It Once</h2>
+              <Code
+                code={Figure2Out}
+                frame="terminal"
+                lang="txt"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                <code>while</code> checks the condition,{" "}
+                <b>runs the whole block if it is true</b>, and then goes back
+                and checks again. When the check fails, it stops and the program
+                carries on below.
+              </p>
+              <p class="fragment text-sn-theme">
+                Changing 5 to 1000 changes one character. That is the whole
+                point.
+              </p>
+            </section>
+
+            <section>
+              <h2>Every Loop Needs Three Things</h2>
+              <div class="text-start">
+                <ul>
+                  <li class="fragment">
+                    <b>A start.</b> <code>count</code> exists and holds 5 before
+                    the loop begins.
+                  </li>
+                  <li class="fragment">
+                    <b>A condition.</b> <code>count &gt; 0</code> &mdash;
+                    checked before every pass, including the first.
+                  </li>
+                  <li class="fragment">
+                    <b>A change.</b> Something inside the block moves{" "}
+                    <code>count</code> toward failing that condition.
+                  </li>
+                </ul>
+              </div>
+              <p class="fragment text-sn-theme">
+                Leave out the change and the condition can never become false.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Forget the Change and It Never Stops</h2>
+              <Code
+                code={Figure3}
+                frame="code"
+                lang="csharp"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                <code>count</code> is 5 and nothing ever changes it. Predict how
+                long this runs.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Forget the Change and It Never Stops</h2>
+              <Code
+                code={Figure3Out}
+                frame="terminal"
+                lang="txt"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                <b>It compiles. It runs. It never ends.</b> This is an{" "}
+                <b class="text-sn-theme">infinite loop</b>, and you will write
+                one today &mdash; everybody does.
+              </p>
+              <p class="fragment">
+                <b class="text-sn-theme">
+                  Press <code>Ctrl</code> + <code>C</code> in the terminal to
+                  stop it.
+                </b>{" "}
+                Nothing is broken and nothing is lost. Learn that now rather
+                than at 11pm.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Counting Is Not the Only Job</h2>
+              <Code
+                code={Figure4}
+                frame="code"
+                lang="csharp"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                Two variables now. <code>n</code> drives the loop;{" "}
+                <code>total</code> collects. Predict the total.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Counting Is Not the Only Job</h2>
+              <Code
+                code={Figure4Out}
+                frame="terminal"
+                lang="txt"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                1 + 2 + 3 + 4. <b>The variable that keeps a running answer has
+                to start outside the loop</b> &mdash; declare it inside and it
+                would be thrown away and rebuilt on every pass.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>The Check Happens Before, Not During</h2>
+              <Code
+                code={Figure5}
+                frame="code"
+                lang="csharp"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                The condition says <b>under 500</b>. Predict what this prints.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>The Check Happens Before, Not During</h2>
+              <Code
+                code={Figure5Out}
+                frame="terminal"
+                lang="txt"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                <b class="text-sn-theme">600, not 480.</b> At 480 the condition
+                was still true, so the whole block ran once more.{" "}
+                <b>A loop never stops partway through its block</b> &mdash; it
+                finishes, then checks.
+              </p>
+              <p class="fragment">
+                So the final value can overshoot the number in the condition,
+                and Task 2 is built on exactly that.
+              </p>
+            </section>
+
+            <section>
+              <h2>Today&#39;s Objectives</h2>
+              <ul>
+                <li>
+                  Repeating a block with <code>while</code>
+                </li>
+                <li>Giving every loop a start, a condition, and a change</li>
+                <li>Recognizing and stopping an infinite loop</li>
+                <li>Collecting a running total across passes</li>
+                <li>Asking again until the answer is acceptable</li>
+              </ul>
+            </section>
+
+            <section>
+              <h2>Key Terms</h2>
+              <div class="text-start">
+                <dl>
+                  <dt>Loop</dt>
+                  <dd>A block that can run more than once.</dd>
+                  <dt>Iteration</dt>
+                  <dd>One pass through a loop&#39;s block.</dd>
+                  <dt>Infinite loop</dt>
+                  <dd>
+                    A loop whose condition never becomes false, so it never
+                    ends.
+                  </dd>
+                  <dt>Accumulator</dt>
+                  <dd>
+                    A variable outside the loop that collects a result across
+                    every pass.
+                  </dd>
+                </dl>
+              </div>
+            </section>
+          </Presentation>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Build -->
+        <section id="build">
+          <h2>Build</h2>
+
+          <p>
+            Everything today goes in a new program named{" "}
+            <b class="text-sn-theme">1-17-countdown</b>.
+          </p>
+
+          <div class="alert alert-secondary" role="note">
+            <p class="mb-2">
+              <b class="text-sn-theme">How to read the code blocks.</b> Each
+              task&#39;s code block shows your{" "}
+              <b>whole program, from line 1</b>, as it should look when that
+              task is finished.
+            </p>
+            <p class="mb-0">
+              The green lines marked with a <b>+</b> are the ones you add or
+              change for that task &mdash; everything else is already in your
+              file. Do not type the <b>+</b> sign.
+            </p>
+            <p class="mb-0 mt-2">
+              <b>
+                Where a block shows only comments, you write that code yourself.
+              </b>{" "}
+              The comments stay in your file.
+            </p>
+          </div>
+
+          <div class="alert alert-secondary" role="note">
+            <p class="mb-0">
+              <b class="text-sn-theme">
+                If a program will not stop, press <code>Ctrl</code> +{" "}
+                <code>C</code> in the terminal.
+              </b>{" "}
+              You will need this today. It is not an error and nothing is lost.
+            </p>
+          </div>
+
+          <hr class="my-4" />
+
+          <h3>Task 1: Count Down by Twos</h3>
+          <ul>
+            <li>Write the code below and run it.</li>
+            <li>
+              <b class="text-sn-theme">
+                It prints 10, 8, 6, 4, 2 &mdash; and not 0.
+              </b>{" "}
+              Work out why 0 never appears, and be ready to say it.
+            </li>
+            <li>
+              <b>Change the start to 9</b> and run it again. Write down what
+              happens and whether it still ends.
+            </li>
+            <li>Set it back to 10 before you continue.</li>
+          </ul>
+
+          <Code code={Task1} frame="code" lang="csharp" title="1-17-countdown" />
+
+          <hr class="my-4" />
+
+          <h3>Task 2: Load the Tanks</h3>
+          <ul>
+            <li>
+              Add a second loop. This one counts <i>up</i> and keeps two numbers
+              at once.
+            </li>
+            <li>
+              <b class="text-sn-theme">
+                The condition says fuel under 500, and it finishes at 600.
+              </b>{" "}
+              Write down why, in your own words. The deck showed you this and
+              this is where you have to say it.
+            </li>
+            <li>
+              Then answer: <b>could you reach exactly 500</b> by changing only
+              the 120? Try it.
+            </li>
+          </ul>
+
+          <Code
+            code={Task2}
+            frame="code"
+            lang="csharp"
+            title="1-17-countdown"
+            ins={{ range: "10-22" }}
+          />
+
+          <hr class="my-4" />
+
+          <h3>Task 3: Ask Until It Is Valid</h3>
+          <ul>
+            <li>
+              The comments describe a loop that refuses to move on until the
+              answer is acceptable. Write the code under them, leaving the
+              comments where they are.
+            </li>
+            <li>
+              <b class="text-sn-theme">
+                The question has to be asked twice in your code
+              </b>{" "}
+              &mdash; once before the loop, and once inside it. Work out why,
+              because it is the part everybody gets wrong first.
+            </li>
+            <li>
+              <b>Test 12, then 0, then 4.</b> The first two should both be
+              refused, and the program should only move on after the 4.
+            </li>
+          </ul>
+
+          <Code
+            code={Task3}
+            frame="code"
+            lang="csharp"
+            title="1-17-countdown"
+            ins={{ range: "23-27" }}
+          />
+
+          <hr class="my-4" />
+
+          <h3>Task 4: Break It on Purpose</h3>
+
+          <p>
+            Two changes, one at a time. <b>Write down exactly what happens</b>,
+            and put each back before the next.
+          </p>
+
+          <ol>
+            <li>
+              In your countdown loop, <b>delete the line that changes{" "}
+              <code>count</code></b>. Run it, watch for a moment, then press{" "}
+              <code>Ctrl</code> + <code>C</code>.
+            </li>
+            <li>
+              Put it back. Now run the whole program and, at the crew prompt,{" "}
+              <b>type <code>abc</code></b> instead of a number.
+            </li>
+          </ol>
+
+          <p>
+            For number 1, record <b>what it printed and how you stopped it</b>.
+            For number 2, record the <b>exception</b> and the line it names.
+          </p>
+
+          <p>
+            <b class="text-sn-theme">
+              Number 2 is not a loop bug, and your validation loop did not catch
+              it.
+            </b>{" "}
+            Say why a loop that checks whether the number is between 1 and 8
+            never gets the chance to look at <code>abc</code>.
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>Challenge (Optional): Survive the Nonsense</h3>
+          <ul>
+            <li>
+              Activity 1.9 left this one open on purpose. There is a version of{" "}
+              <code>int.Parse</code> that <b>reports failure instead of
+              crashing</b>:{" "}
+              <code>{TryParseLine}</code> is <code>true</code> when the text was
+              a number and <code>false</code> when it was not.
+            </li>
+            <li>
+              <b>Rebuild your Task 3 loop around it</b> so that <code>abc</code>{" "}
+              is refused exactly like 12 and 0 were, instead of ending the
+              program.
+            </li>
+            <li>
+              You will need <code>int crewSize;</code> on its own line first,
+              with no value.
+            </li>
+            <li>
+              Write a comment saying what your program now does with{" "}
+              <code>abc</code>, and why that is better than the exception even
+              though both stop the wrong value getting through.
+            </li>
+          </ul>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Exam Notation -->
+        <section id="exam-notation">
+          <h2>Same Idea, Exam Notation</h2>
+
+          <div class="row g-3 my-4">
+            <div class="col-md-6">
+              <Code
+                code={NotationCs}
+                frame="code"
+                lang="csharp"
+                title="C#"
+                showLineNumbers={false}
+              />
+            </div>
+            <div class="col-md-6">
+              <Code
+                code={NotationPseudo}
+                frame="code"
+                lang="txt"
+                title="Exam Notation"
+                showLineNumbers={false}
+              />
+            </div>
+          </div>
+
+          <div class="alert alert-secondary">
+            <p class="mb-0">
+              <b class="text-sn-theme">
+                Read those two conditions again. They are opposites.
+              </b>{" "}
+              <code>while</code> keeps going <b>while its condition is true</b>.{" "}
+              <code>REPEAT UNTIL</code> keeps going <b>until its condition
+              becomes true</b> &mdash; so it runs while that condition is{" "}
+              <i>false</i>.
+            </p>
+          </div>
+
+          <p>
+            <code>count &gt; 0</code> and <code>count &le; 0</code> describe the
+            same loop from the two ends. Translating one into the other means{" "}
+            <b>flipping the comparison</b>, not copying it across.
+          </p>
+
+          <div class="table-responsive">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>C#</th>
+                  <th>Exam notation</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>while (count &gt; 0)</code></td>
+                  <td><code>REPEAT UNTIL(count &le; 0)</code></td>
+                </tr>
+                <tr>
+                  <td><code>while (fuel &lt; 500)</code></td>
+                  <td><code>REPEAT UNTIL(fuel &ge; 500)</code></td>
+                </tr>
+                <tr>
+                  <td><code>while (playing)</code></td>
+                  <td><code>REPEAT UNTIL(NOT playing)</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>
+            <b>The reference sheet also has a counted loop</b>,{" "}
+            <code>REPEAT n TIMES</code>, which runs a block a fixed number of
+            times with no condition at all.{" "}
+            <b class="text-sn-theme">
+              C# writes that one with <code>for</code>, and that is Activity
+              1.19.
+            </b>
+          </p>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Checkpoint -->
+        <section id="checkpoint">
+          <h2>Checkpoint</h2>
+
+          <p>Your finished program should run like this.</p>
+
+          <Code
+            code={ExampleOutput}
+            frame="terminal"
+            lang="txt"
+            showLineNumbers={false}
+            title="Example Output"
+            mark={[
+              {
+                label: "Yours depends on what you enter",
+                range: "14-18",
+              },
+            ]}
+          />
+
+          <ul class="mt-4">
+            <li>
+              The countdown prints five numbers and stops, and you can say why 0
+              is not one of them
+            </li>
+            <li>
+              You recorded what happened when the countdown started at 9
+            </li>
+            <li>
+              The fuel loop ends at 600, and you wrote down why in your own
+              words
+            </li>
+            <li>
+              The crew prompt refuses 12 and 0 and accepts 4, asking again each
+              time
+            </li>
+            <li>
+              Both Task 4 results are recorded &mdash; how you stopped the
+              infinite loop, and the exception <code>abc</code> produced
+            </li>
+          </ul>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Reflection -->
+        <section id="reflection">
+          <h2>Reflection</h2>
+
+          <p>Answer the following questions before submitting your work.</p>
+
+          <ol>
+            <li>
+              Every loop needs a start, a condition, and a change. Explain what
+              goes wrong when the change is missing, and how you stopped it.
+            </li>
+            <li>
+              The fuel loop&#39;s condition says <i>under 500</i> and the loop
+              finishes at 600. Explain why that is correct behavior rather than
+              a bug.
+            </li>
+            <li>
+              Activity 1.16 had you run a program twenty times by hand and you
+              still could not prove the die was broken. Describe how a loop
+              would let you settle that question, and roughly how many runs you
+              would ask for.
+            </li>
+          </ol>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Submit -->
+        <section id="submit">
+          <h2>Submit</h2>
+
+          <p>Submit four things to the dropbox:</p>
+
+          <ol>
+            <li>
+              Your <b class="text-sn-theme">1-17-countdown</b> program file.
+            </li>
+            <li>
+              What happened when the countdown started at 9, and why the fuel
+              loop ends at 600.
+            </li>
+            <li>
+              Both Task 4 results &mdash; how you stopped the infinite loop, and
+              the exception and line number from <code>abc</code>.
+            </li>
+            <li>Your three reflection answers.</li>
+          </ol>
+
+          <h1
+            class="text-center mt-5 text-sn-theme border border-primary slow-flash"
+          >
+            Activity Complete
+          </h1>
+        </section>
+      </div>
+    </div>
+  </div>
+</Layout>
