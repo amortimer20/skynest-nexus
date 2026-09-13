@@ -1,0 +1,732 @@
+---
+import Presentation from "../../../../components/Presentation.astro";
+import Divider from "../../../../components/ui/Divider.astro";
+import Layout from "../../../../layouts/Layout.astro";
+import { Image } from "astro:assets";
+import LeftImage from "../../../../assets/courses/ap-csp/img/lab-1-18-left.png";
+import MiddleImage from "../../../../assets/courses/ap-csp/img/lab-1-18-middle.png";
+import RightImage from "../../../../assets/courses/ap-csp/img/lab-1-18-right.png";
+import DiagonalImage from "../../../../assets/courses/ap-csp/img/lab-1-18-diagonal.png";
+import TrailImage from "../../../../assets/courses/ap-csp/img/lab-1-18-trail.png";
+import FrozenImage from "../../../../assets/courses/ap-csp/img/lab-1-18-frozen.png";
+import { Code } from "astro-expressive-code/components";
+
+//#region CodeSnippets
+const Figure1 = `while (!Raylib.WindowShouldClose())
+{
+    Raylib.BeginDrawing();
+    Raylib.ClearBackground(Color.DarkGray);
+
+    Raylib.DrawCircle(200, 200, 25, Color.SkyBlue);
+
+    Raylib.EndDrawing();
+}`;
+
+const Figure2 = `while (count > 0)
+{
+    Console.WriteLine(count);
+    count = count - 1;
+}`;
+
+const Figure3 = `int circleX = 0;
+
+while (!Raylib.WindowShouldClose())
+{
+    circleX = circleX + 2;
+
+    Raylib.BeginDrawing();
+    Raylib.ClearBackground(Color.DarkGray);
+
+    Raylib.DrawCircle(circleX, 200, 25, Color.SkyBlue);
+
+    Raylib.EndDrawing();
+}`;
+
+const Figure4 = `Raylib.BeginDrawing();
+Raylib.ClearBackground(Color.DarkGray);
+
+Raylib.DrawCircle(circleX, 200, 25, Color.SkyBlue);
+
+Raylib.EndDrawing();`;
+
+const Task1 = `#:package Raylib-cs@8.0.0
+
+using Raylib_cs;
+
+int screenWidth = 400;
+int screenHeight = 400;
+
+int circleX = 0;
+int circleY = 200;
+int radius = 25;
+
+Raylib.InitWindow(screenWidth, screenHeight, "Motion");
+Raylib.SetTargetFPS(60);
+
+while (!Raylib.WindowShouldClose())
+{
+    circleX = circleX + 2;
+
+    Raylib.BeginDrawing();
+    Raylib.ClearBackground(Color.DarkGray);
+
+    Raylib.DrawCircle(circleX, circleY, radius, Color.SkyBlue);
+
+    Raylib.EndDrawing();
+}
+
+Raylib.CloseWindow();`;
+
+const Task2 = `#:package Raylib-cs@8.0.0
+
+using Raylib_cs;
+
+int screenWidth = 400;
+int screenHeight = 400;
+
+int circleX = 0;
+int circleY = 200;
+int radius = 25;
+
+Raylib.InitWindow(screenWidth, screenHeight, "Motion");
+Raylib.SetTargetFPS(60);
+
+while (!Raylib.WindowShouldClose())
+{
+    circleX = circleX + 2;
+
+    if (circleX > screenWidth + radius)
+    {
+        circleX = 0 - radius;
+    }
+
+    Raylib.BeginDrawing();
+    Raylib.ClearBackground(Color.DarkGray);
+
+    Raylib.DrawCircle(circleX, circleY, radius, Color.SkyBlue);
+
+    Raylib.EndDrawing();
+}
+
+Raylib.CloseWindow();`;
+
+const Task3 = `#:package Raylib-cs@8.0.0
+
+using Raylib_cs;
+
+int screenWidth = 400;
+int screenHeight = 400;
+
+int circleX = 0;
+int circleY = 200;
+int radius = 25;
+
+Raylib.InitWindow(screenWidth, screenHeight, "Motion");
+Raylib.SetTargetFPS(60);
+
+while (!Raylib.WindowShouldClose())
+{
+    circleX = circleX + 2;
+
+    if (circleX > screenWidth + radius)
+    {
+        circleX = 0 - radius;
+    }
+
+    // Move the circle down as well as right, a little slower than it moves across
+    // When it goes off the bottom, bring it back to just above the top
+
+    Raylib.BeginDrawing();
+    Raylib.ClearBackground(Color.DarkGray);
+
+    Raylib.DrawCircle(circleX, circleY, radius, Color.SkyBlue);
+
+    Raylib.EndDrawing();
+}
+
+Raylib.CloseWindow();`;
+//#endregion
+---
+
+<Layout>
+  <div class="container my-4">
+    <div class="row justify-content-center">
+      <div class="col-sm-12 col-md-10">
+        <a href="/courses/ap-csp/" class="btn btn-sm btn-outline-light mb-3">
+          <i class="si-arrow-left"></i> Back
+        </a>
+
+        <h1>Activity 1.18: Raylib Lab 4 &mdash; The Loop You Didn&#39;t Write</h1>
+        <Divider variant="8" classes="mb-5" />
+
+        <!-- Target -->
+        <section id="target">
+          <h2>What You&#39;re Building</h2>
+
+          <p>
+            One circle, crossing the window and coming back around.{" "}
+            <b class="text-sn-theme">
+              These are three moments from the same running program
+            </b>{" "}
+            &mdash; there is no way to photograph the part that matters.
+          </p>
+
+          <div class="row g-3 my-4">
+            <div class="col-4 text-center">
+              <Image
+                src={LeftImage}
+                alt="A blue circle near the left edge of a dark gray window"
+                width={240}
+                class="img-fluid rounded"
+              />
+              <p class="text-body-secondary mt-2 mb-0">Just entered</p>
+            </div>
+            <div class="col-4 text-center">
+              <Image
+                src={MiddleImage}
+                alt="The same blue circle near the middle of the window"
+                width={240}
+                class="img-fluid rounded"
+              />
+              <p class="text-body-secondary mt-2 mb-0">A second later</p>
+            </div>
+            <div class="col-4 text-center">
+              <Image
+                src={RightImage}
+                alt="The same blue circle near the right edge of the window"
+                width={240}
+                class="img-fluid rounded"
+              />
+              <p class="text-body-secondary mt-2 mb-0">About to wrap</p>
+            </div>
+          </div>
+
+          <p>
+            <b>Nothing on this page is new except one idea.</b> You already know
+            how to draw a circle, how to change a variable, and how to write a
+            loop.{" "}
+            <b class="text-sn-theme">
+              What you have not done is notice that Lab 1 gave you a loop and
+              you have been copying it ever since.
+            </b>
+          </p>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Launch / Concept -->
+        <section id="launch">
+          <Presentation>
+            <section>
+              <h2>Activity 1.18</h2>
+              <h3 class="text-sn-theme">
+                Raylib Lab 4 &mdash; The Loop You Didn&#39;t Write
+              </h3>
+            </section>
+
+            <section>
+              <h2>Key Concepts</h2>
+              <p>The Game Loop Is a while Loop</p>
+              <p>One Pass Is One Frame</p>
+              <p>Animation Is a Variable That Changes</p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>You Have Been Copying This Since Lab 1</h2>
+              <Code
+                code={Figure1}
+                frame="code"
+                lang="csharp"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                Activity 1.7 told you to type it and promised it would make
+                sense later.{" "}
+                <b class="text-sn-theme">Later is today.</b>
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>You Have Been Copying This Since Lab 1</h2>
+              <Code
+                code={Figure2}
+                frame="code"
+                lang="csharp"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                <b>That is Activity 1.17&#39;s countdown</b>, and it is the same
+                shape: the word <code>while</code>, a condition in parentheses,
+                and a block that runs again and again until the condition fails.
+              </p>
+              <p class="fragment text-sn-theme">
+                The game loop was never special. You could not read it because
+                you had not met <code>while</code> yet.
+              </p>
+            </section>
+
+            <section>
+              <h2>Reading the Condition</h2>
+              <p>
+                <code>while (!Raylib.WindowShouldClose())</code>
+              </p>
+              <div class="text-start">
+                <ul>
+                  <li class="fragment">
+                    <code>Raylib.WindowShouldClose()</code> is{" "}
+                    <b>true when you click the X</b> or press Escape.
+                  </li>
+                  <li class="fragment">
+                    <code>!</code> flips it &mdash; Activity 1.15.
+                  </li>
+                  <li class="fragment">
+                    So the whole thing reads{" "}
+                    <b class="text-sn-theme">
+                      &ldquo;while the window should <i>not</i> close.&rdquo;
+                    </b>
+                  </li>
+                </ul>
+              </div>
+              <p class="fragment">
+                <b>The start, condition, and change from Activity 1.17 are all
+                there.</b> The change is you, reaching for the mouse.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>One Pass Is One Frame</h2>
+              <Code
+                code={Figure4}
+                frame="code"
+                lang="csharp"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                This is the body, and it runs{" "}
+                <b class="text-sn-theme">sixty times a second</b> &mdash; that
+                is what <code>SetTargetFPS(60)</code> asks for.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>One Pass Is One Frame</h2>
+              <div class="text-start">
+                <ul>
+                  <li class="fragment">
+                    <b>It wipes the window</b> and paints it dark gray.
+                  </li>
+                  <li class="fragment">
+                    <b>It draws the circle</b> wherever the numbers currently
+                    say.
+                  </li>
+                  <li class="fragment">
+                    <b>It shows the result</b>, then goes back to the top.
+                  </li>
+                </ul>
+              </div>
+              <p class="fragment text-sn-theme">
+                Every frame is drawn from nothing. Nothing carries over &mdash;
+                which is why the wipe is there, and Task 4 is what happens
+                without it.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Animation Is Just a Variable That Changes</h2>
+              <Code
+                code={Figure3}
+                frame="code"
+                lang="csharp"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                One new line, inside the loop. Predict what you see.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Animation Is Just a Variable That Changes</h2>
+              <div class="text-start">
+                <ul>
+                  <li class="fragment">
+                    Frame 1 draws it at <b>2</b>.
+                  </li>
+                  <li class="fragment">
+                    Frame 2 wipes that and draws it at <b>4</b>.
+                  </li>
+                  <li class="fragment">
+                    Frame 3 wipes that and draws it at <b>6</b>.
+                  </li>
+                </ul>
+              </div>
+              <p class="fragment">
+                <b class="text-sn-theme">Nothing moves.</b> Sixty still pictures
+                a second, each one drawn two pixels along from the last, and
+                your eye does the rest.
+              </p>
+              <p class="fragment">
+                <b>That is every animation and every video game you have ever
+                seen.</b>
+              </p>
+            </section>
+
+            <section>
+              <h2>Today&#39;s Objectives</h2>
+              <ul>
+                <li>
+                  Reading the supplied game loop as an ordinary{" "}
+                  <code>while</code>
+                </li>
+                <li>Understanding one pass as one frame</li>
+                <li>Animating by changing a variable inside the loop</li>
+                <li>Wrapping a value with a conditional</li>
+              </ul>
+            </section>
+
+            <section>
+              <h2>Key Terms</h2>
+              <div class="text-start">
+                <dl>
+                  <dt>Game loop</dt>
+                  <dd>
+                    The <code>while</code> loop that runs once per frame until
+                    the window closes.
+                  </dd>
+                  <dt>Frame</dt>
+                  <dd>One complete drawing of the window. One pass.</dd>
+                  <dt>Frame rate</dt>
+                  <dd>
+                    How many frames are drawn each second. Ours asks for 60.
+                  </dd>
+                </dl>
+              </div>
+            </section>
+          </Presentation>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Build -->
+        <section id="build">
+          <h2>Build</h2>
+
+          <p>
+            Everything today goes in a new program named{" "}
+            <b class="text-sn-theme">1-18-motion</b>. Nothing carries over from
+            Lab 3.
+          </p>
+
+          <div class="alert alert-secondary" role="note">
+            <p class="mb-2">
+              <b class="text-sn-theme">How to read the code blocks.</b> Each
+              task&#39;s code block shows your{" "}
+              <b>whole program, from line 1</b>, as it should look when that
+              task is finished.
+            </p>
+            <p class="mb-0">
+              The green lines marked with a <b>+</b> are the ones you add or
+              change for that task &mdash; everything else is already in your
+              file. Do not type the <b>+</b> sign.
+            </p>
+            <p class="mb-0 mt-2">
+              <b>
+                Where a block shows only comments, you write that code yourself.
+              </b>{" "}
+              The comments stay in your file.
+            </p>
+          </div>
+
+          <div class="alert alert-secondary" role="note">
+            <p class="mb-0">
+              <b class="text-sn-theme">This lab needs the workspace</b>, not
+              Juicemind &mdash; same as Labs 1 through 3.{" "}
+              <b>Close the window to end the program.</b> Escape works too.
+            </p>
+          </div>
+
+          <hr class="my-4" />
+
+          <h3>Task 1: Make It Move</h3>
+          <ul>
+            <li>Write the code below and run it.</li>
+            <li>
+              <b class="text-sn-theme">
+                The circle crosses the window once and never comes back.
+              </b>{" "}
+              That is correct for now. Write down what you think is still
+              happening after it disappears.
+            </li>
+            <li>
+              <b>Change the 2 to a 10</b>, run it again, and write down the
+              difference. Then put it back.
+            </li>
+          </ul>
+
+          <Code code={Task1} frame="code" lang="csharp" title="1-18-motion" />
+
+          <hr class="my-4" />
+
+          <h3>Task 2: Bring It Back Around</h3>
+          <ul>
+            <li>
+              Add the conditional that puts the circle back on the left once it
+              has left on the right.
+            </li>
+            <li>
+              <b class="text-sn-theme">
+                Work out why it is <code>screenWidth + radius</code> and not
+                just <code>screenWidth</code>.
+              </b>{" "}
+              Try it with plain <code>screenWidth</code> and watch the left edge
+              of the circle.
+            </li>
+            <li>
+              <b>
+                This is the same wrap Lab 3 used on <code>state</code>
+              </b>{" "}
+              &mdash; a value that would run away, put back by hand.
+            </li>
+          </ul>
+
+          <Code
+            code={Task2}
+            frame="code"
+            lang="csharp"
+            title="1-18-motion"
+            ins={{ range: "19-23" }}
+          />
+
+          <hr class="my-4" />
+
+          <h3>Task 3: Add the Other Direction</h3>
+
+          <p>
+            Your circle crosses the window sideways. Make it drift down the
+            screen at the same time, so it travels diagonally and wraps on{" "}
+            <b>both</b> axes.
+          </p>
+
+          <div class="row g-4 my-4 justify-content-center">
+            <div class="col-6 col-md-4 text-center">
+              <Image
+                src={DiagonalImage}
+                alt="The blue circle low and right of center, having travelled diagonally"
+                width={220}
+                class="img-fluid rounded"
+              />
+              <p class="text-body-secondary mt-2 mb-0">
+                Partway through a diagonal run
+              </p>
+            </div>
+          </div>
+
+          <ul>
+            <li>
+              Write the code under the comments, leaving the comments where they
+              are.
+            </li>
+            <li>
+              <b class="text-sn-theme">
+                You have already written this once, for the other axis.
+              </b>{" "}
+              The horizontal version is four lines above your cursor. The only
+              decisions are which variable and which screen dimension.
+            </li>
+            <li>
+              <b>A little slower</b> means a smaller number than 2. Use 1.
+            </li>
+            <li>
+              Run it and confirm it wraps at the bottom <i>and</i> at the right,
+              independently.
+            </li>
+          </ul>
+
+          <Code
+            code={Task3}
+            frame="code"
+            lang="csharp"
+            title="1-18-motion"
+            ins={{ range: "24-26" }}
+          />
+
+          <hr class="my-4" />
+
+          <h3>Task 4: Break It on Purpose</h3>
+
+          <p>
+            Two changes, one at a time.{" "}
+            <b>Screenshot or describe what you see each time</b>, and put it
+            back before the next.
+          </p>
+
+          <ol>
+            <li>
+              <b>
+                Delete the <code>Raylib.ClearBackground</code> line
+              </b>{" "}
+              and run it.
+            </li>
+            <li>
+              Put it back. Now{" "}
+              <b>
+                move the <code>circleX = circleX + 2;</code> line so it sits{" "}
+                <i>above</i> the <code>while</code> line
+              </b>{" "}
+              instead of inside the loop, and run it.
+            </li>
+          </ol>
+
+          <p>
+            <b class="text-sn-theme">
+              These two are opposites and that is the point.
+            </b>{" "}
+            One draws every frame and never clears. The other changes the number
+            once and then draws the same picture forever. Say which is which,
+            and what each one tells you about where the animation actually comes
+            from.
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>Challenge (Optional): Give the Speed a Name</h3>
+          <ul>
+            <li>
+              Add <code>int speedX = 2;</code> near your other variables and use
+              it instead of the literal <code>2</code>. Do the same for the
+              vertical movement.
+            </li>
+            <li>
+              <b>Now change both speeds in one place</b> and see how the path
+              changes. Find a pair that makes the circle come back to where it
+              started.
+            </li>
+            <li>
+              Write a comment saying which pair you found, and why naming the
+              speed made that easier than editing the numbers in the loop.
+            </li>
+          </ul>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Checkpoint -->
+        <section id="checkpoint">
+          <h2>Checkpoint</h2>
+
+          <p>
+            Your two broken versions from Task 4 should look like this.
+          </p>
+
+          <div class="row g-4 my-4 justify-content-center">
+            <div class="col-6 text-center">
+              <Image
+                src={TrailImage}
+                alt="A solid blue bar smeared across a black background where the circle has been"
+                width={220}
+                class="img-fluid rounded"
+              />
+              <p class="text-body-secondary mt-2 mb-0">
+                Task 4, change 1 &mdash; no clear
+              </p>
+            </div>
+            <div class="col-6 text-center">
+              <Image
+                src={FrozenImage}
+                alt="A single blue circle sitting still at the left edge of the dark gray window"
+                width={220}
+                class="img-fluid rounded"
+              />
+              <p class="text-body-secondary mt-2 mb-0">
+                Task 4, change 2 &mdash; change outside the loop
+              </p>
+            </div>
+          </div>
+
+          <p>
+            <b class="text-sn-theme">
+              Look at the background on the left one.
+            </b>{" "}
+            It is black, not dark gray &mdash; because{" "}
+            <code>ClearBackground</code> is the only thing that ever painted it
+            gray, and you deleted it. Every frame added a circle to a window
+            nobody ever wiped.
+          </p>
+
+          <ul class="mt-4">
+            <li>
+              The circle crosses the window and comes back around on its own
+            </li>
+            <li>It drifts downward at the same time, and wraps at the bottom</li>
+            <li>
+              You can say what <code>!Raylib.WindowShouldClose()</code> means in
+              plain English
+            </li>
+            <li>
+              Both Task 4 results are recorded, with what each one says about
+              where the animation comes from
+            </li>
+          </ul>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Reflection -->
+        <section id="reflection">
+          <h2>Reflection</h2>
+
+          <p>Answer the following questions before submitting your work.</p>
+
+          <ol>
+            <li>
+              You copied the game loop in Labs 1, 2, and 3 without being able to
+              read it. Now that you can, explain in your own words what{" "}
+              <code>while (!Raylib.WindowShouldClose())</code> does and when it
+              stops.
+            </li>
+            <li>
+              Task 4&#39;s second change moved one line outside the loop and the
+              animation stopped completely. Explain what that tells you about
+              which part of the program actually makes things move.
+            </li>
+            <li>
+              Nothing on the screen really moves &mdash; the window is redrawn
+              from scratch sixty times a second. Describe what your eye is
+              doing, and why deleting the wipe in Task 4 proves the picture was
+              never being moved.
+            </li>
+          </ol>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Submit -->
+        <section id="submit">
+          <h2>Submit</h2>
+
+          <p>Submit four things to the dropbox:</p>
+
+          <ol>
+            <li>
+              Your <b class="text-sn-theme">1-18-motion</b> program file.
+            </li>
+            <li>
+              What changing the 2 to a 10 did, and why the wrap uses{" "}
+              <code>screenWidth + radius</code>.
+            </li>
+            <li>
+              Your two Task 4 results, with which is which and what each one
+              shows.
+            </li>
+            <li>Your three reflection answers.</li>
+          </ol>
+
+          <h1
+            class="text-center mt-5 text-sn-theme border border-primary slow-flash"
+          >
+            Activity Complete
+          </h1>
+        </section>
+      </div>
+    </div>
+  </div>
+</Layout>
