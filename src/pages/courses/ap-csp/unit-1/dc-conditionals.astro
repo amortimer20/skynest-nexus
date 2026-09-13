@@ -1,0 +1,278 @@
+---
+import Divider from "../../../../components/ui/Divider.astro";
+import Layout from "../../../../layouts/Layout.astro";
+import { Code } from "astro-expressive-code/components";
+
+//#region CodeSnippets
+const Bug1 = `int score = 42;
+bool isPassing = score >= 60;
+
+if (isPassing = true)
+{
+    Console.WriteLine("Pass");
+}
+else
+{
+    Console.WriteLine("Fail");
+}`;
+
+const Bug2 = `int score = 95;
+
+if (score >= 60)
+{
+    Console.WriteLine("D");
+}
+else if (score >= 70)
+{
+    Console.WriteLine("C");
+}
+else if (score >= 80)
+{
+    Console.WriteLine("B");
+}
+else if (score >= 90)
+{
+    Console.WriteLine("A");
+}
+else
+{
+    Console.WriteLine("F");
+}`;
+
+const Bug3 = `int attempts = 1;
+
+if (attempts = 3)
+{
+    Console.WriteLine("Locked out.");
+}
+else
+{
+    Console.WriteLine($"Attempt {attempts} of 3.");
+}`;
+
+const Bug4 = `double total = 50;
+
+if (total < 50)
+{
+    Console.WriteLine("Shipping: $6.00");
+}
+else
+{
+    Console.WriteLine("Free shipping");
+}
+
+if (total <= 50)
+{
+    Console.WriteLine("You just missed free shipping!");
+}`;
+//#endregion
+---
+
+<Layout>
+  <div class="container my-4">
+    <div class="row justify-content-center">
+      <div class="col-sm-12 col-md-10">
+        <a
+          href="/courses/ap-csp/unit-1/cc-set-1-13"
+          class="btn btn-sm btn-outline-light mb-3"
+        >
+          <i class="si-arrow-left"></i> Back to Challenge Set 5
+        </a>
+
+        <h1>Debug Challenge: Conditionals</h1>
+
+        <h4>
+          Difficulty&nbsp;&nbsp;
+          <i class="si-star text-sn-green"></i><i class="si-star text-sn-green"
+          ></i>
+        </h4>
+
+        <Divider variant="8" classes="mb-5" />
+
+        <section id="objective">
+          <h2>Objective</h2>
+
+          <p>
+            Four short programs, all about decisions &mdash; Activities 1.11
+            through 1.13.
+          </p>
+
+          <p>
+            <b>Three kinds of mistake show up in C#</b>, the same ones from{" "}
+            <code>dc-arithmetic</code> and <code>dc-casting</code>. A{" "}
+            <b class="text-sn-red">compiler error</b> stops the program before
+            it ever runs &mdash; nothing prints, not even a heading. A{" "}
+            <b class="text-sn-orange">runtime error</b> runs until it hits
+            something it cannot recover from, so you get{" "}
+            <i>partial output and then a crash</i>. A{" "}
+            <b class="text-sn-yellow">logic error</b> runs cleanly to the end
+            and gives the wrong answer.
+          </p>
+
+          <p>
+            <b class="text-sn-theme">
+              Three of these four are logic errors, and that is the point of
+              this set.
+            </b>{" "}
+            Decisions are where C# stops being able to protect you. If you find
+            yourself waiting for an error message on three of these, that is
+            exactly the habit this challenge exists to break.
+          </p>
+
+          <div class="alert alert-secondary" role="note">
+            <p class="mb-0">
+              <b>Two of these programs produce a compiler warning</b> rather
+              than an error &mdash; a message that appears, and then the program
+              runs anyway.{" "}
+              <b class="text-sn-theme">
+                Say so when you spot one, and give its code.
+              </b>{" "}
+              A warning you ignored is still a mistake the compiler told you
+              about.
+            </p>
+          </div>
+        </section>
+
+        <hr />
+
+        <section id="bugs">
+          <h2>The Four Programs</h2>
+
+          <hr class="my-4" />
+
+          <h3>Bug 1</h3>
+
+          <p>
+            This should say whether a score passes. The score is 42, and it
+            prints <code>Pass</code>. It prints <code>Pass</code> for every
+            score.
+          </p>
+
+          <Code
+            code={Bug1}
+            frame="code"
+            lang="csharp"
+            title="Bug 1"
+            class="mb-3"
+          />
+
+          <hr class="my-4" />
+
+          <h3>Bug 2</h3>
+
+          <p>
+            This should report a letter grade. A score of 95 prints{" "}
+            <code>D</code>.
+          </p>
+
+          <Code
+            code={Bug2}
+            frame="code"
+            lang="csharp"
+            title="Bug 2"
+            class="mb-3"
+          />
+
+          <p>
+            <b>Also:</b> three of this program's five branches can never run,
+            for any score at all. <b>Name them</b>, and say which single line is
+            responsible.
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>Bug 3</h3>
+
+          <p>
+            This should count login attempts. It refuses to build, and nothing
+            prints.
+          </p>
+
+          <Code
+            code={Bug3}
+            frame="code"
+            lang="csharp"
+            title="Bug 3"
+            class="mb-3"
+          />
+
+          <p>
+            <b class="text-sn-theme">
+              Compare this one against Bug 1 before you write anything.
+            </b>{" "}
+            The two programs contain the same mistake. Only one of them was
+            caught. <b>Explain what is different about them</b> &mdash; that
+            explanation is worth more than either fix.
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>Bug 4</h3>
+
+          <p>
+            This should charge shipping only on orders under $50. An order of
+            exactly $50 is given free shipping &mdash; and then told it just
+            missed it.
+          </p>
+
+          <Code
+            code={Bug4}
+            frame="code"
+            lang="csharp"
+            title="Bug 4"
+            class="mb-3"
+          />
+
+          <p>
+            <b>There are two separate things wrong here</b>, and fixing only one
+            leaves a program that still contradicts itself. Find both.
+          </p>
+        </section>
+
+        <hr />
+
+        <section id="submit">
+          <h2>Submit</h2>
+
+          <p>For each program, give:</p>
+
+          <ul>
+            <li>
+              Which kind of mistake it is &mdash; compiler, runtime, or logic
+            </li>
+            <li>
+              Its warning code, <b>if it produced one</b>
+            </li>
+            <li>One sentence on what was wrong</li>
+            <li>The corrected line of code</li>
+          </ul>
+
+          <p>Plus the two written answers:</p>
+
+          <ul>
+            <li>
+              <b>Bug 2</b> &mdash; which three branches are unreachable, and the
+              one line responsible
+            </li>
+            <li>
+              <b>Bug 3</b> &mdash; why the same mistake was caught here and not
+              in Bug 1
+            </li>
+          </ul>
+
+          <p>
+            Work them out by reading first. Running the code tells you{" "}
+            <i>that</i> something is wrong; it rarely tells you <i>why</i>, and
+            on the exam there is no computer.
+          </p>
+        </section>
+
+        <h1
+          class="text-center mt-5 text-sn-theme border border-primary slow-flash"
+        >
+          Commence Debugging
+        </h1>
+      </div>
+    </div>
+  </div>
+</Layout>
