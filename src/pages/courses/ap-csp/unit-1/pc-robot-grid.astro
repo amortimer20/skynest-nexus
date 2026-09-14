@@ -1,0 +1,335 @@
+---
+import Divider from "../../../../components/ui/Divider.astro";
+import Layout from "../../../../layouts/Layout.astro";
+import { Code } from "astro-expressive-code/components";
+
+//#region CodeSnippets
+const CardMove = `MOVE_FORWARD()
+ROTATE_LEFT()
+ROTATE_RIGHT()`;
+
+const CardCanMove = `CAN_MOVE(direction)
+
+direction is one of
+  left  right  forward  backward`;
+
+const CardRepeat = `REPEAT n TIMES
+{
+  ...
+}`;
+
+const CardUntil = `REPEAT UNTIL(condition)
+{
+  ...
+}`;
+
+const CardIf = `IF(condition)
+{
+  ...
+}
+ELSE
+{
+  ...
+}`;
+
+const P1 = `MOVE_FORWARD()
+MOVE_FORWARD()
+ROTATE_RIGHT()
+MOVE_FORWARD()`;
+
+const P2 = `REPEAT 3 TIMES
+{
+  MOVE_FORWARD()
+}
+ROTATE_LEFT()
+MOVE_FORWARD()
+MOVE_FORWARD()`;
+
+const P3 = `REPEAT UNTIL(CAN_MOVE(forward))
+{
+  ROTATE_RIGHT()
+}
+MOVE_FORWARD()`;
+//#endregion
+---
+
+<Layout>
+  <div class="container my-4">
+    <div class="row justify-content-center">
+      <div class="col-sm-12 col-md-10">
+        <a
+          href="/courses/ap-csp/unit-1/cc-set-1-21"
+          class="btn btn-sm btn-outline-light mb-3"
+        >
+          <i class="si-arrow-left"></i> Back to Challenge Set 11
+        </a>
+
+        <h1>Pseudocode Challenge: Robot on a Grid</h1>
+
+        <h4>
+          Difficulty&nbsp;&nbsp;
+          <i class="si-star text-sn-green"></i><i class="si-star text-sn-green"
+          ></i>
+        </h4>
+
+        <Divider variant="8" classes="mb-5" />
+
+        <section id="objective">
+          <h2>Objective</h2>
+
+          <p>
+            Three problems on the robot block. This is a{" "}
+            <b>recurring exam question type</b> &mdash; it arrives with a picture
+            of a grid and a robot in one square &mdash; and{" "}
+            <b class="text-sn-theme">
+              nothing else in this course teaches it.
+            </b>{" "}
+            There is no C# equivalent to translate from, so this page is the only
+            place you meet it before May.
+          </p>
+
+          <div class="alert alert-secondary" role="note">
+            <p class="mb-0">
+              <b class="text-sn-theme">Do this on paper.</b> There is nothing to
+              run and nothing to type. On exam day you get this notation on a
+              printed sheet and no computer, so practicing it any other way
+              practices the wrong thing.{" "}
+              <b>Draw the grid and move a pencil around it.</b>
+            </p>
+          </div>
+        </section>
+
+        <hr />
+
+        <section id="reference">
+          <h2>What You Are Allowed to Use</h2>
+
+          <p>
+            Everything the robot block gives you, plus the control flow you
+            already have. Nothing else appears in these problems.
+          </p>
+
+          <div class="row g-3 my-4">
+            <div class="col-md-6">
+              <Code
+                code={CardMove}
+                frame="code"
+                lang="txt"
+                title="Movement"
+                showLineNumbers={false}
+              />
+            </div>
+            <div class="col-md-6">
+              <Code
+                code={CardCanMove}
+                frame="code"
+                lang="txt"
+                title="Sensing"
+                showLineNumbers={false}
+              />
+            </div>
+            <div class="col-md-6">
+              <Code
+                code={CardRepeat}
+                frame="code"
+                lang="txt"
+                title="Counted loop"
+                showLineNumbers={false}
+              />
+            </div>
+            <div class="col-md-6">
+              <Code
+                code={CardUntil}
+                frame="code"
+                lang="txt"
+                title="Conditional loop"
+                showLineNumbers={false}
+              />
+            </div>
+            <div class="col-md-6">
+              <Code
+                code={CardIf}
+                frame="code"
+                lang="txt"
+                title="Selection"
+                showLineNumbers={false}
+              />
+            </div>
+          </div>
+
+          <p>What each one does:</p>
+
+          <div class="table-responsive">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Command</th>
+                  <th>Effect</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>MOVE_FORWARD()</code></td>
+                  <td>One square in the direction the robot is facing</td>
+                </tr>
+                <tr>
+                  <td><code>ROTATE_LEFT()</code></td>
+                  <td>Turn 90 degrees counterclockwise, in place</td>
+                </tr>
+                <tr>
+                  <td><code>ROTATE_RIGHT()</code></td>
+                  <td>Turn 90 degrees clockwise, in place</td>
+                </tr>
+                <tr>
+                  <td><code>CAN_MOVE(direction)</code></td>
+                  <td>
+                    <code>true</code> if the next square that way is open
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>Three rules that catch people:</p>
+
+          <ul>
+            <li>
+              <b class="text-sn-theme">
+                Directions are relative to the robot, not to the grid.
+              </b>{" "}
+              <code>CAN_MOVE(left)</code> means the robot&#39;s left, which
+              changes every time it rotates. This is the single most common
+              mistake on this question type.
+            </li>
+            <li>
+              <b class="text-sn-theme">
+                Walking into a wall or off the grid ends the program.
+              </b>{" "}
+              The robot does not stop politely and carry on to the next line
+              &mdash; it stays put and <b>everything after that never runs</b>.
+            </li>
+            <li>
+              <b>
+                <code>ROTATE</code> does not move the robot.
+              </b>{" "}
+              It turns in place and costs no squares. Students lose squares to
+              this on almost every trace.
+            </li>
+          </ul>
+
+          <div class="alert alert-secondary" role="note">
+            <p class="mb-0">
+              <b class="text-sn-theme">
+                <code>REPEAT UNTIL</code> runs <i>while its condition is
+                false</i>
+              </b>{" "}
+              &mdash; it is the opposite way round from{" "}
+              <code>while</code>, which Activity 1.17 covered. Problem 3 turns on
+              exactly that.
+            </p>
+          </div>
+        </section>
+
+        <hr />
+
+        <section id="problems">
+          <h2>The Problems</h2>
+
+          <hr class="my-4" />
+
+          <h3>Problem 1 &mdash; trace</h3>
+
+          <p>
+            The robot starts in the <b>bottom-left</b> square of a 4 by 4 grid
+            with every square open, <b>facing up</b>. Where does it end up, and
+            which way is it facing?
+          </p>
+
+          <Code
+            code={P1}
+            frame="code"
+            lang="txt"
+            title="Problem 1"
+            showLineNumbers={false}
+            class="mb-3"
+          />
+
+          <hr class="my-4" />
+
+          <h3>Problem 2 &mdash; trace</h3>
+
+          <p>
+            Same 4 by 4 grid, every square open. The robot starts in the{" "}
+            <b>bottom-left</b> square <b>facing right</b>.
+          </p>
+
+          <Code
+            code={P2}
+            frame="code"
+            lang="txt"
+            title="Problem 2"
+            showLineNumbers={false}
+            class="mb-3"
+          />
+
+          <p>
+            <b>Then answer this:</b> what would happen if the loop said{" "}
+            <code>REPEAT 4 TIMES</code> instead?{" "}
+            <b class="text-sn-theme">
+              Be specific about what the robot does and what happens to the rest
+              of the program.
+            </b>
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>Problem 3 &mdash; explain</h3>
+
+          <p>
+            The robot is somewhere on a grid, facing an unknown direction, with
+            walls in unknown places. Explain in two or three sentences what this
+            program does.
+          </p>
+
+          <Code
+            code={P3}
+            frame="code"
+            lang="txt"
+            title="Problem 3"
+            showLineNumbers={false}
+            class="mb-3"
+          />
+
+          <p>
+            <b>Then answer this:</b> describe a situation in which this program
+            never finishes.
+          </p>
+        </section>
+
+        <hr />
+
+        <section id="submit">
+          <h2>Submit</h2>
+
+          <p>
+            Your three answers. For Problems 1 and 2, give the robot&#39;s final
+            square <b>and</b> the direction it faces.
+          </p>
+
+          <p>
+            <b class="text-sn-theme">Show your working for the traces.</b> A
+            wrong answer with visible reasoning is worth more to both of us than
+            a right one with none &mdash; and on the exam, a drawn grid is the
+            difference between these questions being easy and being a coin flip.
+          </p>
+        </section>
+
+        <h1
+          class="text-center mt-5 text-sn-theme border border-primary slow-flash"
+        >
+          Commence Challenge
+        </h1>
+      </div>
+    </div>
+  </div>
+</Layout>
