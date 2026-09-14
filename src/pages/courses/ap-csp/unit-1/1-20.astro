@@ -1,0 +1,767 @@
+---
+import Presentation from "../../../../components/Presentation.astro";
+import Divider from "../../../../components/ui/Divider.astro";
+import Layout from "../../../../layouts/Layout.astro";
+import { Code } from "astro-expressive-code/components";
+
+//#region CodeSnippets
+const Figure1 = `int total = 0;
+
+for (int i = 1; i <= 4; i++)
+{
+    total = total + i;
+}
+
+Console.WriteLine($"Total: {total}");`;
+
+const Figure1Out = `Total: 10`;
+
+const Figure2 = `int hotDays = 0;
+
+for (int i = 1; i <= 5; i++)
+{
+    Console.Write($"Reading {i}? ");
+    int temp = int.Parse(Console.ReadLine());
+
+    if (temp > 30)
+    {
+        hotDays = hotDays + 1;
+    }
+}
+
+Console.WriteLine($"Readings above 30: {hotDays}");`;
+
+const Figure2Out = `Reading 1? 28 [Enter]
+Reading 2? 34 [Enter]
+Reading 3? 31 [Enter]
+Reading 4? 22 [Enter]
+Reading 5? 35 [Enter]
+Readings above 30: 3`;
+
+const Figure3 = `int highest = 0;
+
+for (int i = 1; i <= 3; i++)
+{
+    Console.Write("Reading? ");
+    int temp = int.Parse(Console.ReadLine());
+
+    if (temp > highest)
+    {
+        highest = temp;
+    }
+}
+
+Console.WriteLine($"Highest: {highest}");`;
+
+const Figure3Out = `Reading? -5 [Enter]
+Reading? -12 [Enter]
+Reading? -3 [Enter]
+Highest: 0`;
+
+const Figure4 = `int total = 12;
+int count = 5;
+
+double average = total / count;
+
+Console.WriteLine($"Average: {average:F1}");`;
+
+const Figure4Out = `Average: 2.0`;
+
+const Figure5 = `int total = 12;
+double count = 5;
+
+double average = total / count;
+
+Console.WriteLine($"Average: {average:F1}");`;
+
+const Figure5Out = `Average: 2.4`;
+
+const Task1 = `int total = 0;
+
+for (int i = 1; i <= 5; i++)
+{
+    Console.Write($"Reading {i}? ");
+    int reading = int.Parse(Console.ReadLine());
+
+    total = total + reading;
+}
+
+Console.WriteLine($"Total: {total}");`;
+
+const Task2 = `int total = 0;
+int aboveFreezing = 0;
+int highest = -999;
+
+for (int i = 1; i <= 5; i++)
+{
+    Console.Write($"Reading {i}? ");
+    int reading = int.Parse(Console.ReadLine());
+
+    total = total + reading;
+
+    if (reading > 0)
+    {
+        aboveFreezing = aboveFreezing + 1;
+    }
+
+    if (reading > highest)
+    {
+        highest = reading;
+    }
+}
+
+Console.WriteLine($"Total: {total}");
+Console.WriteLine($"Above freezing: {aboveFreezing}");
+Console.WriteLine($"Highest: {highest}");`;
+
+const Task3 = `int total = 0;
+int aboveFreezing = 0;
+int highest = -999;
+// Start a lowest tracker up here as well
+
+for (int i = 1; i <= 5; i++)
+{
+    Console.Write($"Reading {i}? ");
+    int reading = int.Parse(Console.ReadLine());
+
+    total = total + reading;
+
+    if (reading > 0)
+    {
+        aboveFreezing = aboveFreezing + 1;
+    }
+
+    if (reading > highest)
+    {
+        highest = reading;
+    }
+
+    // Keep the lowest reading up to date, the same way
+}
+
+Console.WriteLine($"Total: {total}");
+Console.WriteLine($"Above freezing: {aboveFreezing}");
+Console.WriteLine($"Highest: {highest}");
+
+// Work out the average and show it to one decimal place
+// Show the lowest reading
+// Say whether the average was above or below freezing`;
+
+const ExampleOutput = `Reading 1? 4 [Enter]
+Reading 2? -8 [Enter]
+Reading 3? 12 [Enter]
+Reading 4? -3 [Enter]
+Reading 5? 7 [Enter]
+Total: 12
+Above freezing: 3
+Highest: 12
+Average: 2.4
+Lowest: -8
+The average was above freezing.`;
+//#endregion
+---
+
+<Layout>
+  <div class="container my-4">
+    <div class="row justify-content-center">
+      <div class="col-sm-12 col-md-10">
+        <a href="/courses/ap-csp/" class="btn btn-sm btn-outline-light mb-3">
+          <i class="si-arrow-left"></i> Back
+        </a>
+
+        <h1>Activity 1.20: Loop Patterns</h1>
+        <Divider variant="8" classes="mb-5" />
+
+        <!-- Launch / Concept -->
+        <section id="launch">
+          <Presentation>
+            <section>
+              <h2>Activity 1.20</h2>
+              <h3 class="text-sn-theme">Loop Patterns</h3>
+            </section>
+
+            <section>
+              <h2>Key Concepts</h2>
+              <p>Accumulator and Counter</p>
+              <p>Tracking a Maximum</p>
+              <p>Averages That Are Actually Right</p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>You Have Already Written One of These Twice</h2>
+              <p>
+                Activity 1.19 had you sum 1 through 10, and then keep a running
+                mass while crates loaded.
+              </p>
+              <p class="fragment">
+                <b class="text-sn-theme">
+                  Those were the same pattern, and it has a name.
+                </b>
+              </p>
+              <p class="fragment">
+                Almost every loop you write for the rest of this course is one
+                of <b>four shapes</b>. Today they get their names, and the
+                starting values that make them work.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>1. Accumulator</h2>
+              <Code
+                code={Figure1}
+                frame="code"
+                lang="csharp"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                You wrote this exact loop last session. Predict the total.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>1. Accumulator</h2>
+              <Code
+                code={Figure1Out}
+                frame="terminal"
+                lang="txt"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                <b>A variable that grows across passes.</b> It starts at{" "}
+                <code>0</code> when you are adding &mdash; and at{" "}
+                <code>1</code> if you are ever multiplying, because starting a
+                product at zero leaves it at zero forever.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>2. Counter</h2>
+              <Code
+                code={Figure2}
+                frame="code"
+                lang="csharp"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                Read the line inside the <code>if</code> carefully. It is{" "}
+                <b>not</b> the accumulator&#39;s line.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>2. Counter</h2>
+              <Code
+                code={Figure2Out}
+                frame="terminal"
+                lang="txt"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                It looks like an accumulator, but it counts{" "}
+                <i>how many times something was true</i> rather than adding up
+                the values themselves.
+              </p>
+            </section>
+
+            <section>
+              <h2>Accumulator or Counter?</h2>
+              <div class="text-start">
+                <ul>
+                  <li class="fragment">
+                    <code>total = total + reading</code> &mdash; accumulator
+                  </li>
+                  <li class="fragment">
+                    <code>count = count + 1</code> &mdash; counter
+                  </li>
+                </ul>
+              </div>
+              <p class="fragment">
+                <b>One adds the data. The other adds one.</b>
+              </p>
+              <p class="fragment text-sn-theme">
+                Mixing them up gives you an answer that looks perfectly
+                plausible and is wrong, and nothing will tell you.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>3. Tracking a Maximum</h2>
+              <Code
+                code={Figure3}
+                frame="code"
+                lang="csharp"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                Keep the biggest thing seen so far. <b>This one is correct for
+                most data</b>, which is exactly the problem.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Now Watch It Break</h2>
+              <Code
+                code={Figure3Out}
+                frame="terminal"
+                lang="txt"
+                title="All three readings below zero"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                <b class="text-sn-theme">
+                  It reported a maximum that was never in the data.
+                </b>{" "}
+                Every reading was negative, so not one of them ever beat the
+                starting 0 &mdash; and 0 survived to the end.
+              </p>
+            </section>
+
+            <section>
+              <h2>Starting a Maximum Safely</h2>
+              <div class="text-start">
+                <ul>
+                  <li class="fragment">
+                    Start <b>below anything possible</b>, like{" "}
+                    <code>-999</code> &mdash; simple, but you have to be right
+                    about what is possible
+                  </li>
+                  <li class="fragment">
+                    Or start from the <b>first value you see</b> &mdash; always
+                    correct, and slightly more work
+                  </li>
+                </ul>
+              </div>
+              <p class="fragment">
+                <b class="text-sn-theme">Starting a maximum at 0 is the classic
+                bug of this pattern</b>, and it only appears when the data
+                happens to be all negative.
+              </p>
+              <p class="fragment">
+                A minimum has the same bug upside down.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>4. Average</h2>
+              <Code
+                code={Figure4}
+                frame="code"
+                lang="csharp"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                Five readings adding up to 12. The variable is a{" "}
+                <code>double</code> and the format is <code>:F1</code>.{" "}
+                <b>Predict what prints.</b>
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>4. Average</h2>
+              <Code
+                code={Figure4Out}
+                frame="terminal"
+                lang="txt"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                <b class="text-sn-theme">2.0, and the right answer is 2.4.</b>
+              </p>
+              <p class="fragment">
+                <code>total</code> and <code>count</code> are both{" "}
+                <code>int</code>, so C# did whole-number division, got 2, threw
+                away the remainder, and only <i>then</i> put the result into a{" "}
+                <code>double</code>.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Activity 1.6 Warned You About This</h2>
+              <p>
+                <code>17 / 5</code> is <code>3</code> in C#, and back in
+                Activity 1.6 that was a curiosity.
+              </p>
+              <p class="fragment text-sn-theme">
+                <b>
+                  Today it is the difference between a right answer and a wrong
+                  one that looks right.
+                </b>
+              </p>
+              <p class="fragment">
+                <code>2.0</code> has a decimal point on it. It looks like a
+                formatted average. It is a truncated integer wearing a costume.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>One Character Fixes It</h2>
+              <Code
+                code={Figure5}
+                frame="code"
+                lang="csharp"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                Look at line 2 and nothing else.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>One Character Fixes It</h2>
+              <Code
+                code={Figure5Out}
+                frame="terminal"
+                lang="txt"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                <b>If either side of the division is a <code>double</code>, the
+                division is a decimal one.</b> Declaring{" "}
+                <code>count</code> as a <code>double</code> does it, and so does
+                writing the number as <code>5.0</code>.
+              </p>
+              <p class="fragment text-sn-theme">
+                <code>:F1</code> only decides how a number is <i>printed</i>. It
+                cannot put back a remainder that was already thrown away.
+              </p>
+            </section>
+
+            <section>
+              <h2>Today&#39;s Objectives</h2>
+              <ul>
+                <li>Accumulating a total across a loop</li>
+                <li>Counting how many values met a condition</li>
+                <li>Tracking a maximum and a minimum safely</li>
+                <li>Computing an average that is not quietly truncated</li>
+                <li>Running several patterns over one pass of input</li>
+              </ul>
+            </section>
+
+            <section>
+              <h2>Key Terms</h2>
+              <div class="text-start">
+                <dl>
+                  <dt>Accumulator</dt>
+                  <dd>A variable that builds up a total across passes.</dd>
+                  <dt>Counter</dt>
+                  <dd>
+                    A variable that counts how many times something happened.
+                  </dd>
+                  <dt>Running maximum</dt>
+                  <dd>The largest value seen so far.</dd>
+                  <dt>Initialization</dt>
+                  <dd>
+                    The starting value a variable is given before the loop. For
+                    these four patterns it is the part that decides whether they
+                    work.
+                  </dd>
+                </dl>
+              </div>
+            </section>
+          </Presentation>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Build -->
+        <section id="build">
+          <h2>Build</h2>
+
+          <p>
+            Everything today goes in a new program named{" "}
+            <b class="text-sn-theme">1-20-patterns</b>.
+          </p>
+
+          <div class="alert alert-secondary" role="note">
+            <p class="mb-2">
+              <b class="text-sn-theme">How to read the code blocks.</b> Each
+              task&#39;s code block shows your{" "}
+              <b>whole program, from line 1</b>, as it should look when that
+              task is finished.
+            </p>
+            <p class="mb-0">
+              The green lines marked with a <b>+</b> are the ones you add or
+              change for that task &mdash; everything else is already in your
+              file. Do not type the <b>+</b> sign.
+            </p>
+            <p class="mb-0 mt-2">
+              <b>
+                Where a block shows only comments, you write that code yourself.
+              </b>{" "}
+              The comments stay in your file.
+            </p>
+          </div>
+
+          <div class="alert alert-secondary" role="note">
+            <p class="mb-0">
+              <b class="text-sn-theme">
+                Use 4, &minus;8, 12, &minus;3, 7 every time you test.
+              </b>{" "}
+              They add up to 12, three of them are above zero, the highest is 12
+              and the lowest is &minus;8.{" "}
+              <b>You cannot check a loop whose answer you do not already know.</b>
+            </p>
+          </div>
+
+          <hr class="my-4" />
+
+          <h3>Task 1: Accumulate Five Readings</h3>
+          <ul>
+            <li>Write the code below and run it with the five test readings.</li>
+            <li>
+              <b>The total should be 12.</b> Add them up by hand first.
+            </li>
+            <li>
+              <b class="text-sn-theme">
+                Notice where <code>reading</code> is declared.
+              </b>{" "}
+              It is inside the loop, so it is brand new every pass &mdash; and
+              that is fine, because <code>total</code> is the one that has to
+              survive. Be ready to say why <code>total</code> could not go
+              inside.
+            </li>
+          </ul>
+
+          <Code code={Task1} frame="code" lang="csharp" title="1-20-patterns" />
+
+          <hr class="my-4" />
+
+          <h3>Task 2: Add a Counter and a Maximum</h3>
+          <ul>
+            <li>
+              Two more patterns join the same loop. <b>One pass of input, three
+              questions answered</b> &mdash; that is the normal shape of this.
+            </li>
+            <li>
+              <code>aboveFreezing</code> adds <b>one</b>. <code>total</code>{" "}
+              adds <b>the reading</b>. They are one character apart in spirit
+              and they answer completely different questions.
+            </li>
+            <li>
+              <b class="text-sn-theme">
+                <code>highest</code> starts at &minus;999, not 0.
+              </b>{" "}
+              Change it to 0, run with five negative readings, and watch it
+              report a maximum that was never in your data. Then change it back.
+            </li>
+            <li>
+              <b>Write down what it reported</b> with the 0 in place. That is a
+              graded line on your sheet.
+            </li>
+          </ul>
+
+          <Code
+            code={Task2}
+            frame="code"
+            lang="csharp"
+            title="1-20-patterns"
+            ins={{ range: "2-3, 11-20, 24-25" }}
+          />
+
+          <hr class="my-4" />
+
+          <h3>Task 3: Add a Minimum and an Average</h3>
+          <ul>
+            <li>
+              <b class="text-sn-theme">
+                This task has comments in three places, not one.
+              </b>{" "}
+              The lowest tracker needs a starting value at the top and a line
+              inside the loop; the rest goes at the bottom.
+            </li>
+            <li>
+              <b>The minimum is the maximum pattern with two things flipped.</b>{" "}
+              Work out which two before you write it &mdash; one of them is the
+              starting value.
+            </li>
+            <li>
+              <b class="text-sn-theme">
+                The average is the one that will catch you.
+              </b>{" "}
+              Your total is an <code>int</code> and 5 is an <code>int</code>.
+              Divide them and you will get <code>2.0</code> printed with a
+              decimal point, which is wrong and looks right. The deck showed you
+              the fix.
+            </li>
+            <li>
+              <code>:F1</code> on the average, or the output has fifteen digits
+              on the end of it.
+            </li>
+            <li>
+              <b>Test with five negative readings as well.</b> The highest, the
+              lowest, and the average all have to still make sense.
+            </li>
+          </ul>
+
+          <Code
+            code={Task3}
+            frame="code"
+            lang="csharp"
+            title="1-20-patterns"
+            ins={{ range: "4, 22-23, 29-32" }}
+          />
+
+          <hr class="my-4" />
+
+          <h3>Task 4: Break It on Purpose</h3>
+
+          <p>
+            Two changes, one at a time. <b>Write down exactly what happens</b>,
+            and put each one back before the next.
+          </p>
+
+          <ol>
+            <li>
+              Change <code>total = total + reading;</code> to{" "}
+              <code>total = total + 1;</code> and run it with the five test
+              readings.
+            </li>
+            <li>
+              Put it back. Now move <code>int total = 0;</code> so that it is the{" "}
+              <b>first line inside the loop</b> instead of above it.
+            </li>
+          </ol>
+
+          <p>
+            For number 1, record <b>what the total became</b> and say which of
+            the four patterns you accidentally wrote. For number 2, record{" "}
+            <b>the error code and the message</b>.
+          </p>
+
+          <p>
+            <b class="text-sn-theme">
+              Number 1 is the dangerous one and it is the one that ran.
+            </b>{" "}
+            Say how long it would have taken you to notice if you had not known
+            the answer was 12.
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>Challenge (Optional): Start From the Data</h3>
+          <ul>
+            <li>
+              &minus;999 works until somebody measures something colder.{" "}
+              <b>Rewrite the maximum so it starts from the first reading</b>{" "}
+              instead of from a guess.
+            </li>
+            <li>
+              <b class="text-sn-theme">The first pass is the special one</b>, and
+              you already have a variable that tells you which pass you are on.
+            </li>
+            <li>
+              Leave <code>int highest = 0;</code> in place even though the 0 is
+              never used. <b>Take the value off and the program will not
+              compile</b> &mdash; find out what it says and write that down too.
+            </li>
+            <li>
+              Add a comment explaining why this version cannot be broken by
+              unusual data, and do the same for the minimum.
+            </li>
+          </ul>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Checkpoint -->
+        <section id="checkpoint">
+          <h2>Checkpoint</h2>
+
+          <p>
+            Your finished program, run with 4, &minus;8, 12, &minus;3, 7.
+          </p>
+
+          <Code
+            code={ExampleOutput}
+            frame="terminal"
+            lang="txt"
+            showLineNumbers={false}
+            title="Example Output"
+            mark={[
+              { label: "2.4, not 2.0", range: "9" },
+              { label: "A real reading, not the starting guess", range: "10" },
+            ]}
+          />
+
+          <ul class="mt-4">
+            <li>Total 12, above freezing 3, highest 12, lowest &minus;8</li>
+            <li>
+              <b>The average reads 2.4.</b> If it reads 2.0 the division is
+              still whole-number
+            </li>
+            <li>
+              You ran it again with five negative readings and all four answers
+              still made sense
+            </li>
+            <li>
+              You wrote down what <code>highest</code> reported when it started
+              at 0
+            </li>
+            <li>
+              Both Task 4 results are recorded, including the error code from
+              number 2
+            </li>
+          </ul>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Reflection -->
+        <section id="reflection">
+          <h2>Reflection</h2>
+
+          <p>Answer the following questions before submitting your work.</p>
+
+          <ol>
+            <li>
+              An accumulator and a counter look almost identical in code.
+              Explain the difference, and give a question that each one answers
+              about the same five readings.
+            </li>
+            <li>
+              Starting a maximum at 0 works on almost every set of data you
+              would try. Explain why that makes it a particularly hard kind of
+              bug to catch.
+            </li>
+            <li>
+              Your average printed as <code>2.0</code> before you fixed it, and{" "}
+              <code>2.0</code> looks like a properly formatted answer. Explain
+              what C# actually did, and why <code>:F1</code> could not have
+              rescued it.
+            </li>
+          </ol>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Submit -->
+        <section id="submit">
+          <h2>Submit</h2>
+
+          <p>Submit four things to the dropbox:</p>
+
+          <ol>
+            <li>
+              Your <b class="text-sn-theme">1-20-patterns</b> program file.
+            </li>
+            <li>
+              What <code>highest</code> reported when it started at 0, and your
+              two runs of the finished program.
+            </li>
+            <li>
+              Both Task 4 results &mdash; the wrong total and which pattern it
+              was, and the error code from moving the declaration.
+            </li>
+            <li>Your three reflection answers.</li>
+          </ol>
+
+          <h1
+            class="text-center mt-5 text-sn-theme border border-primary slow-flash"
+          >
+            Activity Complete
+          </h1>
+        </section>
+      </div>
+    </div>
+  </div>
+</Layout>
