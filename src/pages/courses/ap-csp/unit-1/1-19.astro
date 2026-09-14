@@ -1,0 +1,875 @@
+---
+import Presentation from "../../../../components/Presentation.astro";
+import Divider from "../../../../components/ui/Divider.astro";
+import Layout from "../../../../layouts/Layout.astro";
+import { Code } from "astro-expressive-code/components";
+
+//#region CodeSnippets
+const Figure1 = `int i = 1;
+
+while (i <= 5)
+{
+    Console.WriteLine($"Pass {i}");
+    i = i + 1;
+}`;
+
+const Figure1Out = `Pass 1
+Pass 2
+Pass 3
+Pass 4
+Pass 5`;
+
+const Figure2 = `for (int i = 1; i <= 5; i++)
+{
+    Console.WriteLine($"Pass {i}");
+}`;
+
+const Figure2Out = `Pass 1
+Pass 2
+Pass 3
+Pass 4
+Pass 5`;
+
+const Figure3 = `for (int i = 3; i >= 1; i--)
+{
+    Console.WriteLine(i);
+}`;
+
+const Figure3Out = `3
+2
+1`;
+
+const Figure4 = `for (int i = 1; i <= 0; i++)
+{
+    Console.WriteLine("Loading...");
+}
+
+Console.WriteLine("Done.");`;
+
+const Figure4Out = `Done.`;
+
+const Figure5 = `for (int i = 0; i < 5; i++)
+{
+    Console.WriteLine(i);
+}`;
+
+const Figure5Out = `0
+1
+2
+3
+4`;
+
+const NotationCs = `for (int i = 1; i <= 5; i++)
+{
+    Console.WriteLine(i);
+}`;
+
+const NotationPseudo = `i ← 1
+
+REPEAT 5 TIMES
+{
+  DISPLAY(i)
+  i ← i + 1
+}`;
+
+const Task1 = `for (int i = 1; i <= 5; i++)
+{
+    Console.WriteLine($"Checking system {i}");
+}
+
+Console.WriteLine("All systems checked.");`;
+
+const Task2 = `for (int i = 1; i <= 5; i++)
+{
+    Console.WriteLine($"Checking system {i}");
+}
+
+Console.WriteLine("All systems checked.");
+Console.WriteLine();
+
+int total = 0;
+
+for (int i = 1; i <= 10; i++)
+{
+    total = total + i;
+}
+
+Console.WriteLine($"Sum of 1 to 10: {total}");
+Console.WriteLine();
+
+for (int i = 10; i >= 1; i--)
+{
+    Console.WriteLine($"T-minus {i}");
+}`;
+
+const Task3 = `for (int i = 1; i <= 5; i++)
+{
+    Console.WriteLine($"Checking system {i}");
+}
+
+Console.WriteLine("All systems checked.");
+Console.WriteLine();
+
+int total = 0;
+
+for (int i = 1; i <= 10; i++)
+{
+    total = total + i;
+}
+
+Console.WriteLine($"Sum of 1 to 10: {total}");
+Console.WriteLine();
+
+for (int i = 10; i >= 1; i--)
+{
+    Console.WriteLine($"T-minus {i}");
+}
+
+Console.WriteLine();
+
+// Ask how many crates to load and convert the answer
+// Loop that many times, showing the crate number each pass
+// Keep a running total of mass, adding 40 for every crate
+// After the loop, display the total mass`;
+
+const ExampleOutput = `Checking system 1
+Checking system 2
+Checking system 3
+Checking system 4
+Checking system 5
+All systems checked.
+
+Sum of 1 to 10: 55
+
+T-minus 10
+T-minus 9
+T-minus 8
+T-minus 7
+T-minus 6
+T-minus 5
+T-minus 4
+T-minus 3
+T-minus 2
+T-minus 1
+
+How many crates? 3 [Enter]
+Crate 1 loaded
+Crate 2 loaded
+Crate 3 loaded
+Total mass: 120`;
+
+const ScopeBreak = String.raw`Console.WriteLine(i);`;
+//#endregion
+---
+
+<Layout>
+  <div class="container my-4">
+    <div class="row justify-content-center">
+      <div class="col-sm-12 col-md-10">
+        <a href="/courses/ap-csp/" class="btn btn-sm btn-outline-light mb-3">
+          <i class="si-arrow-left"></i> Back
+        </a>
+
+        <h1>Activity 1.19: Counting With for</h1>
+        <Divider variant="8" classes="mb-5" />
+
+        <!-- Launch / Concept -->
+        <section id="launch">
+          <Presentation>
+            <section>
+              <h2>Activity 1.19</h2>
+              <h3 class="text-sn-theme">Counting With for</h3>
+            </section>
+
+            <section>
+              <h2>Key Concepts</h2>
+              <p>Three Parts, One Line</p>
+              <p>Counting Up and Counting Down</p>
+              <p>Starting at Zero</p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>You Knew the Number All Along</h2>
+              <p>
+                Activity 1.17 said a loop needs three things:{" "}
+                <b>a start, a condition, and a change</b>.
+              </p>
+              <p class="fragment">
+                <code>while</code> is what you reach for when you{" "}
+                <b>do not know how many passes</b> &mdash; keep asking until the
+                answer is valid, keep drawing until the window closes.
+              </p>
+              <p class="fragment text-sn-theme">
+                But the very first loop you wrote counted from 10 to 0. You knew
+                the number before you started.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Three Parts, Three Places</h2>
+              <Code
+                code={Figure1}
+                frame="code"
+                lang="csharp"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                The start is on line 1, the condition is on line 3, and the
+                change is buried at the bottom of the block.
+              </p>
+              <p class="fragment text-sn-theme">
+                The change is the one everybody forgot last session, and it is
+                the one furthest from the others.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Three Parts, Three Places</h2>
+              <Code
+                code={Figure1Out}
+                frame="terminal"
+                lang="txt"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                Hold that output in your head. The next slide produces it
+                again.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>The Same Loop, Gathered Up</h2>
+              <Code
+                code={Figure2}
+                frame="code"
+                lang="csharp"
+                showLineNumbers={false}
+              />
+              <p class="fragment">Predict it before you look.</p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>The Same Loop, Gathered Up</h2>
+              <Code
+                code={Figure2Out}
+                frame="terminal"
+                lang="txt"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                <b class="text-sn-theme">Identical. Character for character.</b>{" "}
+                Seven lines became four, and all three parts now sit on one
+                line, in order, separated by semicolons.
+              </p>
+            </section>
+
+            <section>
+              <h2>Reading the Header</h2>
+              <div class="text-start">
+                <dl>
+                  <dt><code>int i = 1</code></dt>
+                  <dd>runs once, before anything else</dd>
+                  <dt><code>i &lt;= 5</code></dt>
+                  <dd>
+                    checked before every pass, including the first; false ends
+                    the loop
+                  </dd>
+                  <dt><code>i++</code></dt>
+                  <dd>runs after every pass, at the bottom of the block</dd>
+                </dl>
+              </div>
+              <p class="fragment">
+                <b>Nothing new is happening here.</b> It is a{" "}
+                <code>while</code> loop with its three parts tidied into one
+                place &mdash; which makes leaving one out much harder to do by
+                accident.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>A Shorthand You Will See Everywhere</h2>
+              <Code
+                code={Figure3}
+                frame="code"
+                lang="csharp"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                <code>i++</code> means exactly <code>i = i + 1</code>, and{" "}
+                <code>i--</code> means <code>i = i - 1</code>.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>A Shorthand You Will See Everywhere</h2>
+              <Code
+                code={Figure3Out}
+                frame="terminal"
+                lang="txt"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                <b class="text-sn-theme">Going down flips two things, not one.</b>{" "}
+                The change becomes <code>i--</code> <i>and</i> the condition
+                becomes <code>&gt;=</code>. Flip only one and you get nothing or
+                you get forever.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>A Loop Can Run Zero Times</h2>
+              <Code
+                code={Figure4}
+                frame="code"
+                lang="csharp"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                <code>i</code> starts at 1 and the condition asks whether it is
+                at most 0. Predict what prints.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>A Loop Can Run Zero Times</h2>
+              <Code
+                code={Figure4Out}
+                frame="terminal"
+                lang="txt"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                <b class="text-sn-theme">
+                  One line, and no error of any kind.
+                </b>{" "}
+                The condition is checked <i>before</i> the first pass, so a loop
+                whose condition starts out false simply never runs.
+              </p>
+              <p class="fragment">
+                That is not a bug to guard against. It is the behavior you want
+                when somebody asks for zero of something.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Why Programmers Start at Zero</h2>
+              <Code
+                code={Figure5}
+                frame="code"
+                lang="csharp"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                Count the passes this makes before you look.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Why Programmers Start at Zero</h2>
+              <Code
+                code={Figure5Out}
+                frame="terminal"
+                lang="txt"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                <b>Five passes, and the number 5 never appears.</b>{" "}
+                <code>0</code> paired with <code>&lt; 5</code> runs five times,
+                exactly like <code>1</code> paired with <code>&lt;= 5</code>.
+              </p>
+              <p class="fragment text-sn-theme">
+                Learn to read <code>i = 0; i &lt; n</code> as the words "n
+                times." You will see it far more often than the other one.
+              </p>
+            </section>
+
+            <section>
+              <h2>i Belongs to the Loop</h2>
+              <p>
+                <code>int i</code> is declared <i>inside the header</i>, so{" "}
+                <b>it exists only while the loop is running</b>.
+              </p>
+              <p class="fragment">
+                Ask for <code>i</code> on the line after the closing brace and
+                the program will not compile at all. The counter is born with
+                the loop and dies with it.
+              </p>
+              <p class="fragment text-sn-theme">
+                You will make the compiler say so yourself in Task 4.
+              </p>
+            </section>
+
+            <section>
+              <h2>So Which One Do I Use?</h2>
+              <div class="text-start">
+                <ul>
+                  <li class="fragment">
+                    <b>for</b> &mdash; when you know the number of passes before
+                    the loop starts
+                  </li>
+                  <li class="fragment">
+                    <b>while</b> &mdash; when you are waiting for something to
+                    become true
+                  </li>
+                </ul>
+              </div>
+              <p class="fragment">
+                Loading five crates is a <code>for</code>. Asking until somebody
+                types a valid crew size is a <code>while</code>.
+              </p>
+              <p class="fragment text-sn-theme">
+                Either one can do either job. The right one is the one that
+                tells the next reader which situation you were in.
+              </p>
+            </section>
+
+            <section>
+              <h2>Today&#39;s Objectives</h2>
+              <ul>
+                <li>
+                  Writing a counted loop with <code>for</code>
+                </li>
+                <li>Reading the three parts of a header</li>
+                <li>Counting up and counting down</li>
+                <li>Looping a number of times that is not known until run time</li>
+                <li>
+                  Choosing between <code>for</code> and <code>while</code>
+                </li>
+              </ul>
+            </section>
+
+            <section>
+              <h2>Key Terms</h2>
+              <div class="text-start">
+                <dl>
+                  <dt>Counted loop</dt>
+                  <dd>A loop that runs a known number of times.</dd>
+                  <dt>Loop counter</dt>
+                  <dd>
+                    The variable tracking which pass the loop is on, almost
+                    always named <code>i</code>.
+                  </dd>
+                  <dt>Increment</dt>
+                  <dd>
+                    Adding one to a variable. <code>i++</code>.
+                  </dd>
+                  <dt>Decrement</dt>
+                  <dd>
+                    Subtracting one from a variable. <code>i--</code>.
+                  </dd>
+                  <dt>Scope</dt>
+                  <dd>
+                    The region of a program where a variable exists. A loop
+                    counter&#39;s scope is the loop.
+                  </dd>
+                </dl>
+              </div>
+            </section>
+          </Presentation>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Build -->
+        <section id="build">
+          <h2>Build</h2>
+
+          <p>
+            Everything today goes in a new program named{" "}
+            <b class="text-sn-theme">1-19-for</b>.
+          </p>
+
+          <div class="alert alert-secondary" role="note">
+            <p class="mb-2">
+              <b class="text-sn-theme">How to read the code blocks.</b> Each
+              task&#39;s code block shows your{" "}
+              <b>whole program, from line 1</b>, as it should look when that
+              task is finished.
+            </p>
+            <p class="mb-0">
+              The green lines marked with a <b>+</b> are the ones you add or
+              change for that task &mdash; everything else is already in your
+              file. Do not type the <b>+</b> sign.
+            </p>
+            <p class="mb-0 mt-2">
+              <b>
+                Where a block shows only comments, you write that code yourself.
+              </b>{" "}
+              The comments stay in your file.
+            </p>
+          </div>
+
+          <hr class="my-4" />
+
+          <h3>Task 1: Five Passes</h3>
+          <ul>
+            <li>Write the code below and run it.</li>
+            <li>
+              <b class="text-sn-theme">
+                Now change <code>i &lt;= 5</code> to <code>i &lt; 5</code>
+              </b>{" "}
+              and run it again. Count the lines. One character, one fewer pass.
+            </li>
+            <li>
+              <b>Write down which system number disappeared</b> &mdash; the
+              first or the last. It matters, and it is not a guess.
+            </li>
+            <li>Put it back to <code>&lt;=</code> before you continue.</li>
+          </ul>
+
+          <Code code={Task1} frame="code" lang="csharp" title="1-19-for" />
+
+          <hr class="my-4" />
+
+          <h3>Task 2: Add Up, and Count Down</h3>
+          <ul>
+            <li>
+              Add two more loops. The first adds up 1 through 10; the second
+              counts backwards from 10.
+            </li>
+            <li>
+              <b>Check the sum by hand.</b> 1 through 10 comes to 55, so if your
+              program disagrees the loop is wrong and not the arithmetic.
+            </li>
+            <li>
+              <b class="text-sn-theme">
+                The countdown flips two things at once
+              </b>{" "}
+              &mdash; <code>i--</code> for the change and <code>&gt;=</code> for
+              the condition.{" "}
+              <b>
+                Predict what happens if you write <code>i--</code> and leave the
+                condition as <code>&lt;=</code>
+              </b>
+              , write the prediction down, and only then run it.{" "}
+              <b class="text-sn-theme">
+                The deck already gave you everything you need to get this right.
+              </b>
+            </li>
+            <li>
+              <code>total</code> is declared <b>before</b> its loop, on purpose.
+              Be ready to say what would go wrong inside.
+            </li>
+          </ul>
+
+          <Code
+            code={Task2}
+            frame="code"
+            lang="csharp"
+            title="1-19-for"
+            ins={{ range: "7-22" }}
+          />
+
+          <hr class="my-4" />
+
+          <h3>Task 3: A Number You Do Not Know Yet</h3>
+          <ul>
+            <li>
+              The comments describe a crate loader. Write the code under them,
+              leaving the comments where they are.
+            </li>
+            <li>
+              <b class="text-sn-theme">
+                The number of passes comes from a variable, not from a number
+                you typed.
+              </b>{" "}
+              That is the whole point of this task &mdash; the program does not
+              know how many passes it will make until somebody answers.
+            </li>
+            <li>
+              Convert the answer, or the comparison in your loop header will not
+              compile.
+            </li>
+            <li>
+              The running total has to be declared <b>before</b> the loop, for
+              the same reason <code>total</code> was in Task 2.
+            </li>
+            <li>
+              <b>Test it with 0.</b> It should load nothing, report 0, and not
+              crash.
+            </li>
+          </ul>
+
+          <Code
+            code={Task3}
+            frame="code"
+            lang="csharp"
+            title="1-19-for"
+            ins={{ range: "23-29" }}
+          />
+
+          <hr class="my-4" />
+
+          <h3>Task 4: Break It on Purpose</h3>
+
+          <p>
+            Two changes, one at a time. <b>Write down exactly what happens</b>,
+            and put each one back before you try the next.
+          </p>
+
+          <ol>
+            <li>
+              In the <b>T-minus</b> loop, change <code>i--</code> to{" "}
+              <code>i++</code> and leave everything else alone. Run it, watch
+              for a moment, then press <code>Ctrl</code> + <code>C</code>.
+            </li>
+            <li>
+              Put it back. Now add <code>{ScopeBreak}</code> as the{" "}
+              <b>very last line of your program</b> and try to run it.
+            </li>
+          </ol>
+
+          <p>
+            For number 1, record <b>what it printed and how you stopped it</b>.
+            For number 2, record the <b>error code, the message, and the line
+            number</b> &mdash; copy them exactly.
+          </p>
+
+          <p>
+            <b class="text-sn-theme">
+              Number 2 never ran at all, and that is the difference worth
+              noticing.
+            </b>{" "}
+            Number 1 was a program that worked exactly as written and was still
+            wrong. Number 2 was refused before it started. Say which kind of
+            mistake is easier to find.
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>Challenge (Optional): Only the Even Ones</h3>
+          <ul>
+            <li>
+              Add a loop that displays only the even numbers from 1 to 20.{" "}
+              <b>There are two good ways to do it</b>, and you should write
+              both.
+            </li>
+            <li>
+              One puts a decision inside the loop and uses the remainder
+              operator from Activity 1.6.
+            </li>
+            <li>
+              The other changes the loop header so the loop never visits an odd
+              number in the first place.
+            </li>
+            <li>
+              <b class="text-sn-theme">
+                Both print the same ten numbers.
+              </b>{" "}
+              Add a comment saying which you prefer and why, and say how many
+              passes each one actually makes.
+            </li>
+          </ul>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Exam Notation -->
+        <section id="exam-notation">
+          <h2>Same Idea, Exam Notation</h2>
+
+          <p>
+            <b class="text-sn-theme">
+              The reference sheet has no <code>for</code> loop at all.
+            </b>{" "}
+            It offers <code>REPEAT n TIMES</code>, <code>REPEAT UNTIL</code>{" "}
+            from Activity 1.17, and one more you meet at Activity 1.25. That is
+            the complete set.
+          </p>
+
+          <div class="row g-3 my-4">
+            <div class="col-md-6">
+              <Code
+                code={NotationCs}
+                frame="code"
+                lang="csharp"
+                title="C#"
+                showLineNumbers={false}
+              />
+            </div>
+            <div class="col-md-6">
+              <Code
+                code={NotationPseudo}
+                frame="code"
+                lang="txt"
+                title="Exam Notation"
+                showLineNumbers={false}
+              />
+            </div>
+          </div>
+
+          <h4>Count the Lines That Had to Be Added</h4>
+
+          <div class="alert alert-secondary">
+            <p class="mb-0">
+              <b class="text-sn-theme">
+                <code>REPEAT n TIMES</code> gives you no counter.
+              </b>{" "}
+              It repeats a block a fixed number of times and tells the block
+              nothing at all about which pass it is on.
+            </p>
+          </div>
+
+          <p>
+            So when the block needs the pass number, <b>you build the counter
+            by hand</b> &mdash; declared before the loop, and moved along as the
+            last line inside it. Two extra lines of housekeeping that C# packs
+            into one header.
+          </p>
+
+          <div class="table-responsive">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>C#</th>
+                  <th>Exam notation</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>for (int i = 1; i &lt;= 5; i++)</code></td>
+                  <td><code>REPEAT 5 TIMES</code>, plus a counter by hand</td>
+                </tr>
+                <tr>
+                  <td><code>for (int i = 1; i &lt;= n; i++)</code></td>
+                  <td><code>REPEAT n TIMES</code>, plus a counter by hand</td>
+                </tr>
+                <tr>
+                  <td><code>while (fuel &lt; 500)</code></td>
+                  <td><code>REPEAT UNTIL(fuel &ge; 500)</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4 class="mt-4">Why This Matters on Exam Day</h4>
+
+          <ul>
+            <li>
+              <b>This exact shape turns up constantly.</b> An initialization, a{" "}
+              <code>REPEAT</code>, and an <code>i ← i + 1</code> at the bottom
+              of the block is one of the most common patterns on the whole exam.
+            </li>
+            <li>
+              <b>Where the increment sits changes every answer.</b> Put it above
+              the work instead of below and every pass uses a number one too
+              big.
+            </li>
+            <li>
+              <b>
+                Do not assume an <code>i</code> is available.
+              </b>{" "}
+              If a question uses <code>REPEAT n TIMES</code> and declares no
+              counter, the block genuinely cannot tell which pass it is on, and
+              a question may be testing exactly that.
+            </li>
+            <li>
+              <b class="text-sn-theme">
+                There is no counting-down form on the sheet.
+              </b>{" "}
+              A countdown in exam notation is a counter you subtract from
+              yourself, inside a <code>REPEAT n TIMES</code>.
+            </li>
+          </ul>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Checkpoint -->
+        <section id="checkpoint">
+          <h2>Checkpoint</h2>
+
+          <p>Your finished program should run like this.</p>
+
+          <Code
+            code={ExampleOutput}
+            frame="terminal"
+            lang="txt"
+            showLineNumbers={false}
+            title="Example Output"
+            mark={[
+              {
+                label: "This many passes is decided while it runs",
+                range: "21-25",
+              },
+            ]}
+          />
+
+          <ul class="mt-4">
+            <li>
+              Five systems are checked, and you wrote down which one disappeared
+              when you changed <code>&lt;=</code> to <code>&lt;</code>
+            </li>
+            <li>The sum is 55, and the T-minus loop ends at 1</li>
+            <li>
+              The crate loader works for 3, and works for 0 without crashing
+            </li>
+            <li>
+              Both Task 4 results are recorded &mdash; how you stopped the
+              runaway loop, and the exact error code, message, and line number
+            </li>
+          </ul>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Reflection -->
+        <section id="reflection">
+          <h2>Reflection</h2>
+
+          <p>Answer the following questions before submitting your work.</p>
+
+          <ol>
+            <li>
+              A <code>for</code> loop and a <code>while</code> loop can do the
+              same job, and today&#39;s first slide proved it. Explain when each
+              one is the clearer choice, and why gathering the three parts into
+              one line makes a certain mistake harder to make.
+            </li>
+            <li>
+              <code>i &lt;= 5</code> and <code>i &lt; 5</code> differ by one
+              character and by one pass. Explain why that is such an easy
+              mistake to make and how you would catch it in your own code.
+            </li>
+            <li>
+              Exam notation has no <code>for</code> loop, so the counter has to
+              be maintained by hand. Describe what would go wrong if the{" "}
+              <code>i ← i + 1</code> were placed at the <i>top</i> of the block
+              instead of the bottom.
+            </li>
+          </ol>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Submit -->
+        <section id="submit">
+          <h2>Submit</h2>
+
+          <p>Submit four things to the dropbox:</p>
+
+          <ol>
+            <li>
+              Your <b class="text-sn-theme">1-19-for</b> program file.
+            </li>
+            <li>
+              Which system number disappeared in Task 1, and what happens if you
+              flip only one of the two things in the countdown.
+            </li>
+            <li>
+              Both Task 4 results &mdash; how you stopped the runaway loop, and
+              the error code, message, and line number from the last one.
+            </li>
+            <li>Your three reflection answers.</li>
+          </ol>
+
+          <h1
+            class="text-center mt-5 text-sn-theme border border-primary slow-flash"
+          >
+            Activity Complete
+          </h1>
+        </section>
+      </div>
+    </div>
+  </div>
+</Layout>
