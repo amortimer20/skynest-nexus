@@ -1,8 +1,8 @@
 # CLAUDE.md
 
 Project instructions for Claude Code working in this repository. Codex reads
-the equivalent `AGENTS.md` in this same directory — keep the two in sync;
-neither should be more current than the other.
+this same file via `AGENTS.md`'s redirect in this directory — this is the
+only copy; there is nothing to keep in sync.
 
 ## What this is
 
