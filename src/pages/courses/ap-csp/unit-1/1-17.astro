@@ -82,87 +82,148 @@ REPEAT UNTIL(count ≤ 0)
   count ← count - 1
 }`;
 
-const Task1 = `int count = 10;
-
-while (count > 0)
-{
-    Console.WriteLine(count);
-    count = count - 2;
-}
-
-Console.WriteLine("Liftoff!");`;
-
-const Task2 = `int count = 10;
-
-while (count > 0)
-{
-    Console.WriteLine(count);
-    count = count - 2;
-}
-
-Console.WriteLine("Liftoff!");
+const Task1 = `Console.WriteLine("=== LUNAR LANDER ===");
+Console.WriteLine("Touch down at a speed of 5 or less.");
 Console.WriteLine();
 
-int fuel = 0;
-int tanks = 0;
+int altitude = 100;
+int speed = 0;
+int turn = 0;
 
-while (fuel < 500)
+while (altitude > 0)
 {
-    fuel = fuel + 120;
-    tanks = tanks + 1;
-    Console.WriteLine($"Tank {tanks} loaded, fuel now {fuel}");
+    turn = turn + 1;
+    Console.WriteLine($"Turn {turn}: altitude {altitude}, speed {speed}");
+
+    speed = speed + 4;
+    altitude = altitude - speed;
 }
 
-Console.WriteLine($"Tanks used: {tanks}");`;
+Console.WriteLine();
+Console.WriteLine($"Touchdown at speed {speed}.");
 
-const Task3 = `int count = 10;
-
-while (count > 0)
+if (speed <= 5)
 {
-    Console.WriteLine(count);
-    count = count - 2;
+    Console.WriteLine("The Eagle has landed.");
 }
+else
+{
+    Console.WriteLine("CRASH. The lander is in pieces.");
+}`;
 
-Console.WriteLine("Liftoff!");
+const Task2 = `Console.WriteLine("=== LUNAR LANDER ===");
+Console.WriteLine("Touch down at a speed of 5 or less.");
 Console.WriteLine();
 
-int fuel = 0;
-int tanks = 0;
+int altitude = 100;
+int speed = 0;
+int fuel = 40;
+int turn = 0;
 
-while (fuel < 500)
+while (altitude > 0)
 {
-    fuel = fuel + 120;
-    tanks = tanks + 1;
-    Console.WriteLine($"Tank {tanks} loaded, fuel now {fuel}");
+    turn = turn + 1;
+    Console.WriteLine($"Turn {turn}: altitude {altitude}, speed {speed}, fuel {fuel}");
+
+    Console.Write("Burn? ");
+    int burn = int.Parse(Console.ReadLine());
+
+    if (burn > fuel)
+    {
+        burn = fuel;
+    }
+
+    fuel = fuel - burn;
+    speed = speed + 4 - burn;
+    altitude = altitude - speed;
 }
 
-Console.WriteLine($"Tanks used: {tanks}");
+Console.WriteLine();
+Console.WriteLine($"Touchdown at speed {speed}.");
+
+if (speed <= 5)
+{
+    Console.WriteLine("The Eagle has landed.");
+}
+else
+{
+    Console.WriteLine("CRASH. The lander is in pieces.");
+}`;
+
+const Task3 = `Console.WriteLine("=== LUNAR LANDER ===");
+Console.WriteLine("Touch down at a speed of 5 or less.");
 Console.WriteLine();
 
-// Ask the user for a crew size and convert it
-// While the answer is below 1 or above 8, say it is invalid and ask again
-// Once it is valid, display the crew size`;
+int altitude = 100;
+int speed = 0;
+int fuel = 40;
+int turn = 0;
 
-const ExampleOutput = `10
-8
-6
-4
-2
-Liftoff!
+// Ask for a difficulty from 1 to 3 and convert it
+// While it is below 1 or above 3, say it is invalid and ask again
+// Easy (1) gets 60 fuel, Normal (2) keeps 40, Hard (3) gets 25
 
-Tank 1 loaded, fuel now 120
-Tank 2 loaded, fuel now 240
-Tank 3 loaded, fuel now 360
-Tank 4 loaded, fuel now 480
-Tank 5 loaded, fuel now 600
-Tanks used: 5
+while (altitude > 0)
+{
+    turn = turn + 1;
+    Console.WriteLine($"Turn {turn}: altitude {altitude}, speed {speed}, fuel {fuel}");
 
-Crew size? 12 [Enter]
-Invalid. Enter a number from 1 to 8.
-Crew size? 4 [Enter]
-Crew of 4 confirmed.`;
+    Console.Write("Burn? ");
+    int burn = int.Parse(Console.ReadLine());
 
-const TryParseLine = String.raw`int.TryParse(Console.ReadLine(), out crewSize)`;
+    if (burn > fuel)
+    {
+        burn = fuel;
+    }
+
+    fuel = fuel - burn;
+    speed = speed + 4 - burn;
+    altitude = altitude - speed;
+}
+
+Console.WriteLine();
+Console.WriteLine($"Touchdown at speed {speed}.");
+
+if (speed <= 5)
+{
+    Console.WriteLine("The Eagle has landed.");
+}
+else
+{
+    Console.WriteLine("CRASH. The lander is in pieces.");
+}`;
+
+const ExampleOutput = `=== LUNAR LANDER ===
+Touch down at a speed of 5 or less.
+
+Difficulty (1-3)? 9 [Enter]
+Invalid. Enter 1, 2, or 3.
+Difficulty (1-3)? 2 [Enter]
+Turn 1: altitude 100, speed 0, fuel 40
+Burn? 0 [Enter]
+Turn 2: altitude 96, speed 4, fuel 40
+Burn? 0 [Enter]
+Turn 3: altitude 88, speed 8, fuel 40
+Burn? 0 [Enter]
+Turn 4: altitude 76, speed 12, fuel 40
+Burn? 4 [Enter]
+Turn 5: altitude 64, speed 12, fuel 36
+Burn? 4 [Enter]
+Turn 6: altitude 52, speed 12, fuel 32
+Burn? 4 [Enter]
+Turn 7: altitude 40, speed 12, fuel 28
+Burn? 4 [Enter]
+Turn 8: altitude 28, speed 12, fuel 24
+Burn? 4 [Enter]
+Turn 9: altitude 16, speed 12, fuel 20
+Burn? 4 [Enter]
+Turn 10: altitude 4, speed 12, fuel 16
+Burn? 11 [Enter]
+
+Touchdown at speed 5.
+The Eagle has landed.`;
+
+const TryParseLine = String.raw`int.TryParse(Console.ReadLine(), out difficulty)`;
 //#endregion
 ---
 
@@ -427,7 +488,7 @@ const TryParseLine = String.raw`int.TryParse(Console.ReadLine(), out crewSize)`;
 
           <p>
             Everything today goes in a new program named{" "}
-            <b class="text-sn-theme">1-17-countdown</b>.
+            <b class="text-sn-theme">1-17-lunar-lander</b>.
           </p>
 
           <div class="alert alert-secondary" role="note">
@@ -462,42 +523,49 @@ const TryParseLine = String.raw`int.TryParse(Console.ReadLine(), out crewSize)`;
 
           <hr class="my-4" />
 
-          <h3>Task 1: Count Down by Twos</h3>
+          <h3>Task 1: Free Fall</h3>
           <ul>
-            <li>Write the code below and run it.</li>
+            <li>
+              Your lander starts 100 meters up with its engine off. Every turn,
+              gravity adds 4 to its speed, and it drops by that speed.
+            </li>
             <li>
               <b class="text-sn-theme">
-                It prints 10, 8, 6, 4, 2 &mdash; and not 0.
+                Before you run it, predict how many turns it lasts and how fast
+                it hits.
               </b>{" "}
-              Work out why 0 never appears, and be ready to say it.
+              Write both numbers down, then run it and compare.
             </li>
             <li>
-              <b>Change the start to 9</b> and run it again. Write down what
-              happens and whether it still ends.
+              Look at the last turn printed. Its altitude is still above 0
+              &mdash; so why did the loop stop anyway? Be ready to say it.
             </li>
-            <li>Set it back to 10 before you continue.</li>
           </ul>
 
-          <Code code={Task1} frame="code" lang="csharp" title="1-17-countdown" />
+          <Code code={Task1} frame="code" lang="csharp" title="1-17-lunar-lander" />
 
           <hr class="my-4" />
 
-          <h3>Task 2: Load the Tanks</h3>
+          <h3>Task 2: Take the Controls</h3>
           <ul>
             <li>
-              Add a second loop. This one counts <i>up</i> and keeps two numbers
-              at once.
+              Add fuel and an engine. Each turn you choose a burn, and every
+              point of burn takes 1 off your speed and 1 out of your fuel.
             </li>
             <li>
-              <b class="text-sn-theme">
-                The condition says fuel under 500, and it finishes at 600.
-              </b>{" "}
-              Write down why, in your own words. The deck showed you this and
-              this is where you have to say it.
+              The <code>if</code> stops you burning fuel you do not have. With
+              an empty tank, you are back in free fall.
             </li>
             <li>
-              Then answer: <b>could you reach exactly 500</b> by changing only
-              the 120? Try it.
+              <b class="text-sn-theme">Land it.</b> Play until you touch down
+              at speed 5 or less, and{" "}
+              <b>write down the burns that worked</b>. Burn too early and you
+              run out of fuel. Burn too late and you cannot stop in time.
+            </li>
+            <li>
+              <b>Notice the loop does not know how many turns there will be</b>{" "}
+              &mdash; your flying decides that. That is exactly the job a{" "}
+              <code>while</code> loop is for.
             </li>
           </ul>
 
@@ -505,18 +573,18 @@ const TryParseLine = String.raw`int.TryParse(Console.ReadLine(), out crewSize)`;
             code={Task2}
             frame="code"
             lang="csharp"
-            title="1-17-countdown"
-            ins={{ range: "10-22" }}
+            title="1-17-lunar-lander"
+            ins={{ range: "7,13,15-24" }}
           />
 
           <hr class="my-4" />
 
-          <h3>Task 3: Ask Until It Is Valid</h3>
+          <h3>Task 3: Choose a Difficulty</h3>
           <ul>
             <li>
-              The comments describe a loop that refuses to move on until the
-              answer is acceptable. Write the code under them, leaving the
-              comments where they are.
+              The comments describe a loop that refuses to start the game until
+              the player picks 1, 2, or 3. Write the code under them, leaving
+              the comments where they are.
             </li>
             <li>
               <b class="text-sn-theme">
@@ -526,8 +594,12 @@ const TryParseLine = String.raw`int.TryParse(Console.ReadLine(), out crewSize)`;
               because it is the part everybody gets wrong first.
             </li>
             <li>
-              <b>Test 12, then 0, then 4.</b> The first two should both be
-              refused, and the program should only move on after the 4.
+              <b>Test 9, then 0, then 2.</b> The first two should both be
+              refused, and the game should only start after the 2.
+            </li>
+            <li>
+              Then try to land on <b>Hard</b>. It is possible, and it is not
+              easy.
             </li>
           </ul>
 
@@ -535,8 +607,8 @@ const TryParseLine = String.raw`int.TryParse(Console.ReadLine(), out crewSize)`;
             code={Task3}
             frame="code"
             lang="csharp"
-            title="1-17-countdown"
-            ins={{ range: "23-27" }}
+            title="1-17-lunar-lander"
+            ins={{ range: "10-12" }}
           />
 
           <hr class="my-4" />
@@ -550,27 +622,28 @@ const TryParseLine = String.raw`int.TryParse(Console.ReadLine(), out crewSize)`;
 
           <ol>
             <li>
-              In your countdown loop, <b>delete the line that changes{" "}
-              <code>count</code></b>. Run it, watch for a moment, then press{" "}
-              <code>Ctrl</code> + <code>C</code>.
+              In the game loop, <b>delete the line that changes{" "}
+              <code>altitude</code></b>. Run it and keep entering burns for a
+              few turns, then press <code>Ctrl</code> + <code>C</code>.
             </li>
             <li>
-              Put it back. Now run the whole program and, at the crew prompt,{" "}
+              Put it back. Now run the program and, at the difficulty prompt,{" "}
               <b>type <code>abc</code></b> instead of a number.
             </li>
           </ol>
 
           <p>
-            For number 1, record <b>what it printed and how you stopped it</b>.
-            For number 2, record the <b>exception</b> and the line it names.
+            For number 1, record <b>what the turns showed and how you stopped
+            it</b>. For number 2, record the <b>exception</b> and the line it
+            names.
           </p>
 
           <p>
             <b class="text-sn-theme">
-              Number 2 is not a loop bug, and your validation loop did not catch
+              Number 2 is not a loop bug, and your difficulty loop did not catch
               it.
             </b>{" "}
-            Say why a loop that checks whether the number is between 1 and 8
+            Say why a loop that checks whether the number is between 1 and 3
             never gets the chance to look at <code>abc</code>.
           </p>
 
@@ -587,17 +660,21 @@ const TryParseLine = String.raw`int.TryParse(Console.ReadLine(), out crewSize)`;
             </li>
             <li>
               <b>Rebuild your Task 3 loop around it</b> so that <code>abc</code>{" "}
-              is refused exactly like 12 and 0 were, instead of ending the
+              is refused exactly like 9 and 0 were, instead of ending the
               program.
             </li>
             <li>
-              You will need <code>int crewSize;</code> on its own line first,
+              You will need <code>int difficulty;</code> on its own line first,
               with no value.
             </li>
             <li>
               Write a comment saying what your program now does with{" "}
               <code>abc</code>, and why that is better than the exception even
               though both stop the wrong value getting through.
+            </li>
+            <li>
+              <b>Then find the cheat.</b> There is a burn that gives you fuel
+              instead of costing it. Find it, and add a check that stops it.
             </li>
           </ul>
         </section>
@@ -699,27 +776,25 @@ const TryParseLine = String.raw`int.TryParse(Console.ReadLine(), out crewSize)`;
             title="Example Output"
             mark={[
               {
-                label: "Yours depends on what you enter",
-                range: "14-18",
+                label: "Yours depends on how you fly",
+                range: "4-29",
               },
             ]}
           />
 
           <ul class="mt-4">
             <li>
-              The countdown prints five numbers and stops, and you can say why 0
-              is not one of them
+              You wrote down your free-fall prediction before running Task 1,
+              and can say why the loop stopped with altitude still above 0 on
+              the last turn printed
             </li>
             <li>
-              You recorded what happened when the countdown started at 9
+              You landed on Normal at speed 5 or less, and wrote down the burns
+              that did it
             </li>
             <li>
-              The fuel loop ends at 600, and you wrote down why in your own
-              words
-            </li>
-            <li>
-              The crew prompt refuses 12 and 0 and accepts 4, asking again each
-              time
+              The difficulty prompt refuses 9 and 0 and accepts 2, asking again
+              each time
             </li>
             <li>
               Both Task 4 results are recorded &mdash; how you stopped the
@@ -765,11 +840,11 @@ const TryParseLine = String.raw`int.TryParse(Console.ReadLine(), out crewSize)`;
 
           <ol>
             <li>
-              Your <b class="text-sn-theme">1-17-countdown</b> program file.
+              Your <b class="text-sn-theme">1-17-lunar-lander</b> program file.
             </li>
             <li>
-              What happened when the countdown started at 9, and why the fuel
-              loop ends at 600.
+              Your free-fall prediction next to what actually happened, and
+              the burns you used to land on Normal.
             </li>
             <li>
               Both Task 4 results &mdash; how you stopped the infinite loop, and
