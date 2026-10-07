@@ -178,10 +178,13 @@ while (!Raylib.WindowShouldClose())
         paddleX = paddleX + 6;
     }
 
-    // If the bottom of the ball has reached the top of the paddle,
-    // and the ball is between the paddle's left and right edges:
-    //   add one to catches, add one to speed,
-    //   and send the ball back to the top at a new random x
+    if (ballY + radius >= paddleY && ballX >= paddleX && ballX <= paddleX + paddleWidth)
+    {
+        catches = catches + 1;
+        speed = speed + 1;
+        ballY = 0 - radius;
+        ballX = Random.Shared.Next(radius, screenWidth - radius);
+    }
 
     Raylib.BeginDrawing();
     Raylib.ClearBackground(Color.DarkGray);
@@ -478,12 +481,6 @@ Raylib.CloseWindow();`;
               change for that task &mdash; everything else is already in your
               file. Do not type the <b>+</b> sign.
             </p>
-            <p class="mb-0 mt-2">
-              <b>
-                Where a block shows only comments, you write that code yourself.
-              </b>{" "}
-              The comments stay in your file.
-            </p>
           </div>
 
           <div class="alert alert-secondary" role="note">
@@ -571,22 +568,32 @@ Raylib.CloseWindow();`;
           <h3>Task 3: Make It Catch</h3>
           <ul>
             <li>
-              The comments describe the catch. Write the code under them,
-              leaving the comments where they are. The score and its{" "}
-              <code>DrawText</code> line are already there for you.
+              Add the score and the catch. A new <code>DrawText</code> line
+              puts the score in the corner.
             </li>
             <li>
               <b class="text-sn-theme">
-                It is one <code>if</code> with three conditions joined by{" "}
+                The catch is one <code>if</code> with three conditions joined by{" "}
                 <code>&amp;&amp;</code>
               </b>{" "}
-              &mdash; low enough, right of the paddle&#39;s left edge, and left
-              of its right edge. Activity 1.15.
+              &mdash; the ball is low enough, it is right of the paddle&#39;s
+              left edge, and it is left of the paddle&#39;s right edge. Activity
+              1.15. Read the condition out loud and match each part to one of
+              those three.
             </li>
             <li>
               Every catch adds one to <code>speed</code>, so the game gets
               harder as you get better.{" "}
-              <b>Write down your best score.</b>
+              <b>Play it and write down your best score.</b>
+            </li>
+            <li>
+              <b class="text-sn-theme">
+                Now change both <code>&amp;&amp;</code>s to{" "}
+                <code>||</code>
+              </b>{" "}
+              and run it. Watch the score. Say the condition out loud again
+              with &ldquo;or&rdquo; in it, and explain what you saw. Then put it
+              back.
             </li>
           </ul>
 
@@ -595,7 +602,7 @@ Raylib.CloseWindow();`;
             frame="code"
             lang="csharp"
             title="1-18-catch"
-            ins={{ range: "18,43-46,53" }}
+            ins={{ range: "18,43-49,56" }}
           />
 
           <div class="row g-4 my-4 justify-content-center">
