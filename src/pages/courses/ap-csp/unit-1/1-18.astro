@@ -6,9 +6,10 @@ import { Image } from "astro:assets";
 import LeftImage from "../../../../assets/courses/ap-csp/img/lab-1-18-left.png";
 import MiddleImage from "../../../../assets/courses/ap-csp/img/lab-1-18-middle.png";
 import RightImage from "../../../../assets/courses/ap-csp/img/lab-1-18-right.png";
-import DiagonalImage from "../../../../assets/courses/ap-csp/img/lab-1-18-diagonal.png";
-import TrailImage from "../../../../assets/courses/ap-csp/img/lab-1-18-trail.png";
-import FrozenImage from "../../../../assets/courses/ap-csp/img/lab-1-18-frozen.png";
+import PaddleImage from "../../../../assets/courses/ap-csp/img/lab-1-18-catch-paddle.png";
+import GameImage from "../../../../assets/courses/ap-csp/img/lab-1-18-catch-game.png";
+import TrailImage from "../../../../assets/courses/ap-csp/img/lab-1-18-catch-trail.png";
+import FrozenImage from "../../../../assets/courses/ap-csp/img/lab-1-18-catch-frozen.png";
 import { Code } from "astro-expressive-code/components";
 
 //#region CodeSnippets
@@ -56,21 +57,28 @@ using Raylib_cs;
 int screenWidth = 400;
 int screenHeight = 400;
 
-int circleX = 0;
-int circleY = 200;
-int radius = 25;
+int ballX = 200;
+int ballY = 0;
+int radius = 15;
+int speed = 3;
 
-Raylib.InitWindow(screenWidth, screenHeight, "Motion");
+Raylib.InitWindow(screenWidth, screenHeight, "Catch");
 Raylib.SetTargetFPS(60);
 
 while (!Raylib.WindowShouldClose())
 {
-    circleX = circleX + 2;
+    ballY = ballY + speed;
+
+    if (ballY > screenHeight + radius)
+    {
+        ballY = 0 - radius;
+        ballX = Random.Shared.Next(radius, screenWidth - radius);
+    }
 
     Raylib.BeginDrawing();
     Raylib.ClearBackground(Color.DarkGray);
 
-    Raylib.DrawCircle(circleX, circleY, radius, Color.SkyBlue);
+    Raylib.DrawCircle(ballX, ballY, radius, Color.SkyBlue);
 
     Raylib.EndDrawing();
 }
@@ -84,26 +92,44 @@ using Raylib_cs;
 int screenWidth = 400;
 int screenHeight = 400;
 
-int circleX = 0;
-int circleY = 200;
-int radius = 25;
+int ballX = 200;
+int ballY = 0;
+int radius = 15;
+int speed = 3;
 
-Raylib.InitWindow(screenWidth, screenHeight, "Motion");
+int paddleX = 160;
+int paddleY = 360;
+int paddleWidth = 80;
+int paddleHeight = 15;
+
+Raylib.InitWindow(screenWidth, screenHeight, "Catch");
 Raylib.SetTargetFPS(60);
 
 while (!Raylib.WindowShouldClose())
 {
-    circleX = circleX + 2;
+    ballY = ballY + speed;
 
-    if (circleX > screenWidth + radius)
+    if (ballY > screenHeight + radius)
     {
-        circleX = 0 - radius;
+        ballY = 0 - radius;
+        ballX = Random.Shared.Next(radius, screenWidth - radius);
+    }
+
+    if (Raylib.IsKeyDown(KeyboardKey.Left))
+    {
+        paddleX = paddleX - 6;
+    }
+
+    if (Raylib.IsKeyDown(KeyboardKey.Right))
+    {
+        paddleX = paddleX + 6;
     }
 
     Raylib.BeginDrawing();
     Raylib.ClearBackground(Color.DarkGray);
 
-    Raylib.DrawCircle(circleX, circleY, radius, Color.SkyBlue);
+    Raylib.DrawCircle(ballX, ballY, radius, Color.SkyBlue);
+    Raylib.DrawRectangle(paddleX, paddleY, paddleWidth, paddleHeight, Color.Orange);
 
     Raylib.EndDrawing();
 }
@@ -117,29 +143,52 @@ using Raylib_cs;
 int screenWidth = 400;
 int screenHeight = 400;
 
-int circleX = 0;
-int circleY = 200;
-int radius = 25;
+int ballX = 200;
+int ballY = 0;
+int radius = 15;
+int speed = 3;
 
-Raylib.InitWindow(screenWidth, screenHeight, "Motion");
+int paddleX = 160;
+int paddleY = 360;
+int paddleWidth = 80;
+int paddleHeight = 15;
+
+int catches = 0;
+
+Raylib.InitWindow(screenWidth, screenHeight, "Catch");
 Raylib.SetTargetFPS(60);
 
 while (!Raylib.WindowShouldClose())
 {
-    circleX = circleX + 2;
+    ballY = ballY + speed;
 
-    if (circleX > screenWidth + radius)
+    if (ballY > screenHeight + radius)
     {
-        circleX = 0 - radius;
+        ballY = 0 - radius;
+        ballX = Random.Shared.Next(radius, screenWidth - radius);
     }
 
-    // Move the circle down as well as right, a little slower than it moves across
-    // When it goes off the bottom, bring it back to just above the top
+    if (Raylib.IsKeyDown(KeyboardKey.Left))
+    {
+        paddleX = paddleX - 6;
+    }
+
+    if (Raylib.IsKeyDown(KeyboardKey.Right))
+    {
+        paddleX = paddleX + 6;
+    }
+
+    // If the bottom of the ball has reached the top of the paddle,
+    // and the ball is between the paddle's left and right edges:
+    //   add one to catches, add one to speed,
+    //   and send the ball back to the top at a new random x
 
     Raylib.BeginDrawing();
     Raylib.ClearBackground(Color.DarkGray);
 
-    Raylib.DrawCircle(circleX, circleY, radius, Color.SkyBlue);
+    Raylib.DrawCircle(ballX, ballY, radius, Color.SkyBlue);
+    Raylib.DrawRectangle(paddleX, paddleY, paddleWidth, paddleHeight, Color.Orange);
+    Raylib.DrawText($"Catches: {catches}", 10, 10, 20, Color.White);
 
     Raylib.EndDrawing();
 }
@@ -380,6 +429,7 @@ Raylib.CloseWindow();`;
                 <li>Understanding one pass as one frame</li>
                 <li>Animating by changing a variable inside the loop</li>
                 <li>Wrapping a value with a conditional</li>
+                <li>Reading the keyboard every frame</li>
               </ul>
             </section>
 
@@ -412,7 +462,7 @@ Raylib.CloseWindow();`;
 
           <p>
             Everything today goes in a new program named{" "}
-            <b class="text-sn-theme">1-18-motion</b>. Nothing carries over from
+            <b class="text-sn-theme">1-18-catch</b>. Nothing carries over from
             Lab 3.
           </p>
 
@@ -446,98 +496,97 @@ Raylib.CloseWindow();`;
 
           <hr class="my-4" />
 
-          <h3>Task 1: Make It Move</h3>
+          <h3>Task 1: It Falls, and Falls Again</h3>
           <ul>
-            <li>Write the code below and run it.</li>
             <li>
-              <b class="text-sn-theme">
-                The circle crosses the window once and never comes back.
-              </b>{" "}
-              That is correct for now. Write down what you think is still
-              happening after it disappears.
+              Write the code below and run it. A ball drops down the window,
+              and every time it leaves the bottom it starts again at the top,
+              somewhere new.
             </li>
             <li>
-              <b>Change the 2 to a 10</b>, run it again, and write down the
-              difference. Then put it back.
+              <b>Change <code>speed</code> from 3 to 10</b>, run it, and write
+              down the difference. Then put it back.
+            </li>
+            <li>
+              <b class="text-sn-theme">
+                Work out why the check is <code>screenHeight + radius</code>{" "}
+                and not just <code>screenHeight</code>.
+              </b>{" "}
+              Try it with plain <code>screenHeight</code> and watch the bottom
+              of the window.
+            </li>
+            <li>
+              <b>Find the start, condition, and change from Activity 1.17.</b>{" "}
+              The game loop has all three, and so does the ball.
             </li>
           </ul>
 
-          <Code code={Task1} frame="code" lang="csharp" title="1-18-motion" />
+          <Code code={Task1} frame="code" lang="csharp" title="1-18-catch" />
 
           <hr class="my-4" />
 
-          <h3>Task 2: Bring It Back Around</h3>
+          <h3>Task 2: The Paddle</h3>
           <ul>
             <li>
-              Add the conditional that puts the circle back on the left once it
-              has left on the right.
+              Add a paddle at the bottom and move it with the arrow keys.
             </li>
             <li>
+              <code>IsKeyDown</code> is new, and it is a close cousin of Lab
+              3&#39;s <code>IsKeyPressed</code>.{" "}
               <b class="text-sn-theme">
-                Work out why it is <code>screenWidth + radius</code> and not
-                just <code>screenWidth</code>.
+                Pressed is true for one frame when the key goes down. Down is
+                true on every frame the key is held.
               </b>{" "}
-              Try it with plain <code>screenWidth</code> and watch the left edge
-              of the circle.
+              Swap one for the other and feel the difference, then put it back.
             </li>
             <li>
-              <b>
-                This is the same wrap Lab 3 used on <code>state</code>
-              </b>{" "}
-              &mdash; a value that would run away, put back by hand.
+              The paddle does not catch anything yet. That is Task 3.
             </li>
           </ul>
+
+          <div class="row g-4 my-4 justify-content-center">
+            <div class="col-6 col-md-4 text-center">
+              <Image
+                src={PaddleImage}
+                alt="A blue ball halfway down a dark gray window, above an orange paddle at the bottom"
+                width={220}
+                class="img-fluid rounded"
+              />
+              <p class="text-body-secondary mt-2 mb-0">
+                The ball falls, the paddle waits
+              </p>
+            </div>
+          </div>
 
           <Code
             code={Task2}
             frame="code"
             lang="csharp"
-            title="1-18-motion"
-            ins={{ range: "19-23" }}
+            title="1-18-catch"
+            ins={{ range: "13-16,31-34,36-39,45" }}
           />
 
           <hr class="my-4" />
 
-          <h3>Task 3: Add the Other Direction</h3>
-
-          <p>
-            Your circle crosses the window sideways. Make it drift down the
-            screen at the same time, so it travels diagonally and wraps on{" "}
-            <b>both</b> axes.
-          </p>
-
-          <div class="row g-4 my-4 justify-content-center">
-            <div class="col-6 col-md-4 text-center">
-              <Image
-                src={DiagonalImage}
-                alt="The blue circle low and right of center, having travelled diagonally"
-                width={220}
-                class="img-fluid rounded"
-              />
-              <p class="text-body-secondary mt-2 mb-0">
-                Partway through a diagonal run
-              </p>
-            </div>
-          </div>
-
+          <h3>Task 3: Make It Catch</h3>
           <ul>
             <li>
-              Write the code under the comments, leaving the comments where they
-              are.
+              The comments describe the catch. Write the code under them,
+              leaving the comments where they are. The score and its{" "}
+              <code>DrawText</code> line are already there for you.
             </li>
             <li>
               <b class="text-sn-theme">
-                You have already written this once, for the other axis.
+                It is one <code>if</code> with three conditions joined by{" "}
+                <code>&amp;&amp;</code>
               </b>{" "}
-              The horizontal version is four lines above your cursor. The only
-              decisions are which variable and which screen dimension.
+              &mdash; low enough, right of the paddle&#39;s left edge, and left
+              of its right edge. Activity 1.15.
             </li>
             <li>
-              <b>A little slower</b> means a smaller number than 2. Use 1.
-            </li>
-            <li>
-              Run it and confirm it wraps at the bottom <i>and</i> at the right,
-              independently.
+              Every catch adds one to <code>speed</code>, so the game gets
+              harder as you get better.{" "}
+              <b>Write down your best score.</b>
             </li>
           </ul>
 
@@ -545,9 +594,23 @@ Raylib.CloseWindow();`;
             code={Task3}
             frame="code"
             lang="csharp"
-            title="1-18-motion"
-            ins={{ range: "24-26" }}
+            title="1-18-catch"
+            ins={{ range: "18,43-46,53" }}
           />
+
+          <div class="row g-4 my-4 justify-content-center">
+            <div class="col-6 col-md-4 text-center">
+              <Image
+                src={GameImage}
+                alt="The finished game: a score of 3 in the top corner, the ball falling, and the paddle sliding to meet it"
+                width={220}
+                class="img-fluid rounded"
+              />
+              <p class="text-body-secondary mt-2 mb-0">
+                The finished game, three catches in
+              </p>
+            </div>
+          </div>
 
           <hr class="my-4" />
 
@@ -564,12 +627,12 @@ Raylib.CloseWindow();`;
               <b>
                 Delete the <code>Raylib.ClearBackground</code> line
               </b>{" "}
-              and run it.
+              and run it. Watch the score, too.
             </li>
             <li>
               Put it back. Now{" "}
               <b>
-                move the <code>circleX = circleX + 2;</code> line so it sits{" "}
+                move the <code>ballY = ballY + speed;</code> line so it sits{" "}
                 <i>above</i> the <code>while</code> line
               </b>{" "}
               instead of inside the loop, and run it.
@@ -588,21 +651,24 @@ Raylib.CloseWindow();`;
 
           <hr class="my-4" />
 
-          <h3>Challenge (Optional): Give the Speed a Name</h3>
+          <h3>Challenge (Optional): Three Strikes</h3>
           <ul>
             <li>
-              Add <code>int speedX = 2;</code> near your other variables and use
-              it instead of the literal <code>2</code>. Do the same for the
-              vertical movement.
+              Add a <code>misses</code> counter. A miss is a ball that leaves the
+              bottom of the window &mdash; you already have an <code>if</code>{" "}
+              that notices exactly that.
             </li>
             <li>
-              <b>Now change both speeds in one place</b> and see how the path
-              changes. Find a pair that makes the circle come back to where it
-              started.
+              Show the misses on screen next to the catches.
             </li>
             <li>
-              Write a comment saying which pair you found, and why naming the
-              speed made that easier than editing the numbers in the loop.
+              <b>After three misses, the game is over</b>: stop the ball and
+              draw <code>GAME OVER</code> in the middle of the window. Stopping
+              the ball can be as simple as setting <code>speed</code> to 0.
+            </li>
+            <li>
+              Write a comment saying where you put the miss counter, and why
+              that spot counts misses and nothing else.
             </li>
           </ul>
         </section>
@@ -621,7 +687,7 @@ Raylib.CloseWindow();`;
             <div class="col-6 text-center">
               <Image
                 src={TrailImage}
-                alt="A solid blue bar smeared across a black background where the circle has been"
+                alt="Solid blue bars smeared down a black background where falling balls have been, with the score text overprinted on itself"
                 width={220}
                 class="img-fluid rounded"
               />
@@ -632,7 +698,7 @@ Raylib.CloseWindow();`;
             <div class="col-6 text-center">
               <Image
                 src={FrozenImage}
-                alt="A single blue circle sitting still at the left edge of the dark gray window"
+                alt="The ball stuck half off the top edge of the dark gray window above the paddle, the score at 0"
                 width={220}
                 class="img-fluid rounded"
               />
@@ -648,15 +714,17 @@ Raylib.CloseWindow();`;
             </b>{" "}
             It is black, not dark gray &mdash; because{" "}
             <code>ClearBackground</code> is the only thing that ever painted it
-            gray, and you deleted it. Every frame added a circle to a window
-            nobody ever wiped.
+            gray, and you deleted it. Every frame added a ball to a window
+            nobody ever wiped &mdash; and the score was drawn over its old
+            self, which is why it looks smudged.
           </p>
 
           <ul class="mt-4">
             <li>
-              The circle crosses the window and comes back around on its own
+              The ball falls, comes back at the top somewhere new, and you can
+              say why the check uses <code>screenHeight + radius</code>
             </li>
-            <li>It drifts downward at the same time, and wraps at the bottom</li>
+            <li>The arrow keys move the paddle, and catches count up and speed the game up</li>
             <li>
               You can say what <code>!Raylib.WindowShouldClose()</code> means in
               plain English
@@ -707,11 +775,11 @@ Raylib.CloseWindow();`;
 
           <ol>
             <li>
-              Your <b class="text-sn-theme">1-18-motion</b> program file.
+              Your <b class="text-sn-theme">1-18-catch</b> program file, and your best score.
             </li>
             <li>
-              What changing the 2 to a 10 did, and why the wrap uses{" "}
-              <code>screenWidth + radius</code>.
+              What changing the speed to 10 did, and why the wrap uses{" "}
+              <code>screenHeight + radius</code>.
             </li>
             <li>
               Your two Task 4 results, with which is which and what each one
