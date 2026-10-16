@@ -3,11 +3,23 @@ import { Image } from "astro:assets";
 import Presentation from "../../../../components/Presentation.astro";
 import Divider from "../../../../components/ui/Divider.astro";
 import Layout from "../../../../layouts/Layout.astro";
+import CircuitLoop from "../../../../components/interactives/CircuitLoop.svelte";
 
-import SchematicSymbolsReference from "../../../../assets/courses/foce/img/schematic-symbols-reference.svg";
-import BreadboardAnatomyDiagram from "../../../../assets/courses/foce/img/breadboard-anatomy-diagram.svg";
-import LedResistor3v3CircuitDiagram from "../../../../assets/courses/foce/img/led-resistor-3v3-circuit-diagram.svg";
-import LedReversedComparisonDiagram from "../../../../assets/courses/foce/img/led-reversed-comparison-diagram.svg";
+import SymbolSheet from "../../../../assets/courses/foce/img/schematic-symbol-sheet.svg";
+import SchematicLoop from "../../../../assets/courses/foce/img/schematic-led-loop.svg";
+import SchematicLine from "../../../../assets/courses/foce/img/schematic-led-line.svg";
+import Breadboard from "../../../../assets/courses/foce/img/breadboard-base.svg";
+import XrayColumns from "../../../../assets/courses/foce/img/breadboard-xray-columns.svg";
+import XrayRails from "../../../../assets/courses/foce/img/breadboard-xray-rails.svg";
+import BuildLed from "../../../../assets/courses/foce/img/breadboard-build-led.svg";
+import BuildLedReversed from "../../../../assets/courses/foce/img/breadboard-build-led-reversed.svg";
+import ProbesSupply from "../../../../assets/courses/foce/img/breadboard-probes-supply.svg";
+import ProbesResistor from "../../../../assets/courses/foce/img/breadboard-probes-resistor.svg";
+import ProbesLed from "../../../../assets/courses/foce/img/breadboard-probes-led.svg";
+import LedAnatomy from "../../../../assets/courses/foce/img/led-anatomy-diagram.svg";
+import Multimeter from "../../../../assets/courses/foce/img/multimeter-diagram.svg";
+import Pin3v3 from "../../../../assets/courses/foce/img/redboard-rp2350-pin-3v3.svg";
+import PinGnd from "../../../../assets/courses/foce/img/redboard-rp2350-pin-gnd.svg";
 ---
 
 <Layout>
@@ -32,93 +44,169 @@ import LedReversedComparisonDiagram from "../../../../assets/courses/foce/img/le
 
             <section>
               <h2>Key Concepts</h2>
-              <p>Schematic Symbols</p>
-              <p>Breadboards</p>
-              <p>Resistors &amp; LEDs</p>
+              <p>A Schematic Is a Map</p>
+              <p>A Breadboard Hides Its Wires</p>
+              <p>An LED Has a Direction</p>
+              <p>The Meter Sees What You Can't</p>
             </section>
 
             <section data-auto-animate data-auto-animate-restart>
-              <h2>Why Read a Diagram?</h2>
-              <p>
-                A <b class="text-sn-theme">schematic</b> describes a
-                circuit using symbols instead of a photo &mdash; the same
-                way sheet music describes a song instead of a recording.
-                Anyone who knows the symbols can build the exact same
-                circuit from one.
+              <h2>Yesterday's Loop Had No Parts</h2>
+              <div class="row g-3 align-items-center">
+                <div class="col-5">
+                  <CircuitLoop client:visible controls={false} volts={3.3} ohms={330} pxPerMa={8} />
+                </div>
+                <div class="col-7 fragment">
+                  <div class="diagram-layers">
+                    <Image src={Breadboard} alt="A breadboard" />
+                    <Image src={BuildLed} alt="Today's circuit on the breadboard: a resistor and an LED wired between 3V3 and GND" />
+                  </div>
+                </div>
+              </div>
+              <p class="fragment text-sn-theme">
+                Today it's real: the RedBoard's 3V3 pin, a 330 &Omega; resistor,
+                and an LED.
               </p>
             </section>
 
             <section data-auto-animate data-auto-animate-restart>
-              <h2>Common Schematic Symbols</h2>
-              <Image src={SchematicSymbolsReference} alt="Reference sheet of schematic symbols: power source, resistor, LED, switch, and ground" width={640} />
+              <h2>A Schematic Is a Map</h2>
               <p>
-                Five symbols you'll see constantly: a{" "}
-                <b>power source</b>, a <b>resistor</b>, an{" "}
-                <b>LED</b>, a <b>switch</b>, and <b>ground</b>.
+                A <b class="text-sn-theme">schematic</b> shows what connects to
+                what, using symbols &mdash; not where anything sits.
               </p>
+              <Image src={SymbolSheet} alt="Schematic symbols: battery, resistor, LED, switch, power pin, and ground" />
             </section>
 
             <section data-auto-animate data-auto-animate-restart>
-              <h2>The Breadboard: Rows and Rails</h2>
-              <Image src={BreadboardAnatomyDiagram} alt="Diagram of a breadboard showing that short rows connect internally, the center gap does not connect across, and the outer power rails run the full length of the board" width={640} />
-              <p>
-                Under the plastic, short rows of holes are electrically
-                connected to each other &mdash; but not to the row next to
-                them. The long outer rails run the full length of the
-                board, for power and ground.
-              </p>
+              <h2>Two Drawings, One Circuit?</h2>
+              <div class="row g-3 align-items-center">
+                <div class="col-5">
+                  <Image src={SchematicLoop} alt="Today's circuit drawn as a loop: 3V3, a 330 ohm resistor, an LED, and back to GND" />
+                </div>
+                <div class="col-7">
+                  <Image src={SchematicLine} alt="The same parts drawn in a straight line: 3V3, resistor, LED, GND" />
+                </div>
+              </div>
+              <p class="fragment text-sn-theme">Same circuit or different?</p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Two Drawings, One Circuit?</h2>
+              <div class="row g-3 align-items-center">
+                <div class="col-5">
+                  <Image src={SchematicLoop} alt="Today's circuit drawn as a loop: 3V3, a 330 ohm resistor, an LED, and back to GND" />
+                </div>
+                <div class="col-7">
+                  <Image src={SchematicLine} alt="The same parts drawn in a straight line: 3V3, resistor, LED, GND" />
+                </div>
+              </div>
               <p class="fragment">
-                Plugging two things into the same short row connects them.
-                Plugging them into different rows doesn't &mdash; even if
-                they look close together.
+                <b>Same.</b> Every part touches the same neighbors.
+              </p>
+              <p class="fragment text-sn-theme">
+                Only the drawing changed &mdash; so your breadboard won't look
+                like either one.
               </p>
             </section>
 
             <section data-auto-animate data-auto-animate-restart>
-              <h2>Resistors: What They Actually Do</h2>
+              <h2>A Breadboard Hides Its Wires</h2>
               <p>
-                A resistor limits how much current flows through part of a
-                circuit &mdash; mainly, protecting other components (like
-                an LED) from more current than they can safely handle.
+                A <b class="text-sn-theme">breadboard</b> holds parts in holes.
+                Metal strips underneath connect them &mdash; no solder.
               </p>
+              <div class="diagram-layers">
+                <Image src={Breadboard} alt="A breadboard: numbered columns, rows a to j, a center gap, and power rails along both edges" />
+              </div>
+            </section>
+
+            <section data-auto-animate>
+              <h2>A Breadboard Hides Its Wires</h2>
+              <div class="diagram-layers">
+                <Image src={Breadboard} alt="A breadboard: numbered columns, rows a to j, a center gap, and power rails along both edges" />
+                <Image src={XrayColumns} alt="Highlighted strips: each numbered column's five holes a to e are joined, and f to j are joined separately" class="fragment" />
+                <Image src={XrayRails} alt="Highlighted strips: each power rail runs along the length of the board" class="fragment" />
+              </div>
+              <p class="fragment text-sn-theme">
+                Five holes in a column are one connection. The center gap breaks
+                it.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>An LED Only Works One Way</h2>
+              <p>
+                An <b class="text-sn-theme">LED</b> (light-emitting diode) lights
+                up &mdash; and lets current through in one direction only.
+              </p>
+              <Image src={LedAnatomy} alt="An LED's long leg is the anode, plus; its short leg and flat side are the cathode, minus. In the symbol, current flows from anode to cathode only." />
               <p class="fragment">
-                Resistors are often marked with color bands instead of
-                printed numbers. You won't need to memorize the color code
-                for this course &mdash; we'll always tell you the value you
-                need &mdash; but it's worth knowing that's why a resistor
-                has stripes on it.
+                Long leg toward 3V3. Flat side toward GND.
               </p>
             </section>
 
             <section data-auto-animate data-auto-animate-restart>
-              <h2>LEDs: Polarity Matters</h2>
-              <p>
-                An LED only lets current flow <b>one direction</b>. The
-                longer leg is the <b class="text-sn-theme">anode</b>
-                (positive side); the shorter leg is the{" "}
-                <b class="text-sn-theme">cathode</b> (negative side). Wire
-                it backwards, and it simply won't light &mdash; it won't
-                damage anything.
-              </p>
+              <h2>The Resistor Is What Saves It</h2>
+              <div class="row g-3 align-items-center">
+                <div class="col-6">
+                  <CircuitLoop client:visible controls={false} volts={3.3} ohms={0} />
+                </div>
+                <div class="col-6 text-start">
+                  <p>An LED wired straight to 3V3 has almost nothing holding the current back.</p>
+                  <p class="fragment text-sn-theme">
+                    330 &Omega; keeps it to a few milliamps.
+                  </p>
+                </div>
+              </div>
             </section>
 
             <section data-auto-animate data-auto-animate-restart>
-              <h2>Today's Circuit</h2>
-              <Image src={LedResistor3v3CircuitDiagram} alt="Circuit diagram showing a resistor and LED in series between the RedBoard's 3.3V pin and GND" width={560} />
-              <p>
-                A single LED and resistor, wired directly across the
-                RedBoard's <b>3.3V</b> and <b>GND</b> pins &mdash; no code
-                today. If it's wired correctly, it lights up the instant
-                you connect it.
+              <h2>The Meter Sees What You Can't</h2>
+              <div class="row g-3 align-items-center">
+                <div class="col-4">
+                  <Image src={Multimeter} alt="A multimeter with its dial on DC volts, reading 3.29 V" />
+                </div>
+                <div class="col-8 text-start">
+                  <p>
+                    A <b class="text-sn-theme">multimeter</b> measures between
+                    two points, wherever you touch its probes.
+                  </p>
+                  <p class="fragment">
+                    <b>&bull;))) beep:</b> are these two points one connection?
+                  </p>
+                  <p class="fragment">
+                    <b>V&#9107; volts:</b> how much push is between them?
+                  </p>
+                </div>
+              </div>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>From Map to Board</h2>
+              <div class="row g-3 align-items-center">
+                <div class="col-5">
+                  <Image src={SchematicLoop} alt="Today's circuit as a schematic loop" />
+                </div>
+                <div class="col-7 fragment">
+                  <div class="diagram-layers">
+                    <Image src={Breadboard} alt="A breadboard" />
+                    <Image src={BuildLed} alt="The same circuit on the breadboard" />
+                  </div>
+                </div>
+              </div>
+              <p class="fragment text-sn-theme">
+                Follow the loop with your finger &mdash; on both.
               </p>
             </section>
 
             <section>
               <h2>Today's Objectives</h2>
               <ul>
-                <li>Reading a schematic's power source, resistor, LED, switch, and ground symbols</li>
-                <li>Explaining how a breadboard's rows and rails connect internally</li>
-                <li>Building a working LED circuit directly from a schematic</li>
+                <li>Reading a schematic's symbols and following its loop</li>
+                <li>Finding a breadboard's hidden connections with a multimeter</li>
+                <li>Building an LED circuit from a schematic, with the LED the right way around</li>
+                <li>Measuring the voltage across each part of a circuit</li>
               </ul>
             </section>
 
@@ -127,15 +215,17 @@ import LedReversedComparisonDiagram from "../../../../assets/courses/foce/img/le
               <div class="text-start">
                 <dl>
                   <dt>Schematic</dt>
-                  <dd>A diagram describing a circuit using standardized symbols.</dd>
+                  <dd>A diagram that shows which parts connect, using symbols.</dd>
                   <dt>Breadboard</dt>
-                  <dd>A reusable prototyping board whose short rows (and long outer rails) connect groups of holes electrically.</dd>
-                  <dt>Resistor</dt>
-                  <dd>A component that limits current flow, often to protect other components.</dd>
-                  <dt>Anode / Cathode</dt>
-                  <dd>The positive (anode, longer leg) and negative (cathode, shorter leg) sides of an LED.</dd>
-                  <dt>Ground (GND)</dt>
-                  <dd>The circuit's reference point, where current returns to complete the loop.</dd>
+                  <dd>A board of holes with hidden metal strips that connect parts without solder.</dd>
+                  <dt>LED</dt>
+                  <dd>A light-emitting diode: a light that lets current through in one direction only.</dd>
+                  <dt>Anode</dt>
+                  <dd>An LED's positive side: the long leg.</dd>
+                  <dt>Cathode</dt>
+                  <dd>An LED's negative side: the short leg, next to the flat edge.</dd>
+                  <dt>Multimeter</dt>
+                  <dd>A tool that measures voltage between two points, and beeps when they are connected.</dd>
                 </dl>
               </div>
             </section>
@@ -149,58 +239,180 @@ import LedReversedComparisonDiagram from "../../../../assets/courses/foce/img/le
           <h2>Build</h2>
 
           <p>
-            Today's build uses no code &mdash; just the schematic, your
-            breadboard, and the RedBoard's fixed 3.3V and GND pins.
+            You need your RedBoard, a breadboard, one red LED, one 330 &Omega;
+            resistor (orange, orange, brown, gold), jumper wires, and a
+            multimeter.
           </p>
+
+          <div class="alert alert-secondary" role="note">
+            <p class="mb-0">
+              <b class="text-sn-theme">Unplug the USB cable</b> whenever you
+              change the wiring or use the beep mode. Plug it back in only to
+              light the LED or measure volts.
+            </p>
+          </div>
 
           <hr class="my-4" />
 
           <h3>Task 1: Read the Schematic</h3>
           <ul>
-            <li>Identify each symbol in today's circuit diagram: power source, resistor, LED, and ground.</li>
-            <li>Label which leg of the LED is the anode and which is the cathode.</li>
+            <li>Name every symbol in today's schematic.</li>
+            <li>
+              Trace the loop with your finger, starting at <b>3V3</b>, and write
+              the parts in the order you meet them until you reach <b>GND</b>.
+            </li>
+            <li>
+              <b>The deck showed the same circuit drawn twice.</b> In one
+              sentence, say how you can tell two drawings are the same circuit.
+            </li>
           </ul>
 
-          <hr class="my-4" />
-
-          <h3>Task 2: Build the Circuit</h3>
-          <ul>
-            <li>Wire the LED and resistor in series on your breadboard, matching the schematic.</li>
-            <li>Connect the circuit to the RedBoard's 3.3V and GND pins. If everything's correct, the LED lights up immediately &mdash; no code required.</li>
-          </ul>
-
-          <p>
-            <b>Finding those two pins:</b> the board abbreviates its labels, so
-            the 3.3V pin is printed <code>3V3</code> &mdash; not "3.3V". Both it
-            and <code>GND</code> are on the bottom header.
-          </p>
-
-          <Image src={LedResistor3v3CircuitDiagram} alt="Circuit diagram showing a resistor and LED in series between the RedBoard's 3.3V pin and GND" width={560} class="my-3" />
-
-          <!-- PHOTO: the built circuit, LED lit, wired to 3.3V/GND -->
-          <div
-            class="border border-secondary rounded p-4 my-3 text-center text-secondary"
-            style="border-style: dashed !important;"
-          >
-            [PHOTO PLACEHOLDER &mdash; Task 2: Built Circuit, LED Lit]
+          <div class="row g-3 my-3 align-items-center">
+            <div class="col-md-5">
+              <Image src={SchematicLoop} alt="Today's circuit drawn as a loop: 3V3, a 330 ohm resistor, an LED, and back to GND" />
+            </div>
+            <div class="col-md-7">
+              <Image src={SymbolSheet} alt="Schematic symbols: battery, resistor, LED, switch, power pin, and ground" />
+            </div>
           </div>
 
           <hr class="my-4" />
 
-          <h3>Task 3: Reverse the LED</h3>
+          <h3>Task 2: X-Ray the Breadboard</h3>
           <ul>
-            <li>Flip the LED around in the breadboard and observe what happens.</li>
-            <li>Flip it back to the correct orientation before moving on.</li>
+            <li>
+              Turn the multimeter to the <b>beep</b> (&bull;)))) setting. Touch the
+              probes together first &mdash; it should beep.
+            </li>
+            <li>
+              The probes are too thick for the holes. <b>Push a short jumper wire
+              into each hole</b> and touch the probes to the wires.
+            </li>
+            <li>
+              <b class="text-sn-theme">Predict each pair before you test it</b>{" "}
+              &mdash; beep or no beep &mdash; then test and record.
+            </li>
           </ul>
 
-          <Image src={LedReversedComparisonDiagram} alt="Comparison diagram showing a correctly-oriented LED lighting up next to a reversed LED that stays dark" width={560} class="my-3" />
+          <table class="table table-dark table-sm my-3">
+            <thead>
+              <tr><th>Pair</th><th>Holes</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td>a5 and e5</td></tr>
+              <tr><td>2</td><td>e5 and f5</td></tr>
+              <tr><td>3</td><td>a5 and a6</td></tr>
+              <tr><td>4</td><td>The top + rail at column 2, and the top + rail at column 30</td></tr>
+              <tr><td>5</td><td>The top + rail and the top &minus; rail</td></tr>
+            </tbody>
+          </table>
 
-          <!-- PHOTO: the circuit with the LED reversed, dark -->
-          <div
-            class="border border-secondary rounded p-4 my-3 text-center text-secondary"
-            style="border-style: dashed !important;"
-          >
-            [PHOTO PLACEHOLDER &mdash; Task 3: LED Reversed, Dark]
+          <div class="diagram-layers my-3">
+            <Image src={Breadboard} alt="A breadboard with numbered columns 1 to 30, rows a to j, and power rails" />
+          </div>
+
+          <hr class="my-4" />
+
+          <h3>Task 3: Build It</h3>
+          <p>With the USB cable unplugged, place each part exactly as listed.</p>
+          <ol>
+            <li>Red jumper: the top <b>+</b> rail at column 8, to hole <b>a8</b>.</li>
+            <li>Resistor: <b>b8</b> to <b>b12</b>. Either way around works.</li>
+            <li>
+              LED: <b>long leg in c12</b>, short leg in c13. The flat side faces
+              column 13.
+            </li>
+            <li>Black jumper: hole <b>a13</b>, to the top <b>&minus;</b> rail.</li>
+            <li>
+              From the RedBoard: <b>3V3</b> to the top + rail, and <b>GND</b> to
+              the top &minus; rail.
+            </li>
+            <li><b class="text-sn-theme">Plug in the USB cable.</b> The LED lights &mdash; no code.</li>
+          </ol>
+
+          <div class="diagram-layers my-3">
+            <Image src={Breadboard} alt="A breadboard" />
+            <Image src={BuildLed} alt="The finished build: red jumper from the plus rail to a8, resistor b8 to b12, LED in c12 and c13 with its flat side toward column 13, black jumper from a13 to the minus rail, and wires to 3V3 and GND" />
+          </div>
+
+          <div class="row g-3 my-3">
+            <div class="col-6 text-center">
+              <Image src={Pin3v3} alt="The RedBoard with its 3V3 pin highlighted on the bottom header" />
+              <p class="text-body-secondary mt-2 mb-0"><b>3V3</b> &mdash; the push</p>
+            </div>
+            <div class="col-6 text-center">
+              <Image src={PinGnd} alt="The RedBoard with a GND pin highlighted on the bottom header" />
+              <p class="text-body-secondary mt-2 mb-0"><b>GND</b> &mdash; the way back. Skip the 5V pin between them.</p>
+            </div>
+          </div>
+
+          <hr class="my-4" />
+
+          <h3>Task 4: Measure It</h3>
+          <ul>
+            <li>
+              Turn the multimeter to <b>DC volts</b> (V&#9107;). If your dial has
+              ranges, pick 20 V.
+            </li>
+            <li>
+              Measure the three places below with the LED lit. <b>Red probe on the
+              + marker, black on the &minus;</b>, using a jumper wire in each hole.
+            </li>
+            <li>
+              <b class="text-sn-theme">Before the last two, predict:</b> will the
+              resistor and LED readings add up to the 3V3 reading?
+            </li>
+          </ul>
+
+          <div class="row g-3 my-3">
+            <div class="col-md-4 text-center">
+              <div class="diagram-layers">
+                <Image src={Breadboard} alt="A breadboard" />
+                <Image src={BuildLed} alt="The build" />
+                <Image src={ProbesSupply} alt="Probes on the plus rail and the minus rail" />
+              </div>
+              <p class="text-body-secondary mt-2 mb-0">1. The supply: + rail to &minus; rail</p>
+            </div>
+            <div class="col-md-4 text-center">
+              <div class="diagram-layers">
+                <Image src={Breadboard} alt="A breadboard" />
+                <Image src={BuildLed} alt="The build" />
+                <Image src={ProbesResistor} alt="Probes in e8 and e12, either end of the resistor" />
+              </div>
+              <p class="text-body-secondary mt-2 mb-0">2. The resistor: e8 to e12</p>
+            </div>
+            <div class="col-md-4 text-center">
+              <div class="diagram-layers">
+                <Image src={Breadboard} alt="A breadboard" />
+                <Image src={BuildLed} alt="The build" />
+                <Image src={ProbesLed} alt="Probes in e12 and e13, either side of the LED" />
+              </div>
+              <p class="text-body-secondary mt-2 mb-0">3. The LED: e12 to e13</p>
+            </div>
+          </div>
+
+          <p>
+            <b>Row e is empty on purpose.</b> Hole e12 is in the same five-hole
+            strip as the resistor's end and the LED's long leg, so touching it is
+            touching both.
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>Task 5: Break It on Purpose</h3>
+          <ol>
+            <li>Unplug the USB cable, and turn the LED around: long leg in c13, short leg in c12.</li>
+            <li>Plug back in. Record what the LED does.</li>
+            <li>
+              <b>Measure the resistor and the LED again</b>, from the same holes as
+              Task 4. Record both readings.
+            </li>
+            <li>Unplug, and turn the LED back the right way.</li>
+          </ol>
+
+          <div class="diagram-layers my-3">
+            <Image src={Breadboard} alt="A breadboard" />
+            <Image src={BuildLedReversed} alt="The same build with the LED turned around, its flat side now toward column 12" />
           </div>
         </section>
 
@@ -210,12 +422,18 @@ import LedReversedComparisonDiagram from "../../../../assets/courses/foce/img/le
         <section id="checkpoint">
           <h2>Checkpoint</h2>
 
-          <p>Your LED should be glowing steadily. If it's not:</p>
-
           <ul>
-            <li>Check the LED's orientation &mdash; flip it around</li>
-            <li>Check the resistor is actually in the circuit, in series with the LED</li>
-            <li>Check both ends of every wire are fully seated in the breadboard</li>
+            <li>Your LED lights as soon as the USB cable is plugged in</li>
+            <li>All five beep pairs have a prediction and a result</li>
+            <li>You have three voltage readings, and you checked whether the last two add up to the first</li>
+            <li>You have both readings from the reversed LED</li>
+          </ul>
+
+          <p>If your LED stays dark:</p>
+          <ul>
+            <li>Is the long leg in c12? Turn it around.</li>
+            <li>Are 3V3 and GND each on the right rail? The 5V pin sits between them on the board.</li>
+            <li>Is each end of every part in the right numbered column? One column off breaks the loop.</li>
           </ul>
         </section>
 
@@ -228,9 +446,9 @@ import LedReversedComparisonDiagram from "../../../../assets/courses/foce/img/le
           <p>Answer the following questions before submitting your work.</p>
 
           <ol>
-            <li>What does each symbol in today's schematic represent: the power source, the resistor, the LED, and ground?</li>
-            <li>Why did the LED need a specific orientation, and what happened when you reversed it?</li>
-            <li>What do you predict would happen to the LED if the resistor were removed entirely? Don't actually try it &mdash; just explain your reasoning.</li>
+            <li>A schematic shows connections, not positions. Explain how you used today's schematic to decide where each part went on the breadboard.</li>
+            <li>Your resistor and LED readings added up to about the same as the supply reading. Explain what that tells you about where the push goes around a loop.</li>
+            <li>With the LED reversed, the resistor read about 0 V. Explain what that reading tells you about the current in the loop.</li>
           </ol>
         </section>
 
@@ -240,7 +458,7 @@ import LedReversedComparisonDiagram from "../../../../assets/courses/foce/img/le
         <section id="submit">
           <h2>Submit</h2>
 
-          <p>Submit the required files to the appropriate dropbox.</p>
+          <p>Submit your completed Activity 2.2 sheet, with every prediction and every reading.</p>
 
           <h1
             class="text-center mt-5 text-sn-theme border border-primary slow-flash"

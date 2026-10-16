@@ -1,0 +1,429 @@
+#!/usr/bin/env node
+/**
+ * Generate the FoCE Unit 2 breadboard and schematic diagrams.
+ *
+ * Every breadboard figure shares one geometry, so the base board, its x-ray
+ * overlays, the build, and the probe positions all line up exactly when the
+ * page stacks them in a `.diagram-layers` div. Overlays are transparent apart
+ * from what they add, and use the base's viewBox.
+ *
+ * Usage:
+ *   node scripts/gen-circuit-diagrams.mjs
+ *
+ * Writes into src/assets/courses/foce/img/ and checks each file is well-formed
+ * XML (xmllint, or Python's parser where xmllint is missing).
+ */
+
+import { execFileSync } from "node:child_process";
+import { renameSync, rmSync, writeFileSync } from "node:fs";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const IMG = `${ROOT}/src/assets/courses/foce/img`;
+
+const CYAN = "rgb(27,212,215)";
+const RED = "rgb(230,40,50)";
+const BLUE = "rgb(40,90,200)";
+const FONT = 'font-family="sans-serif"';
+
+// ---------------------------------------------------------------- breadboard
+
+// A 30-column board: rows a-e above the center channel, f-j below, and two
+// power rails along each long edge. Rail holes come in groups of five.
+const P = 24; // hole pitch
+const X0 = 150; // x of column 1
+const colX = (c) => X0 + (c - 1) * P;
+const ROWS = "abcdefghij";
+const rowY = (r) => {
+  const i = ROWS.indexOf(r);
+  return i < 5 ? 150 + i * P : 294 + (i - 5) * P;
+};
+const RAIL = { topMinus: 70, topPlus: 94, botPlus: 446, botMinus: 470 };
+const RAIL_COLS = [2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 14, 15, 16, 17, 18, 20, 21, 22, 23, 24, 26, 27, 28, 29, 30];
+const BB_W = 900;
+const BB_H = 540;
+
+const hole = (x, y) => `<rect x="${x - 4}" y="${y - 4}" width="8" height="8" rx="1.5" fill="rgb(70,70,70)" />`;
+
+function breadboardBase() {
+  const parts = [];
+  parts.push(`<rect x="120" y="40" width="756" height="460" rx="14" fill="rgb(236,236,230)" stroke="rgb(180,180,175)" stroke-width="2" />`);
+  // Center channel
+  parts.push(`<rect x="124" y="${rowY("e") + 12}" width="748" height="${rowY("f") - rowY("e") - 24}" fill="rgb(205,205,198)" />`);
+  // Rail stripes and signs
+  for (const [y, color, sign] of [
+    [RAIL.topMinus - 14, BLUE, "−"], [RAIL.topPlus + 14, RED, "+"],
+    [RAIL.botPlus - 14, RED, "+"], [RAIL.botMinus + 14, BLUE, "−"],
+  ]) {
+    parts.push(`<line x1="${colX(2) - 10}" y1="${y}" x2="${colX(30) + 10}" y2="${y}" stroke="${color}" stroke-width="2.5" />`);
+  }
+  for (const [y, color, sign] of [
+    [RAIL.topMinus, BLUE, "−"], [RAIL.topPlus, RED, "+"],
+    [RAIL.botPlus, RED, "+"], [RAIL.botMinus, BLUE, "−"],
+  ]) {
+    // Signs at the right end: the build's off-board wires arrive at the left.
+    parts.push(`<text x="${colX(30) + 22}" y="${y + 6}" text-anchor="middle" fill="${color}" font-size="18" font-weight="bold" ${FONT}>${sign}</text>`);
+    for (const c of RAIL_COLS) parts.push(hole(colX(c), y));
+  }
+  // Terminal holes
+  for (const r of ROWS) for (let c = 1; c <= 30; c++) parts.push(hole(colX(c), rowY(r)));
+  // Column numbers and row letters
+  for (const c of [1, 5, 10, 15, 20, 25, 30]) {
+    parts.push(`<text x="${colX(c)}" y="${rowY("a") - 14}" text-anchor="middle" fill="rgb(110,110,110)" font-size="12" ${FONT}>${c}</text>`);
+    parts.push(`<text x="${colX(c)}" y="${rowY("j") + 24}" text-anchor="middle" fill="rgb(110,110,110)" font-size="12" ${FONT}>${c}</text>`);
+  }
+  for (const r of ROWS) {
+    parts.push(`<text x="${colX(1) - 20}" y="${rowY(r) + 4}" text-anchor="middle" fill="rgb(110,110,110)" font-size="12" ${FONT}>${r}</text>`);
+    parts.push(`<text x="${colX(30) + 20}" y="${rowY(r) + 4}" text-anchor="middle" fill="rgb(110,110,110)" font-size="12" ${FONT}>${r}</text>`);
+  }
+  return svg(BB_W, BB_H, parts.join("\n  "));
+}
+
+const STRIP = `fill="${CYAN}" fill-opacity="0.6"`;
+
+function xrayColumns() {
+  const parts = [];
+  for (let c = 1; c <= 30; c++) {
+    parts.push(`<rect x="${colX(c) - 7}" y="${rowY("a") - 9}" width="14" height="${4 * P + 18}" rx="5" ${STRIP} />`);
+    parts.push(`<rect x="${colX(c) - 7}" y="${rowY("f") - 9}" width="14" height="${4 * P + 18}" rx="5" ${STRIP} />`);
+  }
+  return svg(BB_W, BB_H, parts.join("\n  "));
+}
+
+function xrayRails() {
+  const parts = [];
+  for (const y of Object.values(RAIL)) {
+    parts.push(`<rect x="${colX(2) - 9}" y="${y - 7}" width="${colX(30) - colX(2) + 18}" height="14" rx="5" ${STRIP} />`);
+  }
+  return svg(BB_W, BB_H, parts.join("\n  "));
+}
+
+// Wire: a thick line with an outline so it reads on both the board and the page.
+function wire(x1, y1, x2, y2, color, { arc = 0 } = {}) {
+  const mx = (x1 + x2) / 2;
+  const my = (y1 + y2) / 2 - arc;
+  const d = arc ? `M ${x1} ${y1} Q ${mx} ${my} ${x2} ${y2}` : `M ${x1} ${y1} L ${x2} ${y2}`;
+  return [
+    `<path d="${d}" fill="none" stroke="white" stroke-width="8" stroke-linecap="round" />`,
+    `<path d="${d}" fill="none" stroke="${color}" stroke-width="5" stroke-linecap="round" />`,
+    `<circle cx="${x1}" cy="${y1}" r="4" fill="rgb(160,160,160)" />`,
+    `<circle cx="${x2}" cy="${y2}" r="4" fill="rgb(160,160,160)" />`,
+  ].join("\n  ");
+}
+
+// The build: 3V3 to the top + rail, GND to the top − rail, and in series
+// + rail (col 8) -> a8, resistor b8-b12, LED anode c12 / cathode c13,
+// a13 -> − rail (col 14, since col 13 is a gap between rail groups).
+// Row e stays free in columns 8, 12 and 13 for the meter probes.
+export const BUILD = {
+  plusJumper: { rail: 8, hole: "a8" },
+  resistor: ["b8", "b12"],
+  led: { anode: "c12", cathode: "c13" },
+  minusJumper: { hole: "a13", rail: 14 },
+};
+
+function resistor(c1, c2, y) {
+  const x1 = colX(c1), x2 = colX(c2);
+  const bx = (x1 + x2) / 2 - 26;
+  // 330 ohm, 5%: orange, orange, brown, gold
+  const bands = ["rgb(240,130,0)", "rgb(240,130,0)", "rgb(120,60,20)", "rgb(200,160,40)"];
+  return [
+    `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="rgb(150,150,150)" stroke-width="3" />`,
+    `<rect x="${bx}" y="${y - 10}" width="52" height="20" rx="9" fill="rgb(225,195,140)" stroke="rgb(150,120,70)" stroke-width="1.5" />`,
+    ...bands.map((b, i) => `<rect x="${bx + 9 + i * (i === 3 ? 10 : 9)}" y="${y - 10}" width="5" height="20" fill="${b}" />`),
+    `<circle cx="${x1}" cy="${y}" r="4" fill="rgb(160,160,160)" />`,
+    `<circle cx="${x2}" cy="${y}" r="4" fill="rgb(160,160,160)" />`,
+  ].join("\n  ");
+}
+
+function ledTop(ca, cc, y) {
+  // Seen from above, as it really sits: a 5 mm dome covering both holes, its
+  // rim flattened on the cathode side. The anode is marked with a "+".
+  const xa = colX(ca), xc = colX(cc);
+  const cx = (xa + xc) / 2;
+  const flatX = xc > xa ? cx + 13 : cx - 13; // flat edge faces the cathode
+  const r = 17;
+  const dy = Math.sqrt(r * r - 13 * 13);
+  const sweep = xc > xa ? 0 : 1;
+  return [
+    `<path d="M ${flatX} ${y - dy} A ${r} ${r} 0 1 ${sweep} ${flatX} ${y + dy} Z" fill="${RED}" stroke="rgb(140,10,20)" stroke-width="2" />`,
+    `<circle cx="${cx}" cy="${y}" r="9" fill="rgb(255,110,120)" fill-opacity="0.7" />`,
+    // Callout off to the side, clear of every hole the build and probes use
+    `<line x1="${flatX + (xc > xa ? 3 : -3)}" y1="${y}" x2="${cx + 64}" y2="${y - 4}" stroke="rgb(90,90,90)" stroke-width="1.5" />`,
+    `<rect x="${cx + 64}" y="${y - 17}" width="98" height="24" rx="4" fill="rgb(236,236,230)" />`,
+    `<text x="${cx + 68}" y="${y}" fill="rgb(60,60,60)" font-size="15" font-weight="bold" ${FONT}>flat side (−)</text>`,
+  ].join("\n  ");
+}
+
+const hx = (h) => colX(Number(h.slice(1)));
+const hy = (h) => rowY(h[0]);
+
+function build({ reversed = false } = {}) {
+  const b = BUILD;
+  const parts = [];
+  // Off-board wires from the RedBoard
+  parts.push(wire(40, RAIL.topPlus, colX(2), RAIL.topPlus, RED));
+  parts.push(`<text x="36" y="${RAIL.topPlus + 28}" fill="${RED}" font-size="15" font-weight="bold" ${FONT}>to 3V3</text>`);
+  parts.push(wire(40, RAIL.topMinus, colX(2), RAIL.topMinus, "rgb(30,30,30)"));
+  parts.push(`<text x="36" y="${RAIL.topMinus - 14}" fill="white" font-size="15" font-weight="bold" ${FONT}>to GND</text>`);
+  // On-board jumpers
+  parts.push(wire(colX(b.plusJumper.rail), RAIL.topPlus, hx(b.plusJumper.hole), hy(b.plusJumper.hole), RED, { arc: 0 }));
+  parts.push(wire(hx(b.minusJumper.hole), hy(b.minusJumper.hole), colX(b.minusJumper.rail), RAIL.topMinus, "rgb(30,30,30)", { arc: 30 }));
+  parts.push(resistor(Number(b.resistor[0].slice(1)), Number(b.resistor[1].slice(1)), hy(b.resistor[0])));
+  const [a, c] = reversed ? [b.led.cathode, b.led.anode] : [b.led.anode, b.led.cathode];
+  parts.push(ledTop(Number(a.slice(1)), Number(c.slice(1)), hy(a)));
+  return svg(BB_W, BB_H, parts.join("\n  "));
+}
+
+// Probe markers: where the red and black probes touch, via a jumper wire
+// pushed into a free hole in the same five-hole strip.
+function probe(x, y, kind) {
+  const fill = kind === "red" ? RED : "rgb(20,20,20)";
+  const label = kind === "red" ? "+" : "−";
+  return [
+    `<circle cx="${x}" cy="${y}" r="10" fill="${fill}" stroke="white" stroke-width="2.5" />`,
+    `<text x="${x}" y="${y + 5}" text-anchor="middle" fill="white" font-size="14" font-weight="bold" ${FONT}>${label}</text>`,
+  ].join("\n  ");
+}
+
+export const PROBES = {
+  supply: { red: [20, "topPlus"], black: [20, "topMinus"] },
+  resistor: { red: "e8", black: "e12" },
+  led: { red: "e12", black: "e13" },
+};
+
+function probes(name) {
+  const p = PROBES[name];
+  const at = (spec) => Array.isArray(spec) ? [colX(spec[0]), RAIL[spec[1]]] : [hx(spec), hy(spec)];
+  return svg(BB_W, BB_H, [probe(...at(p.red), "red"), probe(...at(p.black), "black")].join("\n  "));
+}
+
+// ---------------------------------------------------------------- schematics
+
+const W = `stroke="white" stroke-width="3" fill="none"`;
+
+function zigzagH(x1, x2, y) {
+  const n = 6, step = (x2 - x1) / n;
+  let d = `M ${x1} ${y}`;
+  for (let i = 0; i < n; i++) d += ` L ${x1 + step * (i + 0.5)} ${y + (i % 2 ? 12 : -12)}`;
+  return `<path d="${d} L ${x2} ${y}" ${W} stroke-linejoin="round" />`;
+}
+
+function ledSymbol(x, y, dir) {
+  // dir "down" or "right": the triangle points the way conventional current flows.
+  if (dir === "down") {
+    return [
+      `<polygon points="${x - 22},${y - 20} ${x + 22},${y - 20} ${x},${y + 18}" ${W} />`,
+      `<line x1="${x - 24}" y1="${y + 18}" x2="${x + 24}" y2="${y + 18}" stroke="white" stroke-width="3" />`,
+      arrowOut(x + 30, y - 6), arrowOut(x + 30, y + 10),
+    ].join("\n  ");
+  }
+  return [
+    `<polygon points="${x - 20},${y - 22} ${x - 20},${y + 22} ${x + 18},${y}" ${W} />`,
+    `<line x1="${x + 18}" y1="${y - 24}" x2="${x + 18}" y2="${y + 24}" stroke="white" stroke-width="3" />`,
+    arrowOutUp(x + 2, y - 30), arrowOutUp(x + 18, y - 30),
+  ].join("\n  ");
+}
+const arrowOut = (x, y) => `<path d="M ${x} ${y} l 18 -12 m 0 0 l -8 0 m 8 0 l -2 8" stroke="white" stroke-width="2" fill="none" />`;
+const arrowOutUp = (x, y) => `<path d="M ${x} ${y} l 12 -18 m 0 0 l -8 2 m 8 -2 l 1 8" stroke="white" stroke-width="2" fill="none" />`;
+
+function ground(x, y) {
+  return [
+    `<line x1="${x}" y1="${y}" x2="${x}" y2="${y + 18}" stroke="white" stroke-width="3" />`,
+    `<line x1="${x - 24}" y1="${y + 18}" x2="${x + 24}" y2="${y + 18}" stroke="white" stroke-width="3" />`,
+    `<line x1="${x - 15}" y1="${y + 27}" x2="${x + 15}" y2="${y + 27}" stroke="white" stroke-width="3" />`,
+    `<line x1="${x - 6}" y1="${y + 36}" x2="${x + 6}" y2="${y + 36}" stroke="white" stroke-width="3" />`,
+  ].join("\n  ");
+}
+
+const label = (x, y, text, { anchor = "middle", color = "white", size = 20, bold = false } = {}) =>
+  `<text x="${x}" y="${y}" text-anchor="${anchor}" fill="${color}" font-size="${size}"${bold ? ' font-weight="bold"' : ""} ${FONT}>${text}</text>`;
+
+function schematicLoop() {
+  // Same shape as 2.1's simulator: the supply on the left, the loop clockwise.
+  const L = 130, R = 470, T = 80, B = 290;
+  return svg(600, 380, [
+    // Supply side: the RedBoard closes the loop internally
+    `<line x1="${L}" y1="${T}" x2="${L}" y2="${B}" stroke="rgb(140,140,140)" stroke-width="3" stroke-dasharray="8 8" />`,
+    label(L - 16, (T + B) / 2 - 8, "inside the", { anchor: "end", color: "lightgray", size: 15 }),
+    label(L - 16, (T + B) / 2 + 12, "RedBoard", { anchor: "end", color: "lightgray", size: 15 }),
+    `<circle cx="${L}" cy="${T}" r="6" fill="${CYAN}" />`,
+    label(L - 14, T + 7, "3V3", { anchor: "end", color: CYAN, bold: true }),
+    // Top wire with the resistor
+    `<line x1="${L}" y1="${T}" x2="250" y2="${T}" stroke="white" stroke-width="3" />`,
+    zigzagH(250, 350, T),
+    `<line x1="350" y1="${T}" x2="${R}" y2="${T}" stroke="white" stroke-width="3" />`,
+    label(300, T - 26, "330 Ω"),
+    // Right side with the LED
+    `<line x1="${R}" y1="${T}" x2="${R}" y2="165" stroke="white" stroke-width="3" />`,
+    ledSymbol(R, 185, "down"),
+    `<line x1="${R}" y1="203" x2="${R}" y2="${B}" stroke="white" stroke-width="3" />`,
+    label(R + 70, 192, "LED", { anchor: "start" }),
+    // Bottom wire to ground
+    `<line x1="${R}" y1="${B}" x2="${L}" y2="${B}" stroke="white" stroke-width="3" />`,
+    ground(L, B),
+    label(L, B + 66, "GND", { color: CYAN, bold: true }),
+  ].join("\n  "));
+}
+
+function schematicLine() {
+  const y = 100;
+  return svg(760, 200, [
+    `<circle cx="60" cy="${y}" r="6" fill="${CYAN}" />`,
+    label(60, y - 20, "3V3", { color: CYAN, bold: true }),
+    `<line x1="60" y1="${y}" x2="200" y2="${y}" stroke="white" stroke-width="3" />`,
+    zigzagH(200, 300, y),
+    label(250, y + 44, "330 Ω"),
+    `<line x1="300" y1="${y}" x2="440" y2="${y}" stroke="white" stroke-width="3" />`,
+    ledSymbol(460, y, "right"),
+    label(460, y + 50, "LED"),
+    `<line x1="478" y1="${y}" x2="640" y2="${y}" stroke="white" stroke-width="3" />`,
+    `<line x1="640" y1="${y}" x2="640" y2="${y + 10}" stroke="white" stroke-width="3" />`,
+    ground(640, y + 10),
+    label(690, y + 40, "GND", { anchor: "start", color: CYAN, bold: true }),
+  ].join("\n  "));
+}
+
+function symbolSheet() {
+  const cells = [
+    ["Battery", (x, y) => [
+      `<line x1="${x - 60}" y1="${y}" x2="${x - 10}" y2="${y}" stroke="white" stroke-width="3" />`,
+      `<line x1="${x - 10}" y1="${y - 26}" x2="${x - 10}" y2="${y + 26}" stroke="white" stroke-width="3" />`,
+      `<line x1="${x + 10}" y1="${y - 13}" x2="${x + 10}" y2="${y + 13}" stroke="white" stroke-width="7" />`,
+      `<line x1="${x + 10}" y1="${y}" x2="${x + 60}" y2="${y}" stroke="white" stroke-width="3" />`,
+      label(x - 28, y - 22, "+", { size: 18 }), label(x + 28, y - 22, "−", { size: 18 }),
+    ].join("")],
+    ["Resistor", (x, y) => [
+      `<line x1="${x - 60}" y1="${y}" x2="${x - 36}" y2="${y}" stroke="white" stroke-width="3" />`,
+      zigzagH(x - 36, x + 36, y),
+      `<line x1="${x + 36}" y1="${y}" x2="${x + 60}" y2="${y}" stroke="white" stroke-width="3" />`,
+    ].join("")],
+    ["LED", (x, y) => [
+      `<line x1="${x - 60}" y1="${y}" x2="${x - 20}" y2="${y}" stroke="white" stroke-width="3" />`,
+      ledSymbol(x, y, "right"),
+      `<line x1="${x + 18}" y1="${y}" x2="${x + 60}" y2="${y}" stroke="white" stroke-width="3" />`,
+    ].join("")],
+    ["Switch", (x, y) => [
+      `<line x1="${x - 60}" y1="${y}" x2="${x - 26}" y2="${y}" stroke="white" stroke-width="3" />`,
+      `<circle cx="${x - 26}" cy="${y}" r="4" fill="white" />`,
+      `<line x1="${x - 26}" y1="${y}" x2="${x + 22}" y2="${y - 26}" stroke="white" stroke-width="3" />`,
+      `<circle cx="${x + 26}" cy="${y}" r="4" fill="white" />`,
+      `<line x1="${x + 26}" y1="${y}" x2="${x + 60}" y2="${y}" stroke="white" stroke-width="3" />`,
+    ].join("")],
+    ["Power pin", (x, y) => [
+      `<circle cx="${x - 30}" cy="${y}" r="6" fill="${CYAN}" />`,
+      `<line x1="${x - 30}" y1="${y}" x2="${x + 60}" y2="${y}" stroke="white" stroke-width="3" />`,
+      label(x - 30, y - 18, "3V3", { color: CYAN, bold: true, size: 18 }),
+    ].join("")],
+    ["Ground", (x, y) => [
+      `<line x1="${x}" y1="${y - 30}" x2="${x}" y2="${y - 6}" stroke="white" stroke-width="3" />`,
+      ground(x, y - 6),
+    ].join("")],
+  ];
+  const parts = cells.map(([name, draw], i) => {
+    const x = 90 + i * 156, y = 90;
+    return draw(x, y) + label(x, 180, name, { size: 19 });
+  });
+  return svg(960, 210, parts.join("\n  "));
+}
+
+// ---------------------------------------------------------------- LED, meter
+
+function ledAnatomy() {
+  const x = 210;
+  return svg(900, 420, [
+    // Side view: dome, rim with a flat on the cathode side, two legs
+    `<path d="M ${x - 45} 170 L ${x - 45} 100 A 45 45 0 0 1 ${x + 45} 100 L ${x + 45} 170 Z" fill="${RED}" stroke="white" stroke-width="2" />`,
+    `<path d="M ${x - 55} 170 L ${x + 45} 170 L ${x + 45} 186 L ${x - 55} 186 Z" fill="${RED}" stroke="white" stroke-width="2" />`,
+    `<line x1="${x - 20}" y1="186" x2="${x - 20}" y2="330" stroke="silver" stroke-width="5" />`,
+    `<line x1="${x + 20}" y1="186" x2="${x + 20}" y2="300" stroke="silver" stroke-width="5" />`,
+    label(x - 30, 360, "long leg", { anchor: "end", size: 18 }),
+    label(x - 30, 384, "anode (+)", { anchor: "end", color: CYAN, bold: true, size: 20 }),
+    label(x + 30, 330, "short leg, flat side", { anchor: "start", size: 18 }),
+    label(x + 30, 354, "cathode (−)", { anchor: "start", color: CYAN, bold: true, size: 20 }),
+    `<line x1="${x + 46}" y1="178" x2="${x + 80}" y2="150" stroke="white" stroke-width="1.5" />`,
+    label(x + 84, 146, "flat", { anchor: "start", size: 16, color: "lightgray" }),
+    // Symbol
+    `<line x1="520" y1="180" x2="620" y2="180" stroke="white" stroke-width="3" />`,
+    ledSymbol(640, 180, "right"),
+    `<line x1="658" y1="180" x2="760" y2="180" stroke="white" stroke-width="3" />`,
+    label(560, 150, "+", { size: 24, bold: true }),
+    label(720, 150, "−", { size: 24, bold: true }),
+    label(560, 222, "anode", { size: 17, color: "lightgray" }),
+    label(720, 222, "cathode", { size: 17, color: "lightgray" }),
+    // Current direction
+    `<defs><marker id="cur" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="${CYAN}" /></marker></defs>`,
+    `<line x1="560" y1="270" x2="730" y2="270" stroke="${CYAN}" stroke-width="4" marker-end="url(#cur)" />`,
+    label(645, 300, "current flows this way only", { color: CYAN, size: 18 }),
+  ].join("\n  "));
+}
+
+function multimeter() {
+  return svg(420, 560, [
+    `<rect x="40" y="20" width="340" height="500" rx="28" fill="rgb(240,170,30)" stroke="rgb(170,110,10)" stroke-width="3" />`,
+    `<rect x="70" y="50" width="280" height="110" rx="10" fill="rgb(150,170,140)" stroke="rgb(60,70,60)" stroke-width="3" />`,
+    `<text x="320" y="132" text-anchor="end" fill="rgb(20,30,20)" font-size="68" font-family="monospace" font-weight="bold">3.29</text>`,
+    `<text x="330" y="150" text-anchor="end" fill="rgb(20,30,20)" font-size="20" ${FONT}>V</text>`,
+    // Dial
+    `<circle cx="210" cy="300" r="78" fill="rgb(40,40,45)" stroke="rgb(20,20,20)" stroke-width="3" />`,
+    `<line x1="210" y1="300" x2="160" y2="245" stroke="white" stroke-width="7" stroke-linecap="round" />`,
+    label(130, 220, "V⎓", { color: "rgb(20,20,20)", size: 24, bold: true }),
+    label(290, 220, "Ω", { color: "rgb(20,20,20)", size: 24, bold: true }),
+    label(318, 314, "•)))", { color: "rgb(20,20,20)", size: 22, bold: true }),
+    label(210, 205, "OFF", { color: "rgb(20,20,20)", size: 15, bold: true }),
+    // Jacks
+    `<circle cx="140" cy="440" r="18" fill="rgb(20,20,20)" stroke="rgb(60,60,60)" stroke-width="3" />`,
+    `<circle cx="280" cy="440" r="18" fill="${RED}" stroke="rgb(120,10,20)" stroke-width="3" />`,
+    label(140, 490, "COM", { color: "rgb(20,20,20)", size: 18, bold: true }),
+    label(280, 490, "VΩ", { color: "rgb(20,20,20)", size: 18, bold: true }),
+  ].join("\n  "));
+}
+
+// ---------------------------------------------------------------- output
+
+function svg(w, h, body) {
+  return `<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg width="100%" height="100%" viewBox="0 0 ${w} ${h}" version="1.1" xmlns="http://www.w3.org/2000/svg">
+  ${body}
+</svg>
+`;
+}
+
+function validateXml(path) {
+  try {
+    execFileSync("xmllint", ["--noout", path], { stdio: "pipe" });
+  } catch (err) {
+    if (err.code !== "ENOENT") throw err;
+    execFileSync("python", ["-c", "import sys, xml.dom.minidom; xml.dom.minidom.parse(sys.argv[1])", path], { stdio: "pipe" });
+  }
+}
+
+function emit(name, content) {
+  const out = `${IMG}/${name}.svg`;
+  const tmp = `${out}.tmp`;
+  writeFileSync(tmp, content);
+  try {
+    validateXml(tmp);
+  } catch (err) {
+    rmSync(tmp, { force: true });
+    console.error(`XML validation FAILED for ${name}.svg:\n${String(err.stderr ?? err.message).trim()}`);
+    process.exit(1);
+  }
+  renameSync(tmp, out);
+  console.log(`wrote ${name}.svg`);
+}
+
+emit("breadboard-base", breadboardBase());
+emit("breadboard-xray-columns", xrayColumns());
+emit("breadboard-xray-rails", xrayRails());
+emit("breadboard-build-led", build());
+emit("breadboard-build-led-reversed", build({ reversed: true }));
+emit("breadboard-probes-supply", probes("supply"));
+emit("breadboard-probes-resistor", probes("resistor"));
+emit("breadboard-probes-led", probes("led"));
+emit("schematic-led-loop", schematicLoop());
+emit("schematic-led-line", schematicLine());
+emit("schematic-symbol-sheet", symbolSheet());
+emit("led-anatomy-diagram", ledAnatomy());
+emit("multimeter-diagram", multimeter());

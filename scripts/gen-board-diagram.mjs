@@ -273,8 +273,23 @@ const outPath = `${IMG}/${outName}.svg`;
 const tmpPath = `${outPath}.tmp`;
 writeFileSync(tmpPath, out);
 
+// xmllint ships with macOS but not Windows; Python's expat parser makes the
+// same well-formedness check, so fall back to it when xmllint is missing.
+function validateXml(path) {
+  try {
+    execFileSync("xmllint", ["--noout", path], { stdio: "pipe" });
+  } catch (err) {
+    if (err.code !== "ENOENT") throw err;
+    execFileSync(
+      "python",
+      ["-c", "import sys, xml.dom.minidom; xml.dom.minidom.parse(sys.argv[1])", path],
+      { stdio: "pipe" },
+    );
+  }
+}
+
 try {
-  execFileSync("xmllint", ["--noout", tmpPath], { stdio: "pipe" });
+  validateXml(tmpPath);
 } catch (err) {
   console.error(`\nXML validation FAILED, ${outName}.svg not written:\n`);
   console.error(String(err.stderr ?? err.message).replaceAll(tmpPath, outPath).trim());
