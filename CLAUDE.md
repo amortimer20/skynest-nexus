@@ -19,7 +19,7 @@ with its own GitHub remote, each listed in `.gitignore` here on purpose:
 | Directory | What it is | Why it's gitignored here |
 |---|---|---|
 | `course-docs/` | Instructor-facing material: answer keys, lecture guides, quizzes, rubrics, schedules, grading | Nothing in it may ship with the public site — there is no path from a built page to an answer key |
-| `course-qa/` | The user's personal QA notes on course content | Private working notes, not for publication |
+| `course-qa/` | **Retired 2026-10-16.** The user's personal QA notes and old cross-machine handoffs | Private; kept on disk and on GitHub in case it returns. Do not read it or write to it unless asked |
 | `game-design-projects/` | Reference Godot builds the Game Design course's activities are cut from | A Godot web export runs ~40 MB, almost all engine binary; a few of those in this repo's history would dwarf the site |
 
 **Do not remove any of the three from `.gitignore`.** If git stopped ignoring
@@ -33,17 +33,24 @@ inside them shows up in this repo's `git status`, and vice versa.
 working inside it.** This file only covers what's true across all four
 repos, plus what's specific to this one.
 
-## Cross-machine handoffs
+## Picking work back up
 
-When `course-qa/` is available, read `course-qa/handoffs/project.md` and the
-relevant course handoff before resuming substantial course-content work. A
-handoff is current orientation, not authority: verify its branch, commit, and
-worktree claims against Git, and prefer the repository's permanent plans and
-authoring documentation when they disagree.
+There are no handoff files. Orient from `git log` in this repo and in
+`course-docs`, then the permanent plans: `course-docs/schedules/<course>/` and
+`course-docs/schedules/ap-csp/port-notes.md`, which also holds the AP CSP
+authoring rules learned the hard way. Do not copy instructor material or
+answer-key details into this public repository.
 
-Keep handoffs in the private `course-qa` repository. Do not copy instructor
-material, answer-key details, personal QA notes, or other private context into
-this public repository.
+**`course-qa/handoffs/` is retired and stale** (last updated 2026-09-29). Its
+durable rules now live in `port-notes.md`.
+
+**Deferred, not urgent:** about 37.5 MB of this repo's 55 MB `.git` is
+republished workspace ZIPs, because `public/workspaces/csharp-workspace.zip`
+is committed. Stopping the growth would mean gitignoring it and generating it
+at deploy time, like `public/games/`. Reclaiming the space needs a history
+rewrite and force-push — raise it first. **The ZIP itself is load-bearing:**
+students download it from `/workspaces/csharp-workspace.zip` in session 1, so
+never remove it, or `js-workspace.zip`.
 
 ## Build and dev commands
 
@@ -114,10 +121,6 @@ These apply wherever code or course content is written, not just under
 **Commit and push freely** in this repo and in `course-docs`. Force-push,
 rebasing already-pushed commits, and any other history rewrite still need to
 be raised first.
-
-**In `course-qa`, use path-scoped `git add <path>` — never `git add -A`.**
-It holds the user's personal notes; a stray `-A` can sweep in an unrelated
-in-progress edit.
 
 ## Working style
 
