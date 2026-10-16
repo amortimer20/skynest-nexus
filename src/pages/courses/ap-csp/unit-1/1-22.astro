@@ -1,0 +1,1020 @@
+---
+import Presentation from "../../../../components/Presentation.astro";
+import Divider from "../../../../components/ui/Divider.astro";
+import Layout from "../../../../layouts/Layout.astro";
+import { Image } from "astro:assets";
+import StartImage from "../../../../assets/courses/ap-csp/img/lab-1-22-start.png";
+import MarchImage from "../../../../assets/courses/ap-csp/img/lab-1-22-march.png";
+import LandedImage from "../../../../assets/courses/ap-csp/img/lab-1-22-landed.png";
+import RowImage from "../../../../assets/courses/ap-csp/img/lab-1-22-row.png";
+import FormationImage from "../../../../assets/courses/ap-csp/img/lab-1-22-formation.png";
+import CounterImage from "../../../../assets/courses/ap-csp/img/lab-1-22-counter.png";
+import StairsImage from "../../../../assets/courses/ap-csp/img/lab-1-22-stairs.png";
+import FireImage from "../../../../assets/courses/ap-csp/img/lab-1-22-fire.png";
+import { Code } from "astro-expressive-code/components";
+
+//#region CodeSnippets
+const Figure1 = `for (int row = 1; row <= 4; row++)
+{
+    for (int col = 1; col <= 6; col++)
+    {
+        Console.Write("* ");
+    }
+
+    Console.WriteLine();
+}`;
+
+const Figure1Out = `* * * * * *
+* * * * * *
+* * * * * *
+* * * * * *`;
+
+const Figure2 = `for (int col = 0; col < cols; col++)
+{
+    int x = formationX + col * spacingX;
+
+    Raylib.DrawRectangle(x, formationY, invaderWidth, invaderHeight, Color.Green);
+}`;
+
+const Figure2Trace = `formationX = 60, spacingX = 56
+
+col 0   x = 60 + 0 * 56 =  60
+col 1   x = 60 + 1 * 56 = 116
+col 2   x = 60 + 2 * 56 = 172
+  ...
+col 7   x = 60 + 7 * 56 = 452`;
+
+const Figure3 = `for (int row = 0; row < rows; row++)
+{
+    for (int col = 0; col < cols; col++)
+    {
+        int x = formationX + col * spacingX;
+        int y = formationY + row * spacingY;
+
+        Raylib.DrawRectangle(x, y, invaderWidth, invaderHeight, Color.Green);
+    }
+}`;
+
+const Figure4 = `while (!Raylib.WindowShouldClose())
+{
+    formationX = formationX + speedX;
+
+    // ...then draw all 32 from it
+}`;
+
+const Figure5 = `int formationWidth = (cols - 1) * spacingX + invaderWidth;`;
+
+const Figure5Trace = `cols = 8, spacingX = 56, invaderWidth = 40
+
+formationWidth = (8 - 1) * 56 + 40
+               =       7 * 56 + 40
+               =          392 + 40
+               =               432`;
+
+const Task1 = `#:package Raylib-cs@8.0.0
+
+using Raylib_cs;
+
+int screenWidth = 640;
+int screenHeight = 480;
+
+int cols = 8;
+int invaderWidth = 40;
+int invaderHeight = 24;
+int spacingX = 56;
+
+int formationX = 60;
+int formationY = 50;
+
+Raylib.InitWindow(screenWidth, screenHeight, "Invaders");
+Raylib.SetTargetFPS(60);
+
+while (!Raylib.WindowShouldClose())
+{
+    Raylib.BeginDrawing();
+    Raylib.ClearBackground(Color.Black);
+
+    for (int col = 0; col < cols; col++)
+    {
+        int x = formationX + col * spacingX;
+        int y = formationY;
+
+        Raylib.DrawRectangle(x, y, invaderWidth, invaderHeight, Color.Green);
+        Raylib.DrawRectangle(x + 8, y + 6, 6, 6, Color.Black);
+        Raylib.DrawRectangle(x + 26, y + 6, 6, 6, Color.Black);
+    }
+
+    Raylib.EndDrawing();
+}
+
+Raylib.CloseWindow();`;
+
+const Task2 = `#:package Raylib-cs@8.0.0
+
+using Raylib_cs;
+
+int screenWidth = 640;
+int screenHeight = 480;
+
+int rows = 4;
+int cols = 8;
+int invaderWidth = 40;
+int invaderHeight = 24;
+int spacingX = 56;
+int spacingY = 40;
+
+int formationX = 60;
+int formationY = 50;
+
+Raylib.InitWindow(screenWidth, screenHeight, "Invaders");
+Raylib.SetTargetFPS(60);
+
+while (!Raylib.WindowShouldClose())
+{
+    Raylib.BeginDrawing();
+    Raylib.ClearBackground(Color.Black);
+
+    int drawn = 0;
+
+    for (int row = 0; row < rows; row++)
+    {
+        for (int col = 0; col < cols; col++)
+        {
+            int x = formationX + col * spacingX;
+            int y = formationY + row * spacingY;
+
+            Raylib.DrawRectangle(x, y, invaderWidth, invaderHeight, Color.Green);
+            Raylib.DrawRectangle(x + 8, y + 6, 6, 6, Color.Black);
+            Raylib.DrawRectangle(x + 26, y + 6, 6, 6, Color.Black);
+
+            drawn = drawn + 1;
+        }
+    }
+
+    Raylib.DrawText($"Invaders: {drawn}", 10, 10, 20, Color.White);
+
+    Raylib.EndDrawing();
+}
+
+Raylib.CloseWindow();`;
+
+const Task3 = `#:package Raylib-cs@8.0.0
+
+using Raylib_cs;
+
+int screenWidth = 640;
+int screenHeight = 480;
+
+int rows = 4;
+int cols = 8;
+int invaderWidth = 40;
+int invaderHeight = 24;
+int spacingX = 56;
+int spacingY = 40;
+
+int formationX = 60;
+int formationY = 50;
+int formationWidth = (cols - 1) * spacingX + invaderWidth;
+int formationHeight = (rows - 1) * spacingY + invaderHeight;
+
+int speedX = 2;
+int dropAmount = 16;
+int groundY = 450;
+bool landed = false;
+
+Raylib.InitWindow(screenWidth, screenHeight, "Invaders");
+Raylib.SetTargetFPS(60);
+
+while (!Raylib.WindowShouldClose())
+{
+    if (!landed)
+    {
+        formationX = formationX + speedX;
+
+        if (formationX + formationWidth >= screenWidth || formationX <= 0)
+        {
+            speedX = 0 - speedX;
+            formationY = formationY + dropAmount;
+        }
+
+        if (formationY + formationHeight >= groundY)
+        {
+            landed = true;
+        }
+    }
+
+    Raylib.BeginDrawing();
+    Raylib.ClearBackground(Color.Black);
+
+    int drawn = 0;
+
+    for (int row = 0; row < rows; row++)
+    {
+        for (int col = 0; col < cols; col++)
+        {
+            int x = formationX + col * spacingX;
+            int y = formationY + row * spacingY;
+
+            Raylib.DrawRectangle(x, y, invaderWidth, invaderHeight, Color.Green);
+            Raylib.DrawRectangle(x + 8, y + 6, 6, 6, Color.Black);
+            Raylib.DrawRectangle(x + 26, y + 6, 6, 6, Color.Black);
+
+            drawn = drawn + 1;
+        }
+    }
+
+    Raylib.DrawRectangle(0, groundY, screenWidth, 4, Color.Gray);
+    Raylib.DrawText($"Invaders: {drawn}", 10, 10, 20, Color.White);
+
+    if (landed)
+    {
+        Raylib.DrawText("THEY LANDED", 174, 220, 40, Color.Red);
+    }
+
+    Raylib.EndDrawing();
+}
+
+Raylib.CloseWindow();`;
+
+const ChallengeHit = `if (shotFlying && shotX >= x && shotX <= x + invaderWidth && shotY >= y && shotY <= y + invaderHeight)
+{
+    hits = hits + 1;
+    shotFlying = false;
+}`;
+//#endregion
+---
+
+<Layout>
+  <div class="container my-4">
+    <div class="row justify-content-center">
+      <div class="col-sm-12 col-md-10">
+        <a href="/courses/ap-csp/" class="btn btn-sm btn-outline-light mb-3">
+          <i class="si-arrow-left"></i> Back
+        </a>
+
+        <h1>Activity 1.22: Raylib Lab 5 &mdash; The Invasion Is a Grid</h1>
+
+        <p>
+          <span class="badge text-bg-secondary">Homework</span>
+          <span class="ms-2 text-body-secondary"
+            >Built at home. Verified in class at the start of the next
+            session.</span
+          >
+        </p>
+
+        <Divider variant="8" classes="mb-5" />
+
+        <!-- Target -->
+        <section id="target">
+          <h2>What You&#39;re Building</h2>
+
+          <p>
+            Thirty-two invaders in formation, marching side to side and dropping
+            closer to the ground every time they reach a wall.{" "}
+            <b class="text-sn-theme">
+              These are three moments from the same running program.
+            </b>
+          </p>
+
+          <div class="row g-3 my-4">
+            <div class="col-4 text-center">
+              <Image
+                src={StartImage}
+                alt="Four rows of eight green invaders near the top of a black window, a counter reading Invaders: 32 in the corner, and a gray ground line along the bottom"
+                width={240}
+                class="img-fluid rounded"
+              />
+              <p class="text-body-secondary mt-2 mb-0">The first frame</p>
+            </div>
+            <div class="col-4 text-center">
+              <Image
+                src={MarchImage}
+                alt="The same formation partway down the window, shifted toward the left"
+                width={240}
+                class="img-fluid rounded"
+              />
+              <p class="text-body-secondary mt-2 mb-0">Seven bounces in</p>
+            </div>
+            <div class="col-4 text-center">
+              <Image
+                src={LandedImage}
+                alt="The formation's bottom row resting on the gray ground line against the left wall, with THEY LANDED in red across the middle of the window"
+                width={240}
+                class="img-fluid rounded"
+              />
+              <p class="text-body-secondary mt-2 mb-0">They landed</p>
+            </div>
+          </div>
+
+          <p>
+            <b>Nothing on this page is a new kind of code.</b> You have nested
+            loops from Activity 1.21, <code>for</code> from Activity 1.19, the
+            game loop from Activity 1.18, and the idea of one number driving a
+            whole drawing from Lab 2.{" "}
+            <b class="text-sn-theme">
+              What is new is putting them together: the loop counters stop being
+              counts and start being positions.
+            </b>
+          </p>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Launch / Concept -->
+        <section id="launch">
+          <Presentation>
+            <section>
+              <h2>Activity 1.22</h2>
+              <h3 class="text-sn-theme">
+                Raylib Lab 5 &mdash; The Invasion Is a Grid
+              </h3>
+            </section>
+
+            <section>
+              <h2>Key Concepts</h2>
+              <p>Loop Counters Become Coordinates</p>
+              <p>A Loop Inside a Loop Draws a Grid</p>
+              <p>One Reference Point Moves Everything</p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Activity 1.21&#39;s Grid Could Not Aim</h2>
+              <Code
+                code={Figure1}
+                frame="code"
+                lang="csharp"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                This is the grid from Activity 1.21, Task 2: four rows of six
+                stars. You ran it, so you already know what it prints.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Activity 1.21&#39;s Grid Could Not Aim</h2>
+              <Code
+                code={Figure1Out}
+                frame="terminal"
+                lang="txt"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                <b>Every star landed wherever the one before it left off.</b>{" "}
+                You could ask for six in a row, but you could never ask for a
+                star at 200 pixels &mdash; the terminal decided where each one
+                went, not you.
+              </p>
+              <p class="fragment text-sn-theme">
+                A Raylib window has no &ldquo;next spot.&rdquo; Every rectangle
+                needs its own x and y, so today the loop has to work them out.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>The Column Number Becomes an x</h2>
+              <p>
+                Activity 1.19 taught you to read{" "}
+                <code>col = 0; col &lt; 8</code> as &ldquo;eight times.&rdquo;
+                Today the counter does a second job as well.
+              </p>
+              <p>
+                <b class="text-sn-theme">
+                  Multiply it by the spacing, add the left edge, and every pass
+                  of the loop gets its own position
+                </b>{" "}
+                &mdash; one spacing further right than the pass before it.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>The Column Number Becomes an x</h2>
+              <Code
+                code={Figure2}
+                frame="code"
+                lang="csharp"
+                class="mb-2"
+                showLineNumbers={false}
+              />
+              <div class="fragment">
+                <Code
+                  code={Figure2Trace}
+                  frame="code"
+                  lang="txt"
+                  title="Value Trace"
+                  showLineNumbers={false}
+                />
+              </div>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Why the First Invader Is Column 0</h2>
+              <p>
+                Look at column 0 in that trace again:{" "}
+                <code>60 + 0 * 56</code> is just <code>60</code>, which is{" "}
+                <code>formationX</code> exactly.
+              </p>
+              <p class="fragment">
+                <b>The first invader sits on the formation&#39;s own corner</b>,
+                with no adjustment and no &ldquo;minus one&rdquo; anywhere. The
+                first item is zero steps from the start, so its number is zero.
+              </p>
+              <p class="fragment text-sn-theme">
+                That is the reason Activity 1.19 said programmers start at zero.
+                Task 1 has you start at 1 instead, and asks you to predict which
+                invader disappears.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Put the Row Inside Another Loop</h2>
+              <Code
+                code={Figure3}
+                frame="code"
+                lang="csharp"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                The row number does for y exactly what the column number does
+                for x.{" "}
+                <b class="text-sn-theme">
+                  Before you look: with 4 rows and 8 columns, how many invaders
+                  does this draw?
+                </b>
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Put the Row Inside Another Loop</h2>
+              <div class="row align-items-center g-4">
+                <div class="col-7">
+                  <Image
+                    src={FormationImage}
+                    alt="Four rows of eight green invaders near the top of a black window, with Invaders: 32 in the corner"
+                    width={360}
+                    class="img-fluid rounded"
+                  />
+                </div>
+                <div class="col-5 text-start">
+                  <p class="fragment">
+                    <b>Thirty-two.</b> Four passes of the outer loop, and the
+                    inner loop runs all eight columns on every one of them.
+                  </p>
+                  <p class="fragment">
+                    That is the same multiplication as Activity 1.21&#39;s rows
+                    and seats. The counter in the corner counts them for you in
+                    Task 2.
+                  </p>
+                </div>
+              </div>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Thirty-Two Invaders, One Number That Moves</h2>
+              <p>
+                No invader has a position of its own. There is no variable
+                anywhere that holds &ldquo;invader 14&rsquo;s x.&rdquo;
+              </p>
+              <p>
+                <b class="text-sn-theme">
+                  Every x is worked out from <code>formationX</code> again on
+                  every frame
+                </b>
+                , so changing that one number moves all thirty-two at once.
+                That is Lab 2&#39;s <code>gap</code> again: one number, and
+                everything drawn from it follows.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Thirty-Two Invaders, One Number That Moves</h2>
+              <div class="row align-items-center g-4">
+                <div class="col-7">
+                  <Code
+                    code={Figure4}
+                    frame="code"
+                    lang="csharp"
+                    showLineNumbers={false}
+                  />
+                </div>
+                <div class="col-5 fragment">
+                  <Image
+                    src={MarchImage}
+                    alt="The formation partway down the window after several bounces"
+                    width={240}
+                    class="img-fluid rounded"
+                  />
+                </div>
+              </div>
+              <p class="fragment mt-3">
+                <b>One line moves the formation</b> &mdash; the same{" "}
+                &ldquo;change a variable inside the game loop&rdquo; that made
+                Activity 1.18&#39;s ball fall.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>The Formation Has to Know How Wide It Is</h2>
+              <p>
+                To turn around at the right wall, the program has to know where
+                the formation&#39;s right edge is. That edge is the left edge
+                plus the formation&#39;s width.
+              </p>
+              <Code
+                code={Figure5}
+                frame="code"
+                lang="csharp"
+                showLineNumbers={false}
+              />
+              <p class="fragment text-sn-theme">
+                <b>Why <code>cols - 1</code> and not <code>cols</code>?</b>{" "}
+                Decide before the next slide.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>The Formation Has to Know How Wide It Is</h2>
+              <Code
+                code={Figure5Trace}
+                frame="code"
+                lang="txt"
+                title="Value Trace"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                <b>Eight invaders have seven gaps between them.</b> Seven
+                spacings reach the left edge of the last invader, and one more{" "}
+                <code>invaderWidth</code> reaches its right edge. Lab 2&#39;s
+                housing counted two gaps between three lamps for the same reason.
+              </p>
+              <p class="fragment text-sn-theme">
+                Because it is worked out from <code>cols</code>, it stays right
+                when <code>cols</code> changes. Task 4 shows you what happens
+                when the picture and this number stop agreeing.
+              </p>
+            </section>
+
+            <section>
+              <h2>You Still Cannot Shoot One</h2>
+              <div class="row align-items-center g-4">
+                <div class="col-7">
+                  <Image
+                    src={FireImage}
+                    alt="A blue cannon on the ground firing a yellow shot up at the full formation; the corner reads Invaders: 32 and Hits: 24"
+                    width={360}
+                    class="img-fluid rounded"
+                  />
+                </div>
+                <div class="col-5 text-start">
+                  <p>
+                    This is the optional challenge at the bottom of the page: a
+                    cannon, a shot, and a hit counter.
+                  </p>
+                  <p class="fragment">
+                    <b>Twenty-four hits, and thirty-two invaders still
+                    standing.</b>
+                  </p>
+                </div>
+              </div>
+              <p class="fragment mt-3">
+                Every frame, the loop draws all thirty-two, because nothing in
+                the program remembers that one of them was hit. You could write
+                thirty-two separate <code>bool</code> variables, and nobody would.
+              </p>
+              <p class="fragment text-sn-theme">
+                <b>Activity 1.23 gives one name to a whole list of values</b>{" "}
+                &mdash; which is exactly what a formation that can lose an
+                invader needs.
+              </p>
+            </section>
+
+            <section>
+              <h2>Today&#39;s Objectives</h2>
+              <ul>
+                <li>Drawing a grid with a loop inside a loop</li>
+                <li>Turning loop counters into screen coordinates</li>
+                <li>Moving a whole formation by changing one reference point</li>
+                <li>Working out a size from the values it depends on</li>
+              </ul>
+            </section>
+
+            <section>
+              <h2>Key Terms</h2>
+              <div class="text-start">
+                <dl>
+                  <dt>Grid</dt>
+                  <dd>
+                    Items arranged in rows and columns, drawn here by a loop
+                    inside a loop.
+                  </dd>
+                  <dt>Reference point</dt>
+                  <dd>
+                    The one position everything else is measured from. Here,
+                    that is <code>formationX</code> and <code>formationY</code>.
+                  </dd>
+                  <dt>Offset</dt>
+                  <dd>
+                    A distance measured from the reference point, like{" "}
+                    <code>col * spacingX</code>.
+                  </dd>
+                </dl>
+              </div>
+            </section>
+          </Presentation>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Build -->
+        <section id="build">
+          <h2>Build</h2>
+
+          <p>
+            Everything today goes in a new program named{" "}
+            <b class="text-sn-theme">1-22-invaders</b>. Nothing carries over from
+            Lab 4.
+          </p>
+
+          <div class="alert alert-secondary" role="note">
+            <p class="mb-2">
+              <b class="text-sn-theme">How to read the code blocks.</b> Each
+              task&#39;s code block shows your{" "}
+              <b>whole program, from line 1</b>, as it should look when that
+              task is finished.
+            </p>
+            <p class="mb-0">
+              The green lines marked with a <b>+</b> are the ones you add or
+              change for that task &mdash; everything else is already in your
+              file. Do not type the <b>+</b> sign.
+            </p>
+          </div>
+
+          <div class="alert alert-secondary" role="note">
+            <p class="mb-0">
+              <b class="text-sn-theme">This lab needs the workspace</b>, not
+              Juicemind &mdash; same as Labs 1 through 4.{" "}
+              <b>Close the window to end the program.</b> Escape works too.
+            </p>
+          </div>
+
+          <hr class="my-4" />
+
+          <h3>Task 1: One Row</h3>
+          <ul>
+            <li>
+              Write the code below and run it. You should get one row of eight
+              invaders across the top of the window, matching the picture.
+            </li>
+            <li>
+              <b>Find the x of the last invader by hand</b> using{" "}
+              <code>formationX + col * spacingX</code>. The last column is 7,
+              not 8.
+            </li>
+            <li>
+              <b class="text-sn-theme">
+                Change <code>int col = 0</code> to <code>int col = 1</code>, but
+                predict first:
+              </b>{" "}
+              how many invaders will there be, and does the one on the left or
+              the one on the right disappear? Write your prediction down, run
+              it, then put it back.
+            </li>
+            <li>
+              <b>Change <code>spacingX</code> to 40</b> &mdash; the same as{" "}
+              <code>invaderWidth</code> &mdash; and run it. Say what happened to
+              the gaps and why, then put it back to 56.
+            </li>
+          </ul>
+
+          <div class="row g-4 my-4 justify-content-center">
+            <div class="col-6 col-md-4 text-center">
+              <Image
+                src={RowImage}
+                alt="One row of eight green invaders with black eyes across the top of a black window"
+                width={220}
+                class="img-fluid rounded"
+              />
+              <p class="text-body-secondary mt-2 mb-0">One row of eight</p>
+            </div>
+          </div>
+
+          <Code code={Task1} frame="code" lang="csharp" title="1-22-invaders" />
+
+          <hr class="my-4" />
+
+          <h3>Task 2: The Formation</h3>
+          <ul>
+            <li>
+              Add <code>rows</code> and <code>spacingY</code>, then put your row
+              loop <i>inside</i> a new loop over the rows.{" "}
+              <b>
+                Every line of your Task 1 loop moves one level in, so the whole
+                block is marked
+              </b>{" "}
+              &mdash; you are re-indenting it, not retyping it.
+            </li>
+            <li>
+              <code>y</code> now uses <code>row</code> the same way{" "}
+              <code>x</code> uses <code>col</code>.
+            </li>
+            <li>
+              <b class="text-sn-theme">
+                Predict the number on the counter before you run it.
+              </b>{" "}
+              Then run it and check.
+            </li>
+            <li>
+              <b>Look at where <code>int drawn = 0;</code> sits</b>: inside the
+              game loop, so it starts again from zero on every frame. Task 4
+              moves it.
+            </li>
+          </ul>
+
+          <Code
+            code={Task2}
+            frame="code"
+            lang="csharp"
+            title="1-22-invaders"
+            ins={{ range: "8,13,26-41,43" }}
+          />
+
+          <div class="row g-4 my-4 justify-content-center">
+            <div class="col-6 col-md-4 text-center">
+              <Image
+                src={FormationImage}
+                alt="Four rows of eight invaders, with Invaders: 32 in the top corner"
+                width={220}
+                class="img-fluid rounded"
+              />
+              <p class="text-body-secondary mt-2 mb-0">The full formation</p>
+            </div>
+          </div>
+
+          <hr class="my-4" />
+
+          <h3>Task 3: March and Land</h3>
+          <ul>
+            <li>
+              Add the formation&#39;s width and height, the speed, the drop, the
+              ground, and <code>landed</code>, then the movement block at the
+              top of the game loop.
+            </li>
+            <li>
+              <code>speedX = 0 - speedX;</code> flips the direction: 2 becomes
+              -2, and -2 becomes 2 again. <b>Every time it flips, the formation
+              also drops by <code>dropAmount</code>.</b>
+            </li>
+            <li>
+              <b class="text-sn-theme">
+                Before you run it, work out how many bounces it takes to land.
+              </b>{" "}
+              The bottom of the formation starts at{" "}
+              <code>formationY + formationHeight</code>, each bounce drops it 16
+              pixels, and the ground is at 450. Then run it and count the
+              bounces as you watch.
+            </li>
+            <li>
+              <b>Change <code>rows</code> to 6 and <code>cols</code> to 5</b>{" "}
+              and run it. The formation still turns around exactly at both
+              walls.{" "}
+              <b>Say which line made that true</b> &mdash; you did not touch it.
+              Then put both back.
+            </li>
+          </ul>
+
+          <Code
+            code={Task3}
+            frame="code"
+            lang="csharp"
+            title="1-22-invaders"
+            ins={{ range: "17-18,20-23,30-44,66,69-72" }}
+          />
+
+          <div class="row g-4 my-4 justify-content-center">
+            <div class="col-6 col-md-4 text-center">
+              <Image
+                src={LandedImage}
+                alt="The formation's bottom row resting on the ground line, with THEY LANDED across the middle"
+                width={220}
+                class="img-fluid rounded"
+              />
+              <p class="text-body-secondary mt-2 mb-0">
+                The bottom row lands exactly on the ground
+              </p>
+            </div>
+          </div>
+
+          <hr class="my-4" />
+
+          <h3>Task 4: Break It on Purpose</h3>
+
+          <p>
+            Two changes, one at a time.{" "}
+            <b>Screenshot or describe what you see each time</b>, and put it
+            back before the next.
+          </p>
+
+          <ol>
+            <li>
+              <b>
+                Move <code>int drawn = 0;</code> so it sits{" "}
+                <i>above</i> the <code>while</code> line
+              </b>{" "}
+              instead of inside the loop, and run it. Watch the counter for a
+              few seconds, and work out how much it goes up on each frame.
+            </li>
+            <li>
+              Put it back. Now{" "}
+              <b>
+                change the inner loop&#39;s <code>col &lt; cols</code> to{" "}
+                <code>col &lt;= row</code>
+              </b>
+              , and run it. Record the shape, the counter, and where the
+              formation turns around at the right side of the window.
+            </li>
+          </ol>
+
+          <p>
+            <b class="text-sn-theme">
+              Neither one is an error. Both compile, and neither warns you about
+              anything.
+            </b>{" "}
+            In the first, the picture is perfect and the number is wrong. In the
+            second, the picture changed and one number did not. Say which number,
+            in each case.
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>Challenge (Optional): Fire Back</h3>
+          <ul>
+            <li>
+              Add a cannon on the ground that moves with the arrow keys. It sits
+              at <code>groundY - cannonHeight</code>, and the arrow keys work
+              exactly like Activity 1.18&#39;s paddle.
+            </li>
+            <li>
+              <b>Space fires one shot</b> straight up from the middle of the
+              cannon, but only when no shot is already flying. A{" "}
+              <code>bool shotFlying</code> keeps track, and{" "}
+              <code>IsKeyPressed</code> from Lab 3 is the right key check here.
+            </li>
+            <li>
+              The shot moves up a few pixels every frame and stops flying when
+              it leaves the top of the window.
+            </li>
+            <li>
+              <b>The hit check goes inside the inner loop</b>, because that is
+              the only place <code>x</code> and <code>y</code> exist. It is the
+              same kind of <code>&amp;&amp;</code> chain as Activity 1.18&#39;s
+              catch, with four parts instead of three:
+            </li>
+          </ul>
+
+          <Code
+            code={ChallengeHit}
+            frame="code"
+            lang="csharp"
+            title="Inside the inner loop, after drawing"
+          />
+
+          <ul class="mt-3">
+            <li>
+              Show <code>hits</code> on screen next to the invader counter, and
+              play it.
+            </li>
+            <li>
+              <b class="text-sn-theme">
+                Write a comment explaining why the invader you hit is back on the
+                very next frame.
+              </b>
+            </li>
+          </ul>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Checkpoint -->
+        <section id="checkpoint">
+          <h2>Checkpoint</h2>
+
+          <p>Your two broken versions from Task 4 should look like this.</p>
+
+          <div class="row g-4 my-4 justify-content-center">
+            <div class="col-6 text-center">
+              <Image
+                src={CounterImage}
+                alt="The full formation looking completely normal, but the counter in the corner reads Invaders: 3840"
+                width={260}
+                class="img-fluid rounded"
+              />
+              <p class="text-body-secondary mt-2 mb-0">
+                Task 4, change 1 &mdash; two seconds in
+              </p>
+            </div>
+            <div class="col-6 text-center">
+              <Image
+                src={StairsImage}
+                alt="A staircase of invaders, one in the top row up to four in the bottom row, with the counter reading Invaders: 10. The formation has turned around far from the right wall"
+                width={260}
+                class="img-fluid rounded"
+              />
+              <p class="text-body-secondary mt-2 mb-0">
+                Task 4, change 2 &mdash; turning around at the right side
+              </p>
+            </div>
+          </div>
+
+          <p>
+            <b class="text-sn-theme">Look at where the staircase turned around.</b>{" "}
+            Its right edge is more than 200 pixels from the wall, because{" "}
+            <code>formationWidth</code> was worked out before the loop ever ran
+            and still says eight columns. The picture changed;{" "}
+            <b>the number the bounce believes did not.</b>
+          </p>
+
+          <ul class="mt-4">
+            <li>
+              The formation is four rows of eight, the counter says 32, and you
+              can say where 32 comes from without counting
+            </li>
+            <li>
+              It marches, bounces, drops, and lands exactly on the ground line
+            </li>
+            <li>
+              Your bounce prediction is written down next to the count you
+              actually saw
+            </li>
+            <li>
+              Both Task 4 results are recorded, with which number was wrong in
+              each
+            </li>
+            <li>
+              <b class="text-sn-theme">Be ready for this in class:</b> you will
+              be asked to make one change to the formation on the spot.
+            </li>
+          </ul>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Reflection -->
+        <section id="reflection">
+          <h2>Reflection</h2>
+
+          <p>Answer the following questions before submitting your work.</p>
+
+          <ol>
+            <li>
+              No invader has a position of its own, yet changing{" "}
+              <code>formationX</code> moves all thirty-two. Explain how, and
+              compare it to what <code>gap</code> did in Lab 2.
+            </li>
+            <li>
+              In Task 4&#39;s first change, the counter climbed into the
+              thousands while the picture stayed exactly right. Explain what that
+              tells you about where <code>drawn</code> has to start, and why the
+              game loop is what makes that matter.
+            </li>
+            <li>
+              In Task 4&#39;s second change, the formation turned around far from
+              the right wall. Explain why, using <code>formationWidth</code>,
+              and describe what would have to change for the bounce to match the
+              picture again.
+            </li>
+          </ol>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Submit -->
+        <section id="submit">
+          <h2>Submit</h2>
+
+          <p>Submit four things to the dropbox:</p>
+
+          <ol>
+            <li>
+              Your <b class="text-sn-theme">1-22-invaders</b> program file, with{" "}
+              <code>rows</code> at 4 and <code>cols</code> at 8.
+            </li>
+            <li>
+              Your Task 1 prediction with what really happened, and your Task 3
+              bounce prediction with the count you saw.
+            </li>
+            <li>
+              Your two Task 4 results, with which number was wrong in each.
+            </li>
+            <li>Your three reflection answers.</li>
+          </ol>
+
+          <h1
+            class="text-center mt-5 text-sn-theme border border-primary slow-flash"
+          >
+            Activity Complete
+          </h1>
+        </section>
+      </div>
+    </div>
+  </div>
+</Layout>
