@@ -1,7 +1,27 @@
 <script lang="ts">
   // A single loop: battery, switch, resistor. Current is V / R, shown in mA,
   // and the dots around the loop move at a speed proportional to it.
+  //
+  // With controls={false} it is a fixed picture for a slide: the props set the
+  // starting values and nothing can change them. pxPerMa scales dot speed so a
+  // slide comparing small currents still shows a visible difference.
   const uid = $props.id();
+
+  let {
+    volts: startVolts = 3,
+    ohms: startOhms = 330,
+    closed: startClosed = true,
+    electrons: startElectrons = false,
+    controls = true,
+    pxPerMa = 3.3,
+  }: {
+    volts?: number;
+    ohms?: number;
+    closed?: boolean;
+    electrons?: boolean;
+    controls?: boolean;
+    pxPerMa?: number;
+  } = $props();
 
   const voltages = [
     { v: 0, label: "0 V", note: "nothing" },
@@ -21,10 +41,15 @@
     { r: 10000, label: "10 kΩ", note: "10,000 Ω" },
   ];
 
-  let vIndex = $state(2);
-  let rIndex = $state(3);
-  let closed = $state(true);
-  let electrons = $state(false);
+  // The props are starting values only, so capturing them once is intended.
+  // svelte-ignore state_referenced_locally
+  let vIndex = $state(Math.max(0, voltages.findIndex((o) => o.v === startVolts)));
+  // svelte-ignore state_referenced_locally
+  let rIndex = $state(Math.max(0, resistances.findIndex((o) => o.r === startOhms)));
+  // svelte-ignore state_referenced_locally
+  let closed = $state(startClosed);
+  // svelte-ignore state_referenced_locally
+  let electrons = $state(startElectrons);
 
   let volts = $derived(voltages[vIndex].v);
   let ohms = $derived(resistances[rIndex].r);
@@ -75,13 +100,12 @@
     return [L, B - d];
   }
 
-  // Pixels per second per milliamp: 90 mA (9 V across 100 Ω) is ~300 px/s.
-  const PX_PER_MA = 3.3;
+  // Default pxPerMa: 90 mA (9 V across 100 Ω) is ~300 px/s.
   const SHORT_SPEED = 700;
 
   let offset = $state(0);
   let speed = $derived(
-    short ? SHORT_SPEED : milliamps * PX_PER_MA,
+    short ? SHORT_SPEED : milliamps * pxPerMa,
   );
 
   $effect(() => {
@@ -193,6 +217,7 @@
     </text>
   </svg>
 
+  {#if controls}
   <p class="status mt-2 mb-3" class:text-danger={short} aria-live="polite">{status}</p>
 
   <div class="controls">
@@ -246,6 +271,7 @@
       </button>
     </fieldset>
   </div>
+  {/if}
 </div>
 
 <style>

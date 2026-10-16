@@ -5,7 +5,37 @@ import Divider from "../../../../components/ui/Divider.astro";
 import Layout from "../../../../layouts/Layout.astro";
 import CircuitLoop from "../../../../components/interactives/CircuitLoop.svelte";
 import RedBoard from "../../../../assets/courses/foce/img/redboard-rp2350.svg";
+import ScreenToLed from "../../../../assets/courses/foce/img/screen-to-led-diagram.svg";
+import ScreenToLedLit from "../../../../assets/courses/foce/img/screen-to-led-lit.svg";
+import WaterLoop from "../../../../assets/courses/foce/img/water-loop-diagram.svg";
+import WaterLabelPump from "../../../../assets/courses/foce/img/water-loop-label-pump.svg";
+import WaterLabelNarrow from "../../../../assets/courses/foce/img/water-loop-label-narrow.svg";
+import WaterLabelFlow from "../../../../assets/courses/foce/img/water-loop-label-flow.svg";
 ---
+
+<style is:global>
+  /* Diagram layers: same viewBox, stacked, so a label can arrive as a fragment */
+  .diagram-layers {
+    position: relative;
+    max-width: 760px;
+    margin: 0 auto;
+  }
+  /* Reveal gives slide images a margin and a 95% cap, which would shift the
+     stacked layers out of line with the base */
+  .reveal .diagram-layers img,
+  .diagram-layers img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    max-width: none;
+    max-height: none;
+  }
+  .diagram-layers img + img {
+    position: absolute;
+    inset: 0;
+  }
+</style>
 
 <Layout>
   <div class="container my-4">
@@ -37,68 +67,73 @@ import RedBoard from "../../../../assets/courses/foce/img/redboard-rp2350.svg";
 
             <section data-auto-animate data-auto-animate-restart>
               <h2>Unit 1 Never Left the Screen</h2>
-              <p>Every program you wrote ended on a monitor.</p>
-              <p class="fragment text-sn-theme">
-                This unit, your code becomes a voltage on a pin &mdash; and
-                something in the room changes.
-              </p>
+              <div class="diagram-layers">
+                <Image
+                  src={ScreenToLed}
+                  alt="A monitor running print of light on, beside an unlit red LED"
+                />
+                <Image
+                  src={ScreenToLedLit}
+                  alt="An arrow labeled your code runs from the screen to the LED, which is now lit: Unit 2, the room changes"
+                  class="fragment"
+                />
+              </div>
             </section>
 
             <section data-auto-animate data-auto-animate-restart>
               <h2>You Can't See It, So Picture Water</h2>
-              <p>
-                A pump pushes water around a closed loop of pipe. Somewhere in
-                the loop, the pipe narrows.
-              </p>
+              <div class="diagram-layers">
+                <Image
+                  src={WaterLoop}
+                  alt="A pump pushing water clockwise around a closed loop of pipe, which narrows on the right side"
+                />
+              </div>
             </section>
 
             <section data-auto-animate>
               <h2>You Can't See It, So Picture Water</h2>
-              <table class="table table-dark table-sm">
-                <thead>
-                  <tr><th>Water</th><th>Electricity</th><th>Unit</th></tr>
-                </thead>
-                <tbody>
-                  <tr class="fragment">
-                    <td>How hard the pump pushes</td>
-                    <td><b class="text-sn-theme">Voltage</b></td>
-                    <td>volts (V)</td>
-                  </tr>
-                  <tr class="fragment">
-                    <td>How narrow the pipe is</td>
-                    <td><b class="text-sn-theme">Resistance</b></td>
-                    <td>ohms (&Omega;)</td>
-                  </tr>
-                  <tr class="fragment">
-                    <td>How much water flows past</td>
-                    <td><b class="text-sn-theme">Current</b></td>
-                    <td>amps (A)</td>
-                  </tr>
-                </tbody>
-              </table>
+              <div class="diagram-layers">
+                <Image
+                  src={WaterLoop}
+                  alt="A pump pushing water clockwise around a closed loop of pipe, which narrows on the right side"
+                />
+                <Image
+                  src={WaterLabelPump}
+                  alt="The pump is labeled: how hard it pushes, equals voltage, in volts"
+                  class="fragment"
+                />
+                <Image
+                  src={WaterLabelNarrow}
+                  alt="The narrow pipe is labeled: holds the flow back, equals resistance, in ohms"
+                  class="fragment"
+                />
+                <Image
+                  src={WaterLabelFlow}
+                  alt="The moving water is labeled: how much goes past, equals current, in amps"
+                  class="fragment"
+                />
+              </div>
               <p class="fragment">
-                Your circuits run on <b>milliamps</b> &mdash; thousandths of an
-                amp.
+                Your circuits run on <b>milliamps</b>: thousandths of an amp.
               </p>
             </section>
 
             <section data-auto-animate data-auto-animate-restart>
               <h2>Push Harder</h2>
-              <p>Same pipe: 1,000 &Omega;. Double the push from 1.5 V to 3 V.</p>
+              <p>Same pipe. Double the push.</p>
               <p class="fragment text-sn-theme">What happens to the flow?</p>
             </section>
 
             <section data-auto-animate>
               <h2>Push Harder</h2>
-              <table class="table table-dark table-sm">
-                <thead>
-                  <tr><th>Voltage</th><th>Resistance</th><th>Current</th></tr>
-                </thead>
-                <tbody>
-                  <tr><td>1.5 V</td><td>1,000 &Omega;</td><td>1.5 mA</td></tr>
-                  <tr class="fragment"><td>3 V</td><td>1,000 &Omega;</td><td>3.0 mA</td></tr>
-                </tbody>
-              </table>
+              <div class="row g-3">
+                <div class="col-6">
+                  <CircuitLoop client:visible controls={false} volts={1.5} ohms={1000} pxPerMa={40} />
+                </div>
+                <div class="col-6 fragment">
+                  <CircuitLoop client:visible controls={false} volts={3} ohms={1000} pxPerMa={40} />
+                </div>
+              </div>
               <p class="fragment text-sn-theme">
                 Double the push, double the flow.
               </p>
@@ -106,21 +141,20 @@ import RedBoard from "../../../../assets/courses/foce/img/redboard-rp2350.svg";
 
             <section data-auto-animate data-auto-animate-restart>
               <h2>Narrow the Pipe</h2>
-              <p>Same push: 3.3 V. Make the pipe ten times narrower.</p>
+              <p>Same push. Ten times the resistance.</p>
               <p class="fragment text-sn-theme">Predict the flow.</p>
             </section>
 
             <section data-auto-animate>
               <h2>Narrow the Pipe</h2>
-              <table class="table table-dark table-sm">
-                <thead>
-                  <tr><th>Voltage</th><th>Resistance</th><th>Current</th></tr>
-                </thead>
-                <tbody>
-                  <tr><td>3.3 V</td><td>100 &Omega;</td><td>33.0 mA</td></tr>
-                  <tr class="fragment"><td>3.3 V</td><td>1,000 &Omega;</td><td>3.3 mA</td></tr>
-                </tbody>
-              </table>
+              <div class="row g-3">
+                <div class="col-6">
+                  <CircuitLoop client:visible controls={false} volts={3.3} ohms={100} pxPerMa={4} />
+                </div>
+                <div class="col-6 fragment">
+                  <CircuitLoop client:visible controls={false} volts={3.3} ohms={1000} pxPerMa={4} />
+                </div>
+              </div>
               <p class="fragment text-sn-theme">
                 Ten times the resistance, a tenth of the flow.
               </p>
@@ -128,33 +162,45 @@ import RedBoard from "../../../../assets/courses/foce/img/redboard-rp2350.svg";
 
             <section data-auto-animate data-auto-animate-restart>
               <h2>No Loop, No Flow</h2>
-              <p>Open the loop anywhere. The pump keeps pushing.</p>
-              <p class="fragment">Nothing moves.</p>
+              <div class="row g-3">
+                <div class="col-6">
+                  <CircuitLoop client:visible controls={false} volts={9} ohms={100} />
+                </div>
+                <div class="col-6 fragment">
+                  <CircuitLoop client:visible controls={false} volts={9} ohms={100} closed={false} />
+                </div>
+              </div>
               <p class="fragment text-sn-theme">
-                Every circuit is a complete loop &mdash; out of the battery,
-                through the parts, and back.
+                Open the loop anywhere and nothing moves &mdash; even at 9 V.
               </p>
             </section>
 
             <section data-auto-animate data-auto-animate-restart>
-              <h2>Take Out the Narrow Part and It Burns</h2>
-              <p>
-                A bare wire from <b>+</b> straight back to <b>&minus;</b> has
-                almost no resistance.
-              </p>
-              <p class="fragment">
-                Nothing holds the current back. The battery gets hot; a board
-                gets damaged.
-              </p>
-              <p class="fragment text-sn-theme">
-                That is a <b>short circuit</b>. Never wire 3V3 straight to GND.
-              </p>
+              <h2>A Bare Wire Burns</h2>
+              <div class="row g-3 align-items-center">
+                <div class="col-6">
+                  <CircuitLoop client:visible controls={false} volts={3.3} ohms={0} />
+                </div>
+                <div class="col-6 text-start">
+                  <p>A bare wire from <b>+</b> back to <b>&minus;</b>.</p>
+                  <p class="fragment">Nothing holds the current back.</p>
+                  <p class="fragment text-sn-theme">
+                    <b>Short circuit.</b> Never wire 3V3 straight to GND.
+                  </p>
+                </div>
+              </div>
             </section>
 
             <section data-auto-animate data-auto-animate-restart>
               <h2>The Arrows Point the Wrong Way</h2>
-              <p>Every schematic draws current flowing from <b>+</b> to <b>&minus;</b>.</p>
-              <p class="fragment">The electrons actually move from <b>&minus;</b> to <b>+</b>.</p>
+              <div class="row g-3">
+                <div class="col-6">
+                  <CircuitLoop client:visible controls={false} volts={3.3} ohms={330} pxPerMa={8} />
+                </div>
+                <div class="col-6 fragment">
+                  <CircuitLoop client:visible controls={false} volts={3.3} ohms={330} pxPerMa={8} electrons={true} />
+                </div>
+              </div>
               <p class="fragment text-sn-theme">
                 The direction was picked before anyone knew what was moving
                 &mdash; and it stuck.
