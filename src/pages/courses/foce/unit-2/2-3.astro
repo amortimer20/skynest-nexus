@@ -5,28 +5,70 @@ import Divider from "../../../../components/ui/Divider.astro";
 import Layout from "../../../../layouts/Layout.astro";
 import { Code } from "astro-expressive-code/components";
 
-import LedGpioCircuitDiagram from "../../../../assets/courses/foce/img/led-gpio-circuit-diagram.svg";
-import RedBoardPinCard from "../../../../assets/courses/foce/img/redboard-rp2350-pin-card.svg";
-import RedBoardPins28To33 from "../../../../assets/courses/foce/img/redboard-rp2350-pins-28-33.svg";
+import Breadboard from "../../../../assets/courses/foce/img/breadboard-base.svg";
+import BuildLed from "../../../../assets/courses/foce/img/breadboard-build-led.svg";
+import BuildGpio28 from "../../../../assets/courses/foce/img/breadboard-build-gpio28.svg";
+import ProbesResistor from "../../../../assets/courses/foce/img/breadboard-probes-resistor.svg";
+import ProbesPin from "../../../../assets/courses/foce/img/breadboard-probes-pin.svg";
+import OhmTriangle from "../../../../assets/courses/foce/img/ohms-law-triangle.svg";
+import OhmSolveV from "../../../../assets/courses/foce/img/ohms-law-solve-v.svg";
+import OhmSolveI from "../../../../assets/courses/foce/img/ohms-law-solve-i.svg";
+import OhmSolveR from "../../../../assets/courses/foce/img/ohms-law-solve-r.svg";
+import SchematicLoop from "../../../../assets/courses/foce/img/schematic-led-loop.svg";
+import SchematicVoltages from "../../../../assets/courses/foce/img/schematic-led-loop-voltages.svg";
+import Pin28 from "../../../../assets/courses/foce/img/redboard-rp2350-pin-28-bare.svg";
+import MeterZero from "../../../../assets/courses/foce/img/multimeter-reading-zero.svg";
+import MeterHigh from "../../../../assets/courses/foce/img/multimeter-diagram.svg";
 
 //#region CodeSnippets
-const Figure1 = `from machine import Pin
+const Figure1 = `I = V ÷ R
+  = 1.4 ÷ 330
+  = 0.0042 A
+  = 4.2 mA`;
+
+const Figure2 = `from machine import Pin
 
 led = Pin(28, Pin.OUT)
 led.value(1)`;
-const Task1 = `from machine import Pin
+
+const Figure3 = `led.value(0)`;
+
+const Figure4 = `led.value(1)`;
+
+const Figure5 = `led.value(1)
+led.value(0)`;
+
+const Figure6 = `led.value(1)
+time.sleep(1)
+led.value(0)`;
+
+const Task3 = `from machine import Pin
 
 led = Pin(28, Pin.OUT)
-led.value(1)
-`;
-const Task2 = `from machine import Pin
+led.value(1)`;
+
+const Task4 = `from machine import Pin
 import time
 
 led = Pin(28, Pin.OUT)
 led.value(1)
 time.sleep(1)
-led.value(0)
-`;
+led.value(0)`;
+
+const Break1 = `from machine import Pin
+
+led = Pin(29, Pin.OUT)
+led.value(1)`;
+
+const Break2 = `from machine import Pin
+import time
+
+led = Pin(28, Pin.OUT)
+led.value(1)
+led.value(0)`;
+
+const ShellLines = `>>> led.value(0)
+>>> led.value(1)`;
 //#endregion
 ---
 
@@ -53,88 +95,135 @@ led.value(0)
             <section>
               <h2>Key Concepts</h2>
               <p>Ohm's Law</p>
-              <p>GPIO Pins</p>
-              <p>Objects &amp; Pin()</p>
+              <p>Where the 3.3 V Goes</p>
+              <p>A Pin Your Code Controls</p>
+              <p>Code Becomes a Voltage</p>
             </section>
 
             <section data-auto-animate data-auto-animate-restart>
-              <h2>Yesterday's Circuit, One Question</h2>
-              <p>
-                Why <b class="text-sn-theme">330&Omega;</b>, specifically?
-                Would a different resistor have worked? Today's math
-                answers that.
-              </p>
+              <h2>Your Meter Already Knew</h2>
+              <p>Your resistor read about 1.4 V.</p>
+              <div class="diagram-layers">
+                <Image src={Breadboard} alt="A breadboard" />
+                <Image src={BuildLed} alt="2.2's build: a resistor and an LED between 3V3 and GND" />
+                <Image src={ProbesResistor} alt="Meter probes on either end of the resistor" />
+              </div>
+              <p class="fragment text-sn-theme">Today that reading becomes a current.</p>
             </section>
 
             <section data-auto-animate data-auto-animate-restart>
               <h2>Ohm's Law</h2>
               <p>
-                Voltage, current, and resistance aren't independent &mdash;
-                they're locked together by one equation:
+                <b class="text-sn-theme">Ohm's Law:</b> the voltage across a
+                resistor equals the current through it times its resistance.
               </p>
-              <p class="fragment"><b class="text-sn-theme">V = I &times; R</b></p>
-              <p class="fragment">Voltage (volts) = Current (amps) &times; Resistance (ohms)</p>
+              <div class="diagram-layers">
+                <Image src={OhmTriangle} alt="The Ohm's Law triangle: V on top, I and R on the bottom, with a times sign between them" />
+              </div>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Ohm's Law</h2>
+              <div class="diagram-layers">
+                <Image src={OhmTriangle} alt="The Ohm's Law triangle: V on top, I and R on the bottom, with a times sign between them" />
+                <Image src={OhmSolveV} alt="Circle V: V equals I times R" class="fragment" />
+                <Image src={OhmSolveI} alt="Circle I: I equals V divided by R" class="fragment" />
+                <Image src={OhmSolveR} alt="Circle R: R equals V divided by I" class="fragment" />
+              </div>
+              <p class="fragment text-sn-theme">
+                Cover the one you want. The other two tell you how.
+              </p>
             </section>
 
             <section data-auto-animate data-auto-animate-restart>
-              <h2>Rearranging the Formula</h2>
-              <p>Same equation, solved for a different variable:</p>
-              <p class="fragment"><b>I = V &divide; R</b> &mdash; solve for current</p>
-              <p class="fragment"><b>R = V &divide; I</b> &mdash; solve for resistance</p>
+              <h2>Your Resistor's Current</h2>
+              <p>About 1.4 V across 330 &Omega;. Solve for I.</p>
+              <div class="fragment">
+                <Code code={Figure1} frame="code" lang="txt" title="Value Trace" showLineNumbers={false} />
+              </div>
+              <p class="fragment text-sn-theme">
+                Not the 10 mA from 2.1's simulator. Where did the rest go?
+              </p>
             </section>
 
             <section data-auto-animate data-auto-animate-restart>
-              <h2>Worked Example: Checking Yesterday's Resistor</h2>
-              <p>
-                3.3V source, 330&Omega; resistor. How much current flows?
-              </p>
-              <p class="fragment">I = V &divide; R = 3.3 &divide; 330 = <b class="text-sn-theme">0.01A (10mA)</b></p>
+              <h2>The LED Took Its Share</h2>
+              <div class="diagram-layers" style="max-width: 560px">
+                <Image src={SchematicLoop} alt="2.2's circuit as a loop: 3V3, a 330 ohm resistor, an LED, GND" />
+                <Image src={SchematicVoltages} alt="About 1.4 volts across the resistor and about 1.9 volts across the LED: 3.3 volts in total" class="fragment" />
+              </div>
               <p class="fragment">
-                That's a safe, small current for an LED &mdash; which is
-                exactly why 330&Omega; gets picked so often, not because
-                it's the only option.
+                Only the resistor's 1.4 V pushes current through its 330 &Omega;
+                &mdash; so about 4 mA flows.
               </p>
             </section>
 
             <section data-auto-animate data-auto-animate-restart>
-              <h2>Meet the RedBoard RP2350</h2>
-              <Image src={RedBoardPins28To33} alt="The SparkFun IoT RedBoard RP2350 with the block of six pins labeled 33 through 28 outlined on the top header" width={620} />
+              <h2>A Pin Your Code Controls</h2>
               <p>
-                The board you'll use the rest of this unit. Its{" "}
-                <b class="text-sn-theme">GPIO pins</b> (General Purpose
-                Input/Output) can be controlled entirely by code. The six
-                outlined above are the ones you'll wire to.
+                A <b class="text-sn-theme">GPIO pin</b> (general-purpose
+                input/output) is a pin your code sets to 3.3 V or 0 V.
               </p>
-            </section>
-
-            <section data-auto-animate data-auto-animate-restart>
-              <h2>Digital Pins: On or Off</h2>
-              <p>
-                A digital pin has exactly two states: <b>HIGH</b>
-                (on, about 3.3V) or <b>LOW</b> (off, 0V). No in-between
-                &mdash; that comes later, with analog pins.
+              <Image src={Pin28} alt="The RedBoard with GPIO 28 highlighted on the top header" width={520} />
+              <p class="fragment text-sn-theme">
+                Pin 28 replaces yesterday's always-on 3V3.
               </p>
             </section>
 
             <section data-auto-animate data-auto-animate-restart>
               <h2>Meet Your First Object</h2>
-              <Code code={Figure1} frame="code" lang="python" showLineNumbers={false} />
+              <Code code={Figure2} frame="code" lang="python" showLineNumbers={false} />
               <p class="fragment">
-                <code>Pin(28, Pin.OUT)</code> creates an{" "}
-                <b class="text-sn-theme">object</b> &mdash; something that
-                bundles together information (which pin, which direction)
-                and actions you can perform on it.{" "}
-                <code>led.value(1)</code> calls one of those actions,
-                called a <b class="text-sn-theme">method</b>, using a dot.
+                <code>led</code> is an <b class="text-sn-theme">object</b>: a
+                name for pin 28 that you give commands to.
+              </p>
+              <p class="fragment">
+                <code>led.value(1)</code> sets it <b>HIGH</b>: 3.3 V.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Code Becomes a Voltage</h2>
+              <div class="row g-4 align-items-start">
+                <div class="col-6">
+                  <Code code={Figure3} frame="code" lang="python" showLineNumbers={false} class="mb-2" />
+                  <Image src={MeterZero} alt="The multimeter reading 0.00 volts on pin 28" width={200} />
+                </div>
+                <div class="col-6 fragment">
+                  <Code code={Figure4} frame="code" lang="python" showLineNumbers={false} class="mb-2" />
+                  <Image src={MeterHigh} alt="The multimeter reading 3.29 volts on pin 28" width={200} />
+                </div>
+              </div>
+              <p class="fragment text-sn-theme">
+                Unit 1 changed words on a screen. This changes a voltage you can
+                measure.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Too Fast to See</h2>
+              <Code code={Figure5} frame="code" lang="python" showLineNumbers={false} />
+              <p class="fragment text-sn-theme">Does the LED light?</p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Too Fast to See</h2>
+              <Code code={Figure6} frame="code" lang="python" showLineNumbers={false} />
+              <p class="fragment">
+                <b>It did light</b> &mdash; for a few millionths of a second.
+              </p>
+              <p class="fragment text-sn-theme">
+                <code>time.sleep(1)</code> holds it on long enough to see.
               </p>
             </section>
 
             <section>
               <h2>Today's Objectives</h2>
               <ul>
-                <li>Calculating voltage, current, or resistance with Ohm's Law</li>
-                <li>Explaining what a GPIO pin is and its two digital states</li>
-                <li>Writing your first line of code to control a real LED</li>
+                <li>Calculating current, voltage, or resistance with Ohm's Law</li>
+                <li>Explaining where a circuit's voltage goes</li>
+                <li>Explaining what a GPIO pin is and its two states</li>
+                <li>Writing code that controls a real LED</li>
               </ul>
             </section>
 
@@ -143,15 +232,17 @@ led.value(0)
               <div class="text-start">
                 <dl>
                   <dt>Ohm's Law</dt>
-                  <dd>The relationship V = I &times; R between voltage, current, and resistance.</dd>
-                  <dt>GPIO</dt>
-                  <dd>General Purpose Input/Output &mdash; a microcontroller pin that code can control.</dd>
-                  <dt>Digital Pin</dt>
-                  <dd>A pin with exactly two states: HIGH (on) or LOW (off).</dd>
+                  <dd>Voltage equals current times resistance: V = I &times; R.</dd>
+                  <dt>GPIO Pin</dt>
+                  <dd>A general-purpose input/output pin that code can control.</dd>
+                  <dt>HIGH</dt>
+                  <dd>A pin set to 1: on, at 3.3 V.</dd>
+                  <dt>LOW</dt>
+                  <dd>A pin set to 0: off, at 0 V.</dd>
                   <dt>Object</dt>
-                  <dd>Something that bundles data and actions together &mdash; like a Pin, which knows its number and direction, and has actions you can call on it.</dd>
+                  <dd>A named thing in code that holds data and accepts commands.</dd>
                   <dt>Method</dt>
-                  <dd>An action you call on an object using dot notation, like <code>led.value(1)</code>.</dd>
+                  <dd>A command an object accepts, like <code>value()</code>.</dd>
                 </dl>
               </div>
             </section>
@@ -164,69 +255,135 @@ led.value(0)
         <section id="build">
           <h2>Build</h2>
 
-          <hr class="my-4" />
-
-          <h3>Task 1: Ohm's Law Practice</h3>
-          <ul>
-            <li>A circuit has 3.3V across a 330&Omega; resistor. What's the current?</li>
-            <li>A circuit has 3.3V, and you want exactly 3.3mA (0.0033A) of current. What resistance do you need?</li>
-            <li>A circuit has a 220&Omega; resistor with 10mA (0.01A) flowing through it. What's the voltage?</li>
-          </ul>
-
-          <hr class="my-4" />
-
-          <h3>Task 2: Rewire to a GPIO Pin</h3>
-          <ul>
-            <li>Move your LED and resistor from yesterday's fixed 3.3V pin to GPIO 28, keeping GND the same.</li>
-            <li>The LED should now be off &mdash; a GPIO pin starts LOW until code says otherwise.</li>
-          </ul>
-
           <p>
-            <b>Finding GPIO 28 on the board:</b> look along the block of eight
-            pins on the top header for the one marked <code>28</code> &mdash;
-            its neighbors are <code>29</code> on one side and{" "}
-            <code>0/TXD</code> on the other. Keep this card handy; you will be
-            hunting for pins all unit.
+            Start from yesterday's build. Have your Activity 2.2 sheet out: Task 1
+            needs your resistor reading.
           </p>
 
-          <Image src={RedBoardPinCard} alt="Reference card for the SparkFun IoT RedBoard RP2350, with the six pins labeled 33 through 28 outlined on the top header, and a note that the printed numbers are GPIO numbers rather than positions" width={620} class="my-3" />
+          <div class="alert alert-secondary" role="note">
+            <p class="mb-0">
+              <b class="text-sn-theme">Unplug the USB cable</b> whenever you
+              change the wiring.
+            </p>
+          </div>
 
-          <Image src={LedGpioCircuitDiagram} alt="Circuit diagram showing the resistor and LED now wired to GPIO 28 instead of the fixed 3.3V pin" width={560} class="my-3" />
+          <hr class="my-4" />
 
-          <!-- PHOTO: circuit rewired to GPIO 28, LED off -->
-          <div
-            class="border border-secondary rounded p-4 my-3 text-center text-secondary"
-            style="border-style: dashed !important;"
-          >
-            [PHOTO PLACEHOLDER &mdash; Task 2: Circuit Rewired to GPIO 28, LED Off]
+          <h3>Task 1: Your Resistor's Current</h3>
+          <ul>
+            <li>
+              Find your resistor reading from Activity 2.2, Task 4. If you don't
+              have one, use 1.4 V.
+            </li>
+            <li>
+              <b>Use I = V &divide; R to find the current</b> through your 330 &Omega;
+              resistor. Show the formula, the numbers, and the answer in mA.
+            </li>
+            <li>
+              Activity 2.1's simulator said 3.3 V across 330 &Omega; is 10 mA. In
+              one sentence, <b class="text-sn-theme">explain why your real
+              current is smaller.</b>
+            </li>
+            <li>Then solve the two problems on your sheet, showing your work.</li>
+          </ul>
+
+          <div class="diagram-layers my-3" style="max-width: 640px">
+            <Image src={OhmTriangle} alt="The Ohm's Law triangle: V on top, I and R on the bottom" />
+          </div>
+
+          <hr class="my-4" />
+
+          <h3>Task 2: Move One Wire</h3>
+          <p>With the USB cable unplugged:</p>
+          <ol>
+            <li>Take out the red jumper from the + rail to a8, and the wire from 3V3 to the + rail.</li>
+            <li>
+              <b>Run a wire from GPIO 28 to a8.</b> Pin 28 is on the top header.
+            </li>
+            <li>Plug in the USB cable. <b>The LED stays dark</b> &mdash; nothing has told pin 28 to turn on.</li>
+            <li>
+              Measure the pin: red probe in <b>e8</b>, black probe on the &minus;
+              rail. Record the reading.
+            </li>
+          </ol>
+
+          <div class="diagram-layers my-3">
+            <Image src={Breadboard} alt="A breadboard" />
+            <Image src={BuildGpio28} alt="The rewired build: an orange wire from GPIO 28 to a8, the resistor b8 to b12, the LED in c12 and c13, and the black jumper to the minus rail, which goes to GND" />
+            <Image src={ProbesPin} alt="Probes in e8 and on the minus rail" />
+          </div>
+
+          <div class="text-center my-3">
+            <Image src={Pin28} alt="The RedBoard with GPIO 28 highlighted on the top header" width={560} class="img-fluid" />
+            <p class="text-body-secondary mt-2 mb-0">
+              GPIO 28, on the top header. The numbers are pin names, not positions.
+            </p>
           </div>
 
           <hr class="my-4" />
 
           <h3>Task 3: Your First Code</h3>
           <ul>
-            <li>Create a new MicroPython program named <b class="text-sn-theme">2-3-first-blink</b>.</li>
-            <li>Import <code>Pin</code>, create a <code>Pin</code> object for GPIO 28 set as output, and turn it on.</li>
+            <li>
+              In Thonny, start a new file and type the program below. Save it to{" "}
+              <b>This computer</b> as <b class="text-sn-theme">2-3-first-light</b>.
+            </li>
+            <li>Press <b>Run</b>. The LED lights.</li>
+            <li>
+              <b>Measure e8 again</b>, the same way as Task 2. Record the reading.
+            </li>
+            <li>
+              In Thonny's <b>Shell</b> at the bottom, type each line below and press
+              Enter. Watch the LED after each one. If the Shell won't take them, add
+              them to the end of your file and press Run instead.
+            </li>
           </ul>
 
-          <Code code={Task1} frame="code" lang="python" title="Ohm's Law and Meet the Microcontroller" mark={{ range: "4" }} />
+          <Code code={Task3} frame="code" lang="python" title="2-3-first-light" />
+          <Code code={ShellLines} frame="terminal" lang="python" title="Shell" class="mt-3" />
 
           <hr class="my-4" />
 
-          <h3>Task 4: Turn It Off (and Blink Once)</h3>
+          <h3>Task 4: Blink Once</h3>
           <ul>
-            <li>Import <code>time</code>, wait one second after turning the LED on, then turn it off.</li>
+            <li>Add the three new lines. Run it: the LED lights for one second, then goes out.</li>
+            <li>
+              <b>Change the 1 to 0.1</b>, then to <b>3</b>. Run each, and write down
+              what <code>time.sleep()</code>'s number means. Then put it back to 1.
+            </li>
           </ul>
 
-          <Code code={Task2} frame="code" lang="python" title="Ohm's Law and Meet the Microcontroller" mark={{ range: "6-7" }} ins={{ range: "2,6-7" }} />
+          <Code code={Task4} frame="code" lang="python" title="2-3-first-light" ins={{ range: "2,6-7" }} />
 
-          <!-- PHOTO: LED lit while the script runs -->
-          <div
-            class="border border-secondary rounded p-4 my-3 text-center text-secondary"
-            style="border-style: dashed !important;"
-          >
-            [PHOTO PLACEHOLDER &mdash; Task 3/4: LED Lit Under Code Control]
-          </div>
+          <hr class="my-4" />
+
+          <h3>Task 5: Break It on Purpose</h3>
+          <p>Two changes, one at a time. Record what happens, and undo each one before the next.</p>
+
+          <ol>
+            <li>
+              <b>The wrong pin.</b> Run this version, with 29 in place of 28. Does
+              the LED light? Is there an error? Then measure <b>pin 29</b> itself:
+              push a jumper into the pin 29 socket on the top header, red probe on
+              it, black on the &minus; rail.
+            </li>
+          </ol>
+
+          <Code code={Break1} frame="code" lang="python" title="2-3-first-light — wrong pin" mark={{ range: "3" }} />
+
+          <ol start="2">
+            <li class="mt-3">
+              <b>No sleep.</b> Delete the <code>time.sleep(1)</code> line and run it.
+              What do you see?
+            </li>
+          </ol>
+
+          <Code code={Break2} frame="code" lang="python" title="2-3-first-light — no sleep" />
+
+          <p class="mt-3">
+            <b class="text-sn-theme">Neither one is an error.</b> Both programs run
+            to the end and Thonny reports nothing. Say what each one actually did.
+          </p>
         </section>
 
         <Divider variant="8" classes="my-5" />
@@ -235,12 +392,11 @@ led.value(0)
         <section id="checkpoint">
           <h2>Checkpoint</h2>
 
-          <p>When you run your script, the LED should:</p>
-
           <ul>
-            <li>Turn on immediately</li>
-            <li>Stay on for about one second</li>
-            <li>Turn off, and the script should end</li>
+            <li>Your current is worked out with the formula and the numbers, in mA</li>
+            <li>Pin 28 read about 0 V before your code, and about 3.3 V after</li>
+            <li>Your LED lights for one second, then goes out</li>
+            <li>Both Task 5 results are recorded, including the pin 29 reading</li>
           </ul>
         </section>
 
@@ -253,9 +409,9 @@ led.value(0)
           <p>Answer the following questions before submitting your work.</p>
 
           <ol>
-            <li>Walk through the math: given a 3.3V source and a 330&Omega; resistor, what's the current, and how did you calculate it?</li>
-            <li>In <code>led = Pin(28, Pin.OUT)</code>, what is <code>led</code>, and what does calling <code>led.value(1)</code> actually do?</li>
-            <li>Why did you move the LED from the 3.3V/GND rail to a GPIO pin before writing any code &mdash; what did that change make possible?</li>
+            <li>Show how you calculated the current through your resistor from your Activity 2.2 reading, and explain why it was less than the 10 mA the 2.1 simulator showed.</li>
+            <li>Before your code ran, pin 28 read about 0 V; after <code>led.value(1)</code>, about 3.3 V. Explain what <code>led.value(1)</code> actually does to the pin.</li>
+            <li>With <code>Pin(29, Pin.OUT)</code>, the program ran with no error, but the LED stayed dark. Explain why the computer couldn't tell you anything was wrong.</li>
           </ol>
         </section>
 
@@ -265,7 +421,7 @@ led.value(0)
         <section id="submit">
           <h2>Submit</h2>
 
-          <p>Submit the required files to the appropriate dropbox.</p>
+          <p>Submit your <b class="text-sn-theme">2-3-first-light</b> program file and your completed Activity 2.3 sheet.</p>
 
           <h1
             class="text-center mt-5 text-sn-theme border border-primary slow-flash"

@@ -159,16 +159,28 @@ function ledTop(ca, cc, y) {
 const hx = (h) => colX(Number(h.slice(1)));
 const hy = (h) => rowY(h[0]);
 
-function build({ reversed = false } = {}) {
+const ORANGE = "rgb(245,140,20)";
+
+// source "3v3": 2.2's always-on build, fed from the + rail.
+// source "gpio28": 2.3's build. The 3V3 wire and the red jumper come out, and a
+// wire from GPIO 28 lands in a8 instead, so code decides when the LED gets power.
+function build({ reversed = false, source = "3v3" } = {}) {
   const b = BUILD;
   const parts = [];
   // Off-board wires from the RedBoard
-  parts.push(wire(40, RAIL.topPlus, colX(2), RAIL.topPlus, RED));
-  parts.push(`<text x="36" y="${RAIL.topPlus + 28}" fill="${RED}" font-size="15" font-weight="bold" ${FONT}>to 3V3</text>`);
+  if (source === "3v3") {
+    parts.push(wire(40, RAIL.topPlus, colX(2), RAIL.topPlus, RED));
+    parts.push(`<text x="36" y="${RAIL.topPlus + 28}" fill="${RED}" font-size="15" font-weight="bold" ${FONT}>to 3V3</text>`);
+  }
   parts.push(wire(40, RAIL.topMinus, colX(2), RAIL.topMinus, "rgb(30,30,30)"));
   parts.push(`<text x="36" y="${RAIL.topMinus - 14}" fill="white" font-size="15" font-weight="bold" ${FONT}>to GND</text>`);
   // On-board jumpers
-  parts.push(wire(colX(b.plusJumper.rail), RAIL.topPlus, hx(b.plusJumper.hole), hy(b.plusJumper.hole), RED, { arc: 0 }));
+  if (source === "3v3") {
+    parts.push(wire(colX(b.plusJumper.rail), RAIL.topPlus, hx(b.plusJumper.hole), hy(b.plusJumper.hole), RED, { arc: 0 }));
+  } else {
+    parts.push(wire(40, 128, hx(b.plusJumper.hole), hy(b.plusJumper.hole), ORANGE, { arc: -10 }));
+    parts.push(`<text x="36" y="118" fill="${ORANGE}" font-size="15" font-weight="bold" ${FONT}>to GPIO 28</text>`);
+  }
   parts.push(wire(hx(b.minusJumper.hole), hy(b.minusJumper.hole), colX(b.minusJumper.rail), RAIL.topMinus, "rgb(30,30,30)", { arc: 30 }));
   parts.push(resistor(Number(b.resistor[0].slice(1)), Number(b.resistor[1].slice(1)), hy(b.resistor[0])));
   const [a, c] = reversed ? [b.led.cathode, b.led.anode] : [b.led.anode, b.led.cathode];
@@ -191,6 +203,7 @@ export const PROBES = {
   supply: { red: [20, "topPlus"], black: [20, "topMinus"] },
   resistor: { red: "e8", black: "e12" },
   led: { red: "e12", black: "e13" },
+  pin: { red: "e8", black: [20, "topMinus"] },
 };
 
 function probes(name) {
@@ -359,11 +372,11 @@ function ledAnatomy() {
   ].join("\n  "));
 }
 
-function multimeter() {
+function multimeter(reading = "3.29") {
   return svg(420, 560, [
     `<rect x="40" y="20" width="340" height="500" rx="28" fill="rgb(240,170,30)" stroke="rgb(170,110,10)" stroke-width="3" />`,
     `<rect x="70" y="50" width="280" height="110" rx="10" fill="rgb(150,170,140)" stroke="rgb(60,70,60)" stroke-width="3" />`,
-    `<text x="320" y="132" text-anchor="end" fill="rgb(20,30,20)" font-size="68" font-family="monospace" font-weight="bold">3.29</text>`,
+    `<text x="320" y="132" text-anchor="end" fill="rgb(20,30,20)" font-size="68" font-family="monospace" font-weight="bold">${reading}</text>`,
     `<text x="330" y="150" text-anchor="end" fill="rgb(20,30,20)" font-size="20" ${FONT}>V</text>`,
     // Dial
     `<circle cx="210" cy="300" r="78" fill="rgb(40,40,45)" stroke="rgb(20,20,20)" stroke-width="3" />`,
@@ -377,6 +390,49 @@ function multimeter() {
     `<circle cx="280" cy="440" r="18" fill="${RED}" stroke="rgb(120,10,20)" stroke-width="3" />`,
     label(140, 490, "COM", { color: "rgb(20,20,20)", size: 18, bold: true }),
     label(280, 490, "VΩ", { color: "rgb(20,20,20)", size: 18, bold: true }),
+  ].join("\n  "));
+}
+
+// ---------------------------------------------------------------- Ohm's Law
+
+// The triangle on the left, and one overlay per rearrangement: each circles
+// the quantity being solved for and writes its formula on the right.
+const OHM = { top: [260, 70], left: [70, 400], right: [450, 400], split: 250 };
+
+function ohmTriangle() {
+  const [tx, ty] = OHM.top, [lx, ly] = OHM.left, [rx] = OHM.right;
+  return svg(900, 440, [
+    `<polygon points="${tx},${ty} ${lx},${ly} ${rx},${ly}" fill="rgb(20,20,35)" stroke="white" stroke-width="4" stroke-linejoin="round" />`,
+    `<line x1="${tx - (tx - lx) * (OHM.split - ty) / (ly - ty)}" y1="${OHM.split}" x2="${tx + (rx - tx) * (OHM.split - ty) / (ly - ty)}" y2="${OHM.split}" stroke="white" stroke-width="4" />`,
+    `<line x1="${tx}" y1="${OHM.split}" x2="${tx}" y2="${ly}" stroke="white" stroke-width="4" />`,
+    label(tx, 205, "V", { size: 76, bold: true }),
+    label(tx - 82, 355, "I", { size: 76, bold: true }),
+    label(tx + 82, 355, "R", { size: 76, bold: true }),
+    label(tx, 345, "×", { size: 34, color: "lightgray" }),
+    label(tx, 432, "volts = amps × ohms", { size: 18, color: "lightgray" }),
+  ].join("\n  "));
+}
+
+function ohmSolve(which) {
+  const [tx] = OHM.top;
+  const spec = {
+    V: { at: [tx, 180], text: "V = I × R", y: 140 },
+    I: { at: [tx - 82, 330], text: "I = V ÷ R", y: 250 },
+    R: { at: [tx + 82, 330], text: "R = V ÷ I", y: 360 },
+  }[which];
+  return svg(900, 440, [
+    `<circle cx="${spec.at[0]}" cy="${spec.at[1]}" r="52" fill="none" stroke="${CYAN}" stroke-width="6" />`,
+    label(560, spec.y, spec.text, { anchor: "start", color: CYAN, size: 46, bold: true }),
+  ].join("\n  "));
+}
+
+// Where the 3.3 V goes in 2.2's loop. Approximate on purpose: a red LED takes
+// about 1.9 V at a few milliamps, and the resistor gets the rest.
+function schematicLoopVoltages() {
+  return svg(600, 380, [
+    label(300, 128, "≈ 1.4 V", { color: CYAN, size: 22, bold: true }),
+    label(410, 192, "≈ 1.9 V", { anchor: "end", color: CYAN, size: 22, bold: true }),
+    label(250, 230, "3.3 V in total", { color: "lightgray", size: 20 }),
   ].join("\n  "));
 }
 
@@ -427,3 +483,11 @@ emit("schematic-led-line", schematicLine());
 emit("schematic-symbol-sheet", symbolSheet());
 emit("led-anatomy-diagram", ledAnatomy());
 emit("multimeter-diagram", multimeter());
+emit("multimeter-reading-zero", multimeter("0.00"));
+emit("breadboard-build-gpio28", build({ source: "gpio28" }));
+emit("breadboard-probes-pin", probes("pin"));
+emit("schematic-led-loop-voltages", schematicLoopVoltages());
+emit("ohms-law-triangle", ohmTriangle());
+emit("ohms-law-solve-v", ohmSolve("V"));
+emit("ohms-law-solve-i", ohmSolve("I"));
+emit("ohms-law-solve-r", ohmSolve("R"));
