@@ -137,55 +137,147 @@ function resistor(c1, c2, y) {
   ].join("\n  ");
 }
 
-function ledTop(ca, cc, y) {
+// LED colors: the dome, its outline, its highlight, and an unlit version.
+export const LED = {
+  red: { fill: RED, stroke: "rgb(140,10,20)", shine: "rgb(255,110,120)", dim: "rgb(75,20,25)" },
+  yellow: { fill: "rgb(250,205,30)", stroke: "rgb(150,115,0)", shine: "rgb(255,240,150)", dim: "rgb(80,70,20)" },
+  green: { fill: "rgb(40,195,80)", stroke: "rgb(10,110,40)", shine: "rgb(150,240,170)", dim: "rgb(20,65,35)" },
+};
+
+function ledTop(ca, cc, y, { color = "red", callout = true } = {}) {
   // Seen from above, as it really sits: a 5 mm dome covering both holes, its
-  // rim flattened on the cathode side. The anode is marked with a "+".
+  // rim flattened on the cathode side.
+  const c = LED[color];
   const xa = colX(ca), xc = colX(cc);
   const cx = (xa + xc) / 2;
   const flatX = xc > xa ? cx + 13 : cx - 13; // flat edge faces the cathode
   const r = 17;
   const dy = Math.sqrt(r * r - 13 * 13);
   const sweep = xc > xa ? 0 : 1;
-  return [
-    `<path d="M ${flatX} ${y - dy} A ${r} ${r} 0 1 ${sweep} ${flatX} ${y + dy} Z" fill="${RED}" stroke="rgb(140,10,20)" stroke-width="2" />`,
-    `<circle cx="${cx}" cy="${y}" r="9" fill="rgb(255,110,120)" fill-opacity="0.7" />`,
-    // Callout off to the side, clear of every hole the build and probes use
-    `<line x1="${flatX + (xc > xa ? 3 : -3)}" y1="${y}" x2="${cx + 64}" y2="${y - 4}" stroke="rgb(90,90,90)" stroke-width="1.5" />`,
-    `<rect x="${cx + 64}" y="${y - 17}" width="98" height="24" rx="4" fill="rgb(236,236,230)" />`,
-    `<text x="${cx + 68}" y="${y}" fill="rgb(60,60,60)" font-size="15" font-weight="bold" ${FONT}>flat side (−)</text>`,
-  ].join("\n  ");
+  const parts = [
+    `<path d="M ${flatX} ${y - dy} A ${r} ${r} 0 1 ${sweep} ${flatX} ${y + dy} Z" fill="${c.fill}" stroke="${c.stroke}" stroke-width="2" />`,
+    `<circle cx="${cx}" cy="${y}" r="9" fill="${c.shine}" fill-opacity="0.7" />`,
+  ];
+  if (callout) {
+    // Off to the side, clear of every hole the build and probes use. Only
+    // drawn for a lone LED: in a row of them it would cover the next one.
+    parts.push(
+      `<line x1="${flatX + (xc > xa ? 3 : -3)}" y1="${y}" x2="${cx + 64}" y2="${y - 4}" stroke="rgb(90,90,90)" stroke-width="1.5" />`,
+      `<rect x="${cx + 64}" y="${y - 17}" width="98" height="24" rx="4" fill="rgb(236,236,230)" />`,
+      `<text x="${cx + 68}" y="${y}" fill="rgb(60,60,60)" font-size="15" font-weight="bold" ${FONT}>flat side (−)</text>`,
+    );
+  }
+  return parts.join("\n  ");
 }
 
 const hx = (h) => colX(Number(h.slice(1)));
 const hy = (h) => rowY(h[0]);
 
-const ORANGE = "rgb(245,140,20)";
+// Signal wire colors, one per GPIO pin, so a wire can be followed by eye.
+const PIN_WIRE = {
+  28: "rgb(245,140,20)",
+  29: "rgb(230,200,30)",
+  30: "rgb(50,180,90)",
+  31: "rgb(60,140,230)",
+  32: "rgb(170,90,220)",
+};
+
+// The nearest rail hole at or left of a column: columns 1, 7, 13, 19 and 25
+// fall in the gaps between the rail's groups of five.
+const railCol = (c) => (RAIL_COLS.includes(c) ? c : [...RAIL_COLS].reverse().find((r) => r < c));
+
+const gndWire = () => [
+  wire(40, RAIL.topMinus, colX(2), RAIL.topMinus, "rgb(30,30,30)"),
+  `<text x="36" y="${RAIL.topMinus - 14}" fill="white" font-size="15" font-weight="bold" ${FONT}>to GND</text>`,
+].join("\n  ");
+
+// One LED channel, six columns wide starting at c0: the GPIO wire drops in
+// from the RedBoard's header above the board to a(c0), the resistor runs
+// b(c0) to b(c0+4), the LED's anode is c(c0+4) and its cathode c(c0+5), and a
+// jumper takes a(c0+5) up and left to the top − rail at column c0+4, so it
+// never lands in a column a GPIO wire crosses. 2.3 is the c0 = 8 channel.
+export const CHANNELS = [
+  { c0: 8, pin: 28, color: "red" },
+  { c0: 14, pin: 29, color: "yellow" },
+  { c0: 20, pin: 30, color: "green" },
+];
+
+function channel({ c0, pin, color }, { callout = false } = {}) {
+  const top = 30;
+  return [
+    wire(colX(c0), top, colX(c0), rowY("a"), PIN_WIRE[pin]),
+    `<text x="${colX(c0)}" y="${top - 12}" text-anchor="middle" fill="${PIN_WIRE[pin]}" font-size="15" font-weight="bold" ${FONT}>GPIO ${pin}</text>`,
+    resistor(c0, c0 + 4, rowY("b")),
+    ledTop(c0 + 4, c0 + 5, rowY("c"), { color, callout }),
+    wire(colX(c0 + 5), rowY("a"), colX(railCol(c0 + 4)), RAIL.topMinus, "rgb(30,30,30)", { arc: 30 }),
+  ].join("\n  ");
+}
 
 // source "3v3": 2.2's always-on build, fed from the + rail.
-// source "gpio28": 2.3's build. The 3V3 wire and the red jumper come out, and a
-// wire from GPIO 28 lands in a8 instead, so code decides when the LED gets power.
-function build({ reversed = false, source = "3v3" } = {}) {
-  const b = BUILD;
+// source "gpio": 2.3 on. The 3V3 wire and the red jumper are gone, and each
+// LED is a channel driven by its own GPIO pin.
+function build({ reversed = false, source = "3v3", channels = CHANNELS.slice(0, 1), gnd = true, callout = true } = {}) {
   const parts = [];
-  // Off-board wires from the RedBoard
+  if (gnd) parts.push(gndWire());
   if (source === "3v3") {
+    const b = BUILD;
     parts.push(wire(40, RAIL.topPlus, colX(2), RAIL.topPlus, RED));
     parts.push(`<text x="36" y="${RAIL.topPlus + 28}" fill="${RED}" font-size="15" font-weight="bold" ${FONT}>to 3V3</text>`);
-  }
-  parts.push(wire(40, RAIL.topMinus, colX(2), RAIL.topMinus, "rgb(30,30,30)"));
-  parts.push(`<text x="36" y="${RAIL.topMinus - 14}" fill="white" font-size="15" font-weight="bold" ${FONT}>to GND</text>`);
-  // On-board jumpers
-  if (source === "3v3") {
-    parts.push(wire(colX(b.plusJumper.rail), RAIL.topPlus, hx(b.plusJumper.hole), hy(b.plusJumper.hole), RED, { arc: 0 }));
+    parts.push(wire(colX(b.plusJumper.rail), RAIL.topPlus, hx(b.plusJumper.hole), hy(b.plusJumper.hole), RED));
+    parts.push(wire(hx(b.minusJumper.hole), hy(b.minusJumper.hole), colX(b.minusJumper.rail), RAIL.topMinus, "rgb(30,30,30)", { arc: 30 }));
+    parts.push(resistor(Number(b.resistor[0].slice(1)), Number(b.resistor[1].slice(1)), hy(b.resistor[0])));
+    const [a, c] = reversed ? [b.led.cathode, b.led.anode] : [b.led.anode, b.led.cathode];
+    parts.push(ledTop(Number(a.slice(1)), Number(c.slice(1)), hy(a)));
   } else {
-    parts.push(wire(40, 128, hx(b.plusJumper.hole), hy(b.plusJumper.hole), ORANGE, { arc: -10 }));
-    parts.push(`<text x="36" y="118" fill="${ORANGE}" font-size="15" font-weight="bold" ${FONT}>to GPIO 28</text>`);
+    const lone = callout && channels.length === 1;
+    for (const ch of channels) parts.push(channel(ch, { callout: lone }));
   }
-  parts.push(wire(hx(b.minusJumper.hole), hy(b.minusJumper.hole), colX(b.minusJumper.rail), RAIL.topMinus, "rgb(30,30,30)", { arc: 30 }));
-  parts.push(resistor(Number(b.resistor[0].slice(1)), Number(b.resistor[1].slice(1)), hy(b.resistor[0])));
-  const [a, c] = reversed ? [b.led.cathode, b.led.anode] : [b.led.anode, b.led.cathode];
-  parts.push(ledTop(Number(a.slice(1)), Number(c.slice(1)), hy(a)));
   return svg(BB_W, BB_H, parts.join("\n  "));
+}
+
+// ---------------------------------------------------------------- LED frames
+
+// A row of LEDs seen from the front, some lit: one frame of a light sequence.
+function ledFrame(colors, lit, caption) {
+  const w = 120 * colors.length + 40;
+  const parts = colors.map((color, i) => {
+    const c = LED[color];
+    const x = 80 + i * 120, y = 78;
+    const on = lit.includes(i);
+    return [
+      on ? `<circle cx="${x}" cy="${y}" r="52" fill="${c.fill}" fill-opacity="0.22" />` : "",
+      `<path d="M ${x - 30} ${y + 34} L ${x - 30} ${y} A 30 30 0 0 1 ${x + 30} ${y} L ${x + 30} ${y + 34} Z" fill="${on ? c.fill : c.dim}" stroke="${on ? "white" : "rgb(90,90,90)"}" stroke-width="2" />`,
+      on ? `<ellipse cx="${x - 10}" cy="${y - 8}" rx="8" ry="12" fill="white" fill-opacity="0.45" />` : "",
+    ].join("");
+  });
+  parts.push(label(w / 2, 158, caption, { color: "lightgray", size: 22 }));
+  return svg(w, 172, parts.join("\n  "));
+}
+
+// Three branches from three pins, each through its own resistor and LED, to
+// one shared ground.
+function schematicThreeLed() {
+  const rows = [[28, 70], [29, 170], [30, 270]];
+  const parts = [];
+  for (const [pin, y] of rows) {
+    parts.push(
+      `<circle cx="110" cy="${y}" r="6" fill="${CYAN}" />`,
+      label(96, y + 7, `GPIO ${pin}`, { anchor: "end", color: CYAN, bold: true }),
+      `<line x1="110" y1="${y}" x2="210" y2="${y}" stroke="white" stroke-width="3" />`,
+      zigzagH(210, 310, y),
+      `<line x1="310" y1="${y}" x2="420" y2="${y}" stroke="white" stroke-width="3" />`,
+      ledSymbol(440, y, "right"),
+      `<line x1="458" y1="${y}" x2="600" y2="${y}" stroke="white" stroke-width="3" />`,
+      `<circle cx="600" cy="${y}" r="5" fill="white" />`,
+    );
+  }
+  parts.push(
+    label(260, 50, "330 Ω", { size: 16, color: "lightgray" }),
+    `<line x1="600" y1="70" x2="600" y2="320" stroke="white" stroke-width="3" />`,
+    ground(600, 320),
+    label(650, 352, "GND", { anchor: "start", color: CYAN, bold: true }),
+  );
+  return svg(760, 380, parts.join("\n  "));
 }
 
 // Probe markers: where the red and black probes touch, via a jumper wire
@@ -484,10 +576,23 @@ emit("schematic-symbol-sheet", symbolSheet());
 emit("led-anatomy-diagram", ledAnatomy());
 emit("multimeter-diagram", multimeter());
 emit("multimeter-reading-zero", multimeter("0.00"));
-emit("breadboard-build-gpio28", build({ source: "gpio28" }));
+emit("breadboard-build-gpio28", build({ source: "gpio" }));
 emit("breadboard-probes-pin", probes("pin"));
 emit("schematic-led-loop-voltages", schematicLoopVoltages());
 emit("ohms-law-triangle", ohmTriangle());
 emit("ohms-law-solve-v", ohmSolve("V"));
 emit("ohms-law-solve-i", ohmSolve("I"));
 emit("ohms-law-solve-r", ohmSolve("R"));
+emit("breadboard-build-three-led", build({ source: "gpio", channels: CHANNELS }));
+emit("breadboard-add-29-30", build({ source: "gpio", channels: CHANNELS.slice(1), gnd: false }));
+emit("schematic-three-led", schematicThreeLed());
+const RYG = ["red", "yellow", "green"];
+// Captions match a run of the countdown with a logging Pin and a fake clock:
+// red lights at 0 s, yellow joins at 1 s, green at 2 s.
+emit("led-frame-ryg-0s", ledFrame(RYG, [0], "at 0 s"));
+emit("led-frame-ryg-1s", ledFrame(RYG, [0, 1], "at 1 s"));
+emit("led-frame-ryg-2s", ledFrame(RYG, [0, 1, 2], "at 2 s"));
+emit("led-frame-ryg-only-1s", ledFrame(RYG, [1], "at 1 s"));
+emit("led-frame-ryg-only-2s", ledFrame(RYG, [2], "at 2 s"));
+// The 2.3 build without its callout, for slides that add channels on top of it
+emit("breadboard-build-gpio28-plain", build({ source: "gpio", callout: false }));

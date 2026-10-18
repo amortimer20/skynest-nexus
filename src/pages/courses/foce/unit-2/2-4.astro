@@ -5,16 +5,54 @@ import Divider from "../../../../components/ui/Divider.astro";
 import Layout from "../../../../layouts/Layout.astro";
 import { Code } from "astro-expressive-code/components";
 
-import ThreeLedCountdownCircuitDiagram from "../../../../assets/courses/foce/img/three-led-countdown-circuit-diagram.svg";
-import RedBoardPins28To30 from "../../../../assets/courses/foce/img/redboard-rp2350-pins-28-30.svg";
+import Breadboard from "../../../../assets/courses/foce/img/breadboard-base.svg";
+import BuildGpio28 from "../../../../assets/courses/foce/img/breadboard-build-gpio28-plain.svg";
+import Add2930 from "../../../../assets/courses/foce/img/breadboard-add-29-30.svg";
+import BuildThree from "../../../../assets/courses/foce/img/breadboard-build-three-led.svg";
+import SchematicThree from "../../../../assets/courses/foce/img/schematic-three-led.svg";
+import Pins28To30 from "../../../../assets/courses/foce/img/redboard-rp2350-pins-28-30-bare.svg";
+import Frame0 from "../../../../assets/courses/foce/img/led-frame-ryg-0s.svg";
+import Frame1 from "../../../../assets/courses/foce/img/led-frame-ryg-1s.svg";
+import Frame2 from "../../../../assets/courses/foce/img/led-frame-ryg-2s.svg";
+import FrameOnly1 from "../../../../assets/courses/foce/img/led-frame-ryg-only-1s.svg";
+import FrameOnly2 from "../../../../assets/courses/foce/img/led-frame-ryg-only-2s.svg";
 
 //#region CodeSnippets
-const Figure1 = `for i in range(3):
-    print("Beep")`;
-const Figure2 = `Beep
-Beep
-Beep`;
+const Figure1 = `led1.value(1)
+time.sleep(1)
+led2.value(1)
+time.sleep(1)
+led3.value(1)`;
+
+const Figure2 = `led1.value(1)
+time.sleep(1)
+led1.value(0)
+led2.value(1)
+time.sleep(1)
+led2.value(0)
+led3.value(1)`;
+
+const Figure3 = `for i in range(5):
+    led1.value(0)
+    led2.value(0)
+    led3.value(0)
+    time.sleep(0.2)
+    led1.value(1)
+    led2.value(1)
+    led3.value(1)
+    time.sleep(0.2)`;
+
 const Task1 = `from machine import Pin
+
+led1 = Pin(28, Pin.OUT)
+led2 = Pin(29, Pin.OUT)
+led3 = Pin(30, Pin.OUT)
+
+led1.value(1)
+led2.value(1)
+led3.value(1)`;
+
+const Task2 = `from machine import Pin
 import time
 
 led1 = Pin(28, Pin.OUT)
@@ -26,9 +64,9 @@ time.sleep(1)
 led2.value(1)
 time.sleep(1)
 led3.value(1)
-time.sleep(1)
-`;
-const Task2 = `from machine import Pin
+time.sleep(1)`;
+
+const Task3 = `from machine import Pin
 import time
 
 led1 = Pin(28, Pin.OUT)
@@ -54,8 +92,17 @@ for i in range(5):
 
 led1.value(0)
 led2.value(0)
-led3.value(0)
-`;
+led3.value(0)`;
+
+const Break3 = `for i in range(5):
+    led1.value(0)
+    led2.value(0)
+    led3.value(0)
+    time.sleep(0.2)
+    led1.value(1)
+    led2.value(1)
+    led3.value(1)
+time.sleep(0.2)`;
 //#endregion
 ---
 
@@ -80,47 +127,94 @@ led3.value(0)
 
             <section>
               <h2>Key Concepts</h2>
-              <p>Cumulative Sequencing</p>
-              <p>for Loops for Repetition</p>
+              <p>One Pin per LED</p>
+              <p>A Countdown Only Adds</p>
+              <p>A Loop Repeats What You'd Copy</p>
             </section>
 
             <section data-auto-animate data-auto-animate-restart>
-              <h2>Today's Project: Mission Control</h2>
+              <h2>One Pin Was One Switch</h2>
+              <div class="diagram-layers">
+                <Image src={Breadboard} alt="A breadboard" />
+                <Image src={BuildGpio28} alt="2.3's build: one LED on GPIO 28" />
+                <Image src={Add2930} alt="Two more LEDs, each with its own resistor, on GPIO 29 and GPIO 30" class="fragment" />
+              </div>
+              <p class="fragment text-sn-theme">
+                A countdown needs three switches: three pins, three LEDs.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Three Loops, One Ground</h2>
               <p>
-                Three LEDs. T-minus 3, T-minus 2, T-minus 1 &mdash; then
-                liftoff.
+                Each LED gets its own pin and its own resistor. All three share
+                GND.
+              </p>
+              <Image src={SchematicThree} alt="Schematic: GPIO 28, 29, and 30 each run through a 330 ohm resistor and an LED to one shared GND" />
+              <p class="fragment text-sn-theme">
+                Three pins means three LEDs your code can control separately.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>A Countdown Only Adds</h2>
+              <Code code={Figure1} frame="code" lang="python" showLineNumbers={false} />
+              <p class="fragment text-sn-theme">What's lit at 0 s, 1 s, and 2 s?</p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>A Countdown Only Adds</h2>
+              <div class="row g-2">
+                <div class="col-4"><Image src={Frame0} alt="At 0 seconds: red lit" class="fragment" /></div>
+                <div class="col-4"><Image src={Frame1} alt="At 1 second: red and yellow lit" class="fragment" /></div>
+                <div class="col-4"><Image src={Frame2} alt="At 2 seconds: red, yellow, and green lit" class="fragment" /></div>
+              </div>
+              <p class="fragment">
+                Each LED <b class="text-sn-theme">joins</b> the ones already lit.
+                Nothing turns off.
               </p>
             </section>
 
             <section data-auto-animate data-auto-animate-restart>
               <h2>Not a Stoplight</h2>
-              <p>
-                A stoplight cycles &mdash; one light on at a time, forever.
-                A countdown <b class="text-sn-theme">builds up</b> &mdash;
-                each light joins the ones before it, staying lit, all the
-                way to a climax.
-              </p>
-              <p class="fragment">
-                Same LEDs a stoplight could use. Completely different
-                behavior.
+              <Code code={Figure2} frame="code" lang="python" showLineNumbers={false} />
+              <div class="row g-2 fragment">
+                <div class="col-4"><Image src={Frame0} alt="At 0 seconds: red lit" /></div>
+                <div class="col-4"><Image src={FrameOnly1} alt="At 1 second: only yellow lit" /></div>
+                <div class="col-4"><Image src={FrameOnly2} alt="At 2 seconds: only green lit" /></div>
+              </div>
+              <p class="fragment text-sn-theme">
+                Two extra lines turn a countdown into a stoplight.
               </p>
             </section>
 
             <section data-auto-animate data-auto-animate-restart>
-              <h2>Repeating, Not Traversing</h2>
+              <h2>Liftoff: Flash Five Times</h2>
               <p>
-                Every <code>for</code> loop you've written so far processed
-                something &mdash; a range of numbers, a list. Sometimes a{" "}
-                <code>for</code> loop just repeats an action a fixed
-                number of times, and the loop variable is never used.
+                One flash is eight lines. Five flashes would be forty &mdash;
+                unless you repeat them.
               </p>
-              <Code code={Figure1} frame="code" lang="python" showLineNumbers={false} />
             </section>
 
             <section data-auto-animate>
-              <h2>Repeating, Not Traversing</h2>
-              <Code code={Figure2} frame="terminal" lang="txt" showLineNumbers={false} />
-              <p class="fragment"><code>i</code> is never printed &mdash; only its count matters.</p>
+              <h2>Liftoff: Flash Five Times</h2>
+              <Code code={Figure3} frame="code" lang="python" showLineNumbers={false} />
+              <p class="fragment">
+                A <b class="text-sn-theme">for loop</b> runs its indented lines
+                once per number in <code>range(5)</code>: five times.
+              </p>
+              <p class="fragment">
+                <code>i</code> is never used. The loop is only counting.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Three Lines That Say One Thing</h2>
+              <Code code={Figure3} frame="code" lang="python" showLineNumbers={false} mark={[{ range: "2-4" }, { range: "6-8" }]} />
+              <p class="fragment text-sn-theme">
+                "All off" and "all on" take three lines each. Activity 2.5 gives
+                each one a name.
+              </p>
             </section>
 
             <section>
@@ -136,8 +230,14 @@ led3.value(0)
               <h2>Key Terms</h2>
               <div class="text-start">
                 <dl>
-                  <dt>Cumulative Sequence</dt>
-                  <dd>A sequence where each new step joins the ones before it, instead of replacing them.</dd>
+                  <dt>Cumulative</dt>
+                  <dd>Building up: each step adds to what is already there.</dd>
+                  <dt>for loop</dt>
+                  <dd>A loop that runs its indented lines once for each value it counts through.</dd>
+                  <dt><code>range(5)</code></dt>
+                  <dd>The numbers 0 through 4: five values, so five passes.</dd>
+                  <dt>Indentation</dt>
+                  <dd>The spaces that show which lines belong inside the loop.</dd>
                 </dl>
               </div>
             </section>
@@ -151,59 +251,120 @@ led3.value(0)
           <h2>Build</h2>
 
           <p>
-            Create a new MicroPython program named <b class="text-sn-theme">2-4-launch-countdown</b>.
+            Keep yesterday's LED on GPIO 28 exactly where it is. Today adds two
+            more beside it.
           </p>
 
-          <hr class="my-4" />
-
-          <h3>Task 1: The Countdown</h3>
-          <ul>
-            <li>Wire three LEDs (with resistors) to GPIO 28, 29, and 30.</li>
-            <li>Turn them on one at a time, in sequence &mdash; without turning any of the previous ones off.</li>
-          </ul>
-
-          <p>
-            All three sit next to each other in the block of eight pins on the
-            top header, but the board prints them right to left &mdash; reading
-            along that block you will find <code>30</code>, then{" "}
-            <code>29</code>, then <code>28</code>:
-          </p>
-
-          <Image src={RedBoardPins28To30} alt="The SparkFun IoT RedBoard RP2350 with the three pins labeled 30, 29, and 28 outlined together on the top header" width={620} class="my-3" />
-
-          <p>
-            The circuit diagram below is a schematic, not a picture of the
-            board, so its pins are drawn in the order that makes the wiring
-            clearest rather than the order they appear above.
-          </p>
-
-          <Image src={ThreeLedCountdownCircuitDiagram} alt="Circuit diagram showing three LEDs, each with its own resistor, wired to GPIO 28, 29, and 30, sharing a common GND" width={560} class="my-3" />
-
-          <!-- PHOTO: all three LEDs wired and lit in sequence -->
-          <div
-            class="border border-secondary rounded p-4 my-3 text-center text-secondary"
-            style="border-style: dashed !important;"
-          >
-            [PHOTO PLACEHOLDER &mdash; Task 1: Three LEDs Wired, Countdown Lit]
+          <div class="alert alert-secondary" role="note">
+            <p class="mb-2">
+              <b class="text-sn-theme">Every code block is your whole program,
+              from line 1.</b> The green <b>+</b> lines are what you add for that
+              task. Don't type the + sign.
+            </p>
+            <p class="mb-0">
+              <b>Unplug the USB cable</b> whenever you change the wiring.
+            </p>
           </div>
 
-          <Code code={Task1} frame="code" lang="python" title="Rocket Launch Countdown" mark={{ range: "8-13" }} />
-
           <hr class="my-4" />
 
-          <h3>Task 2: Liftoff</h3>
+          <h3>Task 1: Two More Channels</h3>
+          <p>With the USB cable unplugged, build two more copies of yesterday's LED, six columns apart:</p>
+
+          <table class="table table-dark table-sm my-3">
+            <thead>
+              <tr><th>Part</th><th>Yellow LED (pin 29)</th><th>Green LED (pin 30)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Wire from the RedBoard</td><td>GPIO 29 → a14</td><td>GPIO 30 → a20</td></tr>
+              <tr><td>Resistor</td><td>b14 → b18</td><td>b20 → b24</td></tr>
+              <tr><td>LED (long leg first)</td><td>c18, c19</td><td>c24, c25</td></tr>
+              <tr><td>Ground jumper</td><td>a19 → &minus; rail at column 18</td><td>a25 → &minus; rail at column 24</td></tr>
+            </tbody>
+          </table>
+
+          <div class="diagram-layers my-3">
+            <Image src={Breadboard} alt="A breadboard" />
+            <Image src={BuildThree} alt="Three LED channels: red on GPIO 28 in columns 8 to 13, yellow on GPIO 29 in columns 14 to 19, green on GPIO 30 in columns 20 to 25, each with its own resistor and a ground jumper to the minus rail" />
+          </div>
+
+          <div class="text-center my-3">
+            <Image src={Pins28To30} alt="The RedBoard with GPIO 28, 29, and 30 highlighted together on the top header" width={560} class="img-fluid" />
+            <p class="text-body-secondary mt-2 mb-0">28, 29, and 30 sit side by side on the top header.</p>
+          </div>
+
           <ul>
-            <li>Once all three LEDs are lit, blink all three together rapidly 5 times, then turn everything off.</li>
+            <li>
+              Create a new program, <b class="text-sn-theme">2-4-launch-countdown</b>,
+              and run it. <b>All three LEDs light at once.</b> If one doesn't, fix
+              its channel before you go on.
+            </li>
           </ul>
 
-          <Code code={Task2} frame="code" lang="python" title="Rocket Launch Countdown" mark={{ range: "15-23" }} ins={{ range: "15-27" }} />
+          <Code code={Task1} frame="code" lang="python" title="2-4-launch-countdown" />
 
           <hr class="my-4" />
 
-          <h3>Challenge (Optional): Accelerating Liftoff</h3>
+          <h3>Task 2: The Countdown</h3>
           <ul>
-            <li>Make each countdown pause shorter than the last, so the countdown visibly speeds up toward liftoff.</li>
-            <li>Wrap the entire sequence in <code>while True:</code> so it repeats continuously as a standing demo.</li>
+            <li>
+              <b class="text-sn-theme">Before you run it, write down</b> which
+              LEDs will be lit at 0 s, 1 s, and 2 s.
+            </li>
+            <li>Add the four new lines and run it. Check your prediction.</li>
+          </ul>
+
+          <Code code={Task2} frame="code" lang="python" title="2-4-launch-countdown" ins={{ range: "2,9,11,13" }} />
+
+          <hr class="my-4" />
+
+          <h3>Task 3: Liftoff</h3>
+          <ul>
+            <li>Add the loop and the last three lines. Run it and <b>count the flashes</b>.</li>
+            <li>Change <code>range(5)</code> to <code>range(10)</code>. Predict, then count. Put it back to 5.</li>
+          </ul>
+
+          <Code code={Task3} frame="code" lang="python" title="2-4-launch-countdown" ins={{ range: "15-27" }} />
+
+          <hr class="my-4" />
+
+          <h3>Task 4: Break It on Purpose</h3>
+          <p>Three changes, one at a time. Record what happens, and undo each one before the next.</p>
+
+          <ol>
+            <li>
+              <b>Make it a stoplight.</b> Add <code>led1.value(0)</code> right
+              before <code>led2.value(1)</code>, and <code>led2.value(0)</code>{" "}
+              right before <code>led3.value(1)</code>. What's lit at 2 s now?
+            </li>
+            <li>
+              <b>Swap two pin numbers.</b> Make <code>led2</code> use pin 30 and{" "}
+              <code>led3</code> use pin 29. Which color lights second?
+            </li>
+            <li>
+              <b>Move one line out of the loop.</b> Delete the four spaces in front
+              of the loop's <i>last</i> <code>time.sleep(0.2)</code>, so it looks
+              like this. Count the flashes.
+            </li>
+          </ol>
+
+          <Code code={Break3} frame="code" lang="python" title="2-4-launch-countdown — the loop, with its last line moved out" mark={{ range: "9" }} />
+
+          <p class="mt-3">
+            <b class="text-sn-theme">None of the three is an error.</b> Each
+            program runs to the end. For each one, say what the code actually told
+            the board to do.
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>Challenge (Optional): Faster and Faster</h3>
+          <ul>
+            <li>
+              Make each liftoff flash shorter than the one before. <code>i</code>{" "}
+              counts 0, 1, 2, 3, 4 &mdash; use it to work out the sleep time.
+            </li>
+            <li>Every sleep has to stay above zero. Check the last pass.</li>
           </ul>
         </section>
 
@@ -213,12 +374,11 @@ led3.value(0)
         <section id="checkpoint">
           <h2>Checkpoint</h2>
 
-          <p>When you run your script:</p>
-
           <ul>
-            <li>All three LEDs should light up in sequence, each staying lit as the next one joins</li>
-            <li>Once all three are lit, they should flash together rapidly several times</li>
-            <li>Everything should turn off at the end</li>
+            <li>Red lights at 0 s, yellow joins at 1 s, green at 2 s, and none of them turns off</li>
+            <li>All three flash together five times, then everything goes off</li>
+            <li>Your Task 2 prediction is written down next to what you saw</li>
+            <li>All three Task 4 results are recorded</li>
           </ul>
         </section>
 
@@ -231,9 +391,9 @@ led3.value(0)
           <p>Answer the following questions before submitting your work.</p>
 
           <ol>
-            <li>Why does this project's build-up behavior avoid feeling like a stoplight, even if you used the same colors a stoplight might use?</li>
-            <li>In <code>for i in range(5):</code>, what is the loop actually controlling, since <code>i</code> itself is never used or printed?</li>
-            <li>How does this circuit reuse the <code>Pin()</code> object pattern from Activity 2.3, just applied to three pins instead of one?</li>
+            <li>Two added lines turned your countdown into a stoplight. Explain what those lines changed, and why a countdown never needs them.</li>
+            <li>In <code>for i in range(5):</code>, the variable <code>i</code> is never used. Explain what the loop is controlling.</li>
+            <li>Moving one <code>time.sleep(0.2)</code> out of the loop made the flashes disappear. Explain what the LEDs were actually doing during the loop.</li>
           </ol>
         </section>
 
@@ -243,7 +403,7 @@ led3.value(0)
         <section id="submit">
           <h2>Submit</h2>
 
-          <p>Submit the required files to the appropriate dropbox.</p>
+          <p>Submit your <b class="text-sn-theme">2-4-launch-countdown</b> program file and your completed Activity 2.4 sheet.</p>
 
           <h1
             class="text-center mt-5 text-sn-theme border border-primary slow-flash"
