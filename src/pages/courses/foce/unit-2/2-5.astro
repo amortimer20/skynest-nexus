@@ -1,22 +1,59 @@
 ---
+import { Image } from "astro:assets";
 import Presentation from "../../../../components/Presentation.astro";
 import Divider from "../../../../components/ui/Divider.astro";
 import Layout from "../../../../layouts/Layout.astro";
 import { Code } from "astro-expressive-code/components";
 
+import Frame0 from "../../../../assets/courses/foce/img/led-frame-ryg-0s.svg";
+import Frame1 from "../../../../assets/courses/foce/img/led-frame-ryg-1s.svg";
+import Frame2 from "../../../../assets/courses/foce/img/led-frame-ryg-2s.svg";
+import TimelineSlow from "../../../../assets/courses/foce/img/flash-timeline-2-0.5.svg";
+import TimelineFast from "../../../../assets/courses/foce/img/flash-timeline-5-0.2.svg";
+
 //#region CodeSnippets
-const Figure1 = `led1.value(1)
-time.sleep(1)
-led2.value(1)
-time.sleep(1)
-led3.value(1)
-time.sleep(1)`;
-const Figure2 = `def turn_on_and_wait(led):
+const Figure1 = `for i in range(5):
+    led1.value(0)
+    led2.value(0)
+    led3.value(0)
+    time.sleep(0.2)
+    led1.value(1)
+    led2.value(1)
+    led3.value(1)
+    time.sleep(0.2)
+
+led1.value(0)
+led2.value(0)
+led3.value(0)`;
+
+const Figure2 = `def all_off():
+    led1.value(0)
+    led2.value(0)
+    led3.value(0)`;
+
+const Figure3 = `def all_off():
+    led1.value(0)
+    led2.value(0)
+    led3.value(0)
+
+all_off()`;
+
+const Figure4 = `def light(led):
     led.value(1)
-    time.sleep(1)`;
-const Figure3 = `turn_on_and_wait(led1)
-turn_on_and_wait(led2)
-turn_on_and_wait(led3)`;
+    time.sleep(1)
+
+light(led1)
+light(led2)
+light(led3)`;
+
+const Figure5 = `def flash(times, pause):
+    for i in range(times):
+        all_off()
+        time.sleep(pause)
+        all_on()
+        time.sleep(pause)
+    all_off()`;
+
 const Task1 = `from machine import Pin
 import time
 
@@ -24,10 +61,31 @@ led1 = Pin(28, Pin.OUT)
 led2 = Pin(29, Pin.OUT)
 led3 = Pin(30, Pin.OUT)
 
-def turn_on_and_wait(led):
-    led.value(1)
-    time.sleep(1)
-`;
+def all_off():
+    led1.value(0)
+    led2.value(0)
+    led3.value(0)
+
+def all_on():
+    led1.value(1)
+    led2.value(1)
+    led3.value(1)
+
+led1.value(1)
+time.sleep(1)
+led2.value(1)
+time.sleep(1)
+led3.value(1)
+time.sleep(1)
+
+for i in range(5):
+    all_off()
+    time.sleep(0.2)
+    all_on()
+    time.sleep(0.2)
+
+all_off()`;
+
 const Task2 = `from machine import Pin
 import time
 
@@ -35,14 +93,32 @@ led1 = Pin(28, Pin.OUT)
 led2 = Pin(29, Pin.OUT)
 led3 = Pin(30, Pin.OUT)
 
-def turn_on_and_wait(led):
+def all_off():
+    led1.value(0)
+    led2.value(0)
+    led3.value(0)
+
+def all_on():
+    led1.value(1)
+    led2.value(1)
+    led3.value(1)
+
+def light(led):
     led.value(1)
     time.sleep(1)
 
-turn_on_and_wait(led1)
-turn_on_and_wait(led2)
-turn_on_and_wait(led3)
-`;
+light(led1)
+light(led2)
+light(led3)
+
+for i in range(5):
+    all_off()
+    time.sleep(0.2)
+    all_on()
+    time.sleep(0.2)
+
+all_off()`;
+
 const Task3 = `from machine import Pin
 import time
 
@@ -50,14 +126,35 @@ led1 = Pin(28, Pin.OUT)
 led2 = Pin(29, Pin.OUT)
 led3 = Pin(30, Pin.OUT)
 
-def turn_on_and_wait(led, wait):
-    led.value(1)
-    time.sleep(wait)
+def all_off():
+    led1.value(0)
+    led2.value(0)
+    led3.value(0)
 
-turn_on_and_wait(led1, 1)
-turn_on_and_wait(led2, 0.7)
-turn_on_and_wait(led3, 0.4)
-`;
+def all_on():
+    led1.value(1)
+    led2.value(1)
+    led3.value(1)
+
+def light(led):
+    led.value(1)
+    time.sleep(1)
+
+def flash(times, pause):
+    for i in range(times):
+        all_off()
+        time.sleep(pause)
+        all_on()
+        time.sleep(pause)
+    all_off()
+
+flash(2, 0.5)
+
+light(led1)
+light(led2)
+light(led3)
+
+flash(5, 0.2)`;
 //#endregion
 ---
 
@@ -82,49 +179,93 @@ turn_on_and_wait(led3, 0.4)
 
             <section>
               <h2>Key Concepts</h2>
-              <p>Functions</p>
-              <p>def</p>
-              <p>Parameters</p>
+              <p>Give a Group of Lines a Name</p>
+              <p>Define It, Then Call It</p>
+              <p>Parameters Fill in the Blanks</p>
             </section>
 
             <section data-auto-animate data-auto-animate-restart>
-              <h2>Look Back at Yesterday</h2>
-              <p>
-                Activity 2.4's countdown turned on three LEDs, one at a
-                time, with the exact same two lines repeated for each.
-              </p>
-              <Code code={Figure1} frame="code" lang="python" showLineNumbers={false} />
-            </section>
-
-            <section data-auto-animate data-auto-animate-restart>
-              <h2>What's a Function?</h2>
-              <p>
-                A <b class="text-sn-theme">function</b> is a named,
-                reusable block of code &mdash; write the steps once, then
-                run them again just by using the name.
+              <h2>Yesterday's Code Repeats Itself</h2>
+              <Code code={Figure1} frame="code" lang="python" title="2-4-launch-countdown, the end" showLineNumbers={false} mark={[{ range: "2-4" }, { range: "6-8" }, { range: "11-13" }]} />
+              <p class="fragment text-sn-theme">
+                "All off" is written out twice. Change how it works, and you have
+                to change it everywhere.
               </p>
             </section>
 
             <section data-auto-animate data-auto-animate-restart>
-              <h2>Defining a Function</h2>
+              <h2>Give It a Name</h2>
               <p>
-                <code>def</code> starts a function definition. The word
-                inside the parentheses, <code>led</code>, is a{" "}
-                <b class="text-sn-theme">parameter</b> &mdash; a
-                placeholder for whatever gets passed in later.
+                A <b class="text-sn-theme">function</b> is a group of lines with a
+                name. <code>def</code> defines it.
               </p>
               <Code code={Figure2} frame="code" lang="python" showLineNumbers={false} />
+              <p class="fragment">Run this. What do the LEDs do?</p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Give It a Name</h2>
+              <Code code={Figure3} frame="code" lang="python" showLineNumbers={false} mark={{ range: "6" }} />
+              <p class="fragment">
+                <b>Nothing</b>, until the last line. Defining a function only
+                teaches Python the name.
+              </p>
+              <p class="fragment text-sn-theme">
+                <b>Calling</b> it &mdash; the name with () &mdash; runs the lines.
+              </p>
             </section>
 
             <section data-auto-animate data-auto-animate-restart>
-              <h2>Calling the Function</h2>
+              <h2>A Parameter Fills in the Blank</h2>
               <p>
-                Each call passes in a different LED for the{" "}
-                <code>led</code> parameter &mdash; same two lines of
-                behavior, three different pins.
+                A <b class="text-sn-theme">parameter</b> is a name inside the
+                function. Each call fills it in.
               </p>
-              <Code code={Figure3} frame="code" lang="python" showLineNumbers={false} />
-              <p class="fragment">Identical behavior to yesterday. Far less repetition.</p>
+              <Code code={Figure4} frame="code" lang="python" showLineNumbers={false} />
+            </section>
+
+            <section data-auto-animate>
+              <h2>A Parameter Fills in the Blank</h2>
+              <Code code={Figure4} frame="code" lang="python" showLineNumbers={false} mark={{ range: "5-7" }} />
+              <div class="row g-2 mt-2">
+                <div class="col-4"><Image src={Frame0} alt="light(led1): red lit" class="fragment" /></div>
+                <div class="col-4"><Image src={Frame1} alt="light(led2): red and yellow lit" class="fragment" /></div>
+                <div class="col-4"><Image src={Frame2} alt="light(led3): all three lit" class="fragment" /></div>
+              </div>
+              <p class="fragment">
+                One definition, three calls: <code>led</code> is a different LED
+                each time.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Same Function, Different Launch</h2>
+              <Code code={Figure5} frame="code" lang="python" showLineNumbers={false} />
+              <p class="fragment text-sn-theme">
+                Two parameters: how many flashes, and how long each pause is.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Same Function, Different Launch</h2>
+              <Image src={TimelineSlow} alt="flash(2, 0.5): two half-second flashes over 2 seconds" class="fragment" />
+              <Image src={TimelineFast} alt="flash(5, 0.2): five fast flashes, also over 2 seconds" class="fragment" />
+              <p class="fragment">
+                The values you pass in are the <b class="text-sn-theme">arguments</b>.
+                Change them and the same lines do something new.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Not Shorter. Better.</h2>
+              <p>Today's program ends up <b>longer</b> than yesterday's.</p>
+              <p class="fragment">
+                But "all on" now lives in one place. Change it once and every flash
+                changes.
+              </p>
+              <p class="fragment text-sn-theme">
+                That's the point of a function: one idea, one place.
+              </p>
             </section>
 
             <section>
@@ -141,13 +282,17 @@ turn_on_and_wait(led3, 0.4)
               <div class="text-start">
                 <dl>
                   <dt>Function</dt>
-                  <dd>A named, reusable block of code.</dd>
-                  <dt>def</dt>
-                  <dd>The keyword that starts a function definition.</dd>
-                  <dt>Parameter</dt>
-                  <dd>A placeholder variable in a function definition, filled in with a real value each time the function is called.</dd>
+                  <dd>A named group of lines that runs when it is called.</dd>
+                  <dt><code>def</code></dt>
+                  <dd>The keyword that defines a function.</dd>
                   <dt>Call</dt>
-                  <dd>Actually running a function by writing its name followed by parentheses.</dd>
+                  <dd>Running a function by writing its name with parentheses.</dd>
+                  <dt>Parameter</dt>
+                  <dd>A name in the function's definition that each call fills in.</dd>
+                  <dt>Argument</dt>
+                  <dd>The value a call passes in for a parameter.</dd>
+                  <dt>Refactor</dt>
+                  <dd>Rewriting code without changing what it does.</dd>
                 </dl>
               </div>
             </section>
@@ -161,38 +306,103 @@ turn_on_and_wait(led3, 0.4)
           <h2>Build</h2>
 
           <p>
-            Using the same three-LED circuit from Activity 2.4, create a
-            new MicroPython script named <b class="text-sn-theme">2-5-functions</b>.
+            No new wiring: today uses Activity 2.4's three LEDs exactly as they
+            are. Open <b>2-4-launch-countdown</b> and save a copy as{" "}
+            <b class="text-sn-theme">2-5-mission-control</b>. Work in the copy.
           </p>
 
-          <hr class="my-4" />
-
-          <h3>Task 1: Define the Function</h3>
-          <ul>
-            <li>Set up the same three LEDs as Activity 2.4.</li>
-            <li>Define a function <code>turn_on_and_wait(led)</code> that turns the given LED on, then waits one second.</li>
-          </ul>
-
-          <Code code={Task1} frame="code" lang="python" title="Writing Your Own Functions" mark={{ range: "8-10" }} />
-
-          <hr class="my-4" />
-
-          <h3>Task 2: Call It Three Times</h3>
-          <ul>
-            <li>Call <code>turn_on_and_wait()</code> once for each LED, recreating yesterday's countdown with far less repeated code.</li>
-          </ul>
-
-          <Code code={Task2} frame="code" lang="python" title="Writing Your Own Functions" mark={{ range: "12-14" }} ins={{ range: "12-14" }} />
+          <div class="alert alert-secondary" role="note">
+            <p class="mb-2">
+              <b class="text-sn-theme">Every code block is your whole program,
+              from line 1.</b> The green <b>+</b> lines are what you add. Don't
+              type the + sign.
+            </p>
+            <p class="mb-0">
+              <b>Today, tasks also take lines out.</b> Each one says which lines go
+              and how long your program should be afterward.
+            </p>
+          </div>
 
           <hr class="my-4" />
 
-          <h3>Task 3: Add a Second Parameter</h3>
+          <h3>Task 1: Name the Repeats</h3>
           <ul>
-            <li>Add a <code>wait</code> parameter to the function so each call can use a different pause length.</li>
-            <li>Make the countdown accelerate: 1 second, then 0.7, then 0.4.</li>
+            <li>Add the two definitions, <code>all_off()</code> and <code>all_on()</code>, after the three <code>Pin</code> lines.</li>
+            <li>
+              <b>Replace</b> the six <code>value()</code> lines inside the loop with
+              two calls, and the last three lines with one call. Your program goes
+              from <b>27 lines to 31</b>.
+            </li>
+            <li>
+              <b class="text-sn-theme">Run it. The LEDs must do exactly what yesterday's did</b>{" "}
+              &mdash; the same countdown, the same five flashes. If anything is
+              different, the refactor has a mistake.
+            </li>
           </ul>
 
-          <Code code={Task3} frame="code" lang="python" title="Writing Your Own Functions" mark={{ range: "8,10,12-14" }} ins={{ range: "8,10,12-14" }} />
+          <Code code={Task1} frame="code" lang="python" title="2-5-mission-control" ins={{ range: "8-17,26,28,31" }} />
+
+          <hr class="my-4" />
+
+          <h3>Task 2: A Parameter</h3>
+          <ul>
+            <li>Add <code>light(led)</code> after <code>all_on()</code>.</li>
+            <li>
+              <b>Replace</b> the six countdown lines (three <code>value(1)</code>,
+              three <code>sleep(1)</code>) with three calls. <b>31 lines to 32.</b>
+            </li>
+            <li>Run it. Still exactly the same as yesterday.</li>
+          </ul>
+
+          <Code code={Task2} frame="code" lang="python" title="2-5-mission-control" ins={{ range: "18-20,22-24" }} />
+
+          <hr class="my-4" />
+
+          <h3>Task 3: Two Parameters</h3>
+          <ul>
+            <li>Add <code>flash(times, pause)</code>. Its loop is the one from Task 1.</li>
+            <li>
+              <b>Replace</b> the loop and the <code>all_off()</code> after it with
+              one call, <code>flash(5, 0.2)</code>. Then add a slow systems check,{" "}
+              <code>flash(2, 0.5)</code>, before the countdown. <b>32 lines to 36.</b>
+            </li>
+            <li>
+              <b class="text-sn-theme">Before you run it, predict</b> how long the
+              systems check takes, and how long liftoff takes. Then time them.
+            </li>
+          </ul>
+
+          <Code code={Task3} frame="code" lang="python" title="2-5-mission-control" ins={{ range: "22-28,30,36" }} />
+
+          <hr class="my-4" />
+
+          <h3>Task 4: Break It on Purpose</h3>
+          <p>Four changes, one at a time. Record what happens, and undo each one before the next.</p>
+
+          <ol>
+            <li>
+              <b>Delete the last line</b>, <code>flash(5, 0.2)</code>. Run it. Is
+              there an error? What do the LEDs end up doing?
+            </li>
+            <li>
+              <b>Move <code>flash(2, 0.5)</code> up</b> so it sits above{" "}
+              <code>def all_off():</code>. Run it, and <b>copy the error message
+              exactly</b>.
+            </li>
+            <li>
+              <b>Change <code>flash(2, 0.5)</code> to <code>flash()</code></b>.
+              Run it, and copy the error message exactly.
+            </li>
+            <li>
+              <b>Delete the <code>led2.value(1)</code> line inside <code>all_on()</code></b>.
+              Run it. Which parts of the show changed, and which didn't?
+            </li>
+          </ol>
+
+          <p>
+            <b class="text-sn-theme">Two of these are errors and two aren't.</b>{" "}
+            For each, say why Python did or didn't complain.
+          </p>
         </section>
 
         <Divider variant="8" classes="my-5" />
@@ -201,11 +411,11 @@ turn_on_and_wait(led3, 0.4)
         <section id="checkpoint">
           <h2>Checkpoint</h2>
 
-          <p>When you run your script:</p>
-
           <ul>
-            <li>All three LEDs should turn on in sequence, just like Activity 2.4</li>
-            <li>After adding the <code>wait</code> parameter, each LED should turn on a little faster than the one before it</li>
+            <li>After Tasks 1 and 2, your LEDs did exactly what Activity 2.4's did</li>
+            <li>Your final program runs a slow systems check, the countdown, then a fast liftoff</li>
+            <li>Your Task 3 predictions are written next to your timings</li>
+            <li>All four Task 4 results are recorded, with both error messages copied exactly</li>
           </ul>
         </section>
 
@@ -218,9 +428,9 @@ turn_on_and_wait(led3, 0.4)
           <p>Answer the following questions before submitting your work.</p>
 
           <ol>
-            <li>What repetition did defining <code>turn_on_and_wait()</code> eliminate from your Activity 2.4 code?</li>
-            <li>What does the parameter <code>led</code> represent inside the function definition, and how does it get a real value each time you call the function?</li>
-            <li>Why might adding a second parameter like <code>wait</code> be useful beyond just this countdown?</li>
+            <li>Your program got longer today, not shorter. Explain what using functions gained anyway, using Task 4's change to <code>all_on()</code> as your example.</li>
+            <li>In <code>def light(led):</code>, <code>led</code> is a parameter. Explain how it can be a different LED on each call.</li>
+            <li>Deleting the call to <code>flash(5, 0.2)</code> caused no error, but moving a call above its definition did. Explain the difference.</li>
           </ol>
         </section>
 
@@ -230,7 +440,7 @@ turn_on_and_wait(led3, 0.4)
         <section id="submit">
           <h2>Submit</h2>
 
-          <p>Submit the required files to the appropriate dropbox.</p>
+          <p>Submit your <b class="text-sn-theme">2-5-mission-control</b> program file and your completed Activity 2.5 sheet.</p>
 
           <h1
             class="text-center mt-5 text-sn-theme border border-primary slow-flash"

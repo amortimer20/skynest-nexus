@@ -596,3 +596,29 @@ emit("led-frame-ryg-only-1s", ledFrame(RYG, [1], "at 1 s"));
 emit("led-frame-ryg-only-2s", ledFrame(RYG, [2], "at 2 s"));
 // The 2.3 build without its callout, for slides that add channels on top of it
 emit("breadboard-build-gpio28-plain", build({ source: "gpio", callout: false }));
+
+// ---------------------------------------------------------------- timelines
+
+// When all three LEDs are lit during flash(times, pause), on a seconds axis.
+// Each pass is off for one pause, then on for one pause; flash() ends all off.
+function flashTimeline(times, pause, seconds = 2) {
+  const x0 = 70, w = 760, y = 50, h = 46;
+  const px = (t) => x0 + (t / seconds) * w;
+  const parts = [
+    `<rect x="${x0}" y="${y}" width="${w}" height="${h}" rx="6" fill="rgb(30,30,45)" stroke="rgb(90,90,110)" stroke-width="2" />`,
+  ];
+  for (let i = 0; i < times; i++) {
+    const on = (2 * i + 1) * pause;
+    parts.push(`<rect x="${px(on)}" y="${y}" width="${px(on + pause) - px(on)}" height="${h}" fill="${CYAN}" />`);
+  }
+  for (let s = 0; s <= seconds; s += 0.5) {
+    parts.push(`<line x1="${px(s)}" y1="${y + h}" x2="${px(s)}" y2="${y + h + 10}" stroke="lightgray" stroke-width="2" />`);
+    parts.push(label(px(s), y + h + 32, `${s} s`, { size: 18, color: "lightgray" }));
+  }
+  parts.push(label(x0, 34, `flash(${times}, ${pause})`, { anchor: "start", size: 22, bold: true, color: "white" }));
+  parts.push(label(x0 + w, 34, `${times} flashes · ${2 * times * pause} s`, { anchor: "end", size: 19, color: CYAN }));
+  return svg(900, 140, parts.join("\n  "));
+}
+
+emit("flash-timeline-2-0.5", flashTimeline(2, 0.5));
+emit("flash-timeline-5-0.2", flashTimeline(5, 0.2));
