@@ -1,7 +1,21 @@
 ---
+import { Image } from "astro:assets";
 import Presentation from "../../../../components/Presentation.astro";
 import Divider from "../../../../components/ui/Divider.astro";
 import Layout from "../../../../layouts/Layout.astro";
+
+import FdmProcess from "../../../../assets/courses/eng-design-fab/img/fdm-process-diagram.svg";
+import LayerBond from "../../../../assets/courses/eng-design-fab/img/layer-bond-diagram.svg";
+import LayerBondSeams from "../../../../assets/courses/eng-design-fab/img/layer-bond-seams.svg";
+import BracketOrientation from "../../../../assets/courses/eng-design-fab/img/bracket-orientation-diagram.svg";
+import BracketLoad from "../../../../assets/courses/eng-design-fab/img/bracket-orientation-load.svg";
+import BracketWeak from "../../../../assets/courses/eng-design-fab/img/bracket-orientation-weak.svg";
+import Infill from "../../../../assets/courses/eng-design-fab/img/infill-diagram.svg";
+import Overhang from "../../../../assets/courses/eng-design-fab/img/overhang-diagram.svg";
+import OverhangSupports from "../../../../assets/courses/eng-design-fab/img/overhang-supports.svg";
+import LayerHeight from "../../../../assets/courses/eng-design-fab/img/layer-height-diagram.svg";
+import FilamentHeat from "../../../../assets/courses/eng-design-fab/img/filament-heat-diagram.svg";
+import TestBracket from "../../../../assets/courses/eng-design-fab/img/test-bracket-drawing.svg";
 ---
 
 <Layout>
@@ -15,8 +29,8 @@ import Layout from "../../../../layouts/Layout.astro";
           <i class="si-arrow-left"></i> Back
         </a>
 
-        <h1>Session 3: Additive Manufacturing</h1>
-        
+        <h1>Session 3: 3D Printing</h1>
+
         <Divider variant="8" classes="mb-5" />
 
         <!-- Launch / Concept -->
@@ -24,161 +38,232 @@ import Layout from "../../../../layouts/Layout.astro";
           <Presentation>
             <section>
               <h2>Session 3</h2>
-              <h3 class="text-sn-theme">Additive Manufacturing</h3>
+              <h3 class="text-sn-theme">3D Printing</h3>
             </section>
 
             <section>
-              <h2>Two Ways to Make a Part</h2>
-              <p>Session 2 was all subtractive &mdash; start with material, cut away everything that isn't the part.</p>
+              <h2>A Router Can Only Take Material Away</h2>
+              <p>
+                Every part in Session 2 started as a sheet, and the router cut
+                away whatever wasn't the part.
+              </p>
               <p class="fragment">
-                Today's process does the opposite: start with nothing, and
-                build the part up.
+                That can't make a clip with a hook, a mount with a pocket for
+                a wire, or anything hollow. A printer starts with nothing and
+                adds.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>It Builds One Layer at a Time</h2>
+              <p>
+                <b>FDM</b> (fused deposition modeling): plastic filament is
+                melted in a hot nozzle and laid down as a thin bead.
               </p>
             </section>
 
             <section data-auto-animate>
-              <h2>How FDM Actually Works</h2>
-              <p>Filament &mdash; a spool of solid plastic &mdash; feeds into a heated nozzle.</p>
+              <h2>It Builds One Layer at a Time</h2>
+              <Image
+                src={FdmProcess}
+                alt="Filament runs from a spool into a hot nozzle, which lays a bead of plastic on top of a stack of flat layers on a heated bed"
+                class="img-fluid"
+              />
+              <p class="fragment">
+                Before it prints, a <b>slicer</b> cuts your model into hundreds
+                of flat layers and plans the nozzle's path through each one.
+              </p>
             </section>
 
             <section data-auto-animate data-auto-animate-restart>
-              <h2>How FDM Actually Works</h2>
+              <h2>Every Print Has a Weak Direction</h2>
+              <div class="diagram-layers">
+                <Image
+                  src={LayerBond}
+                  alt="Five long beads of plastic stacked on top of each other, seen from the side, with an arrow along the top bead: one unbroken bead, strong"
+                />
+                <Image
+                  src={LayerBondSeams}
+                  alt="The seams between the beads are highlighted, with arrows pulling the layers apart: between layers, only stuck together, weak"
+                  class="fragment"
+                />
+              </div>
+              <p class="fragment">
+                Each new layer is only fused to the one under it. Pull along
+                the layers and you're stretching plastic; pull across them and
+                you're peeling them apart.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Same Bracket, Two Ways</h2>
+              <div class="diagram-layers">
+                <Image
+                  src={BracketOrientation}
+                  alt="The same L-shaped bracket printed two ways. A lies on its side, so every layer is a whole L. B stands up, so its upright arm is a stack of layers"
+                />
+                <Image
+                  src={BracketLoad}
+                  alt="Each bracket's upright arm is pulled sideways at the top"
+                  class="fragment"
+                />
+              </div>
               <p>
-                The nozzle melts it and deposits it in a thin path, one
-                layer at a time, bottom to top &mdash; following a 3D model
-                that's been "sliced" into hundreds of flat layers.
+                Same file, same plastic, same settings. Pull both arms
+                sideways. <b class="text-sn-theme">Which one snaps first?</b>
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Same Bracket, Two Ways</h2>
+              <div class="diagram-layers">
+                <Image
+                  src={BracketOrientation}
+                  alt="The same L-shaped bracket printed two ways. A lies on its side, so every layer is a whole L. B stands up, so its upright arm is a stack of layers"
+                />
+                <Image
+                  src={BracketLoad}
+                  alt="Each bracket's upright arm is pulled sideways at the top"
+                />
+                <Image
+                  src={BracketWeak}
+                  alt="In B, the layer line at the base of the upright arm is highlighted: peels apart along this layer. In A, no layer line crosses the arm"
+                  class="fragment"
+                />
+              </div>
+              <p class="fragment">
+                B's arm is a stack of layers, and the pull peels off the bottom
+                one. You'll print both today and measure how much weaker in
+                Session 5.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Most of a Print Is Air</h2>
+              <p>
+                <b>Infill</b>: the pattern printed inside the walls. 20% infill
+                is 80% air.
+              </p>
+              <Image
+                src={Infill}
+                alt="A cutaway of a printed block: solid walls around the outside, solid top and bottom layers, and a sparse crosshatch of infill inside. Beside it, the bracket's 3 mm arm is almost entirely walls"
+                class="img-fluid"
+              />
+              <p class="fragment">
+                Your bracket's 3 mm arm is nearly all wall. More infill changes
+                the middle, not the bond between layers.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Plastic Can't Print Onto Air</h2>
+              <p>
+                Every layer has to sit on the one below it. Lean past about 45°
+                and the layer starts printing onto nothing.
+              </p>
+              <div class="diagram-layers">
+                <Image
+                  src={Overhang}
+                  alt="Three printed shapes: a straight-up wall, a wall leaning at 45 degrees, and a post with a flat shelf sticking out from its top, which prints onto air"
+                />
+                <Image
+                  src={OverhangSupports}
+                  alt="Zigzag scaffolding fills the space under the shelf: supports, snapped off after"
+                  class="fragment"
+                />
+              </div>
+              <p class="fragment">
+                <b>Supports</b>: throwaway scaffolding the slicer adds under an
+                overhang, snapped off after.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Thin Layers Cost Time</h2>
+              <p>
+                <b>Layer height</b>: how thick each layer is. The 3D45 prints
+                from 0.05 mm to about 0.3 mm.
+              </p>
+              <Image
+                src={LayerHeight}
+                alt="The same dome printed with thick layers, which leave visible steps, and with thin layers, which follow the curve closely but take three times as many layers"
+                class="img-fluid"
+              />
+              <p class="fragment">
+                Today's brackets use 0.2 mm. Nobody needs a smooth bracket
+                they're about to break.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>PLA Is Easy. PETG Takes the Heat.</h2>
+              <Image
+                src={FilamentHeat}
+                alt="Bar chart of where each plastic softens: PLA about 60 degrees Celsius, PETG about 80, ABS about 105, which we don't stock"
+                class="img-fluid"
+              />
+              <p class="fragment">
+                <b>PLA</b> prints easily and holds its shape, but it's brittle
+                and softens around 60 °C. <b>PETG</b> is tougher, bends before
+                it breaks, and takes more heat, but it strings more.
+              </p>
+              <p class="fragment">
+                A part that lives somewhere warm is a PETG part.
               </p>
             </section>
 
             <section>
-              <h2>Three Common Filaments</h2>
-              <table class="table table-dark table-sm">
-                <thead>
-                  <tr><th></th><th>PLA</th><th>PETG</th><th>ABS</th></tr>
-                </thead>
-                <tbody>
-                  <tr><td>Ease of printing</td><td>Easiest</td><td>Moderate</td><td>Hardest</td></tr>
-                  <tr><td>Strength/toughness</td><td>Rigid, brittle</td><td>Tougher, less brittle</td><td>Strong, impact-resistant</td></tr>
-                  <tr><td>Heat resistance</td><td>Low</td><td>Moderate</td><td>High</td></tr>
-                  <tr><td>Warping risk</td><td>Low</td><td>Low&ndash;moderate</td><td>High &mdash; often needs an enclosure</td></tr>
-                </tbody>
-              </table>
+              <h2>The 3D45 Reads the Spool</h2>
+              <p>
+                Dremel spools carry a tag the printer reads, so it sets its own
+                nozzle and bed temperatures. You choose the shape, the
+                orientation, and the settings.
+              </p>
+              <p class="fragment">
+                Its build volume is 254 &times; 152 &times; 170 mm. Bigger than
+                that, and it's a router part.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Route It or Print It?</h2>
+              <p>Three questions settle most parts:</p>
+              <ol>
+                <li class="fragment">Is it big and flat, or small and oddly shaped?</li>
+                <li class="fragment">Does it carry real load, or just hold its own shape?</li>
+                <li class="fragment">
+                  Do you need many, fast and cheap, or one custom part worth
+                  hours of print time?
+                </li>
+              </ol>
             </section>
 
             <section data-auto-animate>
-              <h2>Slicer Vocabulary</h2>
-              <p><b>Layer height</b> &mdash; thinner = smoother surface, but slower to print.</p>
-            </section>
-
-            <section data-auto-animate data-auto-animate-restart>
-              <h2>Slicer Vocabulary</h2>
-              <p><b>Infill</b> &mdash; most prints aren't solid inside. A percentage and pattern fill the interior &mdash; more infill means stronger, heavier, and slower.</p>
-            </section>
-
-            <section data-auto-animate data-auto-animate-restart>
-              <h2>Slicer Vocabulary</h2>
-              <p><b>Supports</b> &mdash; temporary scaffolding printed under overhangs that would otherwise droop mid-print, removed once printing is done.</p>
-            </section>
-
-            <section data-auto-animate data-auto-animate-restart>
-              <h2>Orientation Changes Strength</h2>
+              <h2>Route It or Print It?</h2>
               <p>
-                <b>Within</b> a layer, the plastic is one continuous extruded
-                bead &mdash; strong.
+                A side panel is big, flat, and structural: the router. A custom
+                joystick bezel is small and oddly shaped: the printer.
               </p>
               <p class="fragment">
-                <b>Between</b> layers, the bond is only as good as how well
-                the new layer re-melted into the one under it &mdash; and
-                that's noticeably weaker.
-              </p>
-            </section>
-
-            <section data-auto-animate>
-              <h2>Orientation Changes Strength</h2>
-              <p>
-                So a printed part's weak axis is{" "}
-                <b class="text-sn-theme">straight up through the layers</b>.
-                Load it that way and it can peel apart at a layer line
-                &mdash; a failure called delamination.
-              </p>
-              <p class="fragment">
-                A part printed the wrong way up can look identical and still
-                snap under a load a differently-oriented print would survive.
-              </p>
-            </section>
-
-            <section data-auto-animate>
-              <h2>Your Printer</h2>
-              <p>
-                Dremel's education printers are FDM machines with a heated
-                bed and an all-metal hotend.
-              </p>
-            </section>
-
-            <section data-auto-animate data-auto-animate-restart>
-              <h2>Your Printer</h2>
-              <p class="fragment">
-                <b class="text-sn-theme">[VERIFY]</b> &mdash; confirm your
-                specific model's exact build volume, max nozzle/bed
-                temperature, and which materials it's actually rated for
-                before relying on any of that in a real design.
+                <b class="text-sn-theme">The cabinet needs both.</b> Printing
+                is a real option for the right part, not a way around the
+                router.
               </p>
             </section>
 
             <section>
-              <h2>So When Do You Print Instead of Route?</h2>
-              <p>Three questions to ask about any given part:</p>
-            </section>
-
-            <section data-auto-animate>
-              <h2>Question 1</h2>
-              <p>Is it a large, mostly flat shape &mdash; or small and geometrically complex?</p>
-            </section>
-
-            <section data-auto-animate data-auto-animate-restart>
-              <h2>Question 2</h2>
-              <p>Does it need to bear real structural load, or just hold its own shape?</p>
-            </section>
-
-            <section data-auto-animate data-auto-animate-restart>
-              <h2>Question 3</h2>
-              <p>Do you need it fast and cheap in sheet form, or is one custom-fit piece worth the print time?</p>
-            </section>
-
-            <section>
-              <h2>Neither Answer Is "Better"</h2>
+              <h2>Start It Before You Leave</h2>
               <p>
-                A large flat side panel and a custom joystick bezel have
-                different answers to all three questions &mdash; that's
-                exactly why this project uses both processes.
-              </p>
-            </section>
-
-            <section data-auto-animate data-auto-animate-restart>
-              <h2>Two Things to Remember</h2>
-              <p><b class="text-sn-theme">Print orientation is a real design decision.</b></p>
-              <p class="fragment">
-                Decide it based on how the part will actually be loaded, not
-                whatever orientation looks easiest to print.
-              </p>
-            </section>
-
-            <section data-auto-animate>
-              <h2>Two Things to Remember</h2>
-              <p><b class="text-sn-theme">Additive doesn't replace subtractive here &mdash; it complements it.</b></p>
-              <p class="fragment">
-                CNC/CAM stays the required, safety-gated core skill of this
-                unit. Printing is a real option for the right part, not a
-                shortcut around learning CAM.
+                Model the bracket, put both orientations on one plate, write
+                your prediction, and start the print. It runs overnight.
               </p>
             </section>
 
             <section>
               <h2>Next Time</h2>
-              <p>Session 4: CNC Safety Certification</p>
+              <p>Session 4: CNC Safety Certification, on both routers.</p>
               <p class="fragment">
-                Before anyone touches the router, the hard gate this whole
-                project runs through.
+                Session 5 opens by breaking today's brackets.
               </p>
             </section>
           </Presentation>
@@ -190,31 +275,93 @@ import Layout from "../../../../layouts/Layout.astro";
         <section id="build">
           <h2>Build</h2>
 
-          <h3>Step 1: Filament Comparison</h3>
-          <table class="table table-dark table-sm">
-            <thead>
-              <tr><th></th><th>PLA</th><th>PETG</th><th>ABS</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>Ease of printing</td><td>Easiest</td><td>Moderate</td><td>Hardest</td></tr>
-              <tr><td>Strength/toughness</td><td>Rigid, brittle</td><td>Tougher, less brittle</td><td>Strong, impact-resistant</td></tr>
-              <tr><td>Heat resistance</td><td>Low</td><td>Moderate</td><td>High</td></tr>
-              <tr><td>Warping risk</td><td>Low</td><td>Low&ndash;moderate</td><td>High</td></tr>
-            </tbody>
-          </table>
+          <p>
+            Each group has <b>one printer</b> and prints <b>one plate</b>: two
+            copies of the same bracket, one on its side and one standing up.
+            Steps 1&ndash;5 are today; Step 6 is the start of Session 5.
+          </p>
+
+          <h3>Step 1: Model the Bracket</h3>
+          <p>
+            In OnShape, model this L-bracket to the exact dimensions. Sketch the
+            L, extrude it 12 mm, then cut the Ø5 hole through the upright arm:
+            that's where the spring scale hooks on in Session 5.
+          </p>
+          <Image
+            src={TestBracket}
+            alt="Dimensioned drawing of the test bracket. Front view: an L, 40 mm long and 40 mm tall, with both arms 3 mm thick. Left side view: the upright arm is 12 mm wide, with a 5 mm hole centered 6 mm from the top"
+            width={760}
+            class="img-fluid d-block mx-auto my-3"
+          />
+          <p>
+            Export it as an <b>STL</b> (right-click the part, then Export), named
+            {" "}<b class="text-sn-theme">s3-bracket-</b> plus your group name.
+          </p>
 
           <hr class="my-4" />
 
-          <h3>Step 2: Route It or Print It?</h3>
+          <h3>Step 2: Two Copies, One Plate</h3>
           <p>
-            For each arcade cabinet component below, decide subtractive
-            (CNC-routed sheet material) or additive (3D printed), and justify
-            with <b class="text-sn-theme">at least one of the three
-            questions</b> from today's slides &mdash; not just a guess.
+            In Dremel Print Cloud, upload your STL and add a second copy. If you
+            can't find a copy button, upload the file twice.
+          </p>
+          <ul>
+            <li><b>Copy A, on its side:</b> rotate it so the L shape lies flat on the plate.</li>
+            <li><b>Copy B, standing up:</b> the long arm flat on the plate, the other arm pointing straight up.</li>
+          </ul>
+          <Image
+            src={BracketOrientation}
+            alt="Copy A lies on its side, so every layer is a whole L. Copy B stands up, so its upright arm is a stack of layers"
+            width={760}
+            class="img-fluid d-block mx-auto my-3"
+          />
+          <p>
+            Use <b>PLA</b>, a <b>0.2 mm</b> layer height, and <b>20% infill</b>,
+            with supports <b>off</b>. Both copies are on the same plate, so the
+            plastic, the settings, and the printer are identical:{" "}
+            <b class="text-sn-theme">orientation is the only thing that's different.</b>
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>Step 3: Find the Overhang</h3>
+          <p>
+            Add a third copy and stand it on the <b>end of its upright arm</b>,
+            so the other arm sticks out sideways at the top. Turn supports on
+            and preview the slice.
+          </p>
+          <p>
+            Write down what the slicer added, and where. Then{" "}
+            <b>delete the third copy</b> and turn supports back off. It's not
+            part of the print.
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>Step 4: Predict, Then Print</h3>
+          <p>
+            Before you start the print, write down which copy you think will
+            snap at the lower force, and roughly how many times stronger you
+            think the other one is.
+          </p>
+          <p>
+            Slice, record the estimated print time, and send the job to your
+            group's printer. Stay until the first layer goes down cleanly: a
+            bad first layer is the most common failed print.
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>Step 5: Route It or Print It?</h3>
+          <p>
+            While it prints, decide for each arcade cabinet part: routed from
+            sheet stock, or 3D printed? Justify each with{" "}
+            <b class="text-sn-theme">at least one of the three questions</b>,
+            not a guess.
           </p>
           <ul>
             <li><b>Side panel</b></li>
-            <li><b>Joystick/button mounting bezel</b></li>
+            <li><b>Joystick and button mounting bezel</b></li>
             <li><b>Marquee light mount bracket</b></li>
             <li><b>Control panel base</b></li>
             <li><b>Cable management clip</b></li>
@@ -222,13 +369,43 @@ import Layout from "../../../../layouts/Layout.astro";
 
           <hr class="my-4" />
 
-          <h3>Step 3: Propose Slicer Settings</h3>
+          <h3>Step 6: The Break Test (Start of Session 5)</h3>
           <p>
-            For whichever component above you chose to 3D print, propose a
-            layer height, an infill percentage, and whether it needs
-            supports &mdash; and justify each based on what that specific
-            part actually needs to do.
+            <b>Safety glasses on.</b> PLA snaps, and pieces fly.
           </p>
+          <ol>
+            <li>Clamp the long arm flat in a vise, with the upright arm pointing up.</li>
+            <li>Hook the spring scale through the hole.</li>
+            <li>
+              Pull slowly, straight sideways, at a right angle to the arm's flat
+              face. A teammate watches the scale and calls out the reading at
+              the moment it breaks.
+            </li>
+            <li>Repeat with the other copy.</li>
+          </ol>
+          <p>
+            If a bracket bends past the end of the scale without breaking,
+            record it as <b>more than</b> the scale's maximum: that's still a
+            result. Then look closely at each break surface and describe it.
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>Reference: The Three Filaments</h3>
+          <div class="table-responsive">
+            <table class="table table-dark table-sm">
+              <thead>
+                <tr><th></th><th>PLA</th><th>PETG</th><th>ABS</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>In our shop</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+                <tr><td>Ease of printing</td><td>Easiest</td><td>Moderate: strings more</td><td>Hardest</td></tr>
+                <tr><td>Strength and toughness</td><td>Rigid, brittle</td><td>Tougher, bends before breaking</td><td>Strong, impact-resistant</td></tr>
+                <tr><td>Softens around</td><td>60 °C</td><td>80 °C</td><td>105 °C</td></tr>
+                <tr><td>Warping risk</td><td>Low</td><td>Low to moderate</td><td>High: needs an enclosure</td></tr>
+              </tbody>
+            </table>
+          </div>
         </section>
 
         <Divider variant="8" classes="my-5" />
@@ -237,19 +414,21 @@ import Layout from "../../../../layouts/Layout.astro";
         <section id="checkpoint">
           <h2>Checkpoint</h2>
 
-          <p>Before you move on, check your work against these two questions.</p>
-
           <div class="text-start">
             <dl>
-              <dt>Did you justify with a real property?</dt>
+              <dt>Is orientation the only difference between copies A and B?</dt>
               <dd>
-                "Because printing is cool" isn't a justification &mdash;
-                point to geometry, load, or quantity/cost instead.
+                Same file, same plate, same settings. If anything else differs,
+                the break test can't tell you what caused the result.
               </dd>
-              <dt>Did you consider orientation for any printed part that bears load?</dt>
+              <dt>Did your prediction go on paper before the print started?</dt>
               <dd>
-                A bracket or mount that holds real weight needs its print
-                orientation reasoned about, not left to default.
+                A prediction written after the break is just a description.
+              </dd>
+              <dt>Did every route-or-print decision name a reason?</dt>
+              <dd>
+                Point to size and shape, load, or how many you need. "Printing
+                is cool" isn't one.
               </dd>
             </dl>
           </div>
@@ -261,11 +440,15 @@ import Layout from "../../../../layouts/Layout.astro";
         <section id="reflection">
           <h2>Reflection</h2>
 
-          <p>Answer these on your own. Reflections are individual, even when the rest of the session was team work.</p>
+          <p>
+            Answer these on your own, after the break test. Reflections are
+            individual, even when the rest of the session was team work.
+          </p>
 
           <ol>
-            <li>Is there a component where you're genuinely unsure whether to route or print it? What specific information would settle it?</li>
-            <li>Session 4 begins hands-on machine work. Which process &mdash; subtractive or additive &mdash; do you expect your team to actually use more during the real build in Weeks 5&ndash;8?</li>
+            <li>Which copy broke at the lower force? Describe its break surface, and use it to explain why it broke there.</li>
+            <li>Name one arcade cabinet part your team might print. Which way would you put it on the plate, and why?</li>
+            <li>Is there a part in Step 5 you're genuinely unsure whether to route or print? What specific information would settle it?</li>
           </ol>
         </section>
 
@@ -275,7 +458,10 @@ import Layout from "../../../../layouts/Layout.astro";
         <section id="submit">
           <h2>Submit</h2>
 
-          <p>Submit your route-or-print decisions with justifications, your proposed slicer settings, and your reflection.</p>
+          <p>
+            After the break test in Session 5, submit your sheet with both break
+            results, your route-or-print decisions, and your reflection.
+          </p>
 
           <h1
             class="text-center mt-5 text-sn-theme border border-primary slow-flash"
