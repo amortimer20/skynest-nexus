@@ -451,6 +451,108 @@ function wetEdge() {
   return svg(900, 300, b);
 }
 
+// ---------------------------------------------------------------- session 4: the Genmitsu control box
+
+// Top view, after the PROVerXL 4030 V2 manual's "Buttons and Interfaces" page.
+function controlBox() {
+  let b = "";
+  b += text(450, 30, "Genmitsu control box, seen from above", { size: 15, fill: DIM });
+  b += rect(250, 45, 400, 205, { fill: "rgb(45,45,55)", stroke: WHITE, width: 2, rx: 10 });
+  const buttons = [["Resume", 320], ["Pause", 410], ["Reset", 500]];
+  for (const [label, x] of buttons) {
+    b += `  <circle cx="${x}" cy="180" r="24" fill="rgb(200,200,210)" stroke="${WHITE}" stroke-width="2" />
+`;
+    b += text(x, 132, label, { size: 16 });
+  }
+  b += `  <circle cx="590" cy="180" r="32" fill="rgb(220,40,50)" stroke="${WHITE}" stroke-width="2" />
+`;
+  b += text(590, 132, "E-stop", { size: 16, weight: "bold" });
+  b += rect(212, 160, 38, 40, { fill: "rgb(170,170,180)", stroke: WHITE, width: 1.5, rx: 4 });
+  b += text(196, 186, "Speed", { size: 15, anchor: "end" });
+  return svg(900, 310, b);
+}
+
+function controlBoxStops() {
+  let b = "";
+  b += line(410, 206, 410, 272, { stroke: CYAN, width: 2 });
+  b += text(420, 292, "Pause: the motion stops; the spindle may keep spinning", { size: 15, fill: CYAN, anchor: "end" });
+  b += line(590, 214, 590, 272, { stroke: WARN, width: 2 });
+  b += text(580, 292, "E-stop: everything stops", { size: 15, fill: WARN, anchor: "start" });
+  return svg(900, 310, b);
+}
+
+// ---------------------------------------------------------------- session 4: how big the bits are
+
+function bitSizes() {
+  let b = "";
+  const PX = 22; // px per mm
+  const bits = [
+    [0.8, 170, "0.8 mm", "smallest in the set"],
+    [3.0, 400, "3.0 mm", "largest in the set"],
+    [6.35, 680, "6.35 mm (1/4\")", "a typical ShopBot bit"],
+  ];
+  for (const [d, x, l1, l2] of bits) {
+    b += `  <circle cx="${x}" cy="130" r="${((d * PX) / 2).toFixed(1)}" fill="${CYAN_FILL}" stroke="${CYAN}" stroke-width="2" />\n`;
+    b += text(x, 240, l1, { weight: "bold" });
+    b += text(x, 264, l2, { size: 15, fill: DIM });
+  }
+  b += text(450, 30, "Cutting diameters, drawn to the same scale", { size: 15, fill: DIM });
+  return svg(900, 280, b);
+}
+
+// ---------------------------------------------------------------- session 4: spot the problem
+
+const WOOD = "rgb(200,165,110)";
+
+function clamp(x, y) {
+  let s = rect(x, y, 34, 20, { fill: "rgb(120,120,140)", stroke: WHITE, width: 1.5, rx: 3 });
+  s += `  <circle cx="${x + 9}" cy="${y + 10}" r="4" fill="rgb(40,40,50)" />\n`;
+  return s;
+}
+
+// Top view of the Genmitsu: front is the bottom of the picture, where the operator stands.
+// Each scene has exactly one problem; everything else is set up correctly.
+function setupScene(letter, { clamps, zero = [170, 270], box = "front", hoseConnected = true, material = "plywood" }) {
+  let b = "";
+  b += rect(60, 70, 480, 280, { fill: "rgb(35,35,45)", stroke: WHITE, width: 2, rx: 6 });
+  for (let i = 0; i < 9; i++) {
+    b += rect(80, 90 + i * 27, 440, 27, { fill: i % 2 ? "rgb(70,70,85)" : "rgb(150,130,105)", opacity: 0.55 });
+  }
+  b += rect(170, 120, 260, 150, { fill: WOOD, stroke: "rgb(90,70,45)", width: 1.5 });
+  b += text(300, 262, material, { size: 13, fill: "rgb(60,45,30)" });
+  b += rect(205, 150, 190, 90, { stroke: CYAN, width: 2.5, rx: 8, opacity: 1 }).replace("/>", 'stroke-dasharray="10,6" />');
+  b += text(300, 200, "toolpath", { size: 13, fill: "rgb(10,80,90)" });
+  for (const [x, y] of clamps) b += clamp(x, y);
+  // Spindle and dust shoe, parked over the stock, with its hose to the vacuum
+  b += `  <circle cx="300" cy="105" r="18" fill="none" stroke="${WHITE}" stroke-width="2" />\n`;
+  b += text(300, 66, "dust shoe", { size: 13 });
+  b += rect(560, 40, 34, 34, { fill: "rgb(60,60,80)", stroke: WHITE, width: 1.5, rx: 4 });
+  b += text(577, 92, "vac", { size: 13 });
+  if (hoseConnected) {
+    b += `  <path d="M 318 102 C 420 60, 500 50, 560 57" fill="none" stroke="${DIM}" stroke-width="5" />\n`;
+  } else {
+    b += `  <path d="M 318 102 C 380 80, 420 72, 450 70" fill="none" stroke="${DIM}" stroke-width="5" />\n`;
+    b += `  <path d="M 540 56 L 560 57" fill="none" stroke="${DIM}" stroke-width="5" />\n`;
+  }
+  // Work zero
+  const [zx, zy] = zero;
+  b += `  <circle cx="${zx}" cy="${zy}" r="9" fill="none" stroke="${WARN}" stroke-width="2.5" />\n`;
+  b += line(zx - 14, zy, zx + 14, zy, { stroke: WARN, width: 2.5 });
+  b += line(zx, zy - 14, zx, zy + 14, { stroke: WARN, width: 2.5 });
+  b += text(zx + (zx < 300 ? -16 : 16), zy + (zy > 200 ? 22 : -14), "zero", { size: 13, fill: WARN, anchor: zx < 300 ? "end" : "start" });
+  // Control box with its E-stop
+  const by = box === "front" ? 372 : 6;
+  b += rect(430, by, 90, 36, { fill: "rgb(45,45,55)", stroke: WHITE, width: 1.5, rx: 4 });
+  b += `  <circle cx="500" cy="${by + 18}" r="9" fill="rgb(220,40,50)" />\n`;
+  b += text(470, by + 23, "box", { size: 13, anchor: "end" });
+  b += text(300, 432, "▲ you stand here", { size: 14 });
+  b += text(30, 30, `Setup ${letter}`, { anchor: "start", weight: "bold", size: 20 });
+  b += text(30, 52, "The CAM job's origin is the front-left corner of the stock.", { anchor: "start", size: 13, fill: DIM });
+  return svg(620, 445, b);
+}
+
+const GOOD_CLAMPS = [[150, 125], [416, 125], [150, 245], [416, 245]];
+
 // ---------------------------------------------------------------- write
 
 function validateXml(path) {
@@ -477,6 +579,14 @@ function emit(name, content) {
   console.log(`wrote ${name}.svg`);
 }
 
+emit("genmitsu-control-box", controlBox());
+emit("genmitsu-control-box-stops", controlBoxStops());
+emit("bit-sizes-diagram", bitSizes());
+emit("setup-a", setupScene("A", { clamps: [...GOOD_CLAMPS, [283, 140]] }));
+emit("setup-b", setupScene("B", { clamps: [[150, 125]] }));
+emit("setup-c", setupScene("C", { clamps: GOOD_CLAMPS, zero: [430, 120] }));
+emit("setup-d", setupScene("D", { clamps: GOOD_CLAMPS, box: "back" }));
+emit("setup-e", setupScene("E", { clamps: GOOD_CLAMPS, hoseConnected: false, material: "MDF" }));
 emit("unit-2-arc-diagram", unitArc());
 emit("cabinet-processes-diagram", cabinetProcesses());
 emit("sheet-edges-diagram", sheetEdges());
