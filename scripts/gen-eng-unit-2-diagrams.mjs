@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 /**
- * Generate the Eng Design & Fab Unit 2 3D-printing diagrams.
+ * Generate the Eng Design & Fab Unit 2 diagrams (sessions 1-3).
  *
  * Overlays (`-load`, `-weak`, `-seams`, `-supports`) are transparent apart from
  * what they add and share their base's viewBox, so a page can stack them in a
  * `.diagram-layers` div and bring each in as a fragment.
  *
  * Usage:
- *   node scripts/gen-print-diagrams.mjs
+ *   node scripts/gen-eng-unit-2-diagrams.mjs
  *
  * Writes into src/assets/courses/eng-design-fab/img/ and checks each file is
  * well-formed XML (xmllint, or Python's parser where xmllint is missing).
@@ -324,6 +324,133 @@ function bracketDrawing() {
   return svg(900, 460, b);
 }
 
+// ---------------------------------------------------------------- session 1: the unit arc
+
+const LASER = "rgb(190,140,255)";
+
+function unitArc() {
+  const cell = (n) => 34 + (n - 1) * 32;
+  const mid = (a, b) => (cell(a) + cell(b) + 29) / 2;
+  let b = "";
+  for (let n = 1; n <= 26; n++) {
+    const found = n <= 13;
+    b += rect(cell(n), 120, 29, 50, { fill: found ? CYAN : WARN, opacity: found ? 0.4 : 0.35, rx: 3 });
+    b += text(cell(n) + 14.5, 150, String(n), { size: 13 });
+  }
+  b += line(cell(1), 104, cell(13) + 29, 104, { stroke: CYAN, width: 2 });
+  b += text(mid(1, 13), 90, "Manufacturing Foundations", { fill: CYAN, weight: "bold" });
+  b += line(cell(14), 104, cell(26) + 29, 104, { stroke: WARN, width: 2 });
+  b += text(mid(14, 26), 90, "Arcade Cabinet Project", { fill: WARN, weight: "bold" });
+  const groups = [
+    [1, 1, "Client"], [2, 2, "Materials"], [3, 3, "3D printing"], [4, 4, "CNC safety"],
+    [5, 6, "CAD"], [7, 7, "Laser"], [8, 10, "CAM"], [11, 13, "Practice build"],
+    [14, 15, "M1 Brief"], [16, 18, "M2 Design"], [19, 20, "M3 CAM"], [21, 24, "M4 Build"], [25, 26, "M5 Present"],
+  ];
+  // Slanted labels: adjacent one-session groups are only 32 px apart
+  for (const [a, z, label] of groups) {
+    const x = mid(a, z);
+    if (z > a) b += line(cell(a) + 2, 178, cell(z) + 27, 178, { stroke: DIM, width: 2 });
+    b += `  <text x="${x}" y="196" transform="rotate(40 ${x} 196)" text-anchor="start" fill="${WHITE}" font-size="14" ${FONT}>${label}</text>
+`;
+  }
+  b += text(450, 330, "Everything in the first 13 sessions gets used for real in the last 13", { size: 15, fill: DIM });
+  return svg(900, 345, b);
+}
+
+// ---------------------------------------------------------------- session 1: three machines, one cabinet
+
+function cabinetProcesses() {
+  let b = "";
+  // Cabinet front: body sides are routed panels
+  b += rect(330, 30, 240, 370, { stroke: CYAN, width: 5 });
+  b += rect(345, 45, 210, 42, { fill: LASER, opacity: 0.35, stroke: LASER, width: 2 });
+  b += text(450, 73, "ARCADE", { weight: "bold", fill: WHITE });
+  b += rect(360, 105, 180, 140, { fill: "rgb(40,40,60)", stroke: DIM, width: 2 });
+  b += rect(330, 268, 240, 54, { fill: CYAN_FILL, stroke: CYAN, width: 2 });
+  b += `  <circle cx="372" cy="292" r="13" fill="none" stroke="${WARN}" stroke-width="3" />\n`;
+  for (const x of [430, 465, 500, 535]) {
+    b += `  <circle cx="${x}" cy="290" r="9" fill="none" stroke="${WARN}" stroke-width="3" />\n`;
+    b += line(x - 8, 312, x + 8, 312, { stroke: LASER, width: 2 });
+  }
+  // Callouts
+  const callout = (x1, y1, x2, y2, l1, l2, color, anchor) => {
+    let s = line(x1, y1, x2, y2, { stroke: color, width: 1.5 });
+    s += text(x2 + (anchor === "start" ? 8 : -8), y2 - 4, l1, { anchor, fill: color });
+    s += text(x2 + (anchor === "start" ? 8 : -8), y2 + 18, l2, { anchor, size: 15 });
+    return s;
+  };
+  b += callout(328, 180, 290, 180, "Body panels", "CNC router", CYAN, "end");
+  b += callout(328, 300, 290, 340, "Control panel", "CNC router", CYAN, "end");
+  b += callout(557, 66, 610, 66, "Marquee", "Epilog laser", LASER, "start");
+  b += callout(544, 290, 610, 250, "Button mounts", "3D printer", WARN, "start");
+  b += callout(543, 312, 610, 350, "Button labels", "Epilog laser", LASER, "start");
+  return svg(900, 420, b);
+}
+
+// ---------------------------------------------------------------- session 2: sheet stock, edge on
+
+function sheetEdges() {
+  let b = "";
+  const X = [40, 330, 620];
+  const top = 90;
+  const h = 100;
+  const w = 240;
+  // Baltic birch: nine thin plies, alternating grain shading, no voids
+  for (let i = 0; i < 9; i++) {
+    const ph = h / 9;
+    b += rect(X[0], (top + i * ph).toFixed(1), w, ph.toFixed(1), { fill: i % 2 ? "rgb(150,120,80)" : "rgb(200,165,110)", stroke: "rgb(90,70,45)", width: 0.8 });
+  }
+  // Standard plywood: five thicker plies and a void in the core
+  for (let i = 0; i < 5; i++) {
+    b += rect(X[1], top + i * 20, w, 20, { fill: i % 2 ? "rgb(150,120,80)" : "rgb(200,165,110)", stroke: "rgb(90,70,45)", width: 0.8 });
+  }
+  b += `  <ellipse cx="${X[1] + 150}" cy="${top + 50}" rx="26" ry="6" fill="rgb(5,0,20)" />\n`;
+  b += line(X[1] + 176, top + 50, X[1] + 215, top - 18, { stroke: WARN, width: 1.5 });
+  b += text(X[1] + 218, top - 22, "a hidden gap", { anchor: "start", size: 14, fill: WARN });
+  // MDF: uniform pressed fiber, a deterministic speckle
+  b += rect(X[2], top, w, h, { fill: "rgb(165,135,100)", stroke: "rgb(90,70,45)", width: 0.8 });
+  let seed = 7;
+  const rnd = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
+  for (let i = 0; i < 260; i++) {
+    b += `  <circle cx="${(X[2] + 3 + rnd() * (w - 6)).toFixed(1)}" cy="${(top + 3 + rnd() * (h - 6)).toFixed(1)}" r="1.2" fill="rgb(110,85,60)" />\n`;
+  }
+  const labels = [
+    ["Baltic birch", "many thin plies, no gaps"],
+    ["Standard plywood", "fewer, thicker plies"],
+    ["MDF", "pressed wood fiber, no plies"],
+  ];
+  labels.forEach(([l1, l2], i) => {
+    b += text(X[i] + w / 2, 230, l1, { weight: "bold" });
+    b += text(X[i] + w / 2, 254, l2, { size: 15 });
+  });
+  b += text(450, 40, "Three 12 mm sheets, seen edge on", { size: 15, fill: DIM });
+  return svg(900, 280, b);
+}
+
+// ---------------------------------------------------------------- session 2: a wet edge
+
+function wetEdge() {
+  let b = "";
+  // Water along the bottom
+  b += rect(80, 240, 740, 14, { fill: "rgb(40,110,200)", opacity: 0.6, rx: 3 });
+  // Plywood: barely changes
+  for (let i = 0; i < 9; i++) {
+    b += rect(220 + i * (60 / 9), 60, (60 / 9).toFixed(2), 182, { fill: i % 2 ? "rgb(150,120,80)" : "rgb(200,165,110)", stroke: "rgb(90,70,45)", width: 0.6 });
+  }
+  b += text(250, 40, "Plywood", { weight: "bold" });
+  // MDF: the wet end swells and stays swollen
+  b += `  <path d="M 600 60 H 660 V 190 C 662 210, 676 222, 678 242 H 582 C 584 222, 598 210, 600 190 Z" fill="rgb(165,135,100)" stroke="rgb(90,70,45)" stroke-width="1" />\n`;
+  for (const [x, y] of [[586, 236], [592, 226], [670, 232], [665, 222], [600, 214], [658, 210]]) {
+    b += line(x, y, x - 5, y + 4, { stroke: "rgb(110,85,60)", width: 1.5 });
+  }
+  b += text(630, 40, "MDF", { weight: "bold" });
+  b += line(682, 225, 730, 200, { stroke: WARN, width: 1.5 });
+  b += text(736, 196, "swells, and", { anchor: "start", size: 15, fill: WARN });
+  b += text(736, 216, "stays swollen", { anchor: "start", size: 15, fill: WARN });
+  b += text(450, 285, "Both edges stood in water for the same time", { size: 15, fill: DIM });
+  return svg(900, 300, b);
+}
+
 // ---------------------------------------------------------------- write
 
 function validateXml(path) {
@@ -350,6 +477,10 @@ function emit(name, content) {
   console.log(`wrote ${name}.svg`);
 }
 
+emit("unit-2-arc-diagram", unitArc());
+emit("cabinet-processes-diagram", cabinetProcesses());
+emit("sheet-edges-diagram", sheetEdges());
+emit("wet-edge-diagram", wetEdge());
 emit("fdm-process-diagram", fdm());
 emit("layer-bond-diagram", layerBond());
 emit("layer-bond-seams", layerBondSeams());
