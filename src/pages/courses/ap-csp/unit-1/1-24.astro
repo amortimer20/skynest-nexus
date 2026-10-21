@@ -1,0 +1,1005 @@
+---
+import Presentation from "../../../../components/Presentation.astro";
+import Divider from "../../../../components/ui/Divider.astro";
+import Layout from "../../../../layouts/Layout.astro";
+import { Code } from "astro-expressive-code/components";
+
+//#region CodeSnippets
+const FigureLength = `string[] crew = { "Ada", "Bo", "Cy" };
+
+Console.WriteLine(crew.Length);
+Console.WriteLine(crew[crew.Length - 1]);`;
+
+const FigureLengthOut = `3
+Cy`;
+
+const FigureOffEnd = `string[] crew = { "Ada", "Bo", "Cy" };
+
+Console.WriteLine(crew[3]);`;
+
+const FigureOffEndOut = `Unhandled exception. System.IndexOutOfRangeException: Index was outside the bounds of the array.
+   at Program.<Main>$(String[] args) in Program.cs:line 3`;
+
+const FigureUpstream = `string[] path = { "start", "empty", "gold", "trap", "exit" };
+
+int position = 2;
+int steps = 3;
+
+position = position + steps;
+
+Console.WriteLine(path[position]);`;
+
+const FigureUpstreamOut = `Unhandled exception. System.IndexOutOfRangeException: Index was outside the bounds of the array.
+   at Program.<Main>$(String[] args) in Program.cs:line 8`;
+
+const FigureNegative = `string[] crew = { "Ada", "Bo", "Cy" };
+
+int i = -1;
+
+Console.WriteLine(crew[i]);`;
+
+const FigureNegativeOut = `Unhandled exception. System.IndexOutOfRangeException: Index was outside the bounds of the array.
+   at Program.<Main>$(String[] args) in Program.cs:line 5`;
+
+const FigureCheck = `string[] crew = { "Ada", "Bo", "Cy" };
+
+int i = 3;
+
+if (i >= 0 && i < crew.Length)
+{
+    Console.WriteLine(crew[i]);
+}
+else
+{
+    Console.WriteLine($"No index {i}. Valid indexes are 0 to {crew.Length - 1}.");
+}`;
+
+const FigureCheckOut = `No index 3. Valid indexes are 0 to 2.
+No index -1. Valid indexes are 0 to 2.
+Cy`;
+
+const Task1 = `string[] path = { "start", "empty", "gold", "trap", "empty", "gold", "trap", "empty", "gold", "trap", "gold", "exit" };
+
+Console.WriteLine($"The path is {path.Length} squares long, and square {path.Length} is the {path[path.Length - 1]}.");
+Console.WriteLine("Walking moves 1 square. Running moves 2 to 4. Every trap costs 1 health. Escape with as much gold as you can.");`;
+
+const Task2 = `string[] path = { "start", "empty", "gold", "trap", "empty", "gold", "trap", "empty", "gold", "trap", "gold", "exit" };
+
+int position = 0;
+int health = 3;
+int gold = 0;
+
+Console.WriteLine($"The path is {path.Length} squares long, and square {path.Length} is the {path[path.Length - 1]}.");
+Console.WriteLine("Walking moves 1 square. Running moves 2 to 4. Every trap costs 1 health. Escape with as much gold as you can.");
+Console.WriteLine();
+
+while (position < path.Length - 1 && health > 0)
+{
+    Console.Write($"Square {position + 1}, health {health}, gold {gold}. Walk (1) or run (2)? ");
+    int choice = int.Parse(Console.ReadLine());
+
+    int steps = 1;
+
+    if (choice == 2)
+    {
+        steps = Random.Shared.Next(2, 5);
+    }
+
+    position = position + steps;
+
+    string square = path[position];
+    Console.WriteLine($"  You move {steps} to square {position + 1}: {square}");
+
+    if (square == "trap")
+    {
+        health = health - 1;
+    }
+
+    if (square == "gold")
+    {
+        gold = gold + 1;
+        path[position] = "empty";
+    }
+}
+
+Console.WriteLine();
+
+if (health > 0)
+{
+    Console.WriteLine($"You escaped with {gold} gold!");
+}
+else
+{
+    Console.WriteLine($"You collapsed on square {position + 1} with {gold} gold.");
+}`;
+
+const Task3 = `string[] path = { "start", "empty", "gold", "trap", "empty", "gold", "trap", "empty", "gold", "trap", "gold", "exit" };
+
+int position = 0;
+int health = 3;
+int gold = 0;
+
+Console.WriteLine($"The path is {path.Length} squares long, and square {path.Length} is the {path[path.Length - 1]}.");
+Console.WriteLine("Walking moves 1 square. Running moves 2 to 4. Every trap costs 1 health. Escape with as much gold as you can.");
+Console.WriteLine();
+
+while (position < path.Length - 1 && health > 0)
+{
+    Console.Write($"Square {position + 1}, health {health}, gold {gold}. Walk (1) or run (2)? ");
+    int choice = int.Parse(Console.ReadLine());
+
+    int steps = 1;
+
+    if (choice == 2)
+    {
+        steps = Random.Shared.Next(2, 5);
+    }
+
+    position = position + steps;
+
+    if (position > path.Length - 1)
+    {
+        position = path.Length - 1;
+    }
+
+    string square = path[position];
+    Console.WriteLine($"  You move {steps} to square {position + 1}: {square}");
+
+    if (square == "trap")
+    {
+        health = health - 1;
+    }
+
+    if (square == "gold")
+    {
+        gold = gold + 1;
+        path[position] = "empty";
+    }
+}
+
+Console.WriteLine();
+
+if (health > 0)
+{
+    Console.WriteLine($"You escaped with {gold} gold!");
+}
+else
+{
+    Console.WriteLine($"You collapsed on square {position + 1} with {gold} gold.");
+}`;
+
+const Task4 = `string[] path = { "start", "empty", "gold", "trap", "empty", "gold", "trap", "empty", "gold", "trap", "gold", "exit" };
+
+int position = 0;
+int health = 3;
+int gold = 0;
+int scouts = 2;
+
+Console.WriteLine($"The path is {path.Length} squares long, and square {path.Length} is the {path[path.Length - 1]}.");
+Console.WriteLine("Walking moves 1 square. Running moves 2 to 4. Every trap costs 1 health. Escape with as much gold as you can.");
+Console.WriteLine();
+
+while (position < path.Length - 1 && health > 0)
+{
+    Console.Write($"Square {position + 1}, health {health}, gold {gold}. Walk (1), run (2), or scout (3)? ");
+    int choice = int.Parse(Console.ReadLine());
+
+    if (choice == 3 && scouts > 0)
+    {
+        Console.Write("  Scout which square? ");
+        int look = int.Parse(Console.ReadLine());
+
+        if (look >= 1 && look <= path.Length)
+        {
+            Console.WriteLine($"  Square {look} is {path[look - 1]}.");
+            scouts = scouts - 1;
+        }
+        else
+        {
+            Console.WriteLine($"  There is no square {look}. The path is squares 1 to {path.Length}.");
+        }
+    }
+    else if (choice == 3)
+    {
+        Console.WriteLine("  No scouts left.");
+    }
+    else
+    {
+        int steps = 1;
+
+        if (choice == 2)
+        {
+            steps = Random.Shared.Next(2, 5);
+        }
+
+        position = position + steps;
+
+        if (position > path.Length - 1)
+        {
+            position = path.Length - 1;
+        }
+
+        string square = path[position];
+        Console.WriteLine($"  You move {steps} to square {position + 1}: {square}");
+
+        if (square == "trap")
+        {
+            health = health - 1;
+        }
+
+        if (square == "gold")
+        {
+            gold = gold + 1;
+            path[position] = "empty";
+        }
+    }
+}
+
+Console.WriteLine();
+
+if (health > 0)
+{
+    Console.WriteLine($"You escaped with {gold} gold!");
+}
+else
+{
+    Console.WriteLine($"You collapsed on square {position + 1} with {gold} gold.");
+}`;
+
+const ExampleOutput = `The path is 12 squares long, and square 12 is the exit.
+Walking moves 1 square. Running moves 2 to 4. Every trap costs 1 health. Escape with as much gold as you can.
+
+Square 1, health 3, gold 0. Walk (1), run (2), or scout (3)? 1 [Enter]
+  You move 1 to square 2: empty
+Square 2, health 3, gold 0. Walk (1), run (2), or scout (3)? 1 [Enter]
+  You move 1 to square 3: gold
+Square 3, health 3, gold 1. Walk (1), run (2), or scout (3)? 3 [Enter]
+  Scout which square? 4 [Enter]
+  Square 4 is trap.
+Square 3, health 3, gold 1. Walk (1), run (2), or scout (3)? 2 [Enter]
+  You move 4 to square 7: trap
+Square 7, health 2, gold 1. Walk (1), run (2), or scout (3)? 3 [Enter]
+  Scout which square? 9 [Enter]
+  Square 9 is gold.
+Square 7, health 2, gold 1. Walk (1), run (2), or scout (3)? 2 [Enter]
+  You move 4 to square 11: gold
+Square 11, health 2, gold 2. Walk (1), run (2), or scout (3)? 2 [Enter]
+  You move 2 to square 12: exit
+
+You escaped with 2 gold!`;
+//#endregion
+---
+
+<Layout>
+  <div class="container my-4">
+    <div class="row justify-content-center">
+      <div class="col-sm-12 col-md-10">
+        <a href="/courses/ap-csp/" class="btn btn-sm btn-outline-light mb-3">
+          <i class="si-arrow-left"></i> Back
+        </a>
+
+        <h1>Activity 1.24: Length and Safe Access</h1>
+        <Divider variant="8" classes="mb-5" />
+
+        <!-- Launch / Concept -->
+        <section id="launch">
+          <Presentation>
+            <section>
+              <h2>Activity 1.24</h2>
+              <h3 class="text-sn-theme">Length and Safe Access</h3>
+            </section>
+
+            <section>
+              <h2>Key Concepts</h2>
+              <p>How Long Is It?</p>
+              <p>The Last Index Is Length Minus One</p>
+              <p>Reading the Crash</p>
+              <p>Checking Before You Look</p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>The Shell Game Only Worked With Three Cups</h2>
+              <p>
+                Activity 1.23&#39;s program said <code>3</code> in more places
+                than one: <code>Random.Shared.Next(0, 3)</code> to hide the
+                ball, <code>cups[2]</code> to show the last cup, and a swap that
+                picked from 0, 1, or 2.
+              </p>
+              <p class="fragment">
+                <b>Add a fourth cup and every one of those is wrong</b> &mdash;
+                and nothing tells you. The ball can never land under the new
+                cup, and the program runs as if nothing happened.
+              </p>
+              <p class="fragment">
+                Challenge Set 12&#39;s Seat Finder had the other half of the
+                problem: <b>type seat 6 and the program crashes.</b> It did not
+                know how many seats there were, so it could not check.
+              </p>
+              <p class="fragment text-sn-theme">
+                <b>Both are fixed by asking the array how long it is.</b>
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Every Array Knows Its Length</h2>
+              <p>
+                <code>.Length</code> after an array&#39;s name gives the number
+                of elements in it. You never type the number yourself, so it is
+                never out of date.
+              </p>
+              <Code
+                code={FigureLength}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                showLineNumbers={false}
+                class="mb-2"
+              />
+              <p class="fragment">
+                <b>Predict both lines.</b> The second one is the one worth
+                thinking about.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Every Array Knows Its Length</h2>
+              <Code
+                code={FigureLength}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                showLineNumbers={false}
+                class="mb-2"
+              />
+              <Code
+                code={FigureLengthOut}
+                frame="terminal"
+                lang="txt"
+                title="Demo"
+                showLineNumbers={false}
+                class="fragment"
+              />
+              <p class="fragment">
+                Three elements, so <code>crew.Length</code> is 3. But the
+                indexes are 0, 1, and 2 &mdash; <b>there is no index 3</b>, so
+                the last element is at <code>crew.Length - 1</code>.
+              </p>
+            </section>
+
+            <section>
+              <h2>The Most Important Minus One</h2>
+              <p>
+                <code>crew[crew.Length - 1]</code> looks awkward. Learn to read
+                it as one phrase: <b class="text-sn-theme">&ldquo;the last
+                one.&rdquo;</b>
+              </p>
+              <p class="fragment">
+                It is right for an array of three, and it is still right after
+                someone adds a fourth name to the list, because it asks the
+                array instead of remembering a number.{" "}
+                <code>crew[2]</code> is right for exactly one length.
+              </p>
+              <p class="fragment">
+                <b>Forgetting the minus one is the most common array bug there
+                is</b>, and the next slide is what it looks like.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Off the End, the Program Stops</h2>
+              <Code
+                code={FigureOffEnd}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                showLineNumbers={false}
+                class="mb-2"
+              />
+              <Code
+                code={FigureOffEndOut}
+                frame="terminal"
+                lang="txt"
+                title="Demo"
+                showLineNumbers={false}
+                class="fragment"
+              />
+              <p class="fragment">
+                <b>C# refuses to read an element that is not there.</b> It does
+                not hand back a blank or a guess; it stops the program on the
+                spot and tells you why.
+              </p>
+            </section>
+
+            <section>
+              <h2>Read It Like a Report</h2>
+              <div class="text-start">
+                <ul>
+                  <li class="fragment">
+                    <code>IndexOutOfRangeException</code> &mdash;{" "}
+                    <b>what</b> went wrong: an index that does not exist in the
+                    array
+                  </li>
+                  <li class="fragment">
+                    <code>Index was outside the bounds of the array.</code>{" "}
+                    &mdash; the same thing in a sentence
+                  </li>
+                  <li class="fragment">
+                    <code>line 3</code> &mdash; <b>where</b> the program was when
+                    it tried
+                  </li>
+                </ul>
+              </div>
+              <p class="fragment text-sn-theme">
+                <b>
+                  Every crash in this course reads the same way: the name, the
+                  sentence, the line.
+                </b>{" "}
+                Find all three before you change anything.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>The Line That Crashes Is Not Always the Line That Is Wrong</h2>
+              <Code
+                code={FigureUpstream}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                class="mb-2"
+              />
+              <Code
+                code={FigureUpstreamOut}
+                frame="terminal"
+                lang="txt"
+                title="Demo"
+                showLineNumbers={false}
+                class="fragment"
+              />
+              <p class="fragment">
+                Line 8 only <i>read</i> the bad index. <b>Line 6 made it</b>: 2
+                plus 3 is 5, and a five-square path stops at index 4.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>The Line That Crashes Is Not Always the Line That Is Wrong</h2>
+              <p>
+                <b>The report tells you where the program noticed, not where the
+                mistake was made.</b> So the question to ask is not
+                &ldquo;what is wrong with line 8?&rdquo; but{" "}
+                <b class="text-sn-theme">&ldquo;where did that index come
+                from?&rdquo;</b>
+              </p>
+              <p class="fragment">
+                Follow the variable backward, one assignment at a time, until
+                you find the line that gave it a value it could not have. Today
+                you do this with a real crash in a game you built.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Out of Range Has Two Ends</h2>
+              <Code
+                code={FigureNegative}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                showLineNumbers={false}
+                class="mb-2"
+              />
+              <Code
+                code={FigureNegativeOut}
+                frame="terminal"
+                lang="txt"
+                title="Demo"
+                showLineNumbers={false}
+                class="fragment"
+              />
+              <p class="fragment">
+                <b>Below zero is just as far outside as past the end.</b> C# has
+                no &ldquo;count from the back&rdquo; trick &mdash;{" "}
+                <code>crew[-1]</code> is not the last element, it is a crash.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Check Before You Look</h2>
+              <p>
+                <b>A valid index is at least 0 and less than the length.</b>{" "}
+                That is two comparisons, joined with Activity 1.15&#39;s{" "}
+                <code>&amp;&amp;</code>, because an index can be wrong in two
+                directions.
+              </p>
+              <Code
+                code={FigureCheck}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                showLineNumbers={false}
+                class="mb-2"
+              />
+              <p class="fragment">
+                <b>Predict the output</b> with <code>i</code> at 3, then at
+                &minus;1, then at 2.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Check Before You Look</h2>
+              <Code
+                code={FigureCheckOut}
+                frame="terminal"
+                lang="txt"
+                title="i = 3, then -1, then 2"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                Two bad indexes turned away with a message, one good one read.{" "}
+                <b>The message uses <code>crew.Length - 1</code></b>, so it stays
+                right when the array changes size.
+              </p>
+              <p class="fragment text-sn-theme">
+                <b>
+                  Notice it is <code>&lt;</code>, not <code>&lt;=</code>.
+                </b>{" "}
+                Write <code>i &lt;= crew.Length</code> and index 3 gets through
+                the check and crashes on the next line &mdash; the same
+                off-by-one, hiding inside the check that was meant to stop it.
+              </p>
+            </section>
+
+            <section>
+              <h2>Today&#39;s Objectives</h2>
+              <ul>
+                <li>Finding how many elements an array holds</li>
+                <li>Reaching the last element without typing its index</li>
+                <li>Reading an <code>IndexOutOfRangeException</code> and tracing it back</li>
+                <li>Checking an index at both ends before using it</li>
+              </ul>
+            </section>
+
+            <section>
+              <h2>Key Terms</h2>
+              <div class="text-start">
+                <dl>
+                  <dt>Length</dt>
+                  <dd>The number of elements an array holds.</dd>
+                  <dt>Off-by-one error</dt>
+                  <dd>
+                    A mistake of exactly one position, usually at the start or
+                    end of a range.
+                  </dd>
+                  <dt>Exception</dt>
+                  <dd>
+                    The report C# gives when it stops a program, naming what went
+                    wrong and the line it happened on.
+                  </dd>
+                  <dt>Bounds check</dt>
+                  <dd>Testing that an index is valid before using it.</dd>
+                </dl>
+              </div>
+            </section>
+          </Presentation>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Build -->
+        <section id="build">
+          <h2>Build</h2>
+
+          <p>
+            Today you build a dungeon run in a new program named{" "}
+            <b class="text-sn-theme">1-24-dungeon-run</b>. The path is an array
+            of squares. Walk one square at a time or run two to four, dodge the
+            traps, pick up the gold, and reach the exit.
+          </p>
+
+          <div class="alert alert-secondary" role="note">
+            <p class="mb-2">
+              <b class="text-sn-theme">How to read the code blocks.</b> Each
+              task&#39;s code block shows your{" "}
+              <b>whole program, from line 1</b>, as it should look when that
+              task is finished.
+            </p>
+            <p class="mb-0">
+              The green lines marked with a <b>+</b> are the ones you add or
+              change for that task &mdash; everything else is already in your
+              file. Do not type the <b>+</b> sign.
+            </p>
+          </div>
+
+          <hr class="my-4" />
+
+          <h3>Task 1: The Path</h3>
+          <ul>
+            <li>
+              Write the code below and run it. It only describes the path so
+              far &mdash; the game starts in Task 2.
+            </li>
+            <li>
+              <b class="text-sn-theme">
+                The first line never types the number 12.
+              </b>{" "}
+              <code>path.Length</code> says how many squares there are, and{" "}
+              <code>path[path.Length - 1]</code> is the last one.
+            </li>
+            <li>
+              <b>Add two more squares</b> to the array &mdash;{" "}
+              <code>"gold", "trap"</code>, just before <code>"exit"</code>{" "}
+              &mdash; and run it again without changing anything else.{" "}
+              <b>Write down what the first line says now.</b> Then take the two
+              squares back out.
+            </li>
+          </ul>
+
+          <Code code={Task1} frame="code" lang="csharp" title="1-24-dungeon-run" />
+
+          <hr class="my-4" />
+
+          <h3>Task 2: Walk or Run</h3>
+          <ul>
+            <li>
+              <code>position</code>, <code>health</code>, and <code>gold</code>{" "}
+              arrive with the game: where you are as an index, and what you have
+              left.
+            </li>
+            <li>
+              The game loop keeps going while you are not yet on the last square
+              and still have health. <code>path.Length - 1</code> is the last
+              index again &mdash; the exit.
+            </li>
+            <li>
+              Each turn moves <code>position</code> forward, then reads the square
+              you landed on. <b>Gold is picked up</b>: the square is set to{" "}
+              <code>"empty"</code>, the way Activity 1.23 changed an element.
+            </li>
+            <li>
+              <b class="text-sn-theme">
+                Play a game where you run on every turn.
+              </b>{" "}
+              Sooner or later it crashes. When it does,{" "}
+              <b>write down the exception, the line number, and the square you
+              were on</b> before you change anything.
+            </li>
+            <li>
+              Then work out where the bad index came from. The crash names one
+              line; the deck&#39;s &ldquo;Not Always the Line That Is
+              Wrong&rdquo; slide says where to look instead.
+            </li>
+          </ul>
+
+          <Code
+            code={Task2}
+            frame="code"
+            lang="csharp"
+            title="1-24-dungeon-run"
+            ins={{ range: "3-5, 9, 11-14, 16, 18-21, 23, 25-26, 28-31, 33-38, 40, 42-49" }}
+          />
+
+          <hr class="my-4" />
+
+          <h3>Task 3: Stop at the Exit</h3>
+          <ul>
+            <li>
+              <b>Four lines fix it.</b> If a run would carry you past the last
+              square, you stop on the last square instead.
+            </li>
+            <li>
+              They go <b>between</b> the line that moves you and the line that
+              reads the square &mdash; after the index is made, before it is
+              used.
+            </li>
+            <li>
+              Run on every turn again, several games. <b>It should never
+              crash.</b> Then play to win:{" "}
+              <b>write down your best gold.</b>
+            </li>
+          </ul>
+
+          <Code
+            code={Task3}
+            frame="code"
+            lang="csharp"
+            title="1-24-dungeon-run"
+            ins={{ range: "25-28" }}
+          />
+
+          <hr class="my-4" />
+
+          <h3>Task 4: Scout Ahead</h3>
+          <ul>
+            <li>
+              Twice a game, instead of moving, you can scout: type a square
+              number and see what is on it. <b>Knowing where the traps are is how
+              you win with the most gold.</b>
+            </li>
+            <li>
+              <b class="text-sn-theme">
+                The player types a square number, so this is a bounds check in
+                the player&#39;s numbers
+              </b>{" "}
+              &mdash; 1 to <code>path.Length</code>, then{" "}
+              <code>look - 1</code> to read it. Activity 1.23&#39;s{" "}
+              <code>guess - 1</code>, with a check in front.
+            </li>
+            <li>
+              <b>This task wraps your walk-and-run code in an{" "}
+              <code>else</code>.</b> Select those lines and press Tab once to
+              indent them; that is why so many lines are marked.
+            </li>
+            <li>
+              Test the scout with <b>0, 13, and &minus;5 first</b> &mdash; each
+              should be turned away without using a scout &mdash; and{" "}
+              <b>then 1 and 12</b>, which use up both. A fourth scout after that
+              should say there are none left.
+            </li>
+          </ul>
+
+          <Code
+            code={Task4}
+            frame="code"
+            lang="csharp"
+            title="1-24-dungeon-run"
+            ins={{ range: "6, 14, 17-20, 22-32, 34, 36-38, 40-43, 45, 47-50, 52-53, 55-58, 60-64" }}
+          />
+
+          <hr class="my-4" />
+
+          <h3>Task 5: Break It on Purpose</h3>
+
+          <p>
+            Three changes, one at a time. <b>Write down exactly what happens</b>,
+            and put each one back before the next.
+          </p>
+
+          <ol>
+            <li>
+              Change the <code>while</code> condition&#39;s{" "}
+              <code>position &lt; path.Length - 1</code> to{" "}
+              <code>position &lt; path.Length</code>. Play until you reach the
+              exit, and keep going.
+            </li>
+            <li>
+              Put it back. In the scout check, delete <code>look &gt;= 1 &amp;&amp;</code>{" "}
+              and scout square 0. Put it back, then delete{" "}
+              <code>&amp;&amp; look &lt;= path.Length</code> and scout square 13.
+              Record the exception and line number both times.
+            </li>
+            <li>
+              Put it back. On line 8, change <code>path[path.Length - 1]</code>{" "}
+              to <code>path[11]</code>. It still works. Now delete{" "}
+              <code>"gold",</code> just before <code>"exit"</code> in the array,
+              and run it.
+            </li>
+          </ol>
+
+          <p>
+            <b class="text-sn-theme">
+              Number 1 never crashes, and that is what makes it worth noticing.
+            </b>{" "}
+            Say why the game cannot end. For number 3, say which line crashed and
+            why <code>path[11]</code> was right until the path changed.
+          </p>
+
+          <p>
+            <b>There is no code block for this task.</b> When it is over, your
+            program is exactly what it was at the end of Task 4.
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>Challenge (Optional): Thrown Back</h3>
+          <ul>
+            <li>
+              Make traps throw you back two squares as well as costing health,
+              and print the square you land on &mdash; its number and what is on
+              it.
+            </li>
+            <li>
+              Then move a trap to <b>square 2</b> and walk into it.{" "}
+              <b class="text-sn-theme">Two squares back from square 2 is off the
+              start of the path.</b> Find out what happens, then add a check so
+              nobody can ever be thrown off the start.
+            </li>
+            <li>
+              Add a comment saying which end of the array this protects, and
+              which part of Task 3 protects the other one.
+            </li>
+          </ul>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Exam Notation -->
+        <section id="exam-notation">
+          <h2>Same Idea, Exam Notation</h2>
+
+          <div class="table-responsive">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Meaning</th>
+                  <th>C#</th>
+                  <th>Exam notation</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>How many elements</td>
+                  <td><code>path.Length</code></td>
+                  <td><code>LENGTH(path)</code></td>
+                </tr>
+                <tr>
+                  <td>The last element</td>
+                  <td><code>path[path.Length - 1]</code></td>
+                  <td><code>path[LENGTH(path)]</code></td>
+                </tr>
+                <tr>
+                  <td>Add to the end</td>
+                  <td>&mdash;</td>
+                  <td><code>APPEND(path, "gold")</code></td>
+                </tr>
+                <tr>
+                  <td>Insert at a position</td>
+                  <td>&mdash;</td>
+                  <td><code>INSERT(path, 3, "trap")</code></td>
+                </tr>
+                <tr>
+                  <td>Remove at a position</td>
+                  <td>&mdash;</td>
+                  <td><code>REMOVE(path, 3)</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4>1. The Last Element Has No Minus One</h4>
+
+          <p>
+            Exam lists start at 1, so the last element is at{" "}
+            <code>LENGTH(path)</code> exactly. <b>That is tidier than C#, and it
+            is a trap in both directions:</b> writing{" "}
+            <code>path[LENGTH(path) - 1]</code> on the exam gets you the second
+            to last, and writing <code>path[path.Length]</code> in C# crashes.
+          </p>
+
+          <h4 class="mt-4">2. Exam Lists Can Grow and Shrink. C# Arrays Cannot.</h4>
+
+          <p>
+            A C# array is the size it was made, for as long as it exists &mdash;
+            which is why your path could only change by editing the line that
+            creates it. Exam lists change size:
+          </p>
+
+          <ul>
+            <li>
+              <code>APPEND</code> adds to the end, and the length goes up by one.
+            </li>
+            <li>
+              <code>INSERT(path, i, x)</code> puts <code>x</code> at position{" "}
+              <code>i</code> and <b>shifts everything from there on one place
+              right</b>.
+            </li>
+            <li>
+              <code>REMOVE(path, i)</code> takes out position <code>i</code> and{" "}
+              <b>shifts everything after it one place left</b>.
+            </li>
+          </ul>
+
+          <p>
+            <b class="text-sn-theme">
+              Both INSERT and REMOVE change the length, and they change which
+              position everything after them is at.
+            </b>{" "}
+            You will only ever read these on the exam, so trace them by writing
+            the list out again after every line.
+          </p>
+
+          <h4 class="mt-4">3. Going Off the End Stops the Program &mdash; in Both</h4>
+
+          <p>
+            The reference sheet is explicit: if an index is less than 1 or
+            greater than the length of the list, an error is produced and the
+            program terminates. <b>That is exactly what C# did in Task 2.</b>{" "}
+            If an exam question walks a list one step too far, the answer is not
+            a blank or a zero &mdash; <b>nothing after that point happens at
+            all.</b>
+          </p>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Checkpoint -->
+        <section id="checkpoint">
+          <h2>Checkpoint</h2>
+
+          <p>
+            One real game from the finished program, scouting twice. Your runs
+            will move different distances.
+          </p>
+
+          <Code
+            code={ExampleOutput}
+            frame="terminal"
+            lang="txt"
+            showLineNumbers={false}
+            title="Example Output"
+            mark={[
+              { label: "A scout read with look - 1", range: "10" },
+              { label: "Ran 2 from square 11, and the exit stopped it", range: "19" },
+            ]}
+          />
+
+          <ul class="mt-4">
+            <li>The first line reports the path&#39;s length and last square without the number 12 typed anywhere</li>
+            <li>Running on every turn never crashes, and you land exactly on the exit</li>
+            <li>Scouting 0, 13, and &minus;5 is turned away without using a scout; then 1 and 12 each show a square</li>
+            <li>
+              You recorded the Task 1 line after adding squares, the Task 2
+              crash and where its index came from, your best gold, and all three
+              Task 5 results
+            </li>
+          </ul>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Reflection -->
+        <section id="reflection">
+          <h2>Reflection</h2>
+
+          <p>Answer the following questions before submitting your work.</p>
+
+          <ol>
+            <li>
+              Why is <code>path[path.Length - 1]</code> better than{" "}
+              <code>path[11]</code>, even when the path happens to have twelve
+              squares?
+            </li>
+            <li>
+              Your Task 2 crash named the line that reads the square, but that
+              line was not where the mistake was made. Explain where the bad
+              index came from, and how Task 3&#39;s four lines stop it.
+            </li>
+            <li>
+              On the exam, the last element of a list is{" "}
+              <code>aList[LENGTH(aList)]</code>, with no minus one. Explain why
+              the exam and C# differ by one here, and which mistake you are more
+              likely to make out of habit.
+            </li>
+          </ol>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Submit -->
+        <section id="submit">
+          <h2>Submit</h2>
+
+          <p>Submit four things to the dropbox:</p>
+
+          <ol>
+            <li>
+              Your <b class="text-sn-theme">1-24-dungeon-run</b> program file.
+            </li>
+            <li>
+              Your Task 2 crash &mdash; the exception, the line, the square
+              &mdash; and where the bad index came from.
+            </li>
+            <li>
+              Your best gold, your scout tests, and all three Task 5 results.
+            </li>
+            <li>Your three reflection answers.</li>
+          </ol>
+
+          <h1
+            class="text-center mt-5 text-sn-theme border border-primary slow-flash"
+          >
+            Activity Complete
+          </h1>
+        </section>
+      </div>
+    </div>
+  </div>
+</Layout>
