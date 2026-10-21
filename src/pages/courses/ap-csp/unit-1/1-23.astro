@@ -1,0 +1,1231 @@
+---
+import Presentation from "../../../../components/Presentation.astro";
+import Divider from "../../../../components/ui/Divider.astro";
+import Layout from "../../../../layouts/Layout.astro";
+import { Code } from "astro-expressive-code/components";
+
+//#region CodeSnippets
+const Figure1 = `int fish1 = 5;
+int fish2 = 2;
+int fish3 = 9;
+int fish4 = 4;
+int fish5 = 1;`;
+
+const Figure2 = `int[] catches = { 5, 2, 9, 4, 1 };
+
+Console.WriteLine(catches[0]);
+Console.WriteLine(catches[2]);`;
+
+const Figure2Out = `5
+9`;
+
+const Figure3 = `int[] catches = { 5, 2, 9, 4, 1 };
+
+Console.WriteLine(catches);`;
+
+const Figure3Out = `System.Int32[]`;
+
+const FigureIndex = `index:    0    1    2    3    4
+value:    5    2    9    4    1`;
+
+const Figure5 = `int[] catches = { 5, 2, 9, 4, 1 };
+
+Console.WriteLine(catches[5]);`;
+
+const Figure5Out = `Unhandled exception. System.IndexOutOfRangeException: Index was outside the bounds of the array.
+   at Program.<Main>$(String[] args) in Program.cs:line 3`;
+
+const Figure4 = `string[] crew = { "Ada", "Bo", "Cy" };
+
+crew[1] = "Max";
+
+Console.WriteLine($"{crew[0]} {crew[1]} {crew[2]}");`;
+
+const Figure4Out = `Ada Max Cy`;
+
+const FigureSwapWrong = `cups[0] = cups[1];
+cups[1] = cups[0];`;
+
+const FigureSwapWrongTrace = `                     cups[0]   cups[1]
+start                BALL      empty
+cups[0] = cups[1]    empty     empty
+cups[1] = cups[0]    empty     empty`;
+
+const FigureSwap = `string held = cups[0];
+cups[0] = cups[1];
+cups[1] = held;`;
+
+const FigureSwapTrace = `                     cups[0]   cups[1]   held
+start                BALL      empty
+held = cups[0]       BALL      empty     BALL
+cups[0] = cups[1]    empty     empty     BALL
+cups[1] = held       empty     BALL      BALL`;
+
+const Figure6 = `int a = 5;
+int b = a;
+
+b = 99;
+
+Console.WriteLine($"b is {b}");
+Console.WriteLine($"a is {a}");`;
+
+const Figure6Out = `b is 99
+a is 5`;
+
+const Figure7 = `int[] a = { 1, 2, 3 };
+int[] b = a;
+
+b[0] = 99;
+
+Console.WriteLine($"b[0] is {b[0]}");
+Console.WriteLine($"a[0] is {a[0]}");`;
+
+const Figure7Out = `b[0] is 99
+a[0] is 99`;
+
+const Figure8 = `int[] a = { 1, 2, 3 };
+int[] b = { a[0], a[1], a[2] };
+
+b[0] = 99;
+
+Console.WriteLine($"b[0] is {b[0]}");
+Console.WriteLine($"a[0] is {a[0]}");`;
+
+const Figure8Out = `b[0] is 99
+a[0] is 1`;
+
+const NotationCs = `string[] cups = { "empty", "BALL", "empty" };
+string middle = cups[1];
+string[] seen = cups;`;
+
+const NotationPseudo = `cups ← ["empty", "BALL", "empty"]
+middle ← cups[2]
+seen ← cups`;
+
+const Task1 = `string[] cups = { "empty", "empty", "empty" };
+
+int ballAt = Random.Shared.Next(0, 3);
+cups[ballAt] = "BALL";
+
+Console.WriteLine("Watch the ball.");
+Console.WriteLine($"Cup 1: {cups[0]}   Cup 2: {cups[1]}   Cup 3: {cups[2]}");`;
+
+const Task2 = `string[] cups = { "empty", "empty", "empty" };
+
+int ballAt = Random.Shared.Next(0, 3);
+cups[ballAt] = "BALL";
+
+Console.WriteLine("Watch the ball.");
+Console.WriteLine($"Cup 1: {cups[0]}   Cup 2: {cups[1]}   Cup 3: {cups[2]}");
+Console.WriteLine();
+Console.Write("Which cup has the ball? (1, 2, or 3) ");
+int guess = int.Parse(Console.ReadLine());
+
+if (cups[guess - 1] == "BALL")
+{
+    Console.WriteLine("You found it!");
+}
+else
+{
+    Console.WriteLine("Wrong cup.");
+}
+
+Console.WriteLine($"Cup 1: {cups[0]}   Cup 2: {cups[1]}   Cup 3: {cups[2]}");`;
+
+const Task3 = `string[] cups = { "empty", "empty", "empty" };
+
+int ballAt = Random.Shared.Next(0, 3);
+cups[ballAt] = "BALL";
+
+Console.WriteLine("Watch the ball.");
+Console.WriteLine($"Cup 1: {cups[0]}   Cup 2: {cups[1]}   Cup 3: {cups[2]}");
+Console.WriteLine();
+
+for (int swap = 1; swap <= 3; swap++)
+{
+    int first = Random.Shared.Next(0, 3);
+    int second = Random.Shared.Next(0, 3);
+
+    while (second == first)
+    {
+        second = Random.Shared.Next(0, 3);
+    }
+
+    string held = cups[first];
+    cups[first] = cups[second];
+    cups[second] = held;
+
+    Console.WriteLine($"Swap {swap}: cup {first + 1} and cup {second + 1}");
+}
+
+Console.WriteLine();
+Console.Write("Which cup has the ball? (1, 2, or 3) ");
+int guess = int.Parse(Console.ReadLine());
+
+if (cups[guess - 1] == "BALL")
+{
+    Console.WriteLine("You found it!");
+}
+else
+{
+    Console.WriteLine("Wrong cup.");
+}
+
+Console.WriteLine($"Cup 1: {cups[0]}   Cup 2: {cups[1]}   Cup 3: {cups[2]}");`;
+
+const Task5 = `string[] cups = { "empty", "empty", "empty" };
+
+int ballAt = Random.Shared.Next(0, 3);
+cups[ballAt] = "BALL";
+
+Console.WriteLine("Watch the ball.");
+Console.WriteLine($"Cup 1: {cups[0]}   Cup 2: {cups[1]}   Cup 3: {cups[2]}");
+Console.WriteLine();
+
+for (int swap = 1; swap <= 3; swap++)
+{
+    int first = Random.Shared.Next(0, 3);
+    int second = Random.Shared.Next(0, 3);
+
+    while (second == first)
+    {
+        second = Random.Shared.Next(0, 3);
+    }
+
+    string held = cups[first];
+    cups[first] = cups[second];
+    cups[second] = held;
+
+    Console.WriteLine($"Swap {swap}: cup {first + 1} and cup {second + 1}");
+}
+
+string[] seen = cups;
+
+int cheatChance = 50;
+
+if (Random.Shared.Next(1, 101) <= cheatChance)
+{
+    cups[0] = "empty";
+    cups[1] = "empty";
+    cups[2] = "empty";
+}
+
+Console.WriteLine();
+Console.Write("Which cup has the ball? (1, 2, or 3) ");
+int guess = int.Parse(Console.ReadLine());
+
+if (cups[guess - 1] == "BALL")
+{
+    Console.WriteLine("You found it!");
+}
+else
+{
+    Console.WriteLine("Wrong cup.");
+}
+
+Console.WriteLine($"Cup 1: {cups[0]}   Cup 2: {cups[1]}   Cup 3: {cups[2]}");
+
+if (seen[0] != cups[0] || seen[1] != cups[1] || seen[2] != cups[2])
+{
+    Console.WriteLine("The cups changed after the last swap. The dealer cheated!");
+}`;
+
+const Task6 = `string[] cups = { "empty", "empty", "empty" };
+
+int ballAt = Random.Shared.Next(0, 3);
+cups[ballAt] = "BALL";
+
+Console.WriteLine("Watch the ball.");
+Console.WriteLine($"Cup 1: {cups[0]}   Cup 2: {cups[1]}   Cup 3: {cups[2]}");
+Console.WriteLine();
+
+for (int swap = 1; swap <= 3; swap++)
+{
+    int first = Random.Shared.Next(0, 3);
+    int second = Random.Shared.Next(0, 3);
+
+    while (second == first)
+    {
+        second = Random.Shared.Next(0, 3);
+    }
+
+    string held = cups[first];
+    cups[first] = cups[second];
+    cups[second] = held;
+
+    Console.WriteLine($"Swap {swap}: cup {first + 1} and cup {second + 1}");
+}
+
+string[] seen = { cups[0], cups[1], cups[2] };
+
+int cheatChance = 50;
+
+if (Random.Shared.Next(1, 101) <= cheatChance)
+{
+    cups[0] = "empty";
+    cups[1] = "empty";
+    cups[2] = "empty";
+}
+
+Console.WriteLine();
+Console.Write("Which cup has the ball? (1, 2, or 3) ");
+int guess = int.Parse(Console.ReadLine());
+
+if (cups[guess - 1] == "BALL")
+{
+    Console.WriteLine("You found it!");
+}
+else
+{
+    Console.WriteLine("Wrong cup.");
+}
+
+Console.WriteLine($"Cup 1: {cups[0]}   Cup 2: {cups[1]}   Cup 3: {cups[2]}");
+
+if (seen[0] != cups[0] || seen[1] != cups[1] || seen[2] != cups[2])
+{
+    Console.WriteLine("The cups changed after the last swap. The dealer cheated!");
+}`;
+
+const HonestOutput = `Watch the ball.
+Cup 1: BALL   Cup 2: empty   Cup 3: empty
+
+Swap 1: cup 2 and cup 1
+Swap 2: cup 2 and cup 3
+Swap 3: cup 2 and cup 3
+
+Which cup has the ball? (1, 2, or 3) 2 [Enter]
+You found it!
+Cup 1: empty   Cup 2: BALL   Cup 3: empty`;
+
+const CheatOutput = `Watch the ball.
+Cup 1: BALL   Cup 2: empty   Cup 3: empty
+
+Swap 1: cup 1 and cup 3
+Swap 2: cup 2 and cup 1
+Swap 3: cup 2 and cup 1
+
+Which cup has the ball? (1, 2, or 3) 3 [Enter]
+Wrong cup.
+Cup 1: empty   Cup 2: empty   Cup 3: empty
+The cups changed after the last swap. The dealer cheated!`;
+//#endregion
+---
+
+<Layout>
+  <div class="container my-4">
+    <div class="row justify-content-center">
+      <div class="col-sm-12 col-md-10">
+        <a href="/courses/ap-csp/" class="btn btn-sm btn-outline-light mb-3">
+          <i class="si-arrow-left"></i> Back
+        </a>
+
+        <h1>Activity 1.23: Arrays</h1>
+        <Divider variant="8" classes="mb-5" />
+
+        <!-- Launch / Concept -->
+        <section id="launch">
+          <Presentation>
+            <section>
+              <h2>Activity 1.23</h2>
+              <h3 class="text-sn-theme">Arrays</h3>
+            </section>
+
+            <section>
+              <h2>Key Concepts</h2>
+              <p>Many Values, One Name</p>
+              <p>Counting From Zero</p>
+              <p>Two Names, One Array</p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Your Fishing Trip Forgot Every Fish</h2>
+              <p>
+                Activity 1.20&#39;s program could tell you your biggest fish and
+                your smallest. <b>It could not tell you what you caught.</b>{" "}
+                Every fish was gone the moment the next one bit, because{" "}
+                <code>weight</code> only ever held one.
+              </p>
+              <p class="fragment">
+                Raylib Lab 5&#39;s challenge hit the same wall from the other
+                side: shots counted hits, and all thirty-two invaders kept
+                standing, because nothing in the program could remember which
+                one was hit.
+              </p>
+              <p class="fragment text-sn-theme">
+                <b>Both need one name that holds a whole list of values.</b>
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Your Fishing Trip Forgot Every Fish</h2>
+              <Code
+                code={Figure1}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                This is how you would keep five fish with what you know so far.
+                Now imagine ten casts, or a hundred &mdash; or a number of casts
+                the player chooses, which you cannot know when you write the
+                program. <b>One variable per value does not scale.</b>
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>One Name, Five Values</h2>
+              <p>
+                An <b class="text-sn-theme">array</b> is a single variable that
+                holds a whole row of values, in order. The square brackets after
+                the type say &ldquo;many of these&rdquo;: <code>int[]</code> is
+                an array of <code>int</code>s, and <code>string[]</code> is an
+                array of <code>string</code>s.
+              </p>
+              <p class="fragment">
+                The values go inside curly braces, separated by commas. To get
+                one out, put its position in square brackets after the name.{" "}
+                <b>Predict what the two lines print.</b>
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>One Name, Five Values</h2>
+              <Code
+                code={Figure2}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                showLineNumbers={false}
+                class="mb-2"
+              />
+              <Code
+                code={Figure2Out}
+                frame="terminal"
+                lang="txt"
+                title="Demo"
+                showLineNumbers={false}
+                class="fragment"
+              />
+              <p class="fragment">
+                <code>catches[0]</code> is 5, the <i>first</i> fish.{" "}
+                <code>catches[2]</code> is 9, the <i>third</i>. The number in
+                the brackets is called the{" "}
+                <b class="text-sn-theme">index</b>, and it does not mean what
+                you might expect.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>C# Will Not Print the Whole Thing</h2>
+              <Code
+                code={Figure3}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                showLineNumbers={false}
+                class="mb-2"
+              />
+              <Code
+                code={Figure3Out}
+                frame="terminal"
+                lang="txt"
+                title="Demo"
+                showLineNumbers={false}
+                class="fragment"
+              />
+              <p class="fragment">
+                <b>Printing the array prints what it <i>is</i>, not what is in
+                it</b> &mdash; &ldquo;an array of 32-bit whole numbers,&rdquo;
+                which is C#&#39;s full name for <code>int</code>. To see the
+                values you print them one element at a time, which is exactly
+                what today&#39;s game does with its three cups.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Counting From Zero</h2>
+              <Code
+                code={FigureIndex}
+                frame="none"
+                lang="txt"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                <b class="text-sn-theme">The first element is at index 0</b>,
+                not 1. The index counts how many steps you are from the start
+                &mdash; and the first element is zero steps away.
+              </p>
+              <p class="fragment">
+                So five elements means indexes <b>0 through 4</b>. The last
+                index is always one less than the number of elements.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Counting From Zero</h2>
+              <Code
+                code={Figure5}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                showLineNumbers={false}
+                class="mb-2"
+              />
+              <Code
+                code={Figure5Out}
+                frame="terminal"
+                lang="txt"
+                title="Demo"
+                showLineNumbers={false}
+                class="fragment"
+              />
+              <p class="fragment">
+                <b>There is no index 5</b>, so C# stops the program and names
+                the line. It will not guess what you meant. Activity 1.24 is
+                about never getting here.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Counting From Zero</h2>
+              <p>
+                This feels wrong for about a week, and then it stops feeling
+                like anything.
+              </p>
+              <p class="fragment">
+                <b>But people count cups from 1.</b> Today&#39;s game shows the
+                player &ldquo;Cup 1, Cup 2, Cup 3,&rdquo; and your program has
+                to translate between the player&#39;s numbers and the
+                array&#39;s every time it asks or answers.
+              </p>
+              <p class="fragment text-sn-theme">
+                <b>The AP exam counts from 1, too.</b> The panel below the Build
+                deals with that, and it matters.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>An Element Is a Variable</h2>
+              <Code
+                code={Figure4}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                showLineNumbers={false}
+                class="mb-2"
+              />
+              <Code
+                code={Figure4Out}
+                frame="terminal"
+                lang="txt"
+                title="Demo"
+                showLineNumbers={false}
+                class="fragment"
+              />
+              <p class="fragment">
+                <code>crew[1]</code> can be read like a variable and assigned
+                like one. <b>Assigning to it replaces that one element</b> and
+                leaves the others exactly where they were.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>A Swap Needs a Third Hand</h2>
+              <p>
+                Today&#39;s game shuffles cups by swapping two elements. The
+                obvious way is two lines: put the second cup into the first
+                place, then the first cup into the second.{" "}
+                <b>Predict what is left.</b>
+              </p>
+              <Code
+                code={FigureSwapWrong}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                showLineNumbers={false}
+                class="mb-2"
+              />
+              <Code
+                code={FigureSwapWrongTrace}
+                frame="code"
+                lang="txt"
+                title="Value Trace"
+                showLineNumbers={false}
+                class="fragment"
+              />
+              <p class="fragment">
+                <b class="text-sn-theme">The ball is gone.</b> The first line
+                overwrote the one value the second line needed, so both cups
+                end up holding the same thing.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>A Swap Needs a Third Hand</h2>
+              <Code
+                code={FigureSwap}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                showLineNumbers={false}
+                class="mb-2"
+              />
+              <Code
+                code={FigureSwapTrace}
+                frame="code"
+                lang="txt"
+                title="Value Trace"
+                showLineNumbers={false}
+                class="fragment"
+              />
+              <p class="fragment">
+                <code>held</code> keeps a copy of the first cup before it is
+                overwritten &mdash; the way you would set one cup down on the
+                table to swap two with one hand.{" "}
+                <b>Three lines, and every swap you ever write looks like
+                this.</b>
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Now the Strange Part</h2>
+              <p>
+                <b>Session 2 starts here.</b> First, something you already know.
+                Copy a number into a second variable, change the second one, and
+                ask what the first one holds.
+              </p>
+              <Code
+                code={Figure6}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                showLineNumbers={false}
+                class="mb-2"
+              />
+              <Code
+                code={Figure6Out}
+                frame="terminal"
+                lang="txt"
+                title="Demo"
+                showLineNumbers={false}
+                class="fragment"
+              />
+              <p class="fragment">
+                <code>int b = a;</code> copied the 5. After that the two
+                variables have nothing to do with each other.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Now the Strange Part</h2>
+              <p>
+                Now the same three steps with an array. Nothing on the fourth
+                line touches <code>a</code>.{" "}
+                <b>Predict both lines before the output appears.</b>
+              </p>
+              <Code
+                code={Figure7}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                showLineNumbers={false}
+                class="mb-2"
+              />
+              <Code
+                code={Figure7Out}
+                frame="terminal"
+                lang="txt"
+                title="Demo"
+                showLineNumbers={false}
+                class="fragment"
+              />
+              <p class="fragment">
+                <b class="text-sn-theme">
+                  There is only one array. Both names point at it.
+                </b>
+              </p>
+            </section>
+
+            <section>
+              <h2>Two Labels on One Box</h2>
+              <p>
+                With a number, <code>int b = a;</code> copies the value. With an
+                array, <code>int[] b = a;</code> copies the <i>label</i>: now
+                there are two names stuck on the same box of values, and a
+                change through either name is a change to the one box.
+              </p>
+              <p class="fragment">
+                <b>This is invisible until something changes</b> &mdash; and
+                then it is a bug that shows up far away from the line that
+                caused it, in a variable you never touched.
+              </p>
+              <p class="fragment text-sn-theme">
+                <b>
+                  Task 5 builds a cheat detector on exactly this mistake, and
+                  you get to watch it fail.
+                </b>
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>A Real Copy Is Built One Element at a Time</h2>
+              <p>
+                To get a second, independent array, make a new one and fill it
+                with the <i>values</i> from the first. With three elements you
+                can simply list them.
+              </p>
+              <Code
+                code={Figure8}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                showLineNumbers={false}
+                class="mb-2"
+              />
+              <Code
+                code={Figure8Out}
+                frame="terminal"
+                lang="txt"
+                title="Demo"
+                showLineNumbers={false}
+                class="fragment"
+              />
+              <p class="fragment">
+                <code>a[0]</code>, <code>a[1]</code>, and <code>a[2]</code> are
+                single values, so each one is copied the way a number is.{" "}
+                <b>Two boxes now, and changing one leaves the other alone.</b>
+              </p>
+            </section>
+
+            <section>
+              <h2>The Exam Does the Opposite</h2>
+              <p>
+                <b class="text-sn-theme">
+                  On the AP exam, <code>seen ← cups</code> makes a real copy.
+                </b>{" "}
+                The reference sheet says so in as many words.
+              </p>
+              <p class="fragment">
+                So the same-looking line behaves one way in your programs and
+                the other way on the exam. <b>Nothing looks wrong in either</b>,
+                which is why the panel below the Build spells it out.
+              </p>
+            </section>
+
+            <section>
+              <h2>Today&#39;s Objectives</h2>
+              <ul>
+                <li>Creating an array and reading its elements by index</li>
+                <li>Explaining why the first index is 0</li>
+                <li>Assigning a new value to an element, and swapping two</li>
+                <li>Recognizing that two names can share one array</li>
+                <li>Making a copy that really is separate</li>
+              </ul>
+            </section>
+
+            <section>
+              <h2>Key Terms</h2>
+              <div class="text-start">
+                <dl>
+                  <dt>Array</dt>
+                  <dd>An ordered collection of values stored under one name.</dd>
+                  <dt>Element</dt>
+                  <dd>One value inside an array.</dd>
+                  <dt>Index</dt>
+                  <dd>
+                    The position of an element, counted from 0 in C#.
+                  </dd>
+                  <dt>Reference</dt>
+                  <dd>
+                    A name that points at an array rather than holding its own
+                    copy of it.
+                  </dd>
+                </dl>
+              </div>
+            </section>
+          </Presentation>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Build -->
+        <section id="build">
+          <h2>Build</h2>
+
+          <p>
+            Today you build a shell game in a new program named{" "}
+            <b class="text-sn-theme">1-23-shell-game</b>: a ball under one of
+            three cups, a shuffle you have to follow, and &mdash; in the second
+            session &mdash; a dealer who cheats.
+          </p>
+
+          <p>
+            <b>This activity runs over two sessions.</b> Tasks 1 to 3 are the
+            first; Tasks 4 to 6 are the second. The second session begins at
+            the deck&#39;s &ldquo;Now the Strange Part&rdquo; slide.
+          </p>
+
+          <div class="alert alert-secondary" role="note">
+            <p class="mb-2">
+              <b class="text-sn-theme">How to read the code blocks.</b> Each
+              task&#39;s code block shows your{" "}
+              <b>whole program, from line 1</b>, as it should look when that
+              task is finished.
+            </p>
+            <p class="mb-0">
+              The green lines marked with a <b>+</b> are the ones you add or
+              change for that task &mdash; everything else is already in your
+              file. Do not type the <b>+</b> sign.
+            </p>
+          </div>
+
+          <hr class="my-4" />
+
+          <h3>Task 1: Three Cups</h3>
+          <ul>
+            <li>
+              Write the code below and run it a few times. The ball lands under
+              a different cup on different runs.
+            </li>
+            <li>
+              <b class="text-sn-theme">
+                <code>cups[ballAt]</code> uses a variable as the index.
+              </b>{" "}
+              <code>Random.Shared.Next(0, 3)</code> gives 0, 1, or 2 &mdash;
+              exactly the three indexes this array has.
+            </li>
+            <li>
+              <b>The screen says &ldquo;Cup 1&rdquo; and the code says{" "}
+              <code>cups[0]</code>.</b>{" "}
+              The player counts from 1, the array counts from 0, and the display
+              line is where the program translates.
+            </li>
+            <li>
+              Add <code>Console.WriteLine(cups);</code> as a last line, run it,
+              and <b>write down what it prints</b>. Then delete it.
+            </li>
+          </ul>
+
+          <Code code={Task1} frame="code" lang="csharp" title="1-23-shell-game" />
+
+          <hr class="my-4" />
+
+          <h3>Task 2: Pick a Cup</h3>
+          <ul>
+            <li>
+              Ask the player for a cup, check it, and then show all three so
+              they can see they were right. <b>Yes, this is easy</b> &mdash; you
+              can see the ball. Task 3 fixes that.
+            </li>
+            <li>
+              <b class="text-sn-theme">
+                <code>guess - 1</code> turns the player&#39;s cup number into an
+                index.
+              </b>{" "}
+              Cup 1 is <code>cups[0]</code>, so the program always looks one
+              lower than the number typed.
+            </li>
+            <li>
+              <code>==</code> compares the element with <code>"BALL"</code>, the
+              same way Activity 1.11 compared any two values.
+            </li>
+          </ul>
+
+          <Code
+            code={Task2}
+            frame="code"
+            lang="csharp"
+            title="1-23-shell-game"
+            ins={{ range: "8-10, 12-19, 21" }}
+          />
+
+          <hr class="my-4" />
+
+          <h3>Task 3: The Shuffle</h3>
+          <ul>
+            <li>
+              Three swaps, each between two random cups. The <code>while</code>{" "}
+              re-rolls <code>second</code> until it is a different cup from{" "}
+              <code>first</code>, so every swap really moves something.
+            </li>
+            <li>
+              <b>The three lines with <code>held</code> are the deck&#39;s
+              swap</b>, with <code>first</code> and <code>second</code> as the
+              indexes.
+            </li>
+            <li>
+              <code>first + 1</code> is the translation in the other direction:
+              the program swaps indexes, and tells the player cup numbers.
+            </li>
+            <li>
+              <b class="text-sn-theme">Now it is a game.</b> Watch where the ball
+              starts, follow each swap, and pick a cup.{" "}
+              <b>Play five games and write down how many you won.</b>
+            </li>
+          </ul>
+
+          <Code
+            code={Task3}
+            frame="code"
+            lang="csharp"
+            title="1-23-shell-game"
+            ins={{ range: "10-13, 15-18, 20-22, 24-25, 27" }}
+          />
+
+          <hr class="my-4" />
+
+          <h3>Task 4: Break It on Purpose</h3>
+
+          <p>
+            <b>The second session starts here.</b> Three changes, one at a time.{" "}
+            <b>Write down exactly what happens</b>, and put each one back before
+            the next.
+          </p>
+
+          <ol>
+            <li>
+              Change <code>cups[guess - 1]</code> to <code>cups[guess]</code>.
+              Play a game and pick the cup you know is right. Then play again
+              and pick <b>3</b>. Record what happens each time, including any
+              line number.
+            </li>
+            <li>
+              Put it back. Change line 3&#39;s{" "}
+              <code>Random.Shared.Next(0, 3)</code> to{" "}
+              <code>Random.Shared.Next(1, 4)</code> &mdash; &ldquo;a cup from 1
+              to 3,&rdquo; the way a person would say it. Run it ten times.
+              Record where the ball starts, and what happens on some of the
+              runs.
+            </li>
+            <li>
+              Put it back. Delete the <code>string held</code> line and change{" "}
+              <code>cups[second] = held;</code> to{" "}
+              <code>cups[second] = cups[first];</code>. Play several games and
+              count the balls in the final line each time.
+            </li>
+          </ol>
+
+          <p>
+            <b class="text-sn-theme">
+              Numbers 1 and 2 are the same mistake made in opposite directions.
+            </b>{" "}
+            Say what the mistake is. For number 3, say why the ball can multiply
+            as well as vanish.
+          </p>
+
+          <p>
+            <b>There is no code block for this task.</b> When it is over, your
+            program is exactly what it was at the end of Task 3.
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>Task 5: The Dealer Cheats</h3>
+          <ul>
+            <li>
+              Half the time, after the last swap, the dealer palms the ball:{" "}
+              <b>every cup is set to empty</b>, so whatever you pick, you lose.
+            </li>
+            <li>
+              To catch him, <code>seen</code> saves the table right after the
+              last swap, and the <code>if</code> at the bottom compares it with
+              the table at the end. <b>If any cup changed, the dealer
+              cheated.</b>
+            </li>
+            <li>
+              <b class="text-sn-theme">
+                While testing, set <code>cheatChance</code> to 100
+              </b>{" "}
+              so the dealer cheats every game. Follow the ball carefully so you
+              know he cheated.
+            </li>
+            <li>
+              <b>Write down what the detector said.</b> Then explain it using the
+              deck&#39;s &ldquo;Two Labels on One Box&rdquo; slide. Leave{" "}
+              <code>cheatChance</code> at 100 for Task 6.
+            </li>
+          </ul>
+
+          <Code
+            code={Task5}
+            frame="code"
+            lang="csharp"
+            title="1-23-shell-game"
+            ins={{ range: "27, 29, 31-36, 53-56" }}
+          />
+
+          <hr class="my-4" />
+
+          <h3>Task 6: Catch Him for Real</h3>
+          <ul>
+            <li>
+              <b>Change one line:</b> build <code>seen</code> as a new array from
+              the three values, the way the deck&#39;s last code slide did.
+            </li>
+            <li>
+              Play with <code>cheatChance</code> at 100 &mdash; the detector
+              should speak every time. Then set it to 0 and play again &mdash;
+              it should never accuse an honest dealer.{" "}
+              <b>Then put it back to 50.</b>
+            </li>
+            <li>
+              Write a comment above the <code>seen</code> line explaining why the
+              Task 5 version could never catch him.
+            </li>
+          </ul>
+
+          <Code
+            code={Task6}
+            frame="code"
+            lang="csharp"
+            title="1-23-shell-game"
+            ins={{ range: "27" }}
+          />
+
+          <hr class="my-4" />
+
+          <h3>Challenge (Optional): Best of Five</h3>
+          <ul>
+            <li>
+              Wrap the game in a <code>for</code> loop that plays five rounds,
+              and keep a score of how many times the player found the ball.
+              Print the score at the end.
+            </li>
+            <li>
+              <b class="text-sn-theme">
+                Decide where <code>cups</code> is declared
+              </b>{" "}
+              &mdash; inside the rounds loop or above it. Try the other one too,
+              and say what happens to the table by round 5.
+            </li>
+          </ul>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Exam Notation -->
+        <section id="exam-notation">
+          <h2>Same Idea, Exam Notation</h2>
+
+          <p>
+            <b class="text-sn-theme">
+              Two things are different here, and both will cost you points if you
+              read past them.
+            </b>
+          </p>
+
+          <div class="row g-3 my-4">
+            <div class="col-md-6">
+              <Code code={NotationCs} frame="code" lang="csharp" title="C#" showLineNumbers={false} />
+            </div>
+            <div class="col-md-6">
+              <Code code={NotationPseudo} frame="code" lang="txt" title="Exam Notation" showLineNumbers={false} />
+            </div>
+          </div>
+
+          <p>
+            Lists are written with square brackets, <code>[ ]</code>, rather
+            than C#&#39;s curly braces, and they have no type, because nothing on
+            the reference sheet does.
+          </p>
+
+          <h4>1. Lists Start at 1</h4>
+
+          <p>
+            <code>cups[1]</code> on the exam is the <b>first</b> element. In C#,{" "}
+            <code>cups[1]</code> is the <b>second</b>. That is why the middle
+            cup is <code>cups[1]</code> on the left and <code>cups[2]</code> on
+            the right.
+          </p>
+
+          <div class="table-responsive">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th></th>
+                  <th>First element</th>
+                  <th>Last element of a 3-item list</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>C#</td>
+                  <td><code>cups[0]</code></td>
+                  <td><code>cups[2]</code></td>
+                </tr>
+                <tr>
+                  <td>Exam notation</td>
+                  <td><code>cups[1]</code></td>
+                  <td><code>cups[3]</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>
+            <b>The exam counts the way your player does.</b> Your game needed{" "}
+            <code>guess - 1</code> because C# does not; in exam notation,{" "}
+            <code>cups[guess]</code> would have been right. When you trace one of
+            these, write the positions out as 1, 2, 3, and do not let your C#
+            habit answer for you.
+          </p>
+
+          <h4 class="mt-4">2. The Arrow Makes a Real Copy</h4>
+
+          <p>
+            <code>seen ← cups</code> gives you an <b>independent copy</b>. The
+            reference sheet says so outright. Change <code>cups</code> and{" "}
+            <code>seen</code> keeps its values.
+          </p>
+
+          <p>
+            <b>C# does the opposite, as Task 5 proved.</b> Same-looking line,
+            opposite behavior:
+          </p>
+
+          <div class="table-responsive">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th></th>
+                  <th><code>seen = cups</code>, then change <code>cups</code></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>C#</td>
+                  <td><code>seen</code> changes too &mdash; one array, two names</td>
+                </tr>
+                <tr>
+                  <td>Exam notation</td>
+                  <td><code>seen</code> is unaffected &mdash; two separate lists</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>
+            <b class="text-sn-theme">
+              Written in exam notation, Task 5&#39;s detector would have worked.
+            </b>{" "}
+            This is the subtlest difference in the whole course, because nothing
+            looks wrong. If an exam question copies a list and then changes one
+            of them, <b>the other keeps its values</b>. Answering from C# habit
+            gets it backwards.
+          </p>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Checkpoint -->
+        <section id="checkpoint">
+          <h2>Checkpoint</h2>
+
+          <p>
+            Two real games from the finished program. Your cups and swaps will be
+            different. <b>Follow the ball through the swaps</b> in each one
+            before reading the result.
+          </p>
+
+          <Code
+            code={HonestOutput}
+            frame="terminal"
+            lang="txt"
+            showLineNumbers={false}
+            title="An honest dealer"
+            mark={[{ label: "Cup 1, then 2, then 3, then 2", range: "9" }]}
+          />
+
+          <Code
+            code={CheatOutput}
+            frame="terminal"
+            lang="txt"
+            showLineNumbers={false}
+            title="cheatChance at 100"
+            class="mt-3"
+            mark={[
+              { label: "Cup 3 was right, and the ball is gone", range: "10" },
+              { label: "Only Task 6's copy can say this", range: "11" },
+            ]}
+          />
+
+          <ul class="mt-4">
+            <li>
+              The ball lands under a random cup, and the three swaps move it
+              where the swap lines say
+            </li>
+            <li>Picking the cup you followed it to wins against an honest dealer</li>
+            <li>
+              With <code>cheatChance</code> at 100 the detector catches the
+              dealer every game, and at 0 it never accuses him
+            </li>
+            <li>
+              You recorded what <code>Console.WriteLine(cups);</code> printed,
+              your five-game score, all three Task 4 results, and what the Task 5
+              detector said
+            </li>
+          </ul>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Reflection -->
+        <section id="reflection">
+          <h2>Reflection</h2>
+
+          <p>Answer the following questions before submitting your work.</p>
+
+          <ol>
+            <li>
+              Cup 1 on the screen is <code>cups[0]</code> in your program.
+              Explain why your guess needed <code>- 1</code>, and what the last
+              index of an array of a hundred elements would be.
+            </li>
+            <li>
+              Your Task 5 detector never caught the dealer. Explain what{" "}
+              <code>string[] seen = cups;</code> actually did, and why building{" "}
+              <code>seen</code> from <code>cups[0]</code>,{" "}
+              <code>cups[1]</code>, and <code>cups[2]</code> fixed it.
+            </li>
+            <li>
+              On the exam, <code>seen ← cups</code> makes a real copy. Describe a
+              question you could get wrong by answering from C# habit.
+            </li>
+          </ol>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Submit -->
+        <section id="submit">
+          <h2>Submit</h2>
+
+          <p>Submit four things to the dropbox:</p>
+
+          <ol>
+            <li>
+              Your <b class="text-sn-theme">1-23-shell-game</b> program file.
+            </li>
+            <li>
+              What <code>Console.WriteLine(cups);</code> printed, and your
+              five-game score from Task 3.
+            </li>
+            <li>
+              All three Task 4 results, and what the Task 5 detector said
+              &mdash; with your explanation.
+            </li>
+            <li>Your three reflection answers.</li>
+          </ol>
+
+          <h1
+            class="text-center mt-5 text-sn-theme border border-primary slow-flash"
+          >
+            Activity Complete
+          </h1>
+        </section>
+      </div>
+    </div>
+  </div>
+</Layout>
