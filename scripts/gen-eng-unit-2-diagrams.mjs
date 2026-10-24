@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Generate the Eng Design & Fab Unit 2 diagrams (sessions 1-3).
+ * Generate the Eng Design & Fab Unit 2 diagrams (sessions 1-5).
  *
  * Overlays (`-load`, `-weak`, `-seams`, `-supports`) are transparent apart from
  * what they add and share their base's viewBox, so a page can stack them in a
@@ -553,6 +553,53 @@ function setupScene(letter, { clamps, zero = [170, 270], box = "front", hoseConn
 
 const GOOD_CLAMPS = [[150, 125], [416, 125], [150, 245], [416, 245]];
 
+// ---------------------------------------------------------------- box joints (session 5)
+
+// Top view of the open-top practice box: front and back run the full width,
+// the sides sit between them, the bottom sits inside all four. Thickness is
+// drawn far thicker than scale so the joints read.
+const BOX = { x: 120, y: 80, w: 400, d: 280, t: 24 };
+const BOX_VIEW = [660, 440];
+
+function boxJoints() {
+  const { x, y, w, d, t } = BOX;
+  let b = "";
+  b += rect(x + t, y + t, w - 2 * t, d - 2 * t, { fill: "rgb(55,55,75)" });
+  b += text(x + w / 2, y + d / 2 + 6, "Bottom", { fill: DIM, size: 16 });
+  // Back and front, full width
+  b += rect(x, y, w, t, { fill: CYAN_FILL, stroke: CYAN, width: 2 });
+  b += rect(x, y + d - t, w, t, { fill: CYAN_FILL, stroke: CYAN, width: 2 });
+  // Sides, between front and back
+  b += rect(x, y + t, t, d - 2 * t, { fill: PLATE, stroke: WHITE, width: 2 });
+  b += rect(x + w - t, y + t, t, d - 2 * t, { fill: PLATE, stroke: WHITE, width: 2 });
+  b += text(x + w / 2, y + t / 2 + 6, "Back: full width", { size: 14 });
+  b += text(x + w / 2, y + d - t / 2 + 6, "Front: full width", { size: 14 });
+  b += text(x - 12, y + d / 2 - 4, "Side:", { size: 14, anchor: "end" });
+  b += text(x - 12, y + d / 2 + 14, "between", { size: 14, anchor: "end" });
+  // Outside dimensions
+  b += line(x, y - 26, x + w, y - 26, { stroke: WHITE, width: 1.5, end: "arrow-c", start: "arrow-c" });
+  b += text(x + w / 2, y - 36, "160 mm outside", { size: 15 });
+  b += line(x + w + 34, y, x + w + 34, y + d, { stroke: WHITE, width: 1.5, end: "arrow-c", start: "arrow-c" });
+  b += text(x + w + 44, y + d / 2 + 5, "120 mm", { size: 15, anchor: "start" });
+  b += text(x + w + 44, y + d / 2 + 23, "outside", { size: 15, anchor: "start" });
+  b += text(x + w / 2, y + d + 46, "Looking down into the open-top box", { size: 14, fill: DIM });
+  return svg(...BOX_VIEW, b);
+}
+
+function boxJointsDerived() {
+  const { x, y, w, d, t } = BOX;
+  let b = "";
+  // The side panel's own length: the outside depth minus front and back
+  b += line(x + t + 16, y + t, x + t + 16, y + d - t, { stroke: WARN, width: 2.5, end: "arrow-w", start: "arrow-w" });
+  b += text(x + t + 26, y + d / 2 - 30, "Side: 120 &#8722; 2t", { size: 15, fill: WARN, anchor: "start", weight: "bold" });
+  // The bottom's width: the outside width minus both sides
+  b += line(x + t, y + d - t - 18, x + w - t, y + d - t - 18, { stroke: WARN, width: 2.5, end: "arrow-w", start: "arrow-w" });
+  b += text(x + w / 2, y + d - t - 28, "Bottom: 160 &#8722; 2t", { size: 15, fill: WARN, weight: "bold" });
+  // One thickness, called out
+  b += text(x - 10, y + t / 2 + 5, "t &#8594;", { size: 15, fill: WARN, anchor: "end", weight: "bold" });
+  return svg(...BOX_VIEW, b);
+}
+
 // ---------------------------------------------------------------- write
 
 function validateXml(path) {
@@ -603,3 +650,5 @@ emit("overhang-supports", supports());
 emit("layer-height-diagram", layerHeight());
 emit("filament-heat-diagram", filamentHeat());
 emit("test-bracket-drawing", bracketDrawing());
+emit("box-joints-diagram", boxJoints());
+emit("box-joints-derived", boxJointsDerived());
