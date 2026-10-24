@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Generate the Eng Design & Fab Unit 2 diagrams (sessions 1-5).
+ * Generate the Eng Design & Fab Unit 2 diagrams (sessions 1-7).
  *
  * Overlays (`-load`, `-weak`, `-seams`, `-supports`) are transparent apart from
  * what they add and share their base's viewBox, so a page can stack them in a
@@ -553,6 +553,36 @@ function setupScene(letter, { clamps, zero = [170, 270], box = "front", hoseConn
 
 const GOOD_CLAMPS = [[150, 125], [416, 125], [150, 245], [416, 245]];
 
+// ---------------------------------------------------------------- laser (session 7)
+
+// Raster vs vector on the same button label: the raster pass sweeps back and
+// forth across the filled lettering like a printer; the vector pass follows
+// the plate's thin outline once and cuts it free.
+function laserModes() {
+  const LASER_C = "rgb(190,140,255)";
+  const BURN = "rgb(60,40,20)";
+  let b = "";
+  const panel = (x0, title, sub) => {
+    b += rect(x0, 70, 280, 190, { fill: "rgb(150,115,70)", stroke: "rgb(90,70,45)", width: 1.5 });
+    b += text(x0 + 140, 40, title, { weight: "bold", size: 20 });
+    b += text(x0 + 140, 300, sub, { size: 15, fill: DIM });
+  };
+  // Raster: engraved lettering, swept by horizontal passes
+  panel(30, "Raster: engrave", "Sweeps back and forth, filling shapes");
+  b += text(170, 200, "P1", { size: 96, fill: BURN, weight: "bold" });
+  for (let y = 112; y <= 208; y += 12) {
+    b += line(66, y, 274, y, { stroke: LASER_C, width: 1.5, dash: "6,4" });
+  }
+  // Vector: a thin outline the beam follows once
+  panel(370, "Vector: cut", "Follows a thin line, once");
+  b += `  <rect x="420" y="100" width="180" height="120" rx="14" fill="none" stroke="${LASER_C}" stroke-width="3" />
+`;
+  b += `  <polygon points="593,150 607,150 600,166" fill="${LASER_C}" />
+`;
+  b += text(510, 245, "the plate's outline", { size: 14, fill: BURN });
+  return svg(680, 320, b);
+}
+
 // ---------------------------------------------------------------- box joints (session 5)
 
 // Top view of the open-top practice box: front and back run the full width,
@@ -652,3 +682,4 @@ emit("filament-heat-diagram", filamentHeat());
 emit("test-bracket-drawing", bracketDrawing());
 emit("box-joints-diagram", boxJoints());
 emit("box-joints-derived", boxJointsDerived());
+emit("laser-modes-diagram", laserModes());
