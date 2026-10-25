@@ -6,6 +6,9 @@ import Layout from "../../../../layouts/Layout.astro";
 
 import BoxJoints from "../../../../assets/courses/eng-design-fab/img/box-joints-diagram.svg";
 import BoxJointsDerived from "../../../../assets/courses/eng-design-fab/img/box-joints-derived.svg";
+import VariableT from "../../../../assets/courses/eng-design-fab/img/onshape-variable-t.jpg";
+import PanelsSketch from "../../../../assets/courses/eng-design-fab/img/onshape-panels-sketch.jpg";
+import PanelsNamed from "../../../../assets/courses/eng-design-fab/img/onshape-panels-named.jpg";
 ---
 
 <Layout>
@@ -154,7 +157,12 @@ import BoxJointsDerived from "../../../../assets/courses/eng-design-fab/img/box-
                 OnShape lets you store a number as a{" "}
                 <b class="text-sn-theme">Variable</b> named <code>t</code>.
                 Then every size you type can use it:{" "}
-                <code>120 - 2*#t</code>, not <code>108.4</code>.
+                <code>120 mm - 2*#t</code>, not <code>108.4</code>.
+              </p>
+              <p class="fragment">
+                The <b>mm</b> matters. <code>#t</code> is a length, and OnShape
+                won't subtract a length from a plain number: leave the unit off
+                and the dimension turns red.
               </p>
               <p class="fragment">
                 When a new batch of plywood measures differently, you change
@@ -263,14 +271,26 @@ import BoxJointsDerived from "../../../../assets/courses/eng-design-fab/img/box-
           <ol>
             <li>Create a new OnShape document named <b>Session 5 Box - your name</b>.</li>
             <li>
-              In its Part Studio, open <b>Search tools</b> in the toolbar, type{" "}
+              <b>Switch it to millimeters first.</b> New documents start in
+              inches: <b>&#8801; menu &rarr; Workspace units&hellip; &rarr;
+              Length default unit: Millimeter</b>, then the check mark.
+            </li>
+            <li>
+              In the Part Studio, open <b>Search tools</b> in the toolbar, type{" "}
               <b>variable</b>, and choose <b>Variable</b>.
             </li>
             <li>
-              Name it <code>t</code>, set it to <b>length</b>, type your
-              average in millimeters, and click the check mark.
+              Leave it on <b>Length</b>. Name it <code>t</code>, type your
+              average, and click the check mark. It appears in the feature
+              list as <b>#t</b>.
             </li>
           </ol>
+          <Image
+            src={VariableT}
+            alt="OnShape's Variable dialog on the Length tab, with Name t and Value 5.80 mm; the feature list shows #t = 5.8 mm"
+            width={430}
+            class="img-fluid d-block mx-auto my-3"
+          />
 
           <hr class="my-4" />
 
@@ -283,13 +303,19 @@ import BoxJointsDerived from "../../../../assets/courses/eng-design-fab/img/box-
           </p>
           <ul>
             <li>
-              Sketch each panel as a rectangle on the <b>Top</b> plane, away
-              from the others, and extrude it <code>#t</code>. Make each one
-              a <b>New</b> part.
+              Sketch the five panels as rectangles on the <b>Top</b> plane,
+              apart from each other. One sketch with all five is fine.
             </li>
             <li>
-              Type every size that depends on thickness as an expression, for
-              example <code>120 - 2*#t</code>. <b>Never type the result.</b>
+              Dimension each one. Type every size that depends on thickness as
+              an expression <b>with its unit</b>, for example{" "}
+              <code>120 mm - 2*#t</code>. <b>Never type the result.</b> Click
+              the green check to accept it; pressing Enter can pick OnShape's{" "}
+              <code>#t</code> suggestion instead.
+            </li>
+            <li>
+              Extrude all five at once, <b>New</b>, with the depth set to{" "}
+              <code>#t</code>. Each rectangle becomes its own part.
             </li>
             <li>
               Rename each part as you make it: <b>Front</b>, <b>Back</b>,{" "}
@@ -298,21 +324,44 @@ import BoxJointsDerived from "../../../../assets/courses/eng-design-fab/img/box-
           </ul>
           <p>
             Before you model, fill in the panel sizes on your sheet, as
-            expressions and as numbers for your <code>t</code>.
+            expressions and as numbers for your <code>t</code>. Every size
+            that came from an expression shows <b>&#402;x</b> in front of it.
           </p>
+          <Image
+            src={PanelsSketch}
+            alt="An OnShape sketch of five rectangles: two marked 160 by 100, two with fx 108.4 by 100, and one with fx 148.4 by fx 108.4. The fx marks the sizes that come from expressions"
+            width={780}
+            class="img-fluid d-block mx-auto my-3"
+          />
+          <Image
+            src={PanelsNamed}
+            alt="The five flat panels after the extrude, with the Parts list renamed Front, Back, Left Side, Right Side, and Bottom, and #t = 5.8 mm in the feature list"
+            width={780}
+            class="img-fluid d-block mx-auto my-3"
+          />
 
           <hr class="my-4" />
 
           <h3>Step 5: Fasten Them Into a Box</h3>
           <ol>
-            <li>Create an <b>Assembly</b> tab and insert all five parts.</li>
-            <li>Right-click the <b>Bottom</b> and choose <b>Fix</b>, so it stays put.</li>
+            <li>
+              Open the <b>Assembly</b> tab, click <b>Insert</b>, and click{" "}
+              <b>Part Studio 1</b>. All five parts come in at once.
+            </li>
+            <li>
+              Right-click the <b>Bottom</b> and choose <b>Fix</b>, so it stays
+              put. The small icon beside each other part means{" "}
+              <i>has degrees of freedom</i>: nothing holds it yet.
+            </li>
             <li>
               Use a <b>Fastened</b> mate to join each wall to the edge of the
               bottom it touches. The bottom sits <b>inside</b> the four walls,
-              flush with their lower edges, as in the diagram. Pick matching
-              corners on both parts, and flip the mate if a panel lands on
-              the wrong side.
+              flush with their lower edges, as in the diagram. Pick each point
+              on a <b>face</b>, not on an edge: a point on an edge points along
+              the edge, and the panel lands crosswise. If a panel lands flat,
+              crosswise, or on the wrong side, use the mate's{" "}
+              <b>Reorient secondary axis</b> and <b>Flip primary axis</b>{" "}
+              buttons.
             </li>
           </ol>
 
