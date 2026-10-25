@@ -4,8 +4,13 @@ import Presentation from "../../../../components/Presentation.astro";
 import Divider from "../../../../components/ui/Divider.astro";
 import Layout from "../../../../layouts/Layout.astro";
 
+import ToolpathTypesDiagram from "../../../../assets/courses/eng-design-fab/img/toolpath-types-diagram.svg";
+import ProfileOffsetDiagram from "../../../../assets/courses/eng-design-fab/img/profile-offset-diagram.svg";
 import PocketStepoverDiagram from "../../../../assets/courses/eng-design-fab/img/pocket-stepover-diagram.svg";
 import StepdownDiagram from "../../../../assets/courses/eng-design-fab/img/stepdown-diagram.svg";
+import OnionSkinDiagram from "../../../../assets/courses/eng-design-fab/img/onion-skin-diagram.svg";
+import SideArrowOut from "../../../../assets/courses/eng-design-fab/img/cam-studio-side-arrow-out.jpg";
+import SideArrowReversed from "../../../../assets/courses/eng-design-fab/img/cam-studio-side-arrow-reversed.jpg";
 ---
 
 <Layout>
@@ -19,8 +24,8 @@ import StepdownDiagram from "../../../../assets/courses/eng-design-fab/img/stepd
           <i class="si-arrow-left"></i> Back
         </a>
 
-        <h1>Session 8: Pockets, Step-Over &amp; Step-Down</h1>
-        
+        <h1>Session 8: Toolpaths, Offsets, Step-Over &amp; Step-Down</h1>
+
         <Divider variant="8" classes="mb-5" />
 
         <!-- Launch / Concept -->
@@ -28,126 +33,294 @@ import StepdownDiagram from "../../../../assets/courses/eng-design-fab/img/stepd
           <Presentation>
             <section>
               <h2>Session 8</h2>
-              <h3 class="text-sn-theme">Pockets, Step-Over &amp; Step-Down</h3>
+              <h3 class="text-sn-theme">Toolpaths, Offsets, Step-Over &amp; Step-Down</h3>
             </section>
 
             <section>
-              <h2>Last Time</h2>
-              <p>Profile cuts follow a line. A pocket clears out an entire area.</p>
+              <h2>Your Box Can't Cut Anything Yet</h2>
+              <p>
+                Session 5's box is a model. A router can't read a model. It
+                moves a spinning bit along a path, one line of instructions at
+                a time.
+              </p>
               <p class="fragment">
-                That's a different problem &mdash; the bit can't just trace
-                an outline once.
+                Turning a shape into that path is called{" "}
+                <b class="text-sn-theme">CAM</b>: computer-aided
+                manufacturing. In this course it happens in OnShape too, in a
+                tab called <b>CAM Studio</b>.
+              </p>
+            </section>
+
+            <section>
+              <h2>CAM Machines a Saved Version</h2>
+              <p>
+                CAM Studio never cuts your live design. It cuts a{" "}
+                <b class="text-sn-theme">version</b>, a saved snapshot of it.
+              </p>
+              <p class="fragment">
+                Change a dimension afterward and the CAM tab keeps cutting the
+                old shape until you save a new version and update it. That is
+                how a team machines last week's design without noticing.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Three Toolpath Types</h2>
+              <Image
+                src={ToolpathTypesDiagram}
+                alt="Diagram showing three toolpath types side by side: Profile (cuts along an outline), Pocket (clears an interior area with a raster pattern), and Drill (plunges straight down at a point)"
+                width={720}
+              />
+            </section>
+
+            <section>
+              <h2>CAM Studio Has Its Own Names</h2>
+              <p>
+                Those are the names every machinist uses. CAM Studio's menus
+                use different ones, so learn both: you'll hear the left column
+                and click the right one.
+              </p>
+              <table class="table table-dark table-sm">
+                <thead>
+                  <tr><th>What it's called</th><th>What CAM Studio calls it</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Profile</td><td>Type <b>Edges</b>, Pattern <b>2-Axis profile</b></td></tr>
+                  <tr><td>Pocket</td><td>Type <b>Edges</b>, Pattern <b>2-Axis rough</b></td></tr>
+                  <tr><td>Drill</td><td>Type <b>Holes</b>, Pattern <b>Drilling</b></td></tr>
+                </tbody>
+              </table>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Drill Has a Catch</h2>
+              <p>
+                A Drill toolpath plunges the bit straight down. So the hole
+                it makes is exactly <b class="text-sn-theme">one bit
+                wide</b>, no more and no less.
               </p>
             </section>
 
             <section data-auto-animate>
-              <h2>Clearing an Area Takes Many Passes</h2>
-              <p>The bit sweeps back and forth, slightly overlapping each time, until the whole area is clear.</p>
+              <h2>Drill Has a Catch</h2>
+              <p>
+                Your arcade cabinet's buttons want holes of roughly{" "}
+                <b class="text-sn-theme">28&ndash;30 mm</b>. The Genmitsu's bit
+                is 3.175 mm and the ShopBot's is 6.35 mm.
+              </p>
+              <p class="fragment">
+                So no button hole is a Drill toolpath. It's a{" "}
+                <b class="text-sn-theme">Pocket</b> or an <b>inside
+                Profile</b> instead, and knowing that now saves you a failed
+                job later.
+              </p>
+            </section>
+
+            <section>
+              <h2>The Bit Has a Diameter</h2>
+              <p>
+                It's not a mathematical line. It's a spinning cylinder with
+                real width.
+              </p>
+              <p class="fragment">
+                Run its center exactly along your drawn line, and the bit
+                removes material on <i>both</i> sides of it.
+              </p>
             </section>
 
             <section data-auto-animate data-auto-animate-restart>
-              <h2>Step-Over</h2>
+              <h2>Profile Offset</h2>
+              <Image
+                src={ProfileOffsetDiagram}
+                alt="Diagram showing three profile offset options — Outside, On-Path, and Inside — with a dashed line showing the drawn boundary and a teal line showing where the bit's center actually travels for each option"
+                width={720}
+              />
+            </section>
+
+            <section data-auto-animate>
+              <h2>Profile Offset</h2>
+              <p>
+                <b>Cutting a part out: Outside.</b> Everything the bit removes
+                is waste, so the part comes out full size.
+              </p>
+              <p class="fragment">
+                <b>Cutting a hole: Inside.</b> The bit stays inside the line,
+                so the hole comes out the size you drew.
+              </p>
+              <p class="fragment">
+                <b>On-Path</b> ignores the bit's width, so it's rarely right: a
+                part comes out small and a hole comes out big.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>In CAM Studio, an Arrow Makes the Choice</h2>
+              <p>
+                There's no Outside or Inside menu. When you pick an outline,
+                CAM Studio draws a small red arrow across it, pointing to the
+                side the bit will travel on.
+              </p>
+              <p class="fragment">
+                <b class="text-sn-theme">The arrow points where the bit goes.</b>{" "}
+                Pointing away from the part is Outside. A <b>Reverse</b> button
+                flips it to Inside.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>In CAM Studio, an Arrow Makes the Choice</h2>
+              <p>
+                On-Path has its own setting. Under <b>Offset</b>, change{" "}
+                <b>Compensation type</b> from <b>Computer</b> to{" "}
+                <b class="text-sn-theme">None</b>, and the bit's center runs
+                right on the line.
+              </p>
+              <p class="fragment">
+                Leave it on Computer. That's the setting where the arrow
+                means anything.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Predict the Damage</h2>
+              <p>
+                The template's sample plate is drawn{" "}
+                <b class="text-sn-theme">150 &times; 100 mm</b>, cut with a
+                3.175 mm bit. Somebody flips the arrow to Inside by mistake.
+                How big does the plate come out?
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Predict the Damage</h2>
+              <p>
+                Inside keeps the bit's whole width inside the line, so every
+                edge of the plate loses a full 3.175 mm. Left and right both
+                lose it, and so do front and back.
+              </p>
+              <p class="fragment">
+                150 &minus; 2 &times; 3.175 and 100 &minus; 2 &times; 3.175:{" "}
+                <b class="text-sn-theme">143.65 &times; 93.65 mm</b>.
+              </p>
+              <p class="fragment">
+                Same idea as Unit 1 Session 9: a spec that's right on a screen
+                doesn't guarantee a correct real part.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>A Pocket Can't Be One Pass</h2>
+              <p>
+                A profile follows a line. A pocket has to clear a whole area,
+                so the bit sweeps it in passes, each one overlapping the last.
+              </p>
               <Image
                 src={PocketStepoverDiagram}
                 alt="Diagram comparing an even step-over, where overlapping passes clear the entire pocket area, against a step-over set too wide, which leaves ridges of uncut material between passes"
-                width={720}
+                width={680}
+                class="fragment"
               />
             </section>
 
-            <section>
-              <h2>Too Wide a Step-Over</h2>
+            <section data-auto-animate>
+              <h2>A Pocket Can't Be One Pass</h2>
               <p>
-                Leaves thin ridges of material standing between passes
-                &mdash; the pocket looks clear from above but isn't.
+                <b class="text-sn-theme">Step-over</b> is how far the bit
+                moves sideways between passes. Set it too wide and thin ridges
+                stand between the passes, even though the toolpath "covered"
+                the whole area.
               </p>
             </section>
 
-            <section data-auto-animate>
-              <h2>A Different Problem: Depth</h2>
-              <p>Cutting a thick panel to full depth in one plunge stresses the bit hard.</p>
-            </section>
-
             <section data-auto-animate data-auto-animate-restart>
-              <h2>Step-Down</h2>
+              <h2>Depth Comes in Layers Too</h2>
               <Image
                 src={StepdownDiagram}
                 alt="Cross-section diagram of material being cut in three progressively deeper passes before reaching final depth, with an arrow labeling the step-down distance between passes"
-                width={720}
+                width={680}
               />
-            </section>
-
-            <section>
-              <h2>Why Shallow Passes Instead of One</h2>
-              <ul>
-                <li class="fragment">Less heat and stress on the bit &mdash; lower breakage risk</li>
-                <li class="fragment">Cleaner chip clearing at each depth</li>
-                <li class="fragment">A broken bit mid-cut is worse than a slower job</li>
-              </ul>
+              <p>
+                <b class="text-sn-theme">Step-down</b> is how deep each layer
+                goes. A small bit cut too deep in one pass snaps.
+              </p>
             </section>
 
             <section data-auto-animate>
-              <h2>One More Thing: Tabs</h2>
+              <h2>Depth Comes in Layers Too</h2>
               <p>
-                When a Profile cut fully separates a part from the stock,
-                what's holding it in place at that final moment?
+                CAM Studio's default step-down for a pocket is{" "}
+                <b class="text-sn-theme">10 mm</b>. The Genmitsu's bit is
+                3.175 mm across.
+              </p>
+              <p class="fragment">
+                That default would bury the bit three diameters deep on its
+                first pass. It snaps. The class template is set to{" "}
+                <b>1.5 mm</b>, and that's why the template exists: nobody gets
+                a default by accident.
               </p>
             </section>
 
             <section data-auto-animate data-auto-animate-restart>
-              <h2>Tabs</h2>
+              <h2>Something Has to Hold the Part</h2>
               <p>
-                Small, deliberately uncut bridges that hold the part to the
-                stock until you remove them by hand after the job finishes.
+                When the outline cut finishes, your part is free. With nothing
+                holding it, it can shift into the spinning bit or be thrown
+                off the bed.
+              </p>
+              <p class="fragment">
+                Many CAM programs leave <b>tabs</b>, small uncut bridges. CAM
+                Studio doesn't have tabs. It does this instead:
               </p>
             </section>
 
-            <section>
-              <h2>No Tabs, No Warning</h2>
+            <section data-auto-animate>
+              <h2>Something Has to Hold the Part</h2>
+              <Image
+                src={OnionSkinDiagram}
+                alt="Cross-section of a board with the bit down in its cut. The cut stops 0.5 mm above the bottom, so a thin skin of wood still joins the part to the waste"
+                width={680}
+              />
               <p>
-                A fully-cut part can shift or come loose mid-job &mdash;
-                right next to a spinning bit.
+                <b class="text-sn-theme">Onion skin</b>: the outline's last pass
+                stops 0.5 mm above the bottom. The part stays held until the
+                job is done, and you snap or sand the skin off after.
               </p>
             </section>
 
             <section data-auto-animate data-auto-animate-restart>
               <h2>Two Things to Remember</h2>
-              <p><b class="text-sn-theme">Step-over and step-down solve different problems.</b></p>
+              <p><b class="text-sn-theme">Ask "am I keeping this or removing it?" before you set the arrow.</b></p>
               <p class="fragment">
-                In Fusion you will find them under an operation's{" "}
-                <b>Passes</b> tab &mdash; step-over as{" "}
-                <b class="text-sn-theme">Stepover</b> (or{" "}
-                <b class="text-sn-theme">Optimal Load</b> on an Adaptive
-                operation), and step-down as{" "}
-                <b class="text-sn-theme">Maximum Roughing Stepdown</b>, which
-                only appears once you tick <b>Multiple Depths</b>.
-              </p>
-              <p class="fragment">
-                Step-over is about area (side to side). Step-down is about
-                depth (top to bottom). Don't confuse which one fixes which
-                issue.
+                Keeping it means the arrow points away. Removing it means the
+                arrow points in.
               </p>
             </section>
 
             <section data-auto-animate>
               <h2>Two Things to Remember</h2>
-              <p><b class="text-sn-theme">Tabs are a safety feature as much as a practical one.</b></p>
+              <p><b class="text-sn-theme">Step-over is side to side. Step-down is top to bottom.</b></p>
               <p class="fragment">
-                In Fusion, tabs live on a <b>2D Contour</b> operation's{" "}
-                <b>Geometry</b> tab &mdash; tick <b class="text-sn-theme">Tabs</b>,
-                then set their width, height, and spacing.
+                Ridges in a pocket floor mean step-over. A snapped bit means
+                step-down. Don't fix the wrong one.
               </p>
-              <p class="fragment">
-                A part that's still attached can't become a projectile
-                mid-cut.
-              </p>
+            </section>
+
+            <section>
+              <h2>Today</h2>
+              <ol>
+                <li class="fragment">Copy the class CAM template into your own OnShape</li>
+                <li class="fragment">Break its offset on purpose and watch where the bit goes</li>
+                <li class="fragment">Find the step-over and step-down, and see what the 10 mm default does</li>
+                <li class="fragment">Find the onion skin</li>
+              </ol>
             </section>
 
             <section>
               <h2>Next Time</h2>
               <p>Session 9: Apply CAM to a Practice Piece</p>
               <p class="fragment">
-                Everything from these two sessions, programmed for real in
-                OnShape.
+                Your own part in the template, toolpaths set up from scratch,
+                and simulated before anyone trusts it.
               </p>
             </section>
           </Presentation>
@@ -159,31 +332,133 @@ import StepdownDiagram from "../../../../assets/courses/eng-design-fab/img/stepd
         <section id="build">
           <h2>Build</h2>
 
-          <h3>Step 1: Diagnose a Bad Pocket</h3>
-          <p>
-            A pocket cut with too-wide a step-over comes out with visible
-            ridges still standing. Explain, in your own words, why this
-            happens even though the toolpath ran the whole area.
-          </p>
-
-          <hr class="my-4" />
-
-          <h3>Step 2: Step-Over or Step-Down?</h3>
-          <p>For each problem below, name which one (step-over or step-down) is the actual fix:</p>
+          <h3>Step 1: Copy the CAM Template</h3>
           <ol>
-            <li>A pocket comes out with thin uncut ridges between passes</li>
-            <li>A bit snaps partway through cutting a thick panel to full depth</li>
-            <li>A pocket's bottom is rough and uneven, even though the sides look fine</li>
+            <li>
+              Open <b>CAM Template - Genmitsu</b> from the link your instructor
+              shares. You can view it but not change it.
+            </li>
+            <li>
+              Make your own copy: <b>&#8801; menu &rarr; Copy workspace&hellip;</b>{" "}
+              Name it <b>Session 8 - your name</b>.
+            </li>
+            <li>
+              In your copy, open the <b>CAM Studio</b> tab. Under{" "}
+              <b>My part &rarr; Setup</b> you'll find the bit and two
+              toolpaths. Write down which toolpath type each one is.
+            </li>
           </ol>
 
           <hr class="my-4" />
 
-          <h3>Step 3: Why Tabs?</h3>
+          <h3>Step 2: Find the Arrow</h3>
+          <ol>
+            <li>Double-click <b>Two axis profile</b> to open it.</li>
+            <li>
+              Scroll to <b>Drive edges</b> and open it. The plate's bottom
+              outline lights up orange, with a red arrow across it.
+            </li>
+            <li>Open <b>Offset</b> and write down the <b>Compensation type</b>.</li>
+          </ol>
+          <Image
+            src={SideArrowOut}
+            alt="CAM Studio's Two axis profile panel with Drive edges open: the plate's bottom outline is highlighted orange, and a small red arrow crosses the front edge pointing away from the plate"
+            width={720}
+            class="img-fluid d-block mx-auto my-3"
+          />
           <p>
-            Explain what would actually happen, step by step, if a Profile
-            cut fully separated a part from stock with no tabs, while the
-            job was still running.
+            Which way does the arrow point: away from the plate or into it?
+            Using the arrow rule, is this Outside or Inside?
           </p>
+
+          <hr class="my-4" />
+
+          <h3>Step 3: Break the Offset on Purpose</h3>
+          <p>
+            <b>Before each change, write your prediction on your sheet:</b>{" "}
+            will the cut land outside the plate's edge, on it, or inside it?
+            Then make the change and look.
+          </p>
+          <ol>
+            <li>
+              <b>Flip the arrow.</b> Click <b>Reverse</b>, the pen button next
+              to <b>Loop</b>, then <b>Ok</b>. Right-click <b>Setup &rarr;
+              Regenerate all toolpaths</b>, then click the <b>&#9654;</b> beside
+              Setup and choose <b>Verify</b>. Where does the cut land compared
+              with the plate's edge?
+            </li>
+            <li>
+              <b>Flip it back, then try None.</b> Reverse the arrow again, set{" "}
+              <b>Compensation type</b> to <b>None</b>, and Ok. Regenerate and
+              Verify again.
+            </li>
+            <li>
+              <b>Put it back.</b> Compensation type <b>Computer</b>, arrow
+              pointing away from the plate, regenerate.
+            </li>
+          </ol>
+          <Image
+            src={SideArrowReversed}
+            alt="The same panel after clicking Reverse: the red arrow on the front edge now points into the plate, and the Reverse button's tooltip is showing"
+            width={720}
+            class="img-fluid d-block mx-auto my-3"
+          />
+          <p>
+            <b>If a toolpath turns red,</b> its outline got unpicked, usually
+            by the &times; next to <b>Loop</b>. Open it, click inside{" "}
+            <b>Drive edges</b>, and click the plate's bottom edge again with{" "}
+            <b>Toggle loop</b> on.
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>Step 4: Step-Over and Step-Down</h3>
+          <ol>
+            <li>
+              Open <b>Two axis rough</b>, the pocket. Find the{" "}
+              <b>Step down</b> and <b>Step over</b> sections and write down
+              both values.
+            </li>
+            <li>
+              <b>Predict:</b> if Step down were CAM Studio's default of{" "}
+              <b>10 mm</b>, how many layers would it take to reach the
+              pocket's 6 mm floor?
+            </li>
+            <li>
+              <b>Look first.</b> Hover over <b>Two axis rough</b> and click
+              the <b>eye</b> button at the end of its row to show the
+              toolpath, then zoom in on the pocket. The red spiral is the bit
+              ramping down; the green lines stacked beside it are the bit
+              moving down from one layer to the next.
+            </li>
+            <li>
+              Set Step down to <b>10</b> and click <b>Ok</b>. Show the
+              toolpath again: editing hides it. What happened to the stacked
+              green lines? How many layers is the bit cutting now?
+            </li>
+            <li>Set Step down back to <b>1.5</b> and click <b>Ok</b>.</li>
+          </ol>
+
+          <hr class="my-4" />
+
+          <h3>Step 5: Find the Onion Skin</h3>
+          <p>
+            Open <b>Two axis profile</b> again and find <b>Heights</b>. Write
+            down the <b>End height</b> and what it's measured from. In your
+            own words: what does that number do to the plate when the job
+            finishes?
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>Step 6: Which Fix?</h3>
+          <p>For each problem, name what's really wrong: the offset, the step-over, the step-down, or the toolpath type.</p>
+          <ol>
+            <li>A pocket comes out with thin uncut ridges between passes</li>
+            <li>A bit snaps on its first pass into a thick panel</li>
+            <li>A finished plate is about 6 mm smaller than drawn in both directions</li>
+            <li>A 28 mm button hole is programmed as a Drill with a 6 mm bit</li>
+          </ol>
         </section>
 
         <Divider variant="8" classes="my-5" />
@@ -192,7 +467,12 @@ import StepdownDiagram from "../../../../assets/courses/eng-design-fab/img/stepd
         <section id="checkpoint">
           <h2>Checkpoint</h2>
 
-          <p>Before you move on, confirm you can explain, out loud, the actual difference between what step-over fixes and what step-down fixes.</p>
+          <p>Before you move on, confirm you can answer these out loud, in your own words:</p>
+
+          <ul>
+            <li>Why does the same drawn line need a different offset depending on whether you're cutting a part out or cutting a hole into it?</li>
+            <li>What's the difference between what step-over fixes and what step-down fixes?</li>
+          </ul>
         </section>
 
         <Divider variant="8" classes="my-5" />
@@ -204,8 +484,8 @@ import StepdownDiagram from "../../../../assets/courses/eng-design-fab/img/stepd
           <p>Answer these on your own. Reflections are individual, even when the rest of the session was team work.</p>
 
           <ol>
-            <li>A pocket toolpath is really many overlapping profile-like passes. How does that change how you'd set one up, compared to Session 7's single profile cut?</li>
-            <li>Session 9 has you apply all of this for real. What's the one thing from these two sessions you're least confident about actually setting correctly?</li>
+            <li>How is today's offset problem the same problem as Unit 1's tolerance work, even though none of the vocabulary matches?</li>
+            <li>CAM Studio's default step-down would snap the Genmitsu's bit, so the class works from a template with safe settings already in it. What else in a template like that is worth getting right once, so nobody gets it wrong by accident?</li>
           </ol>
         </section>
 
@@ -215,7 +495,11 @@ import StepdownDiagram from "../../../../assets/courses/eng-design-fab/img/stepd
         <section id="submit">
           <h2>Submit</h2>
 
-          <p>Submit your pocket diagnosis, your step-over/step-down answers, your tabs explanation, and your reflection.</p>
+          <p>
+            Submit your sheet with your predictions and what you found, your
+            Step 6 answers, and your reflection. Keep your template copy;
+            Session 9 starts from it.
+          </p>
 
           <h1
             class="text-center mt-5 text-sn-theme border border-primary slow-flash"

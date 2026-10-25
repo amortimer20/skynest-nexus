@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Generate the Eng Design & Fab Unit 2 diagrams (sessions 1-7).
+ * Generate the Eng Design & Fab Unit 2 diagrams (sessions 1-8).
  *
  * Overlays (`-load`, `-weak`, `-seams`, `-supports`) are transparent apart from
  * what they add and share their base's viewBox, so a page can stack them in a
@@ -583,6 +583,31 @@ function laserModes() {
   return svg(680, 320, b);
 }
 
+// ---------------------------------------------------------------- onion skin (session 8)
+
+// Cross-section through a board where the profile cut stops 0.5 mm short of
+// the bottom: the part is still joined to the waste by a paper-thin skin.
+function onionSkin() {
+  const WOOD = "rgb(150,115,70)";
+  const EDGE = "rgb(90,70,45)";
+  let b = "";
+  const top = 90, bot = 230, skin = 12; // skin drawn thicker than scale
+  const slotL = 300, slotR = 330;
+  // Waste on the left, part on the right, joined under the slot by the skin
+  b += rect(60, top, slotL - 60, bot - top, { fill: WOOD, stroke: EDGE, width: 1.5 });
+  b += rect(slotR, top, 300, bot - top, { fill: WOOD, stroke: EDGE, width: 1.5 });
+  b += rect(slotL, bot - skin, slotR - slotL, skin, { fill: WOOD });
+  // The bit, down in its slot
+  b += rect(slotL + 2, top - 70, slotR - slotL - 4, bot - skin - top + 70, { fill: "rgb(190,190,205)", stroke: WHITE, width: 1.5, rx: 3 });
+  b += text(140, top - 14, "waste", { size: 16, fill: DIM });
+  b += text(480, top - 14, "your part", { size: 16 });
+  // Callout to the skin
+  b += line(slotR + 90, bot + 40, slotR + 4, bot - skin / 2, { stroke: WARN, width: 2, end: "arrow-w" });
+  b += text(slotR + 96, bot + 46, "0.5 mm skin left uncut", { size: 16, fill: WARN, anchor: "start", weight: "bold" });
+  b += text(330, 300, "The last pass stops just short of the bottom. Snap or sand the skin after.", { size: 14, fill: DIM });
+  return svg(680, 320, b);
+}
+
 // ---------------------------------------------------------------- box joints (session 5)
 
 // Top view of the open-top practice box: front and back run the full width,
@@ -683,3 +708,4 @@ emit("test-bracket-drawing", bracketDrawing());
 emit("box-joints-diagram", boxJoints());
 emit("box-joints-derived", boxJointsDerived());
 emit("laser-modes-diagram", laserModes());
+emit("onion-skin-diagram", onionSkin());
