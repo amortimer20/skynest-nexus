@@ -108,9 +108,10 @@
     short ? SHORT_SPEED : milliamps * pxPerMa,
   );
 
+  // Runs even under prefers-reduced-motion: the dots' speed is the reading
+  // students compare, and school laptops often have Windows animation effects
+  // turned off, which would freeze every loop on the page.
   $effect(() => {
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) return;
     let last = performance.now();
     let frame = requestAnimationFrame(function tick(now) {
       const dt = Math.min((now - last) / 1000, 0.1);
