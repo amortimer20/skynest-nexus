@@ -1,0 +1,215 @@
+---
+import Divider from "../../../../components/ui/Divider.astro";
+import Layout from "../../../../layouts/Layout.astro";
+import { Code } from "astro-expressive-code/components";
+
+//#region CodeSnippets
+const Bug1 = `int[] scores = { 88, 92, 79, 95 };
+
+Console.WriteLine($"There are {scores.length} scores.");`;
+
+const Bug2 = `string[] names = { "Avery", "Blake", "Casey" };
+
+Console.WriteLine($"Last: {names[names.Length]}");`;
+
+const Bug3 = `int[] original = { 10, 20, 30 };
+int[] backup = original;
+
+original[0] = 999;
+
+Console.WriteLine($"Working: {original[0]}, {original[1]}, {original[2]}");
+Console.WriteLine($"Backup:  {backup[0]}, {backup[1]}, {backup[2]}");`;
+
+const Bug3Out = `Working: 999, 20, 30
+Backup:  999, 20, 30`;
+
+const Bug4 = `string[] seats = { "Avery", "Blake", "Casey", "Dakota", "Emery" };
+
+Console.Write("Which seat? ");
+int seat = int.Parse(Console.ReadLine());
+
+if (seat <= seats.Length)
+{
+    Console.WriteLine($"Seat {seat}: {seats[seat - 1]}");
+}
+else
+{
+    Console.WriteLine($"There is no seat {seat}.");
+}`;
+//#endregion
+---
+
+<Layout>
+  <div class="container my-4">
+    <div class="row justify-content-center">
+      <div class="col-sm-12 col-md-10">
+        <a
+          href="/courses/ap-csp/unit-1/cc-set-1-24"
+          class="btn btn-sm btn-outline-light mb-3"
+        >
+          <i class="si-arrow-left"></i> Back to Challenge Set 13
+        </a>
+
+        <h1>Debug Challenge: Arrays</h1>
+
+        <h4>
+          Difficulty&nbsp;&nbsp;
+          <i class="si-star text-sn-green"></i><i class="si-star text-sn-green"
+          ></i>
+        </h4>
+
+        <Divider variant="8" classes="mb-5" />
+
+        <section id="objective">
+          <h2>Objective</h2>
+
+          <p>
+            Four short programs about arrays &mdash; Activities 1.23 and 1.24.
+          </p>
+
+          <p>
+            <b class="text-sn-theme">
+              These four fail in four different ways.
+            </b>{" "}
+            One will not compile. One crashes. One runs and gives a wrong answer
+            with no warning at all. And one passes the test you would try first
+            and crashes on a different one.
+          </p>
+
+          <p>
+            Part of each answer is saying <b>which kind of failure it is</b>
+            &mdash; because the kind tells you where to look.
+          </p>
+        </section>
+
+        <hr />
+
+        <section id="bugs">
+          <h2>The Four Programs</h2>
+
+          <hr class="my-4" />
+
+          <h3>Bug 1</h3>
+
+          <p>This should say how many scores there are. It does not compile.</p>
+
+          <Code
+            code={Bug1}
+            frame="code"
+            lang="csharp"
+            title="Bug 1"
+            showLineNumbers={true}
+            class="mb-3"
+          />
+
+          <hr class="my-4" />
+
+          <h3>Bug 2</h3>
+
+          <p>This should print the last name. It crashes.</p>
+
+          <Code
+            code={Bug2}
+            frame="code"
+            lang="csharp"
+            title="Bug 2"
+            showLineNumbers={true}
+            class="mb-3"
+          />
+
+          <p>
+            <b>Also:</b> the same mistake in exam notation,{" "}
+            <code>names[LENGTH(names)]</code>, is not a mistake at all. Say why.
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>Bug 3</h3>
+
+          <p>
+            This should make a backup, change the working copy, and leave the
+            backup alone. Instead, this is what it prints:
+          </p>
+
+          <Code
+            code={Bug3}
+            frame="code"
+            lang="csharp"
+            title="Bug 3"
+            showLineNumbers={true}
+            class="mb-3"
+          />
+
+          <Code
+            code={Bug3Out}
+            frame="terminal"
+            lang="txt"
+            title="Output"
+            showLineNumbers={false}
+            class="mb-3"
+          />
+
+          <p>
+            <b>Also:</b> written in exam notation as{" "}
+            <code>backup ← original</code>, this program would work. Say what is
+            different.
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>Bug 4</h3>
+
+          <p>
+            This should look up a seat and turn away seats that do not exist.
+            Seats 1, 5, and 6 all behave correctly.
+          </p>
+
+          <Code
+            code={Bug4}
+            frame="code"
+            lang="csharp"
+            title="Bug 4"
+            showLineNumbers={true}
+            class="mb-3"
+          />
+
+          <p>
+            <b>Also:</b> name the seat number that crashes it, and say why
+            testing 1, 5, and 6 was not enough.
+          </p>
+        </section>
+
+        <hr />
+
+        <section id="submit">
+          <h2>Submit</h2>
+
+          <p>For each program, give:</p>
+
+          <ul>
+            <li>
+              Which kind of failure it is &mdash; <b>will not compile</b>,{" "}
+              <b>crashes</b>, or <b>runs and is wrong</b>
+            </li>
+            <li>One sentence on what was wrong</li>
+            <li>The corrected line, or lines, of code</li>
+          </ul>
+
+          <p>Plus the three written answers, for Bugs 2, 3, and 4.</p>
+
+          <p>
+            Work them out by reading first. Running the code tells you{" "}
+            <i>that</i> something is wrong; it rarely tells you <i>why</i>, and
+            on the exam there is no computer.
+          </p>
+        </section>
+
+        <h1
+          class="text-center mt-5 text-sn-theme border border-primary slow-flash"
+        >
+          Commence Debugging
+        </h1>
+      </div>
+    </div>
+  </div>
+</Layout>
