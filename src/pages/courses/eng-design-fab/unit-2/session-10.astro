@@ -1,10 +1,31 @@
 ---
-import { Image } from "astro:assets";
+import { Code } from "astro-expressive-code/components";
 import Presentation from "../../../../components/Presentation.astro";
 import Divider from "../../../../components/ui/Divider.astro";
 import Layout from "../../../../layouts/Layout.astro";
 
-import PostProcessDialog from "../../../../assets/courses/eng-design-fab/img/fusion-post-process-dialog.png";
+//#region CodeSnippets
+const NcTop = `G21
+G17
+( Operation: Button hole )
+T1 M6 (D3.175 mm End mill)
+S6000 M3
+G0 G90 G54 G94 ( Work plane )`;
+
+const NcEnd = `G0 Z15.
+M5
+M30`;
+
+const SbpTop = `'UNITS:MM
+SA
+TR,6000
+C6
+PAUSE 2`;
+
+const SbpEnd = `MH
+C7
+END`;
+//#endregion
 ---
 
 <Layout>
@@ -19,7 +40,7 @@ import PostProcessDialog from "../../../../assets/courses/eng-design-fab/img/fus
         </a>
 
         <h1>Session 10: Post-Processing &amp; Troubleshooting</h1>
-        
+
         <Divider variant="8" classes="mb-5" />
 
         <!-- Launch / Concept -->
@@ -31,138 +52,211 @@ import PostProcessDialog from "../../../../assets/courses/eng-design-fab/img/fus
             </section>
 
             <section>
-              <h2>A Clean Simulation Isn't the Finish Line</h2>
+              <h2>The Router Never Sees CAM Studio</h2>
               <p>
-                Fusion's simulation shows the toolpath. Your machine needs
-                its own language to actually run it.
+                Verify played your coupon on a model of the board. The router
+                can't run a model. It reads a text file, one line at a time,
+                and does exactly what each line says.
               </p>
-            </section>
-
-            <section data-auto-animate>
-              <h2>The Post-Processor</h2>
-              <p>
-                Translates Fusion's generic toolpath into the specific
-                code your exact machine's controller understands.
+              <p class="fragment">
+                Today you make that file, read it, and fix the one line in it
+                the Genmitsu refuses.
               </p>
             </section>
 
             <section data-auto-animate data-auto-animate-restart>
-              <h2>Different Machines, Different Language</h2>
+              <h2>The Post Writes the File</h2>
               <p>
-                A ShopBot and a Makera don't read the same code &mdash; the
-                wrong post-processor produces code your machine can't run
-                correctly, even from an identical simulated toolpath.
-              </p>
-            </section>
-
-            <section>
-              <h2>Where It Lives in Fusion</h2>
-              <p>
-                <b class="text-sn-theme">Actions &rarr; Post Process.</b> Pick
-                the post configuration for your machine, set an output folder
-                and filename, and Fusion writes the file the controller
-                actually reads.
-              </p>
-              <Image
-                src={PostProcessDialog}
-                alt="Fusion's Post Process dialog, with an empty Post dropdown at the top under Machine and post, then Program fields for name, file name, comment and output folder, and an NC extension row that is blank"
-                width={760}
-                class="img-fluid rounded fragment"
-              />
-              <p class="fragment">
-                <b class="text-sn-theme">The Post field is empty, and so is
-                NC extension.</b> That is not a broken screenshot &mdash; it is
-                the dialog before you choose. The extension is not yours to
-                type; it appears once you pick the post, because the post is
-                what decides it.
-              </p>
-              <p class="fragment">
-                A ShopBot post writes{" "}
-                <b class="text-sn-theme">.sbp</b>, not the{" "}
-                <b>.nc</b> G-code you may have heard of. Different machine,
-                different file extension &mdash; that alone tells you the
-                post did something real.
+                A <b class="text-sn-theme">post-processor</b> turns your
+                toolpaths into the language one controller speaks. In CAM
+                Studio, the machine in your job picks it.
               </p>
             </section>
 
             <section data-auto-animate>
-              <h2>Your Machine</h2>
-              <p class="fragment">
-                Fusion ships <b class="text-sn-theme">two</b> ShopBot posts
-                &mdash; <b>ShopBot OpenSBP</b> and <b>Handibot OpenSBP</b>.
-                Both write <b>.sbp</b>. Picking the wrong one still produces a
-                file, and the file still looks fine.
+              <h2>The Post Writes the File</h2>
+              <p>
+                Your template's machine is <b>Inventables X-Carve GRBL</b>.
+                The Genmitsu runs GRBL too, so the post writes{" "}
+                <b class="text-sn-theme">G-code</b>, in a file ending{" "}
+                <b>.NC</b>.
               </p>
               <p class="fragment">
-                So confirm which post your specific machine and controller
-                take, <b class="text-sn-theme">with your instructor</b>, before
-                running anything for real.
+                The ShopBot speaks a different language, and its post writes
+                a different file, ending <b>.sbp</b>.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Same Plate, Two Languages</h2>
+              <p>The top of a Genmitsu file:</p>
+              <Code code={NcTop} frame="code" lang="txt" showLineNumbers={false} />
+            </section>
+
+            <section data-auto-animate>
+              <h2>Same Plate, Two Languages</h2>
+              <p>The top of a ShopBot file for the same plate:</p>
+              <Code code={SbpTop} frame="code" lang="txt" showLineNumbers={false} />
+              <p class="fragment">
+                Both say "millimeters, absolute positions, spindle on at 6000
+                RPM," in completely different words. That's why the post has
+                to match the machine.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Read the Top of Your File</h2>
+              <Code code={NcTop} frame="code" lang="txt" showLineNumbers={false} />
+            </section>
+
+            <section data-auto-animate>
+              <h2>Read the Top of Your File</h2>
+              <Code code={NcTop} frame="code" lang="txt" showLineNumbers={false} mark={[{ range: "1" }, { range: "5-6" }]} />
+              <p class="fragment">
+                <b>G21</b>: millimeters. <b>S6000 M3</b>: spindle on, 6000 RPM.{" "}
+                <b>G0 G90 G54</b>: fast moves, absolute positions, measured
+                from the zero you set on the machine.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Read the Top of Your File</h2>
+              <Code code={NcTop} frame="code" lang="txt" showLineNumbers={false} mark={[{ range: "4" }]} />
+              <p class="fragment">
+                <b>T1 M6</b> means "change to tool 1." The Genmitsu has no
+                tool changer. Typed into Candle, it answers{" "}
+                <b class="text-sn-theme">error:20</b>: unsupported command.
+              </p>
+              <p class="fragment">
+                So <b>every file gets that line deleted</b> before it goes to
+                Candle. The post writes it anyway, every time.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Read the End Too</h2>
+              <Code code={NcEnd} frame="code" lang="txt" showLineNumbers={false} />
+              <p class="fragment">
+                Lift 15 mm above your zero, spindle off, program over.
+                Nothing else.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Read the End Too</h2>
+              <p>
+                It didn't always end that way. The post used to add a return
+                move to the machine's home. On a router that hadn't been
+                homed, that move dragged the bit{" "}
+                <b class="text-sn-theme">down through a finished part</b>.
+              </p>
+              <p class="fragment">
+                The template's post is fixed. Homing after every connect
+                still isn't optional.
+              </p>
+            </section>
+
+            <section>
+              <h2>Name It So You Can't Run the Old One</h2>
+              <p>
+                The first real cut in this shop ran in the air: someone loaded
+                an older file with a different zero.
+              </p>
+              <p class="fragment">
+                Every file you post gets a version number:{" "}
+                <b class="text-sn-theme">coupon-v1</b>, then{" "}
+                <b>coupon-v2</b>. The newest number is the only one that goes
+                to the machine.
               </p>
             </section>
 
             <section>
               <h2>The Diagnostic Clinic</h2>
-              <p>From here on, most problems show up as a symptom first &mdash; you work backward to the cause.</p>
-            </section>
-
-            <section data-auto-animate>
-              <h2>Symptom: Didn't Cut All the Way Through</h2>
-              <p>Likely cause: stock thickness entered wrong, or final depth set short.</p>
-            </section>
-
-            <section data-auto-animate data-auto-animate-restart>
-              <h2>Symptom: Part Came Out Undersized</h2>
-              <p>Likely cause: wrong profile offset &mdash; Session 8's exact problem.</p>
+              <p>
+                From here on, problems show up as a symptom first. You work
+                backward to the cause. Every one of these happened, or nearly
+                happened, in this unit.
+              </p>
             </section>
 
             <section data-auto-animate data-auto-animate-restart>
-              <h2>Symptom: Part Shifted or Came Loose Mid-Job</h2>
-              <p>Likely cause: no tabs, or tabs too small &mdash; Session 8's exact problem.</p>
+              <h2>Symptom: The Whole Job Ran in the Air</h2>
+              <p class="fragment">
+                Probed Z without typing <b>G10 L20 P1 Z20</b>, so zero sat on
+                top of the 20 mm puck. Or an old file was loaded. Session 4.
+              </p>
             </section>
 
             <section data-auto-animate data-auto-animate-restart>
-              <h2>Symptom: Bit Broke</h2>
-              <p>Likely cause: step-down too aggressive for the material.</p>
+              <h2>Symptom: The Job Froze Halfway</h2>
+              <p class="fragment">
+                The computer slept, and the router stopped at the last line it
+                was sent. Sleep and screen-off stay off on the Candle computer.
+              </p>
             </section>
 
             <section data-auto-animate data-auto-animate-restart>
-              <h2>Symptom: Machine Errored or Moved Strangely at Startup</h2>
-              <p>Likely cause: wrong post-processor, or zero point not actually verified &mdash; Session 4's protocol.</p>
+              <h2>Symptom: The Outline Didn't Cut Through</h2>
+              <p class="fragment">
+                The model is thinner than the board. CAM Studio measures every
+                depth from the top of your model, so a 12 mm model on an 18 mm
+                board stops more than 6 mm short of the bottom.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Symptom: The Button Won't Fit Its Hole</h2>
+              <p class="fragment">
+                Offset left at 0.8 mm: a 26.4 mm hole. Session 9.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Symptom: The Plate Came Out 6 mm Small</h2>
+              <p class="fragment">
+                The side arrow points into the part, so the bit cuts inside
+                the line all the way round. Session 8.
+              </p>
             </section>
 
             <section>
-              <h2>Notice the Pattern</h2>
+              <h2>None of Those Show Up in Verify</h2>
               <p>
-                Every one of today's symptoms traces back to something
-                already taught &mdash; nothing here is a brand-new idea,
-                just the same ideas showing up as real-world failures.
+                Every one of them looks fine on screen. They're settings,
+                files, and habits, and the only thing that catches them is
+                checking on purpose.
+              </p>
+              <p class="fragment">
+                That's what a <b class="text-sn-theme">pre-cut checklist</b>{" "}
+                is for: the things Verify can't see, checked before the
+                spindle starts.
               </p>
             </section>
 
             <section data-auto-animate data-auto-animate-restart>
               <h2>Two Things to Remember</h2>
-              <p><b class="text-sn-theme">A symptom rarely has just one possible cause.</b></p>
+              <p><b class="text-sn-theme">Read the top and the bottom of every file you post.</b></p>
               <p class="fragment">
-                Check the most likely explanation first, but don't stop
-                looking if it turns out wrong.
+                Delete <b>T1 M6</b>, and make sure it ends with a lift and{" "}
+                <b>M30</b>, not a trip somewhere else.
               </p>
             </section>
 
             <section data-auto-animate>
               <h2>Two Things to Remember</h2>
-              <p><b class="text-sn-theme">A pre-cut checklist beats fixing mistakes after material's already ruined.</b></p>
+              <p><b class="text-sn-theme">Verify checks the cut. The checklist checks everything else.</b></p>
               <p class="fragment">
-                Everything on today's list is cheaper to check before
-                pressing start than after.
+                A perfect toolpath still fails on an unhomed machine, a
+                sleeping laptop, or last week's file.
               </p>
             </section>
 
             <section>
               <h2>Next Up</h2>
-              <p><b class="text-sn-theme">Week 4: The Practice Build.</b></p>
+              <p><b class="text-sn-theme">The Practice Build.</b></p>
               <p class="fragment">
-                Design a small item, program it, actually cut it &mdash;
-                everything from these four weeks, in one small project.
+                Design a small part, program it, and cut it for real: this
+                whole unit in one small project, with your checklist in hand.
               </p>
             </section>
           </Presentation>
@@ -174,46 +268,117 @@ import PostProcessDialog from "../../../../assets/courses/eng-design-fab/img/fus
         <section id="build">
           <h2>Build</h2>
 
-          <h3>Step 1: Match Symptom to Likely Cause</h3>
+          <h3>Step 1: Post Your Coupon</h3>
+          <ol>
+            <li>
+              Open <b>Session 8 - your name</b> and its <b>CAM Studio</b> tab.
+              Right-click <b>Setup</b> &rarr; <b>Regenerate all toolpaths</b>.
+            </li>
+            <li>
+              Right-click <b>Setup</b> &rarr; <b>Post child operations&hellip;</b>
+            </li>
+            <li>
+              Set <b>File name</b> to <b>coupon-v1</b>. Leave{" "}
+              <b>Options</b> on <b>Store file in a new tab</b>, and click{" "}
+              <b>Export</b>.
+            </li>
+            <li>
+              A new tab appears at the bottom, named <b>coupon-v1.NC</b>. Open
+              it and click <b>Download</b>.
+            </li>
+          </ol>
+          <p>
+            The file stays in your OnShape document, right beside the design
+            that made it. That's the copy to trust, not whatever is lying in
+            a Downloads folder.
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>Step 2: Read the Top and the Bottom</h3>
+          <p>
+            Open the downloaded file in a plain text editor: Notepad on
+            Windows, TextEdit on a Mac. On your sheet, write what each of
+            these lines makes the router do:
+          </p>
+          <ul>
+            <li>The first line that isn't in parentheses</li>
+            <li>The line with <b>M6</b> in it</li>
+            <li>The line with <b>M3</b> in it</li>
+            <li>The last three lines</li>
+          </ul>
+
+          <hr class="my-4" />
+
+          <h3>Step 3: Search the File</h3>
+          <p>Press <b>Ctrl+F</b> and search for each of these.</p>
+          <ol>
+            <li>
+              <b>( Operation:</b> &mdash; write the three operations in the
+              order they appear. That's the order the router cuts them.
+            </li>
+            <li>
+              <b>Z-</b> followed by your thickness: for a 12 mm board,{" "}
+              <b>Z-12.</b> (the dot is part of the number in this file). That's
+              the bottom of your button hole, and the deepest the bit goes in
+              the whole job. Which operation is it under?
+            </li>
+          </ol>
+          <p>
+            If the hole's bottom isn't there, don't guess. Go back to the
+            Button hole's <b>Heights</b> in CAM Studio and compare.
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>Step 4: Delete the Line the Genmitsu Refuses</h3>
+          <ol>
+            <li>Delete the whole <b>T1 M6</b> line. Delete nothing else.</li>
+            <li>
+              Save (<b>Ctrl+S</b>). The name must still end in <b>.NC</b>; if
+              your editor offers to add <b>.txt</b>, don't let it.
+            </li>
+            <li>
+              Check it: search <b>M6</b>, then <b>G28</b>. Both should find
+              nothing.
+            </li>
+          </ol>
+
+          <hr class="my-4" />
+
+          <h3>Step 5: The Diagnostic Clinic</h3>
+          <p>For each symptom, write the likely cause and the fix.</p>
           <table class="table table-dark table-sm">
             <thead>
-              <tr><th>Symptom</th><th>Likely Cause</th></tr>
+              <tr><th>Symptom</th><th>Likely cause</th><th>Fix</th></tr>
             </thead>
             <tbody>
-              <tr><td>Cut didn't go all the way through the material</td><td></td></tr>
-              <tr><td>Part came out noticeably undersized</td><td></td></tr>
-              <tr><td>Part shifted mid-job</td><td></td></tr>
-              <tr><td>Bit broke partway through a deep cut</td><td></td></tr>
-              <tr><td>Machine behaved strangely right at startup</td><td></td></tr>
+              <tr><td>The whole job ran above the board without touching it</td><td></td><td></td></tr>
+              <tr><td>The job stopped halfway and the router just sat there</td><td></td><td></td></tr>
+              <tr><td>The outline didn't cut all the way through</td><td></td><td></td></tr>
+              <tr><td>The arcade button won't fit its hole</td><td></td><td></td></tr>
+              <tr><td>The plate came out about 6 mm small both ways</td><td></td><td></td></tr>
+              <tr><td>The bit snapped on its first pass</td><td></td><td></td></tr>
             </tbody>
           </table>
 
           <hr class="my-4" />
 
-          <h3>Step 2: Write Out One Real Fix</h3>
+          <h3>Step 6: Build Your Pre-Cut Checklist</h3>
           <p>
-            Pick one symptom above. Write the actual fix &mdash; not just
-            the cause, but the specific correction you'd make in the CAM
-            setup.
+            Write the checklist you'll use before every cut in the Practice
+            Build. At least two items in each group:
           </p>
-
-          <hr class="my-4" />
-
-          <h3>Step 3: Build Your Pre-Cut Checklist</h3>
+          <ul>
+            <li><b>The machine</b> (Session 4): homing, zero, the probe, clamps, the computer</li>
+            <li><b>The model</b> (Sessions 5 and 9): thickness, sizes, what's in the job</li>
+            <li><b>The toolpaths</b> (Sessions 8 and 9): side arrow, step-down, offset, depths, order</li>
+            <li><b>The file</b> (today): name, version, the line you delete</li>
+          </ul>
           <p>
-            Write a personal checklist of everything you'd verify before
-            pressing start on a real job. Pull from all four weeks so far
-            &mdash; safety protocols, offset direction, tabs, step-down,
-            stock thickness, WCS origin, post-processor choice, zero point.
-            You'll use this checklist for real in Week 4.
-          </p>
-          <p>
-            Two of those are new as of today and easy to forget, so write
-            them in explicitly: <b class="text-sn-theme">did I post with the
-            right configuration</b>, and{" "}
-            <b class="text-sn-theme">does the machine's zero match the WCS
-            origin I set in Fusion?</b> A perfect toolpath posted against the
-            wrong origin cuts a perfect part in the wrong place.
+            Write each one as something you can check with a yes or no.
+            "Check the depths" isn't one. "The hole's bottom, Z-12., is in the
+            file" is.
           </p>
         </section>
 
@@ -223,7 +388,13 @@ import PostProcessDialog from "../../../../assets/courses/eng-design-fab/img/fus
         <section id="checkpoint">
           <h2>Checkpoint</h2>
 
-          <p>Before you move on, confirm your pre-cut checklist includes at least one item from each of: safety (Session 4), CAD (Session 5), and toolpaths, offset and holding the part (Session 8).</p>
+          <p>Before you move on, confirm:</p>
+
+          <ul>
+            <li>Your saved coupon-v1.NC has no T1 M6 line and still ends in .NC</li>
+            <li>You found the operation order and your hole's bottom in the file</li>
+            <li>Your checklist has at least two yes-or-no items for the machine, the model, the toolpaths, and the file</li>
+          </ul>
         </section>
 
         <Divider variant="8" classes="my-5" />
@@ -235,7 +406,7 @@ import PostProcessDialog from "../../../../assets/courses/eng-design-fab/img/fus
           <p>Answer these on your own. Reflections are individual, even when the rest of the session was team work.</p>
 
           <ol>
-            <li>Every symptom today traced back to something from an earlier session. What does that tell you about how these skills actually connect, rather than existing as separate topics?</li>
+            <li>The post writes a line the Genmitsu refuses, every time. What does that tell you about trusting a file just because software made it?</li>
             <li>Session 11 starts your own practice build &mdash; your design, your material, your toolpaths. Name one thing you'll deliberately keep simple, and say what would go wrong if you didn't.</li>
           </ol>
         </section>
@@ -246,7 +417,10 @@ import PostProcessDialog from "../../../../assets/courses/eng-design-fab/img/fus
         <section id="submit">
           <h2>Submit</h2>
 
-          <p>Submit your symptom-matching table, your written fix, your pre-cut checklist, and your reflection.</p>
+          <p>
+            Submit your sheet with the lines you read, your depths, the clinic
+            table, your checklist, and your reflection. Keep coupon-v1.NC.
+          </p>
 
           <h1
             class="text-center mt-5 text-sn-theme border border-primary slow-flash"
