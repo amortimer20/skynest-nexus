@@ -4,14 +4,11 @@ import Presentation from "../../../../components/Presentation.astro";
 import Divider from "../../../../components/ui/Divider.astro";
 import Layout from "../../../../layouts/Layout.astro";
 
-import TestCoupon from "../../../../assets/courses/eng-design-fab/img/cnc-test-coupon.png";
-import PocketToolpath from "../../../../assets/courses/eng-design-fab/img/coupon-toolpath-pocket.png";
-import DrillToolpath from "../../../../assets/courses/eng-design-fab/img/coupon-toolpath-drill.png";
-import ContourToolpath from "../../../../assets/courses/eng-design-fab/img/coupon-toolpath-contour.png";
-import AllToolpaths from "../../../../assets/courses/eng-design-fab/img/coupon-toolpath-all.png";
-import ManufactureWorkspace from "../../../../assets/courses/eng-design-fab/img/fusion-manufacture-workspace.png";
-import SetupDialog from "../../../../assets/courses/eng-design-fab/img/fusion-setup-dialog.png";
-import SimulateView from "../../../../assets/courses/eng-design-fab/img/fusion-simulate.png";
+import InsertPart from "../../../../assets/courses/eng-design-fab/img/cam-studio-insert-part.jpg";
+import JobBodies from "../../../../assets/courses/eng-design-fab/img/cam-studio-job-bodies.jpg";
+import ToolpathsRed from "../../../../assets/courses/eng-design-fab/img/cam-studio-toolpaths-red.jpg";
+import SideArrowOut from "../../../../assets/courses/eng-design-fab/img/cam-studio-side-arrow-out.jpg";
+import CouponVerify from "../../../../assets/courses/eng-design-fab/img/cam-studio-coupon-verify.jpg";
 ---
 
 <Layout>
@@ -26,7 +23,7 @@ import SimulateView from "../../../../assets/courses/eng-design-fab/img/fusion-s
         </a>
 
         <h1>Session 9: Apply CAM to a Practice Piece</h1>
-        
+
         <Divider variant="8" classes="mb-5" />
 
         <!-- Launch / Concept -->
@@ -38,101 +35,201 @@ import SimulateView from "../../../../assets/courses/eng-design-fab/img/fusion-s
             </section>
 
             <section>
-              <h2>Two Sessions of Vocabulary</h2>
-              <p>Profile, offset, pocket, step-over, step-down, tabs.</p>
+              <h2>The Template Only Knows Its Own Plate</h2>
+              <p>
+                In Session 8 you broke settings on a plate somebody else drew.
+                Every number in that template was chosen for that one plate.
+              </p>
               <p class="fragment">
-                Today, all of it, programmed for real &mdash; on one small
-                shape, not the real project yet.
+                Today the part is yours. Every setting that was right for the
+                sample has to be checked again against your part, because
+                CAM Studio won't do it for you.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Meet the Test Coupon</h2>
+              <p>
+                A plate <b class="text-sn-theme">120 &times; 80 mm</b> at your
+                board's real thickness, with a 50 &times; 30 mm pocket{" "}
+                <b>4 mm deep</b> and a <b>28 mm button hole</b> straight
+                through.
               </p>
             </section>
 
             <section data-auto-animate>
               <h2>Meet the Test Coupon</h2>
               <p>
-                A small practice shape that includes a bit of everything:
-                an outer boundary, an interior pocket, and a hole.
+                It's small and cheap on purpose. If the program is wrong, you
+                find out on a scrap, not on a cabinet panel.
               </p>
-              <Image
-                src={TestCoupon}
-                alt="An isometric view of the test coupon: a flat rectangular plate with a shallow rectangular pocket on the left of its top face and a single round hole through it on the right"
-                width={720}
-                class="img-fluid rounded"
-              />
+              <p class="fragment">
+                Shops do this for real: prove the setup on a test piece, then
+                cut the part that matters.
+              </p>
             </section>
 
             <section data-auto-animate data-auto-animate-restart>
-              <h2>Meet the Test Coupon</h2>
+              <h2>Your Coupon Breaks a Template Number</h2>
               <p>
-                A real, standard manufacturing practice &mdash; verify your
-                setup on something small and cheap before committing to the
-                real part.
+                The template's pocket toolpath stops{" "}
+                <b class="text-sn-theme">6 mm</b> below the pocket's top edge.
+                It doesn't look at the model; the 6 is typed in. Your pocket is
+                4 mm deep. What happens if you leave it?
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Your Coupon Breaks a Template Number</h2>
+              <p>
+                The bit goes to 6 mm anyway. Your pocket floor comes out{" "}
+                <b class="text-sn-theme">2 mm deeper than you drew it</b>, and
+                nothing on the screen warns you.
+              </p>
+              <p class="fragment">
+                That number lives under <b>Heights &rarr; End height</b>. Today
+                you change it to match your part.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>A New Toolpath Starts From Scratch</h2>
+              <p>
+                The template has no toolpath for a button hole, so you'll make
+                one. A new toolpath doesn't copy the template's safe numbers.
+                It gets <b class="text-sn-theme">CAM Studio's defaults</b>.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>A New Toolpath Starts From Scratch</h2>
+              <p class="fragment">
+                <b>Step down: 10 mm.</b> Session 8's snapped bit.
+              </p>
+              <p class="fragment">
+                <b>End height: 0</b>, measured from the hole's top edge. The bit
+                never goes below the surface. It cuts nothing at all.
+              </p>
+              <p class="fragment">
+                <b>Offset: 0.8 mm.</b> It leaves 0.8 mm of wall on every side,
+                for a smoothing pass we never run.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Predict the Hole</h2>
+              <p>
+                You draw a 28 mm hole. The toolpath leaves 0.8 mm of wall on
+                every side. How big does the hole come out?
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Predict the Hole</h2>
+              <p>
+                28 &minus; 2 &times; 0.8 ={" "}
+                <b class="text-sn-theme">26.4 mm</b>. A 28 mm arcade button
+                doesn't go in.
+              </p>
+              <p class="fragment">
+                Set Offset to <b>0</b> and the hole comes out 28 mm. In this
+                class, every pocket toolpath gets Offset 0.
               </p>
             </section>
 
             <section>
-              <h2>Today's Job Has Three Toolpaths</h2>
+              <h2>A Button Hole Is a Pocket, Not an Outline</h2>
+              <p>
+                An inside profile around the hole would cut a 28 mm disc free
+                and leave it loose, right beside a spinning bit.
+              </p>
+              <p class="fragment">
+                A pocket clears the whole circle, layer by layer, down through
+                the bottom. Nothing comes loose, because nothing is left.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Order Is Part of the Program</h2>
+              <p>
+                CAM Studio runs toolpaths top to bottom, in the order they're
+                listed. A new toolpath lands at the{" "}
+                <b class="text-sn-theme">bottom</b>, after the outline.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Order Is Part of the Program</h2>
+              <p>
+                The outline is the cut that lets go of the part. After it,
+                only a 0.5 mm onion skin holds the coupon in the board.
+              </p>
+              <p class="fragment">
+                Anything that runs after the outline cuts a part held by a
+                skin. So the outline always goes{" "}
+                <b class="text-sn-theme">last</b>, and you drag your new
+                toolpath above it.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Verify Shows You the Cut</h2>
+              <Image
+                src={CouponVerify}
+                alt="CAM Studio's Verify at the end of a job: the toolpath list reads Button hole, Two axis rough, Two axis profile, and the plate shows a round hole cut all the way through and a rectangular pocket cut into its top"
+                width={720}
+              />
+            </section>
+
+            <section data-auto-animate>
+              <h2>Verify Shows You the Cut</h2>
+              <p>
+                Verify plays the job on a model of the board, so you can watch
+                the order and see that the hole goes all the way through.
+              </p>
+              <p class="fragment">
+                It doesn't measure anything.{" "}
+                <b class="text-sn-theme">A 26.4 mm hole looks just as right as
+                a 28 mm one.</b> The numbers you set are the only check for
+                that.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Two Things to Remember</h2>
+              <p><b class="text-sn-theme">A new toolpath doesn't know the template's rules.</b></p>
+              <p class="fragment">
+                Check Step down, Offset, and End height on every toolpath you
+                make, every time.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Two Things to Remember</h2>
+              <p><b class="text-sn-theme">The outline goes last.</b></p>
+              <p class="fragment">
+                Holes and pockets first, while the board still holds the part
+                firmly.
+              </p>
+            </section>
+
+            <section>
+              <h2>Today</h2>
               <ol>
-                <li class="fragment">Profile &mdash; cut the outer boundary free (Outside offset)</li>
-                <li class="fragment">Pocket &mdash; clear the interior recess (step-over set)</li>
-                <li class="fragment">Drill &mdash; the hole</li>
+                <li class="fragment">Model the coupon at your board's thickness</li>
+                <li class="fragment">Bring it into your Session 8 template copy</li>
+                <li class="fragment">Fix the template's pocket for your part</li>
+                <li class="fragment">Add the button hole, then put the order right</li>
+                <li class="fragment">Verify it</li>
               </ol>
-              <Image
-                src={AllToolpaths}
-                alt="The coupon with all three toolpaths displayed at once: concentric blue passes filling the pocket, a single plunge down into the hole, and blue passes tracking around the outside of the plate at several depths"
-                width={720}
-                class="img-fluid rounded fragment"
-              />
-            </section>
-
-            <section data-auto-animate>
-              <h2>Order Matters</h2>
-              <p>
-                Cut the pocket and drill the hole <i>before</i> the profile
-                cut frees the part &mdash; not after.
-              </p>
-            </section>
-
-            <section data-auto-animate data-auto-animate-restart>
-              <h2>Order Matters</h2>
-              <p>
-                Once the profile cut separates the part (tabs aside), it's
-                far less securely held for any further operation.
-              </p>
-            </section>
-
-            <section>
-              <h2>Simulate Before You Trust It</h2>
-              <p>
-                Run the simulation and actually look at it &mdash; check
-                that all three operations ran, in the order you intended,
-                without the toolpaths colliding with each other.
-              </p>
-            </section>
-
-            <section data-auto-animate data-auto-animate-restart>
-              <h2>Two Things to Remember</h2>
-              <p><b class="text-sn-theme">Sequence is part of the program, not an afterthought.</b></p>
-              <p class="fragment">
-                Which operation runs first can matter as much as getting
-                each individual one right.
-              </p>
-            </section>
-
-            <section data-auto-animate>
-              <h2>Two Things to Remember</h2>
-              <p><b class="text-sn-theme">A simulation that looks right still needs a human check.</b></p>
-              <p class="fragment">
-                Don't just glance at it &mdash; confirm each toolpath did
-                what you actually intended.
-              </p>
             </section>
 
             <section>
               <h2>Next Time</h2>
               <p>Session 10: Post-Processing &amp; Troubleshooting</p>
               <p class="fragment">
-                Turning this simulated job into real code your machine can
-                run &mdash; and catching mistakes before they cost material.
+                Turning this job into a file the router runs, and a checklist
+                that catches what Verify can't.
               </p>
             </section>
           </Presentation>
@@ -144,170 +241,200 @@ import SimulateView from "../../../../assets/courses/eng-design-fab/img/fusion-s
         <section id="build">
           <h2>Build</h2>
 
-          <h3>Step 1: Get the Part Into Fusion</h3>
-          <p>
-            Export the test coupon from OnShape as a{" "}
-            <b class="text-sn-theme">STEP</b> file, then open it in Fusion.
-            The shape crosses over; the design history does not.
-          </p>
-
-          <hr class="my-4" />
-
-          <h3>Step 2: Create the Setup</h3>
-          <p>
-            Switch to the <b class="text-sn-theme">Manufacture</b> workspace,
-            then create a new <b>Setup</b>. Three things to get right before
-            you program anything:
-          </p>
-          <Image
-            src={ManufactureWorkspace}
-            alt="The Fusion Manufacture workspace, with the MILLING tab showing SETUP, 2D, 3D, DRILLING and ACTIONS groups in the ribbon, and a browser tree on the left containing CAM Root, Models and Setups"
-            width={720}
-            class="img-fluid rounded my-3"
-          />
-          <p>
-            <b class="text-sn-theme">If your ribbon doesn't look like this, you
-            are in the wrong workspace.</b> The tab row reads MILLING, TURNING,
-            ADDITIVE &mdash; not SOLID, SURFACE, MESH. That is the fastest way
-            to tell, and switching workspaces is the step people skip.
-          </p>
-          <ul>
+          <h3>Step 1: Model the Coupon</h3>
+          <ol>
             <li>
-              <b>Operation type</b> &mdash; Milling
+              Measure the offcut your instructor gives you with calipers, and
+              write the thickness on your sheet. If there's no offcut yet,
+              use <b>12 mm</b>.
             </li>
             <li>
-              <b>Work Coordinate System</b> &mdash; put the origin somewhere
-              you can actually find on the real stock. A corner of the
-              material is far easier to zero to than the middle of a curve.
+              Create a new OnShape document named{" "}
+              <b>Session 9 Coupon - your name</b>. Set{" "}
+              <b>&#8801; &rarr; Workspace units&hellip; &rarr; Millimeter</b>{" "}
+              first.
             </li>
             <li>
-              <b>Stock</b> &mdash; set it to your real material thickness,
-              not a guess. Everything Session 8 taught about step-down is
-              measured against this number.
+              Model a <b>120 &times; 80 mm</b> plate, extruded to your measured
+              thickness.
             </li>
-          </ul>
+            <li>
+              Cut a <b>50 &times; 30 mm pocket, 4 mm deep</b> toward one end,
+              and a <b>28 mm hole, Through all</b>, toward the other. Leave at
+              least 10 mm of plate around each.
+            </li>
+            <li>
+              Right-click the part and <b>Rename</b> it <b>Coupon</b>. Every
+              new part is called "Part 1", and in a minute you'll have two of
+              them.
+            </li>
+          </ol>
+
+          <hr class="my-4" />
+
+          <h3>Step 2: Bring It Into Your Template Copy</h3>
+          <ol>
+            <li>Open <b>Session 8 - your name</b>, then its <b>CAM Studio</b> tab.</li>
+            <li>
+              Click the <b>Insert</b> button at the far left of the toolbar,
+              then <b>Insert part</b>.
+            </li>
+            <li>
+              Choose <b>Other documents</b>, find your coupon document, open
+              its Part Studio, and click <b>Coupon</b>.
+            </li>
+            <li>
+              If it says <i>"N changes since the last version"</i>, click{" "}
+              <b>Create a version</b> right there, then click your part. CAM
+              Studio only cuts saved versions.
+            </li>
+          </ol>
           <Image
-            src={SetupDialog}
-            alt="The Fusion Setup dialog open beside the coupon, showing Operation Type set to Milling, a Work Coordinate System group with Orientation, Origin and Stock Point, and a Model set to Body — with the WCS arrows drawn on the part and the stock shown as a translucent box with corner grips"
+            src={InsertPart}
+            alt="CAM Studio's Select part or assembly panel on the Other documents tab, showing a document's Part Studios and a blue note reading 6 changes since the last version with a Create a version link"
             width={720}
-            class="img-fluid rounded my-3"
+            class="img-fluid d-block mx-auto my-3"
+          />
+
+          <hr class="my-4" />
+
+          <h3>Step 3: Point the Job at Your Coupon</h3>
+          <ol>
+            <li>
+              If your coupon is hidden inside the sample plate, go to{" "}
+              <b>Components</b>, right-click the sample's row, and choose{" "}
+              <b>Hide</b>.
+            </li>
+            <li>
+              Right-click <b>My part</b> &rarr; <b>Edit My part&hellip;</b>{" "}
+              Click the <b>&times;</b> in <b>Bodies</b>, then click a face of
+              your coupon.
+            </li>
+            <li>
+              <b>Check Stock height.</b> It should change to your coupon's
+              thickness on its own. Then click the green check.
+            </li>
+            <li>
+              Delete the sample: <b>Components</b>, right-click its row,{" "}
+              <b>Delete</b>.
+            </li>
+          </ol>
+          <Image
+            src={JobBodies}
+            alt="The My part job dialog with Bodies filled in and the Stock section showing Stock width 150, Stock depth 100, and Stock height 18 mm, matching the newly picked part"
+            width={720}
+            class="img-fluid d-block mx-auto my-3"
           />
           <p>
-            <b class="text-sn-theme">Watch the model, not just the dialog.</b>{" "}
-            The colored arrows are your WCS origin and the translucent box with
-            grips at its corners is your stock. If the arrows are sitting
-            somewhere you could never touch with a wrench on the real machine,
-            fix it now &mdash; that is the origin you will be zeroing to in
-            Session 13.
+            Both toolpaths turn red. That's expected: they kept every setting
+            but lost the edges they were cutting, because those edges belonged
+            to the sample.
+          </p>
+          <Image
+            src={ToolpathsRed}
+            alt="The job tree after deleting the sample part: Two axis rough and Two axis profile are both red with warning icons"
+            width={720}
+            class="img-fluid d-block mx-auto my-3"
+          />
+
+          <hr class="my-4" />
+
+          <h3>Step 4: Fix the Template's Toolpaths for Your Part</h3>
+          <p><b>Two axis rough</b> (the pocket). Double-click it, then:</p>
+          <ol>
+            <li><b>Drive edges:</b> click your pocket's top edge.</li>
+            <li><b>Offset:</b> set it to <b>0</b>.</li>
+            <li>
+              <b>Heights:</b> write down the <b>End height</b> before you
+              change it. Then set it to <b>&minus;4</b>, your pocket's depth.
+              Click <b>Ok</b>.
+            </li>
+          </ol>
+          <p><b>Two axis profile</b> (the outline). Double-click it, then:</p>
+          <ol>
+            <li>
+              <b>Drive edges:</b> turn on <b>Toggle loop</b>, then click your
+              coupon's <b>bottom</b> edge.
+            </li>
+            <li>
+              Check the red side arrow points <b>away</b> from the coupon.
+              Click <b>Ok</b>.
+            </li>
+          </ol>
+          <Image
+            src={SideArrowOut}
+            alt="CAM Studio's Two axis profile panel with Drive edges open: the plate's bottom outline is highlighted orange, and a small red arrow crosses the front edge pointing away from the plate"
+            width={720}
+            class="img-fluid d-block mx-auto my-3"
+          />
+          <p>
+            The outline's onion skin doesn't need changing. It's measured from
+            the bottom edge, so it follows your coupon's thickness.
           </p>
 
           <hr class="my-4" />
 
-          <h3>Step 3: Program the Pocket</h3>
-          <p>
-            Add a <b class="text-sn-theme">2D Pocket</b> operation for the
-            interior recess. Select the pocket face, then open the{" "}
-            <b>Passes</b> tab and set your <b>Stepover</b>, tick{" "}
-            <b>Multiple Depths</b>, and set{" "}
-            <b>Maximum Roughing Stepdown</b>. Be ready to justify both
-            numbers &mdash; defaults left unexamined are not an answer.
-          </p>
-          <Image
-            src={PocketToolpath}
-            alt="The coupon's pocket filled with concentric blue cutting passes that spiral inward, with a green lead-in and a helical entry ramp near the center"
-            width={720}
-            class="img-fluid rounded my-3"
-          />
-          <p>
-            <b class="text-sn-theme">Your pass count will not match this
-            picture, and it should not.</b> This one was programmed with a
-            6.35 mm (1/4 inch) bit at a 40% step-over. Change either number and
-            the spacing of those blue passes changes with it &mdash; which is
-            the whole reason you have to justify your own.
-          </p>
+          <h3>Step 5: Add the Button Hole</h3>
+          <ol>
+            <li>
+              Click <b>Setup</b>, then <b>Create toolpath</b> on the toolbar.
+              Name it <b>Button hole</b>. It opens as Type <b>Edges</b>,
+              Pattern <b>2-Axis rough</b>: a pocket, which is what you want.
+            </li>
+            <li><b>Drive edges:</b> click the hole's top edge.</li>
+            <li>
+              <b>Before you change anything,</b> write down the toolpath's{" "}
+              <b>Step down</b>, <b>Offset</b>, and <b>End height</b> on your
+              sheet.
+            </li>
+            <li>
+              Set <b>Step down</b> to <b>1.5</b>, <b>Offset</b> to <b>0</b>,
+              and <b>End height</b> to minus your thickness: for a 12 mm
+              board, <b>&minus;12</b>. Click <b>Ok</b>.
+            </li>
+          </ol>
 
           <hr class="my-4" />
 
-          <h3>Step 4: Program the Drill</h3>
-          <p>
-            Add a <b class="text-sn-theme">Drill</b> operation and select the
-            hole. First, do the check from Session 8:{" "}
-            <b class="text-sn-theme">is this hole the same diameter as your
-            bit?</b> The coupon's hole is sized so that it is &mdash; which
-            is exactly why a Drill works here. If it weren't, this would have
-            to be a pocket instead.
-          </p>
-          <Image
-            src={DrillToolpath}
-            alt="The coupon with the drill toolpath shown: a single vertical line plunging straight down into the hole, with no lateral movement at all"
-            width={720}
-            class="img-fluid rounded my-3"
-          />
-          <p>
-            <b class="text-sn-theme">Notice how little there is to look at.</b>{" "}
-            A drill toolpath is one plunge and one retract &mdash; no passes,
-            no step-over, no step-down. That sparseness is the tell: if your
-            hole needed a spiral in it, you picked the wrong operation.
-          </p>
+          <h3>Step 6: Put the Order Right</h3>
+          <ol>
+            <li>Write down where <b>Button hole</b> landed in the list.</li>
+            <li>
+              Drag <b>Button hole</b> onto <b>Two axis rough</b>. It moves
+              above it. The list should read <b>Button hole</b>,{" "}
+              <b>Two axis rough</b>, <b>Two axis profile</b>.
+            </li>
+            <li>
+              <b>If the list shows a toolpath twice</b>, reload the page. The
+              order is saved; the list just didn't redraw.
+            </li>
+          </ol>
 
           <hr class="my-4" />
 
-          <h3>Step 5: Program the Profile, With Tabs</h3>
-          <p>
-            Add a <b class="text-sn-theme">2D Contour</b> operation for the
-            outer boundary. On the <b>Geometry</b> tab, confirm the red
-            offset arrow points{" "}
-            <b class="text-sn-theme">outside</b> the line &mdash; that is
-            Session 8's offset decision, made visible &mdash; and tick{" "}
-            <b>Tabs</b> so the part doesn't come loose mid-cut.
-          </p>
-          <p>
-            Confirm this operation is sequenced{" "}
-            <b class="text-sn-theme">after</b> the pocket and drill in the
-            browser tree. Order is the whole point of today.
-          </p>
+          <h3>Step 7: Regenerate and Verify</h3>
+          <ol>
+            <li>Right-click <b>Setup</b> &rarr; <b>Regenerate all toolpaths</b>.</li>
+            <li>
+              Click the <b>&#9654;</b> beside Setup and choose <b>Verify</b>.
+              When <i>"Your verification is ready"</i> appears, click{" "}
+              <b>Verify</b> in that message.
+            </li>
+            <li>
+              Press play and <b>watch it run</b>. Write down the order the
+              three cuts happen in, then check: is the hole open all the way
+              through? Is the pocket there?
+            </li>
+          </ol>
           <Image
-            src={ContourToolpath}
-            alt="The coupon with the profile toolpath shown: blue passes tracking around the outside of the plate at four descending depths, with small raised notches interrupting the lowest passes where the tabs are"
+            src={CouponVerify}
+            alt="CAM Studio's Verify at the end of a job: the toolpath list reads Button hole, Two axis rough, Two axis profile, and the plate shows a round hole cut all the way through and a rectangular pocket cut into its top"
             width={720}
-            class="img-fluid rounded my-3"
+            class="img-fluid d-block mx-auto my-3"
           />
           <p>
-            <b class="text-sn-theme">The tabs are visible in the toolpath, not
-            just in the dialog.</b> Look at the lowest passes: they step up and
-            back down in several places instead of running level. Each of those
-            steps is a sliver of material left uncut, holding the part in the
-            sheet until you cut it out by hand. If you tick{" "}
-            <b>Tabs</b> and see no steps, the tabs did not take.
-          </p>
-
-          <hr class="my-4" />
-
-          <h3>Step 6: Simulate and Check</h3>
-          <p>
-            Right-click your Setup and choose{" "}
-            <b class="text-sn-theme">Simulate</b>. Turn on{" "}
-            <b>Stock</b> so you can watch material actually disappear, then
-            play it start to finish. Confirm all three operations ran, in the
-            right order, with no collisions or unexpected gouges.
-          </p>
-          <Image
-            src={SimulateView}
-            alt="Fusion in simulation mode, with a SIMULATION ribbon, the tool and its holder rendered above the coupon mid-cut, playback controls with a scrub bar along the bottom, and a SIMULATE panel on the right whose Stock checkbox is unchecked"
-            width={720}
-            class="img-fluid rounded my-3"
-          />
-          <p>
-            <b class="text-sn-theme">Look at the Stock checkbox on the right of
-            that panel &mdash; it is off.</b> That is the default, and it is why
-            this instruction exists. Left off, you watch a tool fly through
-            empty space and learn nothing about material removal. Tick it, and
-            the block stays on screen and gets carved.
-          </p>
-          <p>
-            Watch it, don't skip to the end. A wrong order still produces a
-            finished-looking result &mdash; the error is only visible while
-            it runs.
+            The outline doesn't show up in Verify. It cuts just outside your
+            coupon, and Verify only draws the block your coupon fills.
           </p>
         </section>
 
@@ -320,9 +447,9 @@ import SimulateView from "../../../../assets/courses/eng-design-fab/img/fusion-s
           <p>Before you move on, confirm:</p>
 
           <ul>
-            <li>Pocket and drill are both sequenced before the profile cut</li>
-            <li>Your step-over and step-down choices are ones you can justify, not defaults left unexamined</li>
-            <li>The simulation ran clean, and you actually watched it, not just glanced at the result</li>
+            <li>Your list reads Button hole, Two axis rough, Two axis profile, with nothing red</li>
+            <li>Every pocket toolpath has Step down 1.5 and Offset 0, and an End height that matches your part</li>
+            <li>Verify shows the hole open all the way through, and you watched it run</li>
           </ul>
         </section>
 
@@ -335,8 +462,8 @@ import SimulateView from "../../../../assets/courses/eng-design-fab/img/fusion-s
           <p>Answer these on your own. Reflections are individual, even when the rest of the session was team work.</p>
 
           <ol>
-            <li>Did you get the toolpath order right on your first attempt? If not, what tipped you off that something was wrong &mdash; and would you have caught it without simulating?</li>
-            <li>Session 10 covers turning this simulation into real machine code. What do you think could still go wrong even after a completely clean simulation?</li>
+            <li>Your Button hole toolpath started with CAM Studio's defaults, not the template's. Pick one default you changed and say exactly what it would have done to your coupon.</li>
+            <li>Verify showed you a finished-looking coupon. Name one mistake from today that Verify would have shown you, and one it never would.</li>
           </ol>
         </section>
 
@@ -346,7 +473,10 @@ import SimulateView from "../../../../assets/courses/eng-design-fab/img/fusion-s
         <section id="submit">
           <h2>Submit</h2>
 
-          <p>Submit your Fusion file with all three toolpaths and your reflection.</p>
+          <p>
+            Submit your sheet and your reflection. Keep your template copy;
+            Session 10 posts it.
+          </p>
 
           <h1
             class="text-center mt-5 text-sn-theme border border-primary slow-flash"
