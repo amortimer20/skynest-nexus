@@ -1,0 +1,1110 @@
+---
+import Presentation from "../../../../components/Presentation.astro";
+import Divider from "../../../../components/ui/Divider.astro";
+import Layout from "../../../../layouts/Layout.astro";
+import { Code } from "astro-expressive-code/components";
+
+//#region CodeSnippets
+const FigureManual = `string[] crew = { "Ada", "Bo", "Cy" };
+
+Console.WriteLine(crew[0]);
+Console.WriteLine(crew[1]);
+Console.WriteLine(crew[2]);`;
+
+const FigureManualOut = `Ada
+Bo
+Cy`;
+
+const FigureLoop = `string[] crew = { "Ada", "Bo", "Cy" };
+
+for (int i = 0; i < crew.Length; i++)
+{
+    Console.WriteLine(crew[i]);
+}`;
+
+const FigureLoopOut = `Ada
+Bo
+Cy`;
+
+const FigureOver = `string[] crew = { "Ada", "Bo", "Cy" };
+
+for (int i = 0; i <= crew.Length; i++)
+{
+    Console.WriteLine(crew[i]);
+}`;
+
+const FigureOverOut = `Ada
+Bo
+Cy
+Unhandled exception. System.IndexOutOfRangeException: Index was outside the bounds of the array.
+   at Program.<Main>$(String[] args) in Program.cs:line 5`;
+
+const FigureNumber = `string[] crew = { "Ada", "Bo", "Cy" };
+
+for (int i = 0; i < crew.Length; i++)
+{
+    Console.WriteLine($"{i + 1}. {crew[i]}");
+}`;
+
+const FigureNumberOut = `1. Ada
+2. Bo
+3. Cy`;
+
+const FigureTotal = `int[] scores = { 7, 9, 6, 10 };
+int total = 0;
+
+for (int i = 0; i < scores.Length; i++)
+{
+    total = total + scores[i];
+}
+
+Console.WriteLine($"Total: {total}");`;
+
+const FigureTotalOut = `Total: 32`;
+
+const FigureBest = `int[] scores = { 7, 9, 6, 10, 8 };
+int best = 0;
+
+for (int i = 0; i < scores.Length; i++)
+{
+    if (scores[i] > scores[best])
+    {
+        best = i;
+    }
+}
+
+Console.WriteLine($"Best: round {best + 1}, with {scores[best]}");`;
+
+const FigureBestOut = `Best: round 4, with 10`;
+
+const FigureNew = `int[] squares = new int[4];
+
+for (int i = 0; i < squares.Length; i++)
+{
+    Console.Write($"{squares[i]} ");
+}`;
+
+const FigureNewOut = `0 0 0 0`;
+
+const FigureFill = `int[] squares = new int[4];
+
+for (int i = 0; i < squares.Length; i++)
+{
+    squares[i] = (i + 1) * (i + 1);
+}
+
+for (int i = 0; i < squares.Length; i++)
+{
+    Console.Write($"{squares[i]} ");
+}`;
+
+const FigureFillOut = `1 4 9 16`;
+
+const FigurePair = `string[] names = { "Ada", "Bo", "Cy" };
+int[] ages = { 15, 17, 16 };
+
+for (int i = 0; i < names.Length; i++)
+{
+    Console.WriteLine($"{names[i]} is {ages[i]}");
+}`;
+
+const FigurePairOut = `Ada is 15
+Bo is 17
+Cy is 16`;
+
+const Task1 = `int[] rival = { 7, 9, 6, 8, 7, 6 };
+
+Console.WriteLine($"Archery final: {rival.Length} ends, one arrow each. Your rival has already shot:");
+
+for (int i = 0; i < rival.Length; i++)
+{
+    Console.WriteLine($"  End {i + 1}: {rival[i]}");
+}`;
+
+const Task2 = `int[] rival = { 7, 9, 6, 8, 7, 6 };
+int[] mine = new int[rival.Length];
+
+Console.WriteLine($"Archery final: {rival.Length} ends, one arrow each. Your rival has already shot:");
+
+for (int i = 0; i < rival.Length; i++)
+{
+    Console.WriteLine($"  End {i + 1}: {rival[i]}");
+}
+
+Console.WriteLine();
+Console.WriteLine("Your turn. A steady shot scores 6 to 8. Going for gold scores anywhere from 4 to 10.");
+Console.WriteLine();
+
+for (int i = 0; i < mine.Length; i++)
+{
+    Console.Write($"End {i + 1} (rival {rival[i]}): steady (1) or go for gold (2)? ");
+    int choice = int.Parse(Console.ReadLine());
+
+    if (choice == 2)
+    {
+        mine[i] = Random.Shared.Next(4, 11);
+    }
+    else
+    {
+        mine[i] = Random.Shared.Next(6, 9);
+    }
+
+    Console.WriteLine($"  You shot {mine[i]}.");
+}`;
+
+const Task3 = `int[] rival = { 7, 9, 6, 8, 7, 6 };
+int[] mine = new int[rival.Length];
+
+Console.WriteLine($"Archery final: {rival.Length} ends, one arrow each. Your rival has already shot:");
+
+for (int i = 0; i < rival.Length; i++)
+{
+    Console.WriteLine($"  End {i + 1}: {rival[i]}");
+}
+
+Console.WriteLine();
+Console.WriteLine("Your turn. A steady shot scores 6 to 8. Going for gold scores anywhere from 4 to 10.");
+Console.WriteLine();
+
+for (int i = 0; i < mine.Length; i++)
+{
+    Console.Write($"End {i + 1} (rival {rival[i]}): steady (1) or go for gold (2)? ");
+    int choice = int.Parse(Console.ReadLine());
+
+    if (choice == 2)
+    {
+        mine[i] = Random.Shared.Next(4, 11);
+    }
+    else
+    {
+        mine[i] = Random.Shared.Next(6, 9);
+    }
+
+    Console.WriteLine($"  You shot {mine[i]}.");
+}
+
+int myTotal = 0;
+int rivalTotal = 0;
+int endsWon = 0;
+
+for (int i = 0; i < mine.Length; i++)
+{
+    myTotal = myTotal + mine[i];
+    rivalTotal = rivalTotal + rival[i];
+
+    if (mine[i] > rival[i])
+    {
+        endsWon = endsWon + 1;
+    }
+}
+
+Console.WriteLine();
+Console.WriteLine($"Final score: you {myTotal}, rival {rivalTotal}. You won {endsWon} of {mine.Length} ends.");
+
+if (myTotal > rivalTotal)
+{
+    Console.WriteLine("You win the final!");
+}
+else if (myTotal < rivalTotal)
+{
+    Console.WriteLine("Your rival takes the final.");
+}
+else
+{
+    Console.WriteLine("A tie. It goes to a shoot-off.");
+}`;
+
+const Task4 = `int[] rival = { 7, 9, 6, 8, 7, 6 };
+int[] mine = new int[rival.Length];
+
+Console.WriteLine($"Archery final: {rival.Length} ends, one arrow each. Your rival has already shot:");
+
+for (int i = 0; i < rival.Length; i++)
+{
+    Console.WriteLine($"  End {i + 1}: {rival[i]}");
+}
+
+Console.WriteLine();
+Console.WriteLine("Your turn. A steady shot scores 6 to 8. Going for gold scores anywhere from 4 to 10.");
+Console.WriteLine();
+
+for (int i = 0; i < mine.Length; i++)
+{
+    Console.Write($"End {i + 1} (rival {rival[i]}): steady (1) or go for gold (2)? ");
+    int choice = int.Parse(Console.ReadLine());
+
+    if (choice == 2)
+    {
+        mine[i] = Random.Shared.Next(4, 11);
+    }
+    else
+    {
+        mine[i] = Random.Shared.Next(6, 9);
+    }
+
+    Console.WriteLine($"  You shot {mine[i]}.");
+}
+
+int myTotal = 0;
+int rivalTotal = 0;
+int endsWon = 0;
+int best = 0;
+
+for (int i = 0; i < mine.Length; i++)
+{
+    myTotal = myTotal + mine[i];
+    rivalTotal = rivalTotal + rival[i];
+
+    if (mine[i] > rival[i])
+    {
+        endsWon = endsWon + 1;
+    }
+
+    if (mine[i] > mine[best])
+    {
+        best = i;
+    }
+}
+
+Console.WriteLine();
+Console.WriteLine($"Final score: you {myTotal}, rival {rivalTotal}. You won {endsWon} of {mine.Length} ends.");
+Console.WriteLine($"Your best arrow was end {best + 1}: {mine[best]}.");
+
+if (myTotal > rivalTotal)
+{
+    Console.WriteLine("You win the final!");
+}
+else if (myTotal < rivalTotal)
+{
+    Console.WriteLine("Your rival takes the final.");
+}
+else
+{
+    Console.WriteLine("A tie. It goes to a shoot-off.");
+}`;
+
+const NotationCs = `for (int i = 0; i < crew.Length; i++)
+{
+    Console.WriteLine(crew[i]);
+}`;
+
+const NotationEach = `FOR EACH name IN crew
+{
+    DISPLAY(name)
+}`;
+
+const NotationIndex = `i ← 1
+REPEAT LENGTH(crew) TIMES
+{
+    DISPLAY(crew[i])
+    i ← i + 1
+}`;
+
+const ExampleOutput = `Archery final: 6 ends, one arrow each. Your rival has already shot:
+  End 1: 7
+  End 2: 9
+  End 3: 6
+  End 4: 8
+  End 5: 7
+  End 6: 6
+
+Your turn. A steady shot scores 6 to 8. Going for gold scores anywhere from 4 to 10.
+
+End 1 (rival 7): steady (1) or go for gold (2)? 1 [Enter]
+  You shot 6.
+End 2 (rival 9): steady (1) or go for gold (2)? 2 [Enter]
+  You shot 9.
+End 3 (rival 6): steady (1) or go for gold (2)? 1 [Enter]
+  You shot 8.
+End 4 (rival 8): steady (1) or go for gold (2)? 2 [Enter]
+  You shot 4.
+End 5 (rival 7): steady (1) or go for gold (2)? 1 [Enter]
+  You shot 8.
+End 6 (rival 6): steady (1) or go for gold (2)? 2 [Enter]
+  You shot 10.
+
+Final score: you 45, rival 43. You won 3 of 6 ends.
+Your best arrow was end 6: 10.
+You win the final!`;
+//#endregion
+---
+
+<Layout>
+  <div class="container my-4">
+    <div class="row justify-content-center">
+      <div class="col-sm-12 col-md-10">
+        <a href="/courses/ap-csp/" class="btn btn-sm btn-outline-light mb-3">
+          <i class="si-arrow-left"></i> Back
+        </a>
+
+        <h1>Activity 1.25: Walking Through an Array</h1>
+        <Divider variant="8" classes="mb-5" />
+
+        <!-- Launch / Concept -->
+        <section id="launch">
+          <Presentation>
+            <section>
+              <h2>Activity 1.25</h2>
+              <h3 class="text-sn-theme">Walking Through an Array</h3>
+            </section>
+
+            <section>
+              <h2>Key Concepts</h2>
+              <p>One Loop, Every Element</p>
+              <p>The Standard Traversal</p>
+              <p>One Step Too Far</p>
+              <p>The Loop Patterns, on Real Data</p>
+              <p>Two Arrays, One Index</p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Nothing So Far Has Looked at Every Element</h2>
+              <p>
+                Activity 1.24&#39;s game loop moved <i>through</i> the path, but
+                it only ever read the square you landed on. Activity 1.23 showed
+                each cup with a line of its own.
+              </p>
+              <p class="fragment">
+                <b>That works for three elements and nothing else.</b> Here is
+                the 1.23 way of showing a whole array.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Nothing So Far Has Looked at Every Element</h2>
+              <Code
+                code={FigureManual}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                showLineNumbers={false}
+                class="mb-2"
+              />
+              <Code
+                code={FigureManualOut}
+                frame="terminal"
+                lang="txt"
+                title="Demo"
+                showLineNumbers={false}
+                class="fragment"
+              />
+              <p class="fragment">
+                <b>One line per element.</b> A hundred names would need a hundred
+                lines, and an array whose length you do not know until the
+                program runs cannot be written this way at all.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>One Loop Visits Every Element</h2>
+              <p>
+                Activity 1.19&#39;s <code>for</code> loop counts. Point the
+                count at the indexes &mdash; start at 0, stop before{" "}
+                <code>.Length</code> &mdash; and <code>crew[i]</code> is a
+                different element on every pass.
+              </p>
+              <p class="fragment">
+                Visiting every element of an array in order is called a{" "}
+                <b class="text-sn-theme">traversal</b>.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>One Loop Visits Every Element</h2>
+              <Code
+                code={FigureLoop}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                showLineNumbers={false}
+                class="mb-2"
+              />
+              <Code
+                code={FigureLoopOut}
+                frame="terminal"
+                lang="txt"
+                title="Demo"
+                showLineNumbers={false}
+                class="fragment"
+              />
+              <p class="fragment">
+                <b>The same output from three lines that never change.</b> Add a
+                hundred names to the array and the loop shows all of them.
+              </p>
+            </section>
+
+            <section>
+              <h2>Read the Header as One Phrase</h2>
+              <p>
+                <code>for (int i = 0; i &lt; crew.Length; i++)</code> is in more
+                programs than any other line in this course. Every piece of it is
+                there for a reason:
+              </p>
+              <div class="text-start">
+                <ul>
+                  <li class="fragment">
+                    <code>int i = 0</code> &mdash; start at <b>0</b>, the first
+                    index
+                  </li>
+                  <li class="fragment">
+                    <code>i &lt; crew.Length</code> &mdash; stop <b>before</b> the
+                    length, so the last pass is <code>crew.Length - 1</code>, the
+                    last index from Activity 1.24
+                  </li>
+                  <li class="fragment">
+                    <code>i++</code> &mdash; one index at a time, so nothing is
+                    skipped
+                  </li>
+                </ul>
+              </div>
+              <p class="fragment text-sn-theme">
+                <b>Learn it as one phrase: &ldquo;for every index in crew.&rdquo;</b>
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>One Character Too Far</h2>
+              <p>
+                Change <code>&lt;</code> to <code>&lt;=</code> and the loop takes
+                exactly one more pass. <b>Predict what happens on it.</b>
+              </p>
+              <Code
+                code={FigureOver}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                class="mb-2"
+              />
+            </section>
+
+            <section data-auto-animate>
+              <h2>One Character Too Far</h2>
+              <Code
+                code={FigureOver}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                class="mb-2"
+              />
+              <Code
+                code={FigureOverOut}
+                frame="terminal"
+                lang="txt"
+                title="Demo"
+                showLineNumbers={false}
+                class="fragment"
+              />
+              <p class="fragment">
+                <b>All three names print, and then it crashes.</b> The extra pass
+                has <code>i</code> at 3, and there is no <code>crew[3]</code>
+                &mdash; Activity 1.24&#39;s exception, from a loop this time.
+              </p>
+            </section>
+
+            <section>
+              <h2>The Classic Off-By-One</h2>
+              <p>
+                <code>&lt;=</code> in a traversal is the most common array bug
+                there is. It comes from reading <code>crew.Length</code> as
+                &ldquo;the last index,&rdquo; which it is not &mdash; it is one
+                past it.
+              </p>
+              <p class="fragment">
+                <b>C# catches it for you</b>: the program stops at the first
+                index that does not exist, and the report names the line. You
+                will make this crash on purpose today.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Number Them for People</h2>
+              <p>
+                <code>i</code> starts at 0, but people count from 1. Show{" "}
+                <code>i + 1</code> next to the element, the way Activity 1.24
+                showed square numbers.
+              </p>
+              <Code
+                code={FigureNumber}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                showLineNumbers={false}
+                class="mb-2"
+              />
+            </section>
+
+            <section data-auto-animate>
+              <h2>Number Them for People</h2>
+              <Code
+                code={FigureNumber}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                showLineNumbers={false}
+                class="mb-2"
+              />
+              <Code
+                code={FigureNumberOut}
+                frame="terminal"
+                lang="txt"
+                title="Demo"
+                showLineNumbers={false}
+                class="fragment"
+              />
+              <p class="fragment">
+                <b><code>i</code> is the index; <code>i + 1</code> is the
+                number a person reads.</b> The array itself never changes.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>The Loop Patterns, on Real Data</h2>
+              <p>
+                Activity 1.20&#39;s accumulator added up numbers the loop made
+                itself. Point it at an array and it adds up <b>data</b>.
+              </p>
+              <Code
+                code={FigureTotal}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                showLineNumbers={false}
+                class="mb-2"
+              />
+              <p class="fragment"><b>Predict the total.</b></p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>The Loop Patterns, on Real Data</h2>
+              <Code
+                code={FigureTotal}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                showLineNumbers={false}
+                class="mb-2"
+              />
+              <Code
+                code={FigureTotalOut}
+                frame="terminal"
+                lang="txt"
+                title="Demo"
+                showLineNumbers={false}
+                class="fragment"
+              />
+              <p class="fragment">
+                7 + 9 + 6 + 10. <b>Start the total above the loop, add one element
+                per pass</b> &mdash; the same shape as 1.20, now walking an
+                array.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Keep the Best, and Where It Was</h2>
+              <p>
+                Activity 1.20 kept the biggest <i>value</i>. With an array you can
+                keep its <b>position</b> instead: <code>best</code> holds an
+                index, and <code>scores[best]</code> is the value at it.
+              </p>
+              <Code
+                code={FigureBest}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                showLineNumbers={false}
+                class="mb-2"
+              />
+            </section>
+
+            <section data-auto-animate>
+              <h2>Keep the Best, and Where It Was</h2>
+              <Code
+                code={FigureBest}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                showLineNumbers={false}
+                class="mb-2"
+              />
+              <Code
+                code={FigureBestOut}
+                frame="terminal"
+                lang="txt"
+                title="Demo"
+                showLineNumbers={false}
+                class="fragment"
+              />
+              <p class="fragment">
+                <b><code>best</code> starts at 0, the first element</b> &mdash; a
+                real score from the array, never a guessed number like 1.20&#39;s
+                starting values. Knowing <i>where</i> tells you which round, not
+                just how good it was.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>An Array You Fill Yourself</h2>
+              <p>
+                So far every array was written out in full. <b><code>new
+                int[4]</code> makes an array of four with nothing chosen yet</b>
+                &mdash; predict what is in it.
+              </p>
+              <Code
+                code={FigureNew}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                showLineNumbers={false}
+                class="mb-2"
+              />
+              <Code
+                code={FigureNewOut}
+                frame="terminal"
+                lang="txt"
+                title="Demo"
+                showLineNumbers={false}
+                class="fragment"
+              />
+              <p class="fragment">
+                Every element of a new <code>int</code> array starts at{" "}
+                <b>0</b>. Its length is fixed at 4 the moment it is made.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>An Array You Fill Yourself</h2>
+              <p>
+                A loop can <b>write</b> each element too:{" "}
+                <code>squares[i] = ...</code> on the left of the{" "}
+                <code>=</code>, the way Activity 1.23 changed one cup.
+              </p>
+              <Code
+                code={FigureFill}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                showLineNumbers={false}
+                class="mb-2"
+              />
+              <Code
+                code={FigureFillOut}
+                frame="terminal"
+                lang="txt"
+                title="Demo"
+                showLineNumbers={false}
+                class="fragment"
+              />
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Two Arrays, One Index</h2>
+              <p>
+                When two arrays line up &mdash; the first name goes with the
+                first age &mdash; <b>one <code>i</code> reaches the matching
+                element in both.</b>
+              </p>
+              <Code
+                code={FigurePair}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                showLineNumbers={false}
+                class="mb-2"
+              />
+              <Code
+                code={FigurePairOut}
+                frame="terminal"
+                lang="txt"
+                title="Demo"
+                showLineNumbers={false}
+                class="fragment"
+              />
+              <p class="fragment text-sn-theme">
+                <b>This is why the index matters.</b> Today your arrows and your
+                rival&#39;s line up end by end, and one <code>i</code> compares
+                them.
+              </p>
+            </section>
+
+            <section>
+              <h2>Today&#39;s Objectives</h2>
+              <ul>
+                <li>Writing the standard traversal, and why its test is <code>&lt;</code></li>
+                <li>Filling an array inside a loop</li>
+                <li>Totaling, counting, and keeping the best &mdash; with its position</li>
+                <li>Walking two arrays with one index</li>
+              </ul>
+            </section>
+
+            <section>
+              <h2>Key Terms</h2>
+              <div class="text-start">
+                <dl>
+                  <dt>Traversal</dt>
+                  <dd>Visiting every element of an array in order.</dd>
+                  <dt>Off-by-one error</dt>
+                  <dd>
+                    A loop that runs one pass too many or too few, usually from{" "}
+                    <code>&lt;=</code> where <code>&lt;</code> belongs.
+                  </dd>
+                  <dt>Parallel arrays</dt>
+                  <dd>
+                    Two arrays where the same index means the same thing in both.
+                  </dd>
+                  <dt>Linear search</dt>
+                  <dd>
+                    Checking elements one at a time, in order, until the one you
+                    want turns up.
+                  </dd>
+                </dl>
+              </div>
+            </section>
+          </Presentation>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Build -->
+        <section id="build">
+          <h2>Build</h2>
+
+          <p>
+            Today you shoot an archery final in a new program named{" "}
+            <b class="text-sn-theme">1-25-archery-final</b>. Your rival has
+            already shot six ends, one arrow each, and their scores are an
+            array. You shoot six of your own &mdash; steady, or going for gold
+            &mdash; and the program works out who won.
+          </p>
+
+          <div class="alert alert-secondary" role="note">
+            <p class="mb-2">
+              <b class="text-sn-theme">How to read the code blocks.</b> Each
+              task&#39;s code block shows your{" "}
+              <b>whole program, from line 1</b>, as it should look when that
+              task is finished.
+            </p>
+            <p class="mb-0">
+              The green lines marked with a <b>+</b> are the ones you add or
+              change for that task &mdash; everything else is already in your
+              file. Do not type the <b>+</b> sign.
+            </p>
+          </div>
+
+          <hr class="my-4" />
+
+          <h3>Task 1: The Rival&#39;s Scorecard</h3>
+          <ul>
+            <li>
+              Write the code below and run it. One loop shows all six ends,
+              numbered from 1 with <code>i + 1</code>.
+            </li>
+            <li>
+              <b class="text-sn-theme">
+                Change <code>&lt;</code> to <code>&lt;=</code> and run it.
+              </b>{" "}
+              Write down how many ends printed before the crash, the exception,
+              and the line number. Then change it back.
+            </li>
+            <li>
+              Give your rival a seventh end: add <code>, 10</code> to the end of
+              the array and run it. <b>Write down what changed</b> &mdash; and
+              notice you did not touch the loop. Then take it back out.
+            </li>
+          </ul>
+
+          <Code code={Task1} frame="code" lang="csharp" title="1-25-archery-final" />
+
+          <hr class="my-4" />
+
+          <h3>Task 2: Your Arrows</h3>
+          <ul>
+            <li>
+              <code>mine</code> is made with <code>new int[rival.Length]</code>:
+              the same number of ends as your rival, every score starting at 0.
+            </li>
+            <li>
+              <b>The second loop writes into the array.</b> Each pass shows the
+              rival&#39;s score for that end, asks how you shoot, and stores your
+              arrow in <code>mine[i]</code>. <code>rival[i]</code> and{" "}
+              <code>mine[i]</code> are the same end, because they share{" "}
+              <code>i</code>.
+            </li>
+            <li>
+              A steady shot scores 6 to 8. Going for gold scores anywhere from 4
+              to 10. <b>Play a few rounds</b> and decide when each one is worth
+              it.
+            </li>
+          </ul>
+
+          <Code
+            code={Task2}
+            frame="code"
+            lang="csharp"
+            title="1-25-archery-final"
+            ins={{ range: "2, 11-13, 15-18, 20-27, 29-30" }}
+          />
+
+          <hr class="my-4" />
+
+          <h3>Task 3: The Result</h3>
+          <ul>
+            <li>
+              <b>A third loop walks both arrays</b> after the shooting is over.
+              Two accumulators total each archer, and a counter counts the ends
+              you won &mdash; Activity 1.20&#39;s patterns, on your own data.
+            </li>
+            <li>
+              <code>mine[i] &gt; rival[i]</code> compares the same end in both
+              arrays. That needs the index; the values alone would not say which
+              arrow goes with which.
+            </li>
+            <li>
+              A tie on total goes to a shoot-off. <b>Play until you have won the
+              final at least once</b>, and write down the score.
+            </li>
+          </ul>
+
+          <Code
+            code={Task3}
+            frame="code"
+            lang="csharp"
+            title="1-25-archery-final"
+            ins={{ range: "32-34, 36-39, 41-45, 47-48, 50-61" }}
+          />
+
+          <hr class="my-4" />
+
+          <h3>Task 4: Your Best Arrow</h3>
+          <ul>
+            <li>
+              Keep the <b>position</b> of your best arrow, not just its score.{" "}
+              <code>best</code> starts at 0 &mdash; your first arrow &mdash; and
+              moves whenever a later arrow beats <code>mine[best]</code>.
+            </li>
+            <li>
+              The results line uses <code>best + 1</code> for the end number and{" "}
+              <code>mine[best]</code> for the score.
+            </li>
+            <li>
+              <b>Before you run it</b>, look at your arrows from the last game
+              and predict which end it will name if two arrows tie for best. Then
+              find out.
+            </li>
+          </ul>
+
+          <Code
+            code={Task4}
+            frame="code"
+            lang="csharp"
+            title="1-25-archery-final"
+            ins={{ range: "35, 47-50, 55" }}
+          />
+
+          <hr class="my-4" />
+
+          <h3>Task 5: Break It on Purpose</h3>
+
+          <p>
+            Three changes, one at a time. <b>Write down exactly what happens</b>,
+            and put each one back before the next.
+          </p>
+
+          <ol>
+            <li>
+              In the <b>shooting</b> loop, change <code>i &lt; mine.Length</code>{" "}
+              to <code>i &lt;= mine.Length</code>. Shoot all your ends.
+            </li>
+            <li>
+              Put it back. In the <b>results</b> loop, change{" "}
+              <code>int i = 0</code> to <code>int i = 1</code> &mdash; the way
+              exam lists are numbered. Play a game and{" "}
+              <b>add up both totals yourself</b> from the scorecard.
+            </li>
+            <li>
+              Put it back. Change <code>new int[rival.Length]</code> to{" "}
+              <code>new int[6]</code>. It still works. Now give your rival a
+              seventh end of <code>10</code>, as in Task 1, and play.
+            </li>
+          </ol>
+
+          <p>
+            <b class="text-sn-theme">
+              Only number 1 crashes. Numbers 2 and 3 give a wrong answer and no
+              error at all.
+            </b>{" "}
+            For each, say which total is wrong and by how much. For number 3,
+            say which line the rival&#39;s seventh end should have changed.
+          </p>
+
+          <p>
+            <b>There is no code block for this task.</b> When it is over, your
+            program is exactly what it was at the end of Task 4.
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>Challenge (Optional): Find a Score</h3>
+          <ul>
+            <li>
+              After the results, ask the player for a score and report{" "}
+              <b>the first end</b> where they shot it &mdash; or say they never
+              did.
+            </li>
+            <li>
+              You need a variable that remembers where you found it, set before
+              the loop. <b>&ldquo;Never&rdquo; is only knowable once the loop has
+              finished</b>, so the message comes after it, not inside.
+            </li>
+            <li>
+              Checking elements one at a time like this is a{" "}
+              <b>linear search</b>, the first named algorithm on the AP exam.
+              Make sure two matching arrows report the <i>first</i> one.
+            </li>
+          </ul>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Exam Notation -->
+        <section id="exam-notation">
+          <h2>Same Idea, Exam Notation</h2>
+
+          <p>
+            The exam walks a list two ways. Neither one is a <code>for</code>{" "}
+            header: <b>the reference sheet has no counting loop.</b>
+          </p>
+
+          <div class="row g-3 my-4">
+            <div class="col-md-4">
+              <Code code={NotationCs} frame="code" lang="csharp" title="C#" showLineNumbers={false} />
+            </div>
+            <div class="col-md-4">
+              <Code code={NotationEach} frame="code" lang="txt" title="Exam: FOR EACH" showLineNumbers={false} />
+            </div>
+            <div class="col-md-4">
+              <Code code={NotationIndex} frame="code" lang="txt" title="Exam: with the position" showLineNumbers={false} />
+            </div>
+          </div>
+
+          <h4>1. FOR EACH Hands You the Elements</h4>
+
+          <p>
+            <code>FOR EACH name IN crew</code> sets <code>name</code> to each
+            element in turn, first to last. <b>There is no index at all</b>, so
+            it cannot go off the end &mdash; and it cannot tell you which
+            position it is on. You will read and write it on the exam; C# has
+            one too, and you will meet it later in the course.
+          </p>
+
+          <h4 class="mt-4">2. When the Position Matters, the Counter Is Hand-Made</h4>
+
+          <p>
+            Anything that needs the index &mdash; your best end, or matching
+            two lists end by end &mdash; is written with{" "}
+            <code>REPEAT LENGTH(crew) TIMES</code> and a counter kept by hand,
+            exactly as Activity 1.19 showed.
+          </p>
+
+          <h4 class="mt-4">3. Same Elements, Different Numbers</h4>
+
+          <p>
+            <b>C# starts at 0 and stops before the length. The exam starts at 1
+            and repeats <code>LENGTH</code> times.</b> Both visit every element
+            exactly once. Task 5&#39;s number 2 is what happens when the exam&#39;s
+            habit leaks into C#: <code>int i = 1</code> quietly skips your first
+            end, and nothing warns you.
+          </p>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Checkpoint -->
+        <section id="checkpoint">
+          <h2>Checkpoint</h2>
+
+          <p>
+            One real final from the finished program. Your arrows will be
+            different.
+          </p>
+
+          <Code
+            code={ExampleOutput}
+            frame="terminal"
+            lang="txt"
+            showLineNumbers={false}
+            title="Example Output"
+            mark={[
+              { label: "Filled by the shooting loop", range: "11-22" },
+              { label: "Walked by the results loop", range: "24-25" },
+            ]}
+          />
+
+          <ul class="mt-4">
+            <li>The scorecard prints every rival end without the number 6 typed anywhere</li>
+            <li>Your six arrows are stored, and the results compare them end by end</li>
+            <li>The best-arrow line names an end that really did score that</li>
+            <li>
+              You recorded the Task 1 crash and seventh end, a winning score, and
+              all three Task 5 results with how far off each total was
+            </li>
+          </ul>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Reflection -->
+        <section id="reflection">
+          <h2>Reflection</h2>
+
+          <p>Answer the following questions before submitting your work.</p>
+
+          <ol>
+            <li>
+              Explain why the traversal&#39;s test is{" "}
+              <code>i &lt; mine.Length</code>, and what your Task 5 crash showed
+              happens with <code>&lt;=</code>.
+            </li>
+            <li>
+              Your results loop compares <code>mine[i]</code> with{" "}
+              <code>rival[i]</code>, and <code>best</code> keeps an index rather
+              than a score. Explain why both need the position, not just the
+              values.
+            </li>
+            <li>
+              Starting the results loop at <code>int i = 1</code> gave a wrong
+              total and no error. Explain where that habit comes from, and why the
+              exam&#39;s list starting at 1 still visits every element.
+            </li>
+          </ol>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Submit -->
+        <section id="submit">
+          <h2>Submit</h2>
+
+          <p>Submit four things to the dropbox:</p>
+
+          <ol>
+            <li>
+              Your <b class="text-sn-theme">1-25-archery-final</b> program file.
+            </li>
+            <li>
+              Your Task 1 results &mdash; the crash and the seventh end &mdash;
+              and a winning final score.
+            </li>
+            <li>All three Task 5 results, with how far off each total was.</li>
+            <li>Your three reflection answers.</li>
+          </ol>
+
+          <h1
+            class="text-center mt-5 text-sn-theme border border-primary slow-flash"
+          >
+            Activity Complete
+          </h1>
+        </section>
+      </div>
+    </div>
+  </div>
+</Layout>
