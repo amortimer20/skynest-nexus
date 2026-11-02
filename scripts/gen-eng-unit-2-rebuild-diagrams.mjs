@@ -242,6 +242,66 @@ function addSubtract() {
   return svg(860, 370, b);
 }
 
+// ---------------------------------------------------------------------------
+// Session 2.
+
+function partClues() {
+  const WOOD = "rgb(150,120,85)";
+  const WOOD_EDGE = "rgb(200,170,130)";
+  const SCORCH = "rgb(70,40,20)";
+  let b = "";
+  const panels = [
+    { x: 20, name: "3D printer", clue: "layer lines" },
+    { x: 340, name: "Laser", clue: "dark edge, sharp inside corner" },
+    { x: 660, name: "Router", clue: "round inside corner" },
+  ];
+  for (const p of panels) {
+    b += rect(p.x, 20, 300, 300, { stroke: PLATE, width: 2 });
+    b += text(p.x + 150, 56, p.name, { size: 24, weight: "bold", fill: CYAN });
+    b += text(p.x + 150, 300, p.clue, { size: 17, fill: WARN });
+  }
+  // printer: a block made of visible layers
+  for (let i = 0; i < 12; i++) b += rect(90, 250 - i * 13, 160, 11, { fill: CYAN_FILL, stroke: CYAN, width: 1 });
+  // laser: an L-shaped sheet part, seen from above, with a scorched outline and a sharp inner corner
+  const L = [[400, 110], [600, 110], [600, 170], [470, 170], [470, 260], [400, 260]];
+  b += poly(L, { fill: WOOD, stroke: SCORCH, width: 6 });
+  b += `  <circle cx="470" cy="170" r="22" fill="none" stroke="${WARN}" stroke-width="2" stroke-dasharray="5 4" />\n`;
+  // router: the same L, with a rounded inner corner the size of the bit
+  b += `  <path d="M 720 110 L 920 110 L 920 170 L 812 170 A 22 22 0 0 0 790 192 L 790 260 L 720 260 Z" fill="${WOOD}" stroke="${WOOD_EDGE}" stroke-width="3" />\n`;
+  b += `  <circle cx="790" cy="170" r="22" fill="none" stroke="${WARN}" stroke-width="2" stroke-dasharray="5 4" />\n`;
+  return svg(980, 340, b);
+}
+
+function processChoice() {
+  let b = "";
+  const q = (y, s) => {
+    b += rect(30, y, 420, 64, { stroke: CYAN, width: 3 });
+    b += text(240, y + 40, s, { size: 19 });
+  };
+  const ans = (x, y, s, sub, color = CYAN) => {
+    b += rect(x, y - 30, 250, 64, { stroke: color, width: 3, fill: "rgba(27,212,215,0.10)" });
+    b += text(x + 125, y, s, { size: 21, weight: "bold", fill: color });
+    b += text(x + 125, y + 22, sub, { size: 14, fill: DIM });
+  };
+  q(30, "1. Can it be cut from a flat sheet?");
+  ans(560, 62, "3D printer", "a real 3D shape", WARN);
+  b += line(452, 62, 556, 62, { width: 3, end: "arrow-c" });
+  b += text(504, 52, "no", { size: 15, fill: DIM });
+  b += line(240, 96, 240, 146, { width: 3, end: "arrow-c" });
+  b += text(256, 128, "yes", { size: 15, fill: DIM, anchor: "start" });
+  q(150, "2. Big, thick, or holding weight?");
+  ans(560, 182, "Router", "panels, structure");
+  b += line(452, 182, 556, 182, { width: 3, end: "arrow-c" });
+  b += text(504, 172, "yes", { size: 15, fill: DIM });
+  b += line(240, 216, 240, 266, { width: 3, end: "arrow-c" });
+  b += text(256, 248, "no", { size: 15, fill: DIM, anchor: "start" });
+  q(270, "3. Thin, detailed, or engraved?");
+  ans(560, 302, "Laser", "labels, small flat parts");
+  b += line(452, 302, 556, 302, { width: 3, end: "arrow-c" });
+  b += text(504, 292, "yes", { size: 15, fill: DIM });
+  return svg(840, 360, b);
+}
+
 function emit(name, body) {
   writeFileSync(`${IMG}/${name}.svg`, body);
   console.log(`wrote ${name}.svg`);
@@ -257,4 +317,6 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   emit("bm-house", grid(PROGRAMS.house));
   emit("bm-flag-target", grid(PROGRAMS.flagFixed, { accent: VIOLET }));
   emit("bm-flag-broken", grid(PROGRAMS.flagBroken, { accent: WARN }));
+  emit("part-clues-diagram", partClues());
+  emit("process-choice-diagram", processChoice());
 }
