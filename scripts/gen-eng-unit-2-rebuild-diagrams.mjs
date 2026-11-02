@@ -1,0 +1,260 @@
+#!/usr/bin/env node
+/**
+ * Generate the diagrams for the rebuilt Eng Design & Fab Unit 2 (2026-11-02).
+ *
+ * Same palette and helpers as gen-eng-unit-2-diagrams.mjs, which still owns the
+ * diagrams of the unit being replaced.
+ *
+ * The "Be the Machine" grids are drawn by running the move programs below, the
+ * same text the page and the sheet print, so a picture can never disagree with
+ * its program.
+ *
+ * Usage:
+ *   node scripts/gen-eng-unit-2-rebuild-diagrams.mjs
+ */
+
+import { writeFileSync } from "node:fs";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const IMG = `${ROOT}/src/assets/courses/eng-design-fab/img`;
+
+const CYAN = "rgb(27,212,215)";
+const CYAN_FILL = "rgba(27,212,215,0.22)";
+const WARN = "rgb(255,150,60)";
+const VIOLET = "rgb(190,140,255)";
+const WHITE = "white";
+const DIM = "rgb(140,140,165)";
+const PLATE = "rgb(70,70,95)";
+const FONT = 'font-family="sans-serif"';
+
+function svg(w, h, body) {
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">
+  <defs>
+    <marker id="arrow-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="${CYAN}" />
+    </marker>
+    <marker id="arrow-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="${WARN}" />
+    </marker>
+  </defs>
+${body}</svg>
+`;
+}
+
+function text(x, y, s, { size = 18, anchor = "middle", fill = WHITE, weight = "normal", family } = {}) {
+  const f = family ? `font-family="${family}"` : FONT;
+  return `  <text x="${x}" y="${y}" text-anchor="${anchor}" fill="${fill}" font-size="${size}" font-weight="${weight}" ${f}>${s}</text>\n`;
+}
+
+function line(x1, y1, x2, y2, { stroke = CYAN, width = 2, dash, end } = {}) {
+  const d = dash ? ` stroke-dasharray="${dash}"` : "";
+  const me = end ? ` marker-end="url(#${end})"` : "";
+  return `  <line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${stroke}" stroke-width="${width}" stroke-linecap="round"${d}${me} />\n`;
+}
+
+function rect(x, y, w, h, { fill = "none", stroke = "none", width = 2 } = {}) {
+  return `  <rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" stroke="${stroke}" stroke-width="${width}" />\n`;
+}
+
+function poly(points, { fill = "none", stroke = CYAN, width = 2 } = {}) {
+  return `  <polygon points="${points.map((p) => p.join(",")).join(" ")}" fill="${fill}" stroke="${stroke}" stroke-width="${width}" stroke-linejoin="round" />\n`;
+}
+
+// ---------------------------------------------------------------------------
+// Be the Machine: the programs, exactly as students see them.
+
+export const PROGRAMS = {
+  square: `MOVE 2 2
+CUT 8 2
+CUT 8 8
+CUT 2 8
+CUT 2 2`,
+  house: `MOVE 2 1
+CUT 8 1
+CUT 8 6
+CUT 5 9
+CUT 2 6
+CUT 2 1
+MOVE 4 1
+CUT 4 4
+CUT 6 4
+CUT 6 1`,
+  flagFixed: `MOVE 3 1
+CUT 3 9
+CUT 7 8
+CUT 3 7
+MOVE 1 1
+CUT 5 1`,
+  flagBroken: `MOVE 3 1
+CUT 3 9
+CUT 7 3
+CUT 3 7
+CUT 1 1
+CUT 5 1`,
+};
+
+/** Run a program. The pen starts at 0 0, lifted. */
+export function run(program) {
+  let at = [0, 0];
+  const cuts = [];
+  for (const raw of program.split("\n")) {
+    const [op, xs, ys] = raw.trim().split(/\s+/);
+    const to = [Number(xs), Number(ys)];
+    if (!["MOVE", "CUT"].includes(op) || to.some(Number.isNaN)) throw new Error(`bad line: ${raw}`);
+    if (op === "CUT") cuts.push([at, to]);
+    at = to;
+  }
+  return cuts;
+}
+
+function grid(program, { cell = 36, accent = CYAN } = {}) {
+  const pad = 34;
+  const size = cell * 10;
+  const X = (x) => pad + x * cell;
+  const Y = (y) => pad + size - y * cell;
+  let b = rect(pad, pad, size, size, { fill: "rgb(20,20,32)" });
+  for (let i = 0; i <= 10; i++) {
+    b += line(X(i), Y(0), X(i), Y(10), { stroke: PLATE, width: i % 5 === 0 ? 1.6 : 1 });
+    b += line(X(0), Y(i), X(10), Y(i), { stroke: PLATE, width: i % 5 === 0 ? 1.6 : 1 });
+    b += text(X(i), Y(0) + 22, i, { size: 14, fill: DIM });
+    if (i > 0) b += text(X(0) - 12, Y(i) + 5, i, { size: 14, fill: DIM, anchor: "end" });
+  }
+  for (const [[x1, y1], [x2, y2]] of program ? run(program) : []) {
+    b += line(X(x1), Y(y1), X(x2), Y(y2), { stroke: accent, width: 5 });
+  }
+  return svg(size + pad * 2, size + pad * 2, b);
+}
+
+// ---------------------------------------------------------------------------
+// Concept diagrams.
+
+function cadCamCnc() {
+  const W = 960;
+  let b = "";
+  const cols = [
+    { x: 30, title: "CAD", q: "What shape?", tool: "OnShape" },
+    { x: 350, title: "CAM", q: "How will it be made?", tool: "slicer · Pulse · VCarve" },
+    { x: 670, title: "CNC", q: "Make it", tool: "printer · laser · router" },
+  ];
+  for (const c of cols) {
+    b += rect(c.x, 40, 260, 250, { stroke: CYAN, width: 3 });
+    b += text(c.x + 130, 82, c.title, { size: 30, weight: "bold", fill: CYAN });
+    b += text(c.x + 130, 112, c.q, { size: 18 });
+    b += text(c.x + 130, 272, c.tool, { size: 15, fill: DIM });
+  }
+  // CAD: a part outline with a hole
+  b += poly([[80, 150], [240, 150], [240, 235], [160, 235], [160, 200], [80, 200]], { stroke: WHITE, width: 2.5 });
+  b += `  <circle cx="205" cy="182" r="12" fill="none" stroke="${WHITE}" stroke-width="2.5" />\n`;
+  // CAM: a list of moves
+  ["MOVE 2 1", "CUT 8 1", "CUT 8 6", "CUT 5 9", "..."].forEach((s, i) =>
+    (b += text(400, 150 + i * 22, s, { size: 17, anchor: "start", fill: WARN, family: "monospace" })),
+  );
+  // CNC: a gantry over a bed
+  b += rect(705, 215, 190, 22, { fill: PLATE });
+  b += rect(715, 140, 10, 75, { fill: DIM });
+  b += rect(875, 140, 10, 75, { fill: DIM });
+  b += rect(715, 140, 170, 14, { fill: DIM });
+  b += rect(788, 154, 24, 34, { fill: CYAN_FILL, stroke: CYAN });
+  b += line(800, 188, 800, 210, { stroke: WARN, width: 4 });
+  // arrows with the file each one hands on
+  b += line(292, 165, 346, 165, { width: 3, end: "arrow-c" });
+  b += line(612, 165, 666, 165, { width: 3, end: "arrow-c" });
+  b += text(319, 150, "a file", { size: 14, fill: DIM });
+  b += text(639, 150, "moves", { size: 14, fill: DIM });
+  return svg(W, 320, b);
+}
+
+function machineAxes() {
+  let b = "";
+  // bed in a simple oblique view
+  const bed = [[160, 330], [620, 330], [720, 230], [260, 230]];
+  b += poly(bed, { fill: PLATE, stroke: DIM });
+  // work piece and a cut path on it
+  b += poly([[300, 310], [520, 310], [580, 250], [360, 250]], { fill: "rgb(150,120,85)", stroke: "rgb(200,170,130)" });
+  b += `  <polyline points="345,300 490,300 535,262 395,262 345,300" fill="none" stroke="${WARN}" stroke-width="3" stroke-dasharray="7 5" />\n`;
+  // tool above the path
+  b += rect(478, 120, 26, 70, { fill: CYAN_FILL, stroke: CYAN });
+  b += line(491, 190, 491, 255, { stroke: WHITE, width: 4 });
+  // axes from the bed's front-left corner
+  const o = [60, 400];
+  b += line(o[0], o[1], o[0] + 150, o[1], { width: 4, end: "arrow-c" });
+  b += line(o[0], o[1], o[0] + 64, o[1] - 64, { width: 4, end: "arrow-c" });
+  b += line(o[0], o[1], o[0], o[1] - 150, { width: 4, end: "arrow-c" });
+  b += text(o[0] + 172, o[1] + 6, "X", { size: 26, weight: "bold", fill: CYAN });
+  b += text(o[0] + 70, o[1] - 80, "Y", { size: 26, weight: "bold", fill: CYAN });
+  b += text(o[0], o[1] - 162, "Z", { size: 26, weight: "bold", fill: CYAN });
+  b += text(o[0] + 75, o[1] + 34, "left and right", { size: 15, fill: DIM });
+  b += text(o[0] + 80, o[1] - 30, "front and back", { size: 15, fill: DIM, anchor: "start" });
+  b += text(o[0] + 12, o[1] - 120, "up and down", { size: 15, fill: DIM, anchor: "start" });
+  b += text(560, 150, "the tool", { size: 17, anchor: "start" });
+  b += line(555, 146, 508, 150, { stroke: WHITE, width: 1.5 });
+  b += text(640, 300, "the path it follows", { size: 17, anchor: "start", fill: WARN });
+  b += line(635, 296, 545, 270, { stroke: WARN, width: 1.5 });
+  return svg(820, 450, b);
+}
+
+function fourSteps() {
+  let b = "";
+  const steps = [
+    { name: "Design", q: "What shape?", tool: "OnShape" },
+    { name: "Prepare", q: "How will the machine make it?", tool: "slicer · Pulse · VCarve" },
+    { name: "Make", q: "Run it safely", tool: "printer · laser · router" },
+    { name: "Inspect", q: "Did it match the design?", tool: "calipers" },
+  ];
+  steps.forEach((s, i) => {
+    const x = 20 + i * 240;
+    const hot = s.name === "Prepare";
+    b += rect(x, 40, 200, 170, { stroke: hot ? WARN : CYAN, width: 3, fill: hot ? "rgba(255,150,60,0.12)" : "none" });
+    b += text(x + 100, 80, s.name, { size: 26, weight: "bold", fill: hot ? WARN : CYAN });
+    const words = s.q.split(" ");
+    const mid = Math.ceil(words.length / 2);
+    b += text(x + 100, 118, words.slice(0, mid).join(" "), { size: 16 });
+    b += text(x + 100, 140, words.slice(mid).join(" "), { size: 16 });
+    b += text(x + 100, 190, s.tool, { size: 14, fill: DIM });
+    if (i < 3) b += line(x + 204, 125, x + 236, 125, { width: 3, end: "arrow-c" });
+  });
+  b += text(380, 250, "Only Prepare changes from machine to machine", { size: 17, fill: WARN });
+  return svg(980, 270, b);
+}
+
+function addSubtract() {
+  let b = "";
+  // additive: layers stacking up on a plate
+  b += text(220, 40, "Additive", { size: 26, weight: "bold", fill: CYAN });
+  b += text(220, 66, "build it up, one layer at a time", { size: 16, fill: DIM });
+  b += rect(90, 300, 260, 14, { fill: PLATE });
+  for (let i = 0; i < 9; i++) b += rect(150, 284 - i * 16, 140, 14, { fill: i === 8 ? "none" : CYAN_FILL, stroke: CYAN, width: 1.5 });
+  b += rect(206, 110, 28, 40, { fill: DIM });
+  b += line(220, 150, 220, 158, { stroke: WARN, width: 5 });
+  b += text(220, 344, "3D printer", { size: 17 });
+  // subtractive: a block with a pocket cut out, and a sheet with a cut line
+  b += text(640, 40, "Subtractive", { size: 26, weight: "bold", fill: CYAN });
+  b += text(640, 66, "start with more, take material away", { size: 16, fill: DIM });
+  b += rect(500, 210, 280, 90, { fill: "rgb(150,120,85)", stroke: "rgb(200,170,130)" });
+  b += rect(560, 210, 160, 40, { fill: "rgb(20,20,32)", stroke: WARN, width: 2 });
+  b += rect(626, 120, 28, 50, { fill: DIM });
+  b += line(640, 170, 640, 214, { stroke: WHITE, width: 5 });
+  b += text(640, 344, "router and laser", { size: 17 });
+  b += line(440, 100, 440, 330, { stroke: PLATE, width: 2, dash: "6 6" });
+  return svg(860, 370, b);
+}
+
+function emit(name, body) {
+  writeFileSync(`${IMG}/${name}.svg`, body);
+  console.log(`wrote ${name}.svg`);
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  emit("cad-cam-cnc-diagram", cadCamCnc());
+  emit("machine-axes-diagram", machineAxes());
+  emit("four-steps-diagram", fourSteps());
+  emit("add-subtract-diagram", addSubtract());
+  emit("bm-grid-empty", grid(null));
+  emit("bm-square", grid(PROGRAMS.square));
+  emit("bm-house", grid(PROGRAMS.house));
+  emit("bm-flag-target", grid(PROGRAMS.flagFixed, { accent: VIOLET }));
+  emit("bm-flag-broken", grid(PROGRAMS.flagBroken, { accent: WARN }));
+}

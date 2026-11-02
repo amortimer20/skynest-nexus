@@ -1,12 +1,30 @@
 ---
 import { Image } from "astro:assets";
+import { Code } from "astro-expressive-code/components";
 import Presentation from "../../../../components/Presentation.astro";
 import Divider from "../../../../components/ui/Divider.astro";
 import Layout from "../../../../layouts/Layout.astro";
+import { PROGRAMS } from "../../../../../scripts/gen-eng-unit-2-rebuild-diagrams.mjs";
 
-import UnitArc from "../../../../assets/courses/eng-design-fab/img/unit-2-arc-diagram.svg";
-import CabinetProcesses from "../../../../assets/courses/eng-design-fab/img/cabinet-processes-diagram.svg";
-import ProblemFramingDiagram from "../../../../assets/courses/eng-design-fab/img/problem-framing-diagram.svg";
+import CadCamCnc from "../../../../assets/courses/eng-design-fab/img/cad-cam-cnc-diagram.svg";
+import MachineAxes from "../../../../assets/courses/eng-design-fab/img/machine-axes-diagram.svg";
+import FourSteps from "../../../../assets/courses/eng-design-fab/img/four-steps-diagram.svg";
+import AddSubtract from "../../../../assets/courses/eng-design-fab/img/add-subtract-diagram.svg";
+import SquareGrid from "../../../../assets/courses/eng-design-fab/img/bm-square.svg";
+import HouseGrid from "../../../../assets/courses/eng-design-fab/img/bm-house.svg";
+import FlagTarget from "../../../../assets/courses/eng-design-fab/img/bm-flag-target.svg";
+
+//#region CodeSnippets
+const Square = PROGRAMS.square;
+const House = PROGRAMS.house;
+const FlagBroken = PROGRAMS.flagBroken;
+
+const SquareGcode = `G0 X2 Y2
+G1 X8 Y2
+G1 X8 Y8
+G1 X2 Y8
+G1 X2 Y2`;
+//#endregion
 ---
 
 <Layout>
@@ -20,7 +38,7 @@ import ProblemFramingDiagram from "../../../../assets/courses/eng-design-fab/img
           <i class="si-arrow-left"></i> Back
         </a>
 
-        <h1>Session 1: Interview a Client</h1>
+        <h1>Session 1: What Is Digital Manufacturing?</h1>
 
         <Divider variant="8" classes="mb-5" />
 
@@ -33,144 +51,312 @@ import ProblemFramingDiagram from "../../../../assets/courses/eng-design-fab/img
             </section>
 
             <section>
-              <h2>For Eight Weeks, You're a Firm</h2>
+              <h2>In Unit 1, the Machine Was You</h2>
               <p>
-                Each group is an engineering team, hired by a client to design
-                and build an arcade cabinet that exists nowhere else.
+                You drew a line on a board, and your hands guided the band saw
+                along it. The saw did the cutting; you did every bit of the
+                deciding, one second at a time.
               </p>
-              <Image
-                src={UnitArc}
-                alt="The unit's 26 sessions as a timeline. Sessions 1 to 13 are Manufacturing Foundations: client, materials, 3D printing, CNC safety, CAD, laser, CAM, and a practice build. Sessions 14 to 26 are the Arcade Cabinet Project, milestones 1 to 5"
-                class="img-fluid fragment"
-              />
-            </section>
-
-            <section>
-              <h2>Three Machines, One Cabinet</h2>
-              <Image
-                src={CabinetProcesses}
-                alt="An arcade cabinet with callouts: body panels and the control panel come from the CNC router, the button mounts from the 3D printer, and the marquee and engraved button labels from the Epilog laser"
-                class="img-fluid"
-              />
               <p class="fragment">
-                Each machine gets a session before the project needs it. Nothing
-                in the cabinet is the first time you've used the tool.
+                <b class="text-sn-theme">This unit, a computer does the guiding.</b>{" "}
+                You decide everything before the machine starts, and then it
+                follows your decisions exactly &mdash; including the wrong ones.
               </p>
             </section>
 
             <section data-auto-animate data-auto-animate-restart>
-              <h2>You've Read a Client Brief Before</h2>
+              <h2>A Machine Cannot Read a Drawing</h2>
               <p>
-                In <b class="text-sn-theme">Unit 1, Session 2</b>, you took a
-                written brief apart into the four parts and wrote one good
-                question for a client who wasn't there to answer it.
+                A drawing shows a finished shape. It does not say where to start,
+                which edge to cut first, how deep to go, or how fast.
+              </p>
+              <p class="fragment">
+                So making a part with a machine is really three separate jobs,
+                and each one has a name you will hear all unit.
               </p>
             </section>
 
             <section data-auto-animate>
-              <h2>You've Read a Client Brief Before</h2>
+              <h2>A Machine Cannot Read a Drawing</h2>
               <Image
-                src={ProblemFramingDiagram}
-                alt="Diagram showing four boxes — User, Need, Constraints, Success Criteria — with arrows converging down into a single box labeled Problem Statement"
+                src={CadCamCnc}
+                alt="Three boxes joined by arrows. CAD, What shape?, done in OnShape, shows a part outline. A file passes to CAM, How will it be made?, done in a slicer, Pulse, or VCarve, which shows a list of moves. The moves pass to CNC, Make it, a machine with a tool over a bed"
+                class="img-fluid"
+              />
+              <div class="text-start mt-3">
+                <p class="fragment mb-1">
+                  <b class="text-sn-theme">CAD</b>, computer-aided design: you
+                  draw the shape.
+                </p>
+                <p class="fragment mb-1">
+                  <b class="text-sn-theme">CAM</b>, computer-aided manufacturing:
+                  software turns the shape into a list of moves.
+                </p>
+                <p class="fragment mb-0">
+                  <b class="text-sn-theme">CNC</b>, computer numerical control: the
+                  machine follows the moves.
+                </p>
+              </div>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Every Machine Is a Tool on a Grid</h2>
+              <p>
+                The router, the laser, and the printer all work the same way
+                underneath. A tool sits over a flat bed, and motors move it to
+                exact positions measured from a corner.
+              </p>
+              <p class="fragment">
+                Positions are just numbers, like the coordinates you plot in
+                math class. That is the whole trick: once a position is a number,
+                a computer can give it.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Every Machine Is a Tool on a Grid</h2>
+              <Image
+                src={MachineAxes}
+                alt="A machine bed with a piece of material on it and a dashed path drawn on the material. A tool hangs above the path. Three arrows from the corner are labeled X, left and right; Y, front and back; and Z, up and down"
                 class="img-fluid"
                 width={640}
               />
               <p class="fragment">
-                This time the client is in the room, and{" "}
-                <b class="text-sn-theme">answers only what you ask.</b>
+                <b>X</b> is left and right, <b>Y</b> is front and back, and{" "}
+                <b>Z</b> is up and down. Z is the one that decides whether the tool
+                is touching the material at all.
               </p>
             </section>
 
             <section data-auto-animate data-auto-animate-restart>
-              <h2>Nobody Volunteers What They Haven't Thought About</h2>
+              <h2>A Program Is Just a List of Moves</h2>
               <p>
-                A client tells you what's on their mind. The fact that decides
-                your design is usually something they'd never think to mention.
+                Today you will use a machine language with only two words.{" "}
+                <b class="text-sn-theme">MOVE</b> lifts the tool and goes to a
+                point. <b class="text-sn-theme">CUT</b> puts the tool down and
+                goes to a point in a straight line.
               </p>
+              <Code code={Square} frame="code" lang="txt" title="Program" showLineNumbers={false} />
               <p class="fragment">
-                The question you didn't ask is the constraint you discover
-                during the build.
+                <b>Predict the shape</b> before the next slide. The tool starts at
+                0 0, lifted.
               </p>
-            </section>
-
-            <section>
-              <h2>Today's Client</h2>
-              <p class="small text-start">
-                <i>Ms. Delgado, from the city parks office:</i>
-              </p>
-              <blockquote class="text-start small border-start border-primary ps-3">
-                "So, the bus stop on Elm, by the park. There's nowhere to sit.
-                There used to be a bench, but it got wrecked and the city hauled
-                it off, and now people just stand there, and when it rains
-                they're standing in the rain. I've had a couple of calls about
-                it. I was thinking maybe a little roof with a bench under it?
-                Nothing fancy. We'd like something before winter, if that's
-                possible."
-              </blockquote>
-            </section>
-
-            <section data-auto-animate data-auto-animate-restart>
-              <h2>Her Idea Isn't Her Need</h2>
-              <p>
-                "A little roof with a bench" is a <b>solution in disguise</b>:
-                the client's guess at the answer, said as if it were the
-                problem.
-              </p>
-              <p class="fragment">
-                Why did people call? Who's standing there? For how long? The
-                need is underneath, and you have to ask for it.
-              </p>
-            </section>
-
-            <section data-auto-animate data-auto-animate-restart>
-              <h2>The First Answer Is Usually Vague</h2>
-              <p>"Who uses this stop the most?"</p>
-              <p class="fragment">"Oh, all kinds of people."</p>
             </section>
 
             <section data-auto-animate>
-              <h2>The First Answer Is Usually Vague</h2>
-              <p>"Who uses this stop the most?"</p>
-              <p>"Oh, all kinds of people."</p>
-              <p class="fragment">
-                <b class="text-sn-theme">"Who's waiting there at ten on a weekday morning?"</b>
+              <h2>A Program Is Just a List of Moves</h2>
+              <div class="row align-items-center g-4">
+                <div class="col-6">
+                  <Code code={Square} frame="code" lang="txt" title="Program" showLineNumbers={false} />
+                </div>
+                <div class="col-6 fragment">
+                  <Image
+                    src={SquareGrid}
+                    alt="A 10 by 10 grid with a square drawn from 2,2 to 8,8"
+                    class="img-fluid"
+                    width={300}
+                  />
+                </div>
+              </div>
+              <p class="fragment mt-3">
+                <b>A square.</b> The MOVE gets the tool to the corner without
+                drawing anything; each CUT draws one side.
               </p>
-              <p class="fragment">
-                A <b>follow-up question</b> is built from the answer you just
-                got. It's where most of the real information comes from.
+            </section>
+
+            <section data-auto-animate>
+              <h2>A Program Is Just a List of Moves</h2>
+              <div class="row align-items-center g-4">
+                <div class="col-6">
+                  <Code code={Square} frame="code" lang="txt" title="Today" showLineNumbers={false} />
+                </div>
+                <div class="col-6">
+                  <Code code={SquareGcode} frame="code" lang="txt" title="G-code" showLineNumbers={false} />
+                </div>
+              </div>
+              <p class="fragment mt-3">
+                <b>Real machines speak G-code</b>, and it is the same idea with
+                different spelling: <code>G0</code> is a move and{" "}
+                <code>G1</code> is a cut. You will never have to write it by hand
+                &mdash; the CAM software writes it for you.
               </p>
             </section>
 
             <section>
-              <h2>Write Down What She Said</h2>
+              <h2>It Started With Holes in Paper</h2>
               <p>
-                Record her words, not your summary. "Some of the older folks
-                can't stand that long" and "accessible" are not the same
-                requirement.
+                In the early 1950s, engineers at MIT ran a milling machine from
+                instructions punched as holes into a strip of paper tape. It was
+                called <b>numerical control</b>: the machine was run by numbers
+                instead of by hands.
               </p>
               <p class="fragment">
-                Your guesses go in a separate column, marked as yours.
+                Later a computer on the machine replaced the tape, and numerical
+                control became <b class="text-sn-theme">computer</b> numerical
+                control &mdash; CNC. The idea has not changed since: a list of
+                positions, followed exactly.
+              </p>
+              <p class="fragment">
+                3D printers came in the 1980s, and they use the same idea to add
+                material instead of removing it.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Why Not Just Mold Everything?</h2>
+              <p>
+                Most plastic things you own were molded: hot plastic pushed into a
+                metal mold, thousands of times. A mold is expensive and slow to
+                make, but after that each part is fast and cheap.
+              </p>
+              <p class="fragment">
+                <b>Predict:</b> if you only need <i>one</i> part, or ten, or you
+                need every one to be slightly different, is a mold still the
+                answer?
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Why Not Just Mold Everything?</h2>
+              <p>
+                <b class="text-sn-theme">Digital manufacturing needs no mold.</b>{" "}
+                The first part costs about the same as the hundredth, and changing
+                the part means changing a file, not building a new mold.
+              </p>
+              <div class="text-start">
+                <ul>
+                  <li class="fragment">
+                    <b>Prototypes</b> &mdash; trying a design before paying for a
+                    mold
+                  </li>
+                  <li class="fragment">
+                    <b>One-offs</b> &mdash; a single replacement part, a set of
+                    custom panels
+                  </li>
+                  <li class="fragment">
+                    <b>Custom fits</b> &mdash; a part shaped for one person
+                  </li>
+                </ul>
+              </div>
+              <p class="fragment">
+                For a million identical bottle caps, the mold still wins. Choosing
+                between them is an engineering decision, and it mostly comes down
+                to <b>how many</b>.
               </p>
             </section>
 
             <section>
-              <h2>Today</h2>
+              <h2>You Have Already Used Things Made This Way</h2>
+              <div class="text-start">
+                <ul>
+                  <li class="fragment">
+                    Hearing-aid shells are 3D printed to fit one person&#39;s ear.
+                  </li>
+                  <li class="fragment">
+                    Clear dental aligners are formed over printed models of one
+                    person&#39;s teeth.
+                  </li>
+                  <li class="fragment">
+                    The metal panels on machines and appliances are often cut on
+                    lasers.
+                  </li>
+                  <li class="fragment">
+                    Cabinets and flat-pack furniture panels are cut on CNC routers.
+                  </li>
+                </ul>
+              </div>
+              <p class="fragment">
+                Every one of those is a custom fit or a part cut from a sheet
+                &mdash; exactly the jobs a mold is bad at.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Add Material, or Take It Away</h2>
               <p>
-                Read the ask, plan your questions, interview Ms. Delgado, then
-                turn her answers into requirements you could check a design
-                against.
+                Every machine in our shop does one of two things. That one word
+                decides most of what the machine is good at.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Add Material, or Take It Away</h2>
+              <Image
+                src={AddSubtract}
+                alt="Two panels. Additive: a printer nozzle building a part from stacked layers on a plate. Subtractive: a bit cutting a pocket out of a solid block of wood"
+                class="img-fluid"
+              />
+              <p class="fragment">
+                <b>Additive</b> builds a part up in layers: the 3D printer.{" "}
+                <b>Subtractive</b> starts with more material and removes it: the
+                laser cuts through sheets, and the router carves and cuts wood.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Every Machine, the Same Four Steps</h2>
+              <p>
+                The machines look different, but every part you make this unit goes
+                through the same four steps, in the same order.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Every Machine, the Same Four Steps</h2>
+              <Image
+                src={FourSteps}
+                alt="Four boxes in a row: Design, What shape?, in OnShape. Prepare, How will the machine make it?, in a slicer, Pulse, or VCarve, highlighted. Make, Run it safely, on the printer, laser, or router. Inspect, Did it match the design?, with calipers. A note says only Prepare changes from machine to machine"
+                class="img-fluid"
+              />
+              <p class="fragment">
+                <b>Prepare is the CAM step</b>, and it is the only one that changes
+                from machine to machine. Learn the four steps once and every new
+                machine is just a new Prepare.
+              </p>
+            </section>
+
+            <section>
+              <h2>Today, You Are the Machine</h2>
+              <p>
+                A machine does not guess what you meant. It does exactly what the
+                program says.
               </p>
               <p class="fragment">
-                In Session 15, your arcade client gives you one Q&amp;A. Today is
-                the practice run.
+                With a partner, you will run a program by hand, write one for a
+                shape your partner cannot see, and fix a program that draws the
+                wrong thing.{" "}
+                <b class="text-sn-theme">
+                  Follow every line exactly, even when you can tell it is wrong.
+                </b>
               </p>
+            </section>
+
+            <section>
+              <h2>Key Terms</h2>
+              <div class="text-start">
+                <dl>
+                  <dt>CAD</dt>
+                  <dd>Computer-aided design: drawing a part&#39;s shape in software.</dd>
+                  <dt>CAM</dt>
+                  <dd>Computer-aided manufacturing: turning a shape into the moves a machine follows.</dd>
+                  <dt>CNC</dt>
+                  <dd>Computer numerical control: a machine that moves to positions a program gives it.</dd>
+                  <dt>G-code</dt>
+                  <dd>The language most machines read, a list of moves written as letters and numbers.</dd>
+                  <dt>Additive Manufacturing</dt>
+                  <dd>Making a part by adding material in layers.</dd>
+                  <dt>Subtractive Manufacturing</dt>
+                  <dd>Making a part by removing material from a larger piece.</dd>
+                </dl>
+              </div>
             </section>
 
             <section>
               <h2>Next Time</h2>
-              <p>Session 2: Materials for the Router</p>
+              <p>Session 2: Choosing a Process and a Material</p>
               <p class="fragment">
-                What the cabinet is made of, and what ruins it.
+                A table full of real parts, and the clues that tell you which
+                machine made each one.
               </p>
             </section>
           </Presentation>
@@ -180,72 +366,90 @@ import ProblemFramingDiagram from "../../../../assets/courses/eng-design-fab/img
 
         <!-- Build -->
         <section id="build">
-          <h2>Build</h2>
+          <h2>Build: Be the Machine</h2>
 
           <p>
-            Your instructor plays Ms. Delgado. The ask has nothing to do with
-            arcades on purpose: today is practice for the Session 15 Q&amp;A with
-            your arcade client, not a head start on it.
+            Work with a partner. Each of you needs a blank 10 &times; 10 grid and a
+            pen. <b>Number the grid from 0 to 10 along the bottom and up the left
+            side</b>, with 0 0 in the bottom-left corner.
           </p>
 
-          <h3>Step 1: Read the Ask</h3>
-          <blockquote class="border-start border-primary ps-3">
-            "So, the bus stop on Elm, by the park. There's nowhere to sit. There
-            used to be a bench, but it got wrecked and the city hauled it off,
-            and now people just stand there, and when it rains they're standing
-            in the rain. I've had a couple of calls about it. I was thinking
-            maybe a little roof with a bench under it? Nothing fancy. We'd like
-            something before winter, if that's possible."
-          </blockquote>
+          <h3>Step 1: The Language</h3>
+          <p>The machine knows exactly two commands.</p>
+          <div class="text-start">
+            <dl>
+              <dt>MOVE x y</dt>
+              <dd>Lift the pen and go to the point x, y. Nothing is drawn.</dd>
+              <dt>CUT x y</dt>
+              <dd>Put the pen down and draw a straight line to the point x, y.</dd>
+            </dl>
+          </div>
           <p>
-            On your own, fill in the four parts from the ask alone, and mark each
-            one <b class="text-sn-theme">stated</b>,{" "}
-            <b class="text-sn-theme">implied</b>, or{" "}
-            <b class="text-sn-theme">missing</b>. Find the solution in disguise.
-          </p>
-
-          <hr class="my-4" />
-
-          <h3>Step 2: Plan Your Questions</h3>
-          <p>
-            As a group, write <b>five questions</b> and rank them, most important
-            first. You may not get to all five. Include at least one about{" "}
-            <b>where the shelter will be</b> and one about{" "}
-            <b>how she'll know it worked</b>.
+            The pen always starts at <b>0 0, lifted</b>. The first number is how
+            far across; the second is how far up.
           </p>
 
           <hr class="my-4" />
 
-          <h3>Step 3: The Interview</h3>
+          <h3>Step 2: Run a Program</h3>
+          <p>
+            You are the machine. Follow this program one line at a time on your
+            own grid. <b>Do not try to guess the shape and do not look at your
+            partner&#39;s grid</b> &mdash; just follow the lines.
+          </p>
+          <Code code={House} frame="code" lang="txt" title="Program A" showLineNumbers={false} />
+          <p class="mt-3">
+            When you are both done, compare grids. If they are different, go back
+            through the program line by line and find who made the mistake.
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>Step 3: Write a Program</h3>
           <ul>
-            <li>Groups take turns, one question per turn, for three rounds.</li>
             <li>
-              On your turn you may ask a follow-up to the last answer instead of
-              your next planned question.
+              <b>In secret</b>, draw a simple shape on your grid using only
+              straight lines between grid points. Six to ten lines is plenty.
             </li>
             <li>
-              Every answer is public. Log every answer, not just your group's, in
-              her words as closely as you can.
+              Write the program that draws it, in MOVE and CUT, on your sheet.
+            </li>
+            <li>
+              <b>Swap programs, not drawings.</b> Your partner runs your program on
+              a fresh grid.
+            </li>
+            <li>
+              Compare. If the drawings do not match, decide whether the fault was
+              in the program or in the machine, and fix it.
             </li>
           </ul>
 
           <hr class="my-4" />
 
-          <h3>Step 4: What Nobody Asked</h3>
+          <h3>Step 4: Fix a Broken Program</h3>
           <p>
-            After the last round, Ms. Delgado tells the class one or two things
-            she knew all along that nobody asked about. For each one, write the
-            question that would have found it.
+            This program was supposed to draw the flag on the left. Run it on a
+            fresh grid exactly as written, then compare your drawing with the
+            target.
           </p>
-
-          <hr class="my-4" />
-
-          <h3>Step 5: Requirements</h3>
+          <div class="row g-4 align-items-center my-3">
+            <div class="col-md-5 text-center">
+              <Image
+                src={FlagTarget}
+                alt="The target: a flag on a pole. A vertical pole from 3,1 to 3,9, a triangular flag from 3,9 out to 7,8 and back to 3,7, and a base line from 1,1 to 5,1"
+                class="img-fluid"
+                width={280}
+              />
+              <p class="text-body-secondary mt-2 mb-0">The target</p>
+            </div>
+            <div class="col-md-7">
+              <Code code={FlagBroken} frame="code" lang="txt" title="Program B" showLineNumbers={false} />
+            </div>
+          </div>
           <p>
-            Rewrite the four parts from the interview. Every line points to
-            something she actually said. Make the success criteria{" "}
-            <b class="text-sn-theme">checkable</b>: a design either meets them
-            or it doesn't, and two people wouldn't argue about which.
+            <b class="text-sn-theme">The program has two mistakes.</b> Find both,
+            write the corrected program on your sheet, and run it again to prove it
+            draws the target.
           </p>
         </section>
 
@@ -255,20 +459,32 @@ import ProblemFramingDiagram from "../../../../assets/courses/eng-design-fab/img
         <section id="checkpoint">
           <h2>Checkpoint</h2>
 
+          <p>Your Step 2 grid should look like this.</p>
+
+          <div class="text-center my-4">
+            <Image
+              src={HouseGrid}
+              alt="A 10 by 10 grid with a house drawn on it: walls from 2,1 to 8,6, a pointed roof meeting at 5,9, and a door from 4,1 to 6,4"
+              class="img-fluid"
+              width={300}
+            />
+          </div>
+
           <div class="text-start">
             <dl>
-              <dt>Is your need still "a roof with a bench"?</dt>
+              <dt>Did your house get an extra line across the bottom of the door?</dt>
               <dd>
-                That's her solution. The need is the problem the roof was meant
-                to solve.
+                The program never draws one. The bottom of the door is part of the
+                floor line that was already there.
               </dd>
-              <dt>Could you point to her words for every requirement?</dt>
+              <dt>In Step 3, whose fault was a mismatch?</dt>
               <dd>
-                Anything you can't is your guess. Mark it as one, or ask.
+                If the machine followed every line exactly, the fault was in the
+                program. That is what a real machine teaches you.
               </dd>
-              <dt>Could two people disagree about whether a design meets your success criteria?</dt>
+              <dt>Did the broken flag program stop or warn you?</dt>
               <dd>
-                If so, they aren't checkable yet.
+                No. A machine runs a wrong program as happily as a right one.
               </dd>
             </dl>
           </div>
@@ -283,9 +499,9 @@ import ProblemFramingDiagram from "../../../../assets/courses/eng-design-fab/img
           <p>Answer these on your own. Reflections are individual, even when the rest of the session was team work.</p>
 
           <ol>
-            <li>Which answer changed your group's requirements the most, and what question got it?</li>
-            <li>Pick one thing Ms. Delgado knew but nobody asked. What would have happened if the shelter had been built without it?</li>
-            <li>Name one thing she said about where the shelter will be that would affect what it's made of.</li>
+            <li>In Be the Machine, which of the three jobs &mdash; CAD, CAM, or CNC &mdash; was the person writing the program doing, and which was the person drawing? Explain.</li>
+            <li>The broken flag program ran without stopping and drew the wrong shape. Why can a machine not catch a mistake like that, and which of the four steps is meant to catch it?</li>
+            <li>Name one thing you own that was probably molded and one thing that makes more sense to make on a digital machine. Explain the difference using how many of each are made.</li>
           </ol>
         </section>
 
@@ -296,8 +512,8 @@ import ProblemFramingDiagram from "../../../../assets/courses/eng-design-fab/img
           <h2>Submit</h2>
 
           <p>
-            Submit your sheet: your first read, your ranked questions, the
-            interview log, what nobody asked, your requirements, and your
+            Submit your sheet: your Program A grid, the program you wrote and your
+            partner&#39;s drawing of it, your corrected flag program, and your
             reflection.
           </p>
 
