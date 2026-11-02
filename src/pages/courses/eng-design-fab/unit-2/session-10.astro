@@ -1,31 +1,12 @@
 ---
-import { Code } from "astro-expressive-code/components";
+import { Image } from "astro:assets";
 import Presentation from "../../../../components/Presentation.astro";
 import Divider from "../../../../components/ui/Divider.astro";
 import Layout from "../../../../layouts/Layout.astro";
 
-//#region CodeSnippets
-const NcTop = `G21
-G17
-( Operation: Button hole )
-T1 M6 (D3.175 mm End mill)
-S6000 M3
-G0 G90 G54 G94 ( Work plane )`;
-
-const NcEnd = `G0 Z15.
-M5
-M30`;
-
-const SbpTop = `'UNITS:MM
-SA
-TR,6000
-C6
-PAUSE 2`;
-
-const SbpEnd = `MH
-C7
-END`;
-//#endregion
+import FourSteps from "../../../../assets/courses/eng-design-fab/img/four-steps-diagram.svg";
+import RouterDecisions from "../../../../assets/courses/eng-design-fab/img/router-decisions-diagram.svg";
+import TrayDrawing from "../../../../assets/courses/eng-design-fab/img/tray-drawing.svg";
 ---
 
 <Layout>
@@ -39,7 +20,7 @@ END`;
           <i class="si-arrow-left"></i> Back
         </a>
 
-        <h1>Session 10: Post-Processing &amp; Troubleshooting</h1>
+        <h1>Session 10: Make and Inspect a Tray</h1>
 
         <Divider variant="8" classes="mb-5" />
 
@@ -48,215 +29,90 @@ END`;
           <Presentation>
             <section>
               <h2>Session 10</h2>
-              <h3 class="text-sn-theme">Post-Processing &amp; Troubleshooting</h3>
+              <h3 class="text-sn-theme">Make and Inspect a Tray</h3>
             </section>
 
             <section>
-              <h2>The Router Never Sees CAM Studio</h2>
-              <p>
-                Verify played your coupon on a model of the board. The router
-                can't run a model. It reads a text file, one line at a time,
-                and does exactly what each line says.
-              </p>
+              <h2>Third Machine, Same Four Steps</h2>
+              <Image
+                src={FourSteps}
+                alt="The four steps: Design, Prepare, Make, Inspect, with Prepare highlighted as the only step that changes from machine to machine"
+                class="img-fluid"
+              />
               <p class="fragment">
-                Today you make that file, read it, and fix the one line in it
-                the Genmitsu refuses.
+                You designed the tray in Session 8 and prepared it in Sessions 8 and 9.
+                Today is <b>Make</b> and <b>Inspect</b> &mdash; the same two steps as the
+                bracket and the nameplate.
               </p>
             </section>
 
             <section data-auto-animate data-auto-animate-restart>
-              <h2>The Post Writes the File</h2>
+              <h2>Make: The Card, in Order</h2>
               <p>
-                A <b class="text-sn-theme">post-processor</b> turns your
-                toolpaths into the language one controller speaks. In CAM
-                Studio, the machine in your job picks it.
+                Each group cuts its tray on the Genmitsu, following its card from the top.
+                Three steps on it matter more than the rest today.
               </p>
+              <div class="text-start">
+                <ol>
+                  <li class="fragment"><b>Zero on the corner the file uses</b>: front-left, top of the sheet.</li>
+                  <li class="fragment"><b>Air cut first</b>, with the bit raised, and watch that the path stays on the sheet and away from the clamps.</li>
+                  <li class="fragment"><b>Stay at the E-stop</b> for the whole cut.</li>
+                </ol>
+              </div>
             </section>
 
             <section data-auto-animate>
-              <h2>The Post Writes the File</h2>
+              <h2>Make: The Card, in Order</h2>
               <p>
-                Your template's machine is <b>Inventables X-Carve GRBL</b>.
-                The Genmitsu runs GRBL too, so the post writes{" "}
-                <b class="text-sn-theme">G-code</b>, in a file ending{" "}
-                <b>.NC</b>.
+                <b class="text-sn-theme">This is your first real run on the Genmitsu</b>,
+                so your instructor watches it and signs it off, the same as the printer and
+                the laser.
               </p>
               <p class="fragment">
-                The ShopBot speaks a different language, and its post writes
-                a different file, ending <b>.sbp</b>.
+                When the job ends, wait for the spindle to stop, vacuum, unclamp, and cut
+                the tray free at its tabs with a knife. Sand the tab marks flat.
               </p>
             </section>
 
             <section data-auto-animate data-auto-animate-restart>
-              <h2>Same Plate, Two Languages</h2>
-              <p>The top of a Genmitsu file:</p>
-              <Code code={NcTop} frame="code" lang="txt" showLineNumbers={false} />
-            </section>
-
-            <section data-auto-animate>
-              <h2>Same Plate, Two Languages</h2>
-              <p>The top of a ShopBot file for the same plate:</p>
-              <Code code={SbpTop} frame="code" lang="txt" showLineNumbers={false} />
-              <p class="fragment">
-                Both say "millimeters, absolute positions, spindle on at 6000
-                RPM," in completely different words. That's why the post has
-                to match the machine.
-              </p>
-            </section>
-
-            <section data-auto-animate data-auto-animate-restart>
-              <h2>Read the Top of Your File</h2>
-              <Code code={NcTop} frame="code" lang="txt" showLineNumbers={false} />
-            </section>
-
-            <section data-auto-animate>
-              <h2>Read the Top of Your File</h2>
-              <Code code={NcTop} frame="code" lang="txt" showLineNumbers={false} mark={[{ range: "1" }, { range: "5-6" }]} />
-              <p class="fragment">
-                <b>G21</b>: millimeters. <b>S6000 M3</b>: spindle on, 6000 RPM.{" "}
-                <b>G0 G90 G54</b>: fast moves, absolute positions, measured
-                from the zero you set on the machine.
-              </p>
-            </section>
-
-            <section data-auto-animate>
-              <h2>Read the Top of Your File</h2>
-              <Code code={NcTop} frame="code" lang="txt" showLineNumbers={false} mark={[{ range: "4" }]} />
-              <p class="fragment">
-                <b>T1 M6</b> means "change to tool 1." The Genmitsu has no
-                tool changer. Typed into Candle, it answers{" "}
-                <b class="text-sn-theme">error:20</b>: unsupported command.
-              </p>
-              <p class="fragment">
-                So <b>every file gets that line deleted</b> before it goes to
-                Candle. The post writes it anyway, every time.
-              </p>
-            </section>
-
-            <section data-auto-animate data-auto-animate-restart>
-              <h2>Read the End Too</h2>
-              <Code code={NcEnd} frame="code" lang="txt" showLineNumbers={false} />
-              <p class="fragment">
-                Lift 15 mm above your zero, spindle off, program over.
-                Nothing else.
-              </p>
-            </section>
-
-            <section data-auto-animate>
-              <h2>Read the End Too</h2>
+              <h2>Inspect: Which Decision Was Wrong?</h2>
               <p>
-                It didn't always end that way. The post used to add a return
-                move to the machine's home. On a router that hadn't been
-                homed, that move dragged the bit{" "}
-                <b class="text-sn-theme">down through a finished part</b>.
+                You measure the tray against its drawing at &plusmn; 0.5 mm, as you did
+                for the bracket and the nameplate.
               </p>
               <p class="fragment">
-                The template's post is fixed. Homing after every connect
-                still isn't optional.
+                This time a failed dimension points straight back at one of the five
+                decisions you made in VCarve.
               </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Inspect: Which Decision Was Wrong?</h2>
+              <Image
+                src={RouterDecisions}
+                alt="The five router decisions: which line, which side, how deep, which bit, where is zero"
+                class="img-fluid"
+              />
+              <div class="table-responsive mt-3">
+                <table class="table table-dark table-sm small">
+                  <thead>
+                    <tr><th>You measure</th><th>Look at</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr class="fragment"><td>The tray about 3 mm small, the holes about 3 mm big</td><td>2. Which side</td></tr>
+                    <tr class="fragment"><td>The pocket too deep or too shallow</td><td>3. How deep, and the sheet thickness in Job Setup</td></tr>
+                    <tr class="fragment"><td>The pocket off-center, or cut into the clamp</td><td>5. Where is zero</td></tr>
+                  </tbody>
+                </table>
+              </div>
             </section>
 
             <section>
-              <h2>Name It So You Can't Run the Old One</h2>
-              <p>
-                The first real cut in this shop ran in the air: someone loaded
-                an older file with a different zero.
-              </p>
+              <h2>Next Time</h2>
+              <p>Session 11: Panels From Outside Dimensions</p>
               <p class="fragment">
-                Every file you post gets a version number:{" "}
-                <b class="text-sn-theme">coupon-v1</b>, then{" "}
-                <b>coupon-v2</b>. The newest number is the only one that goes
-                to the machine.
-              </p>
-            </section>
-
-            <section>
-              <h2>The Diagnostic Clinic</h2>
-              <p>
-                From here on, problems show up as a symptom first. You work
-                backward to the cause. Every one of these happened, or nearly
-                happened, in this unit.
-              </p>
-            </section>
-
-            <section data-auto-animate data-auto-animate-restart>
-              <h2>Symptom: The Whole Job Ran in the Air</h2>
-              <p class="fragment">
-                Probed Z without typing <b>G10 L20 P1 Z20</b>, so zero sat on
-                top of the 20 mm puck. Or an old file was loaded. Session 4.
-              </p>
-            </section>
-
-            <section data-auto-animate data-auto-animate-restart>
-              <h2>Symptom: The Job Froze Halfway</h2>
-              <p class="fragment">
-                The computer slept, and the router stopped at the last line it
-                was sent. Sleep and screen-off stay off on the Candle computer.
-              </p>
-            </section>
-
-            <section data-auto-animate data-auto-animate-restart>
-              <h2>Symptom: The Outline Didn't Cut Through</h2>
-              <p class="fragment">
-                The model is thinner than the board. CAM Studio measures every
-                depth from the top of your model, so a 12 mm model on an 18 mm
-                board stops more than 6 mm short of the bottom.
-              </p>
-            </section>
-
-            <section data-auto-animate data-auto-animate-restart>
-              <h2>Symptom: The Button Won't Fit Its Hole</h2>
-              <p class="fragment">
-                Offset left at 0.8 mm: a 26.4 mm hole. Session 9.
-              </p>
-            </section>
-
-            <section data-auto-animate data-auto-animate-restart>
-              <h2>Symptom: The Plate Came Out 6 mm Small</h2>
-              <p class="fragment">
-                The side arrow points into the part, so the bit cuts inside
-                the line all the way round. Session 8.
-              </p>
-            </section>
-
-            <section>
-              <h2>None of Those Show Up in Verify</h2>
-              <p>
-                Every one of them looks fine on screen. They're settings,
-                files, and habits, and the only thing that catches them is
-                checking on purpose.
-              </p>
-              <p class="fragment">
-                That's what a <b class="text-sn-theme">pre-cut checklist</b>{" "}
-                is for: the things Verify can't see, checked before the
-                spindle starts.
-              </p>
-            </section>
-
-            <section data-auto-animate data-auto-animate-restart>
-              <h2>Two Things to Remember</h2>
-              <p><b class="text-sn-theme">Read the top and the bottom of every file you post.</b></p>
-              <p class="fragment">
-                Delete <b>T1 M6</b>, and make sure it ends with a lift and{" "}
-                <b>M30</b>, not a trip somewhere else.
-              </p>
-            </section>
-
-            <section data-auto-animate>
-              <h2>Two Things to Remember</h2>
-              <p><b class="text-sn-theme">Verify checks the cut. The checklist checks everything else.</b></p>
-              <p class="fragment">
-                A perfect toolpath still fails on an unhomed machine, a
-                sleeping laptop, or last week's file.
-              </p>
-            </section>
-
-            <section>
-              <h2>Next Up</h2>
-              <p><b class="text-sn-theme">The Practice Build.</b></p>
-              <p class="fragment">
-                Design a small part, program it, and cut it for real: this
-                whole unit in one small project, with your checklist in hand.
+                The practice build begins: a box made of panels, designed around the
+                sheet&#39;s real thickness.
               </p>
             </section>
           </Presentation>
@@ -268,117 +124,38 @@ END`;
         <section id="build">
           <h2>Build</h2>
 
-          <h3>Step 1: Post Your Coupon</h3>
+          <h3>Make: Cut the Tray</h3>
+          <p>
+            Groups cut one at a time. Your group&#39;s operator follows the Genmitsu card
+            from the top, with your instructor watching:
+          </p>
           <ol>
-            <li>
-              Open <b>Session 8 - your name</b> and its <b>CAM Studio</b> tab.
-              Right-click <b>Setup</b> &rarr; <b>Regenerate all toolpaths</b>.
-            </li>
-            <li>
-              Right-click <b>Setup</b> &rarr; <b>Post child operations&hellip;</b>
-            </li>
-            <li>
-              Set <b>File name</b> to <b>coupon-v1</b>. Leave{" "}
-              <b>Options</b> on <b>Store file in a new tab</b>, and click{" "}
-              <b>Export</b>.
-            </li>
-            <li>
-              A new tab appears at the bottom, named <b>coupon-v1.NC</b>. Open
-              it and click <b>Download</b>.
-            </li>
+            <li>Glasses, control box in front, vacuum on.</li>
+            <li>Clamp the sheet at all four corners, outside the toolpath.</li>
+            <li>Zero XY on the front-left corner and Z on the top, as the card shows.</li>
+            <li>Open your saved file, run the <b>air cut</b>, and watch it.</li>
+            <li>Re-zero Z on the sheet and run the real job. Stay at the E-stop.</li>
+            <li>When it ends, vacuum, unclamp, cut the tabs, and sand them flat.</li>
           </ol>
           <p>
-            The file stays in your OnShape document, right beside the design
-            that made it. That's the copy to trust, not whatever is lying in
-            a Downloads folder.
+            <b>While other groups cut</b>, check your preview again, then help inspect
+            trays that are already finished.
           </p>
 
           <hr class="my-4" />
 
-          <h3>Step 2: Read the Top and the Bottom</h3>
+          <h3>Inspect: Measure Against the Drawing</h3>
+          <Image
+            src={TrayDrawing}
+            alt="Dimensioned drawing of the tray: a 120 by 70 mm outline; a centered pocket 70 by 40 mm with 4 mm corner radii, 4 mm deep; two 10 mm through holes 12 mm from each end"
+            width={620}
+            class="img-fluid d-block mx-auto my-3"
+          />
           <p>
-            Open the downloaded file in a plain text editor: Notepad on
-            Windows, TextEdit on a Mac. On your sheet, write what each of
-            these lines makes the router do:
-          </p>
-          <ul>
-            <li>The first line that isn't in parentheses</li>
-            <li>The line with <b>M6</b> in it</li>
-            <li>The line with <b>M3</b> in it</li>
-            <li>The last three lines</li>
-          </ul>
-
-          <hr class="my-4" />
-
-          <h3>Step 3: Search the File</h3>
-          <p>Press <b>Ctrl+F</b> and search for each of these.</p>
-          <ol>
-            <li>
-              <b>( Operation:</b> &mdash; write the three operations in the
-              order they appear. That's the order the router cuts them.
-            </li>
-            <li>
-              <b>Z-</b> followed by your thickness: for a 12 mm board,{" "}
-              <b>Z-12.</b> (the dot is part of the number in this file). That's
-              the bottom of your button hole, and the deepest the bit goes in
-              the whole job. Which operation is it under?
-            </li>
-          </ol>
-          <p>
-            If the hole's bottom isn't there, don't guess. Go back to the
-            Button hole's <b>Heights</b> in CAM Studio and compare.
-          </p>
-
-          <hr class="my-4" />
-
-          <h3>Step 4: Delete the Line the Genmitsu Refuses</h3>
-          <ol>
-            <li>Delete the whole <b>T1 M6</b> line. Delete nothing else.</li>
-            <li>
-              Save (<b>Ctrl+S</b>). The name must still end in <b>.NC</b>; if
-              your editor offers to add <b>.txt</b>, don't let it.
-            </li>
-            <li>
-              Check it: search <b>M6</b>, then <b>G28</b>. Both should find
-              nothing.
-            </li>
-          </ol>
-
-          <hr class="my-4" />
-
-          <h3>Step 5: The Diagnostic Clinic</h3>
-          <p>For each symptom, write the likely cause and the fix.</p>
-          <table class="table table-dark table-sm">
-            <thead>
-              <tr><th>Symptom</th><th>Likely cause</th><th>Fix</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>The whole job ran above the board without touching it</td><td></td><td></td></tr>
-              <tr><td>The job stopped halfway and the router just sat there</td><td></td><td></td></tr>
-              <tr><td>The outline didn't cut all the way through</td><td></td><td></td></tr>
-              <tr><td>The arcade button won't fit its hole</td><td></td><td></td></tr>
-              <tr><td>The plate came out about 6 mm small both ways</td><td></td><td></td></tr>
-              <tr><td>The bit snapped on its first pass</td><td></td><td></td></tr>
-            </tbody>
-          </table>
-
-          <hr class="my-4" />
-
-          <h3>Step 6: Build Your Pre-Cut Checklist</h3>
-          <p>
-            Write the checklist you'll use before every cut in the Practice
-            Build. At least two items in each group:
-          </p>
-          <ul>
-            <li><b>The machine</b> (Session 4): homing, zero, the probe, clamps, the computer</li>
-            <li><b>The model</b> (Sessions 5 and 9): thickness, sizes, what's in the job</li>
-            <li><b>The toolpaths</b> (Sessions 8 and 9): side arrow, step-down, offset, depths, order</li>
-            <li><b>The file</b> (today): name, version, the line you delete</li>
-          </ul>
-          <p>
-            Write each one as something you can check with a yes or no.
-            "Check the depths" isn't one. "The hole's bottom, Z-12., is in the
-            file" is.
+            With calipers, measure the tray&#39;s length and width, the pocket&#39;s length,
+            width, and <b>depth</b> (the caliper&#39;s depth rod), and both holes. Mark each
+            pass or fail at &plusmn; 0.5 mm. For every fail, name the decision you would
+            change.
           </p>
         </section>
 
@@ -388,13 +165,16 @@ END`;
         <section id="checkpoint">
           <h2>Checkpoint</h2>
 
-          <p>Before you move on, confirm:</p>
-
-          <ul>
-            <li>Your saved coupon-v1.NC has no T1 M6 line and still ends in .NC</li>
-            <li>You found the operation order and your hole's bottom in the file</li>
-            <li>Your checklist has at least two yes-or-no items for the machine, the model, the toolpaths, and the file</li>
-          </ul>
+          <div class="text-start">
+            <dl>
+              <dt>Did the air cut stay on the sheet and away from the clamps?</dt>
+              <dd>If not, the zero and the file did not agree. Stop before the real cut.</dd>
+              <dt>Are the pocket&#39;s inside corners round?</dt>
+              <dd>They should be, at the 4 mm you drew.</dd>
+              <dt>Did every failed dimension get a decision?</dt>
+              <dd>&ldquo;It came out wrong&rdquo; is not an inspection; &ldquo;it was the side&rdquo; is.</dd>
+            </dl>
+          </div>
         </section>
 
         <Divider variant="8" classes="my-5" />
@@ -406,8 +186,9 @@ END`;
           <p>Answer these on your own. Reflections are individual, even when the rest of the session was team work.</p>
 
           <ol>
-            <li>The post writes a line the Genmitsu refuses, every time. What does that tell you about trusting a file just because software made it?</li>
-            <li>Session 11 starts your own practice build &mdash; your design, your material, your toolpaths. Name one thing you'll deliberately keep simple, and say what would go wrong if you didn't.</li>
+            <li>Which dimension on your tray was furthest from the drawing? Which of the five decisions would you change, and how?</li>
+            <li>Why does the air cut come before the real cut, even when the preview looked right?</li>
+            <li>You have now made a part on all three machines. Which step of the four took the most care, and why?</li>
           </ol>
         </section>
 
@@ -418,8 +199,8 @@ END`;
           <h2>Submit</h2>
 
           <p>
-            Submit your sheet with the lines you read, your depths, the clinic
-            table, your checklist, and your reflection. Keep coupon-v1.NC.
+            Submit your sheet with your tray: your measurements with pass or fail, a
+            decision for every fail, and your reflection.
           </p>
 
           <h1

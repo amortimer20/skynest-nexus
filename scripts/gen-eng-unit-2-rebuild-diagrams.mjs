@@ -328,6 +328,137 @@ function kerf() {
   return svg(880, 360, b);
 }
 
+// ---------------------------------------------------------------------------
+// Sessions 8-10: the router, in VCarve's words.
+
+const WOODC = "rgb(150,120,85)";
+const WOOD_EDGEC = "rgb(200,170,130)";
+
+function routerDecisions() {
+  let b = "";
+  const items = [
+    ["Which line?", "the shape", "to follow"],
+    ["Which side?", "outside, inside,", "or on it"],
+    ["How deep?", "and how much", "per pass"],
+    ["Which bit?", "its size sets", "the corners"],
+    ["Where is zero?", "the corner it", "measures from"],
+  ];
+  items.forEach(([q, sub, sub2], i) => {
+    const x = 14 + i * 192;
+    b += rect(x, 30, 176, 130, { stroke: CYAN, width: 3 });
+    b += text(x + 88, 64, `${i + 1}`, { size: 22, weight: "bold", fill: WARN });
+    b += text(x + 88, 98, q, { size: 19, weight: "bold", fill: CYAN });
+    b += text(x + 88, 124, sub, { size: 14, fill: DIM });
+    b += text(x + 88, 143, sub2, { size: 14, fill: DIM });
+  });
+  b += text(490, 196, "A drawing answers none of these. CAM answers all five.", { size: 17 });
+  return svg(980, 220, b);
+}
+
+function profileSides() {
+  let b = "";
+  const cols = [
+    { x: 30, name: "Outside", note: "cutting out a part:", note2: "the part stays full size", off: 12 },
+    { x: 340, name: "On", note: "the bit's center on the line:", note2: "half a bit off each way", off: 0 },
+    { x: 650, name: "Inside", note: "cutting a hole:", note2: "the hole stays full size", off: -12 },
+  ];
+  for (const c of cols) {
+    b += rect(c.x + 40, 50, 180, 120, { stroke: WHITE, width: 2 }).replace("/>", 'stroke-dasharray="7 5" />');
+    b += rect(c.x + 40 - c.off, 50 - c.off, 180 + 2 * c.off, 120 + 2 * c.off, { stroke: CYAN, width: 3 });
+    b += `  <circle cx="${c.x + 40 - c.off}" cy="${110}" r="12" fill="${CYAN_FILL}" stroke="${WARN}" stroke-width="2" />\n`;
+    b += text(c.x + 130, 222, c.name, { size: 22, weight: "bold", fill: CYAN });
+    b += text(c.x + 130, 248, c.note, { size: 15, fill: DIM });
+    b += text(c.x + 130, 268, c.note2, { size: 15, fill: DIM });
+  }
+  b += text(480, 306, "Dashed: what you drew. Teal: where the bit's center travels. Orange: the bit.", { size: 15, fill: WARN });
+  return svg(960, 326, b);
+}
+
+function passDepth() {
+  let b = "";
+  b += text(330, 30, "A 4 mm pocket at 1.5 mm per pass (side view)", { size: 17 });
+  b += rect(60, 50, 540, 200, { fill: WOODC, stroke: WOOD_EDGEC });
+  const levels = [1.5, 3.0, 4.0];
+  const S = 30; // px per mm
+  levels.forEach((d, i) => {
+    const top = 50 + (i === 0 ? 0 : levels[i - 1] * S);
+    b += rect(200, top, 260, (d - (i === 0 ? 0 : levels[i - 1])) * S, { fill: i === 2 ? "rgba(255,150,60,0.35)" : "rgba(20,20,32,0.85)", stroke: CYAN, width: 1.5 });
+    b += line(462, 50 + d * S - 4, 612, 50 + d * S - 4, { stroke: CYAN, width: 1, dash: "3 4" });
+    b += text(618, 50 + d * S, `pass ${i + 1}: ${d.toFixed(1)} mm`, { size: 15, fill: CYAN, anchor: "start" });
+  });
+  b += line(40, 50, 40, 95, { width: 3, end: "arrow-c" });
+  b += text(30, 80, "1.5", { size: 15, fill: CYAN, anchor: "end" });
+  b += text(380, 286, "VCarve calls it Pass Depth. Too much per pass snaps a small bit.", { size: 15, fill: WARN });
+  return svg(780, 306, b);
+}
+
+function insideCorner() {
+  let b = "";
+  b += text(240, 30, "Drawn square", { size: 18, weight: "bold", fill: CYAN });
+  b += text(660, 30, "Drawn with the bit's radius", { size: 18, weight: "bold", fill: CYAN });
+  // left: a square-cornered pocket; the bit cannot reach the corner
+  b += rect(80, 60, 320, 220, { fill: WOODC, stroke: WOOD_EDGEC });
+  b += `  <path d="M 150 60 L 150 200 L 400 200" fill="none" stroke="${WHITE}" stroke-width="2" stroke-dasharray="7 5" />\n`;
+  b += `  <path d="M 150 60 L 150 172 A 28 28 0 0 0 178 200 L 400 200 L 400 60 Z" fill="rgb(20,20,32)" />\n`;
+  b += `  <path d="M 150 172 L 150 200 L 178 200 A 28 28 0 0 1 150 172 Z" fill="${WARN}" />\n`;
+  b += `  <circle cx="178" cy="172" r="28" fill="${CYAN_FILL}" stroke="${CYAN}" stroke-width="2.5" />\n`;
+  b += line(118, 232, 150, 204, { stroke: WARN, width: 1.5 });
+  b += text(100, 250, "wood the bit cannot reach", { size: 14, fill: WARN, anchor: "start" });
+  b += text(240, 310, "the bit leaves a round corner anyway", { size: 15, fill: DIM });
+  // right: the drawing already has the radius
+  b += rect(500, 60, 320, 220, { fill: WOODC, stroke: WOOD_EDGEC });
+  b += `  <path d="M 570 60 L 570 172 A 28 28 0 0 0 598 200 L 820 200 L 820 60 Z" fill="rgb(20,20,32)" stroke="${WHITE}" stroke-width="2" stroke-dasharray="7 5" />\n`;
+  b += `  <circle cx="598" cy="172" r="28" fill="${CYAN_FILL}" stroke="${WARN}" stroke-width="2.5" />\n`;
+  b += text(660, 310, "the part matches the drawing", { size: 15, fill: DIM });
+  return svg(900, 330, b);
+}
+
+function tabs() {
+  let b = "";
+  b += rect(40, 40, 600, 300, { fill: "rgb(60,48,34)" });
+  // the cut channel around the part, broken by four tabs
+  const P = [140, 100, 400, 180];
+  b += rect(P[0] - 10, P[1] - 10, P[2] + 20, P[3] + 20, { fill: "rgb(20,20,32)" });
+  b += rect(P[0], P[1], P[2], P[3], { fill: WOODC, stroke: WOOD_EDGEC });
+  for (const [x, y, w, h] of [[230, 90, 24, 10], [430, 90, 24, 10], [230, 280, 24, 10], [430, 280, 24, 10]]) {
+    b += rect(x, y, w, h, { fill: WARN });
+  }
+  b += text(340, 200, "the part", { size: 18 });
+  b += text(340, 76, "tabs: thin bridges left uncut", { size: 16, fill: WARN });
+  b += text(340, 372, "They hold the part in the sheet until the job ends; then you cut them by hand.", { size: 15, fill: DIM });
+  return svg(680, 390, b);
+}
+
+export const TRAY = { w: 120, h: 70, pocketW: 70, pocketH: 40, pocketR: 4, pocketDepth: 4, holeD: 10, holeX: 12 };
+
+function trayDrawing() {
+  const t = TRAY;
+  const S = 5; // px per mm
+  const ox = 90;
+  const oy = 60;
+  const X = (x) => ox + x * S;
+  const Y = (y) => oy + (t.h - y) * S;
+  let b = "";
+  b += rect(X(0), Y(t.h), t.w * S, t.h * S, { stroke: WHITE, width: 2.5 });
+  const px = (t.w - t.pocketW) / 2;
+  const py = (t.h - t.pocketH) / 2;
+  b += `  <rect x="${X(px)}" y="${Y(py + t.pocketH)}" width="${t.pocketW * S}" height="${t.pocketH * S}" rx="${t.pocketR * S}" fill="rgba(27,212,215,0.15)" stroke="${CYAN}" stroke-width="2.5" />\n`;
+  for (const hx of [t.holeX, t.w - t.holeX]) {
+    b += `  <circle cx="${X(hx)}" cy="${Y(t.h / 2)}" r="${(t.holeD / 2) * S}" fill="none" stroke="${WARN}" stroke-width="2.5" />\n`;
+  }
+  // dimensions
+  b += line(X(0), Y(0) + 30, X(t.w), Y(0) + 30, { stroke: DIM, width: 1.5 });
+  b += text(X(t.w / 2), Y(0) + 52, `${t.w}`, { size: 18 });
+  b += line(X(0) - 30, Y(0), X(0) - 30, Y(t.h), { stroke: DIM, width: 1.5 });
+  b += text(X(0) - 40, Y(t.h / 2) + 6, `${t.h}`, { size: 18, anchor: "end" });
+  b += text(X(t.w / 2), Y(t.h / 2) - 6, `pocket ${t.pocketW} × ${t.pocketH}, R${t.pocketR}`, { size: 16, fill: CYAN });
+  b += text(X(t.w / 2), Y(t.h / 2) + 18, `${t.pocketDepth} mm deep`, { size: 16, fill: CYAN });
+  b += text(X(t.holeX), Y(t.h / 2) - 34, `Ø${t.holeD} thru`, { size: 15, fill: WARN });
+  b += text(X(t.holeX), Y(t.h / 2) + 46, `${t.holeX} from edge`, { size: 13, fill: DIM });
+  b += text(X(t.w / 2), Y(t.h) - 20, "Tray, 12 mm Baltic birch · all dimensions mm · holes centered top to bottom", { size: 15, fill: DIM });
+  return svg(X(t.w) + 60, Y(0) + 70, b);
+}
+
 /** An SVG in real millimeters, for the laser. Red hairline = cut, black fill = engrave. */
 function mmFile(w, h, body) {
   return `<?xml version="1.0" encoding="UTF-8"?>
@@ -384,6 +515,12 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   emit("part-clues-diagram", partClues());
   emit("process-choice-diagram", processChoice());
   emit("kerf-diagram", kerf());
+  emit("router-decisions-diagram", routerDecisions());
+  emit("profile-sides-diagram", profileSides());
+  emit("pass-depth-diagram", passDepth());
+  emit("inside-corner-diagram", insideCorner());
+  emit("tabs-diagram", tabs());
+  emit("tray-drawing", trayDrawing());
   const LASER = `${ROOT}/course-docs/assignments/eng-design-fab/unit-2/laser-files`;
   mkdirSync(LASER, { recursive: true });
   writeFileSync(`${LASER}/test-square-30mm.svg`, testSquare());

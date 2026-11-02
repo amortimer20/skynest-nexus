@@ -4,13 +4,12 @@ import Presentation from "../../../../components/Presentation.astro";
 import Divider from "../../../../components/ui/Divider.astro";
 import Layout from "../../../../layouts/Layout.astro";
 
-import ToolpathTypesDiagram from "../../../../assets/courses/eng-design-fab/img/toolpath-types-diagram.svg";
-import ProfileOffsetDiagram from "../../../../assets/courses/eng-design-fab/img/profile-offset-diagram.svg";
-import PocketStepoverDiagram from "../../../../assets/courses/eng-design-fab/img/pocket-stepover-diagram.svg";
-import StepdownDiagram from "../../../../assets/courses/eng-design-fab/img/stepdown-diagram.svg";
-import OnionSkinDiagram from "../../../../assets/courses/eng-design-fab/img/onion-skin-diagram.svg";
-import SideArrowOut from "../../../../assets/courses/eng-design-fab/img/cam-studio-side-arrow-out.jpg";
-import SideArrowReversed from "../../../../assets/courses/eng-design-fab/img/cam-studio-side-arrow-reversed.jpg";
+import RouterDecisions from "../../../../assets/courses/eng-design-fab/img/router-decisions-diagram.svg";
+import ToolpathTypes from "../../../../assets/courses/eng-design-fab/img/toolpath-types-diagram.svg";
+import ProfileSides from "../../../../assets/courses/eng-design-fab/img/profile-sides-diagram.svg";
+import PassDepth from "../../../../assets/courses/eng-design-fab/img/pass-depth-diagram.svg";
+import TrayDrawing from "../../../../assets/courses/eng-design-fab/img/tray-drawing.svg";
+import SetupC from "../../../../assets/courses/eng-design-fab/img/setup-c.svg";
 ---
 
 <Layout>
@@ -24,7 +23,7 @@ import SideArrowReversed from "../../../../assets/courses/eng-design-fab/img/cam
           <i class="si-arrow-left"></i> Back
         </a>
 
-        <h1>Session 8: Toolpaths, Offsets, Step-Over &amp; Step-Down</h1>
+        <h1>Session 8: What the Router Needs to Know</h1>
 
         <Divider variant="8" classes="mb-5" />
 
@@ -33,295 +32,187 @@ import SideArrowReversed from "../../../../assets/courses/eng-design-fab/img/cam
           <Presentation>
             <section>
               <h2>Session 8</h2>
-              <h3 class="text-sn-theme">Toolpaths, Offsets, Step-Over &amp; Step-Down</h3>
+              <h3 class="text-sn-theme">What the Router Needs to Know</h3>
             </section>
 
             <section>
-              <h2>Your Box Can't Cut Anything Yet</h2>
+              <h2>The Laser&#39;s Kerf Was a Fraction of a Millimeter</h2>
               <p>
-                Session 5's box is a model. A router can't read a model. It
-                moves a spinning bit along a path, one line of instructions at
-                a time.
+                In Session 7, the beam took away a few tenths of a millimeter, and you
+                had to measure carefully to find it.
               </p>
               <p class="fragment">
-                Turning a shape into that path is called{" "}
-                <b class="text-sn-theme">CAM</b>: computer-aided
-                manufacturing. In this course it happens in OnShape too, in a
-                tab called <b>CAM Studio</b>.
-              </p>
-            </section>
-
-            <section>
-              <h2>CAM Machines a Saved Version</h2>
-              <p>
-                CAM Studio never cuts your live design. It cuts a{" "}
-                <b class="text-sn-theme">version</b>, a saved snapshot of it.
-              </p>
-              <p class="fragment">
-                Change a dimension afterward and the CAM tab keeps cutting the
-                old shape until you save a new version and update it. That is
-                how a team machines last week's design without noticing.
+                <b class="text-sn-theme">The router&#39;s bit is 3.175 mm across.</b>{" "}
+                It is the third machine, the one that cuts thick wood and carves
+                pockets &mdash; and almost every decision you make for it comes back to
+                that bit being a real, round tool with a real width.
               </p>
             </section>
 
             <section data-auto-animate data-auto-animate-restart>
-              <h2>Three Toolpath Types</h2>
-              <Image
-                src={ToolpathTypesDiagram}
-                alt="Diagram showing three toolpath types side by side: Profile (cuts along an outline), Pocket (clears an interior area with a raster pattern), and Drill (plunges straight down at a point)"
-                width={720}
-              />
-            </section>
-
-            <section>
-              <h2>CAM Studio Has Its Own Names</h2>
+              <h2>A Drawing Leaves Five Questions Open</h2>
               <p>
-                Those are the names every machinist uses. CAM Studio's menus
-                use different ones, so learn both: you'll hear the left column
-                and click the right one.
-              </p>
-              <table class="table table-dark table-sm">
-                <thead>
-                  <tr><th>What it's called</th><th>What CAM Studio calls it</th></tr>
-                </thead>
-                <tbody>
-                  <tr><td>Profile</td><td>Type <b>Edges</b>, Pattern <b>2-Axis profile</b></td></tr>
-                  <tr><td>Pocket</td><td>Type <b>Edges</b>, Pattern <b>2-Axis rough</b></td></tr>
-                  <tr><td>Drill</td><td>Type <b>Holes</b>, Pattern <b>Drilling</b></td></tr>
-                </tbody>
-              </table>
-            </section>
-
-            <section data-auto-animate data-auto-animate-restart>
-              <h2>Drill Has a Catch</h2>
-              <p>
-                A Drill toolpath plunges the bit straight down. So the hole
-                it makes is exactly <b class="text-sn-theme">one bit
-                wide</b>, no more and no less.
+                Your OnShape drawing says what shape the tray is. It does not say how a
+                spinning bit should make it.
               </p>
             </section>
 
             <section data-auto-animate>
-              <h2>Drill Has a Catch</h2>
-              <p>
-                Your arcade cabinet's buttons want holes of roughly{" "}
-                <b class="text-sn-theme">28&ndash;30 mm</b>. The Genmitsu's bit
-                is 3.175 mm and the ShopBot's is 6.35 mm.
-              </p>
+              <h2>A Drawing Leaves Five Questions Open</h2>
+              <Image
+                src={RouterDecisions}
+                alt="Five boxes: 1 Which line? the shape to follow. 2 Which side? outside, inside, or on it. 3 How deep? and how much per pass. 4 Which bit? its size sets the corners. 5 Where is zero? the corner it measures from"
+                class="img-fluid"
+              />
               <p class="fragment">
-                So no button hole is a Drill toolpath. It's a{" "}
-                <b class="text-sn-theme">Pocket</b> or an <b>inside
-                Profile</b> instead, and knowing that now saves you a failed
-                job later.
+                Answering them is the Prepare step for the router, and you do it in{" "}
+                <b>VCarve Pro</b>. The next five slides take them one at a time.
               </p>
             </section>
 
             <section>
-              <h2>The Bit Has a Diameter</h2>
-              <p>
-                It's not a mathematical line. It's a spinning cylinder with
-                real width.
-              </p>
-              <p class="fragment">
-                Run its center exactly along your drawn line, and the bit
-                removes material on <i>both</i> sides of it.
-              </p>
-            </section>
-
-            <section data-auto-animate data-auto-animate-restart>
-              <h2>Profile Offset</h2>
+              <h2>1. Which Line: Three Kinds of Toolpath</h2>
               <Image
-                src={ProfileOffsetDiagram}
-                alt="Diagram showing three profile offset options — Outside, On-Path, and Inside — with a dashed line showing the drawn boundary and a teal line showing where the bit's center actually travels for each option"
-                width={720}
+                src={ToolpathTypes}
+                alt="Three toolpath types: Profile cuts along the outline; Pocket clears out an interior area; Drill plunges straight down at a point"
+                class="img-fluid"
               />
-            </section>
-
-            <section data-auto-animate>
-              <h2>Profile Offset</h2>
-              <p>
-                <b>Cutting a part out: Outside.</b> Everything the bit removes
-                is waste, so the part comes out full size.
-              </p>
               <p class="fragment">
-                <b>Cutting a hole: Inside.</b> The bit stays inside the line,
-                so the hole comes out the size you drew.
-              </p>
-              <p class="fragment">
-                <b>On-Path</b> ignores the bit's width, so it's rarely right: a
-                part comes out small and a hole comes out big.
+                <b>Profile</b> follows a line, <b>Pocket</b> clears an area to a depth,
+                and <b>Drill</b> plunges straight down. A drilled hole is exactly as
+                wide as the bit, so a 10 mm hole is a profile, not a drill.
               </p>
             </section>
 
             <section data-auto-animate data-auto-animate-restart>
-              <h2>In CAM Studio, an Arrow Makes the Choice</h2>
+              <h2>2. Which Side of the Line</h2>
               <p>
-                There's no Outside or Inside menu. When you pick an outline,
-                CAM Studio draws a small red arrow across it, pointing to the
-                side the bit will travel on.
-              </p>
-              <p class="fragment">
-                <b class="text-sn-theme">The arrow points where the bit goes.</b>{" "}
-                Pointing away from the part is Outside. A <b>Reverse</b> button
-                flips it to Inside.
+                A bit has width, so following your line with its center would cut half
+                a bit into your part. <b>Predict:</b> to cut out a tray at full size,
+                should the bit run outside the line, inside it, or on it?
               </p>
             </section>
 
             <section data-auto-animate>
-              <h2>In CAM Studio, an Arrow Makes the Choice</h2>
-              <p>
-                On-Path has its own setting. Under <b>Offset</b>, change{" "}
-                <b>Compensation type</b> from <b>Computer</b> to{" "}
-                <b class="text-sn-theme">None</b>, and the bit's center runs
-                right on the line.
-              </p>
-              <p class="fragment">
-                Leave it on Computer. That's the setting where the arrow
-                means anything.
-              </p>
-            </section>
-
-            <section data-auto-animate data-auto-animate-restart>
-              <h2>Predict the Damage</h2>
-              <p>
-                The template's sample plate is drawn{" "}
-                <b class="text-sn-theme">150 &times; 100 mm</b>, cut with a
-                3.175 mm bit. Somebody flips the arrow to Inside by mistake.
-                How big does the plate come out?
-              </p>
-            </section>
-
-            <section data-auto-animate>
-              <h2>Predict the Damage</h2>
-              <p>
-                Inside keeps the bit's whole width inside the line, so every
-                edge of the plate loses a full 3.175 mm. Left and right both
-                lose it, and so do front and back.
-              </p>
-              <p class="fragment">
-                150 &minus; 2 &times; 3.175 and 100 &minus; 2 &times; 3.175:{" "}
-                <b class="text-sn-theme">143.65 &times; 93.65 mm</b>.
-              </p>
-              <p class="fragment">
-                Same idea as Unit 1 Session 9: a spec that's right on a screen
-                doesn't guarantee a correct real part.
-              </p>
-            </section>
-
-            <section data-auto-animate data-auto-animate-restart>
-              <h2>A Pocket Can't Be One Pass</h2>
-              <p>
-                A profile follows a line. A pocket has to clear a whole area,
-                so the bit sweeps it in passes, each one overlapping the last.
-              </p>
+              <h2>2. Which Side of the Line</h2>
               <Image
-                src={PocketStepoverDiagram}
-                alt="Diagram comparing an even step-over, where overlapping passes clear the entire pocket area, against a step-over set too wide, which leaves ridges of uncut material between passes"
-                width={680}
-                class="fragment"
+                src={ProfileSides}
+                alt="Three profiles of the same drawn rectangle. Outside: the bit's path runs outside the dashed line, so the part stays full size. On: the bit's center runs on the line, half a bit off each way. Inside: the path runs inside, so a hole stays full size"
+                class="img-fluid"
               />
-            </section>
-
-            <section data-auto-animate>
-              <h2>A Pocket Can't Be One Pass</h2>
-              <p>
-                <b class="text-sn-theme">Step-over</b> is how far the bit
-                moves sideways between passes. Set it too wide and thin ridges
-                stand between the passes, even though the toolpath "covered"
-                the whole area.
-              </p>
-            </section>
-
-            <section data-auto-animate data-auto-animate-restart>
-              <h2>Depth Comes in Layers Too</h2>
-              <Image
-                src={StepdownDiagram}
-                alt="Cross-section diagram of material being cut in three progressively deeper passes before reaching final depth, with an arrow labeling the step-down distance between passes"
-                width={680}
-              />
-              <p>
-                <b class="text-sn-theme">Step-down</b> is how deep each layer
-                goes. A small bit cut too deep in one pass snaps.
-              </p>
-            </section>
-
-            <section data-auto-animate>
-              <h2>Depth Comes in Layers Too</h2>
-              <p>
-                CAM Studio's default step-down for a pocket is{" "}
-                <b class="text-sn-theme">10 mm</b>. The Genmitsu's bit is
-                3.175 mm across.
-              </p>
               <p class="fragment">
-                That default would bury the bit three diameters deep on its
-                first pass. It snaps. The class template is set to{" "}
-                <b>1.5 mm</b>, and that's why the template exists: nobody gets
-                a default by accident.
-              </p>
-            </section>
-
-            <section data-auto-animate data-auto-animate-restart>
-              <h2>Something Has to Hold the Part</h2>
-              <p>
-                When the outline cut finishes, your part is free. With nothing
-                holding it, it can shift into the spinning bit or be thrown
-                off the bed.
-              </p>
-              <p class="fragment">
-                Many CAM programs leave <b>tabs</b>, small uncut bridges. CAM
-                Studio doesn't have tabs. It does this instead:
-              </p>
-            </section>
-
-            <section data-auto-animate>
-              <h2>Something Has to Hold the Part</h2>
-              <Image
-                src={OnionSkinDiagram}
-                alt="Cross-section of a board with the bit down in its cut. The cut stops 0.5 mm above the bottom, so a thin skin of wood still joins the part to the waste"
-                width={680}
-              />
-              <p>
-                <b class="text-sn-theme">Onion skin</b>: the outline's last pass
-                stops 0.5 mm above the bottom. The part stays held until the
-                job is done, and you snap or sand the skin off after.
-              </p>
-            </section>
-
-            <section data-auto-animate data-auto-animate-restart>
-              <h2>Two Things to Remember</h2>
-              <p><b class="text-sn-theme">Ask "am I keeping this or removing it?" before you set the arrow.</b></p>
-              <p class="fragment">
-                Keeping it means the arrow points away. Removing it means the
-                arrow points in.
-              </p>
-            </section>
-
-            <section data-auto-animate>
-              <h2>Two Things to Remember</h2>
-              <p><b class="text-sn-theme">Step-over is side to side. Step-down is top to bottom.</b></p>
-              <p class="fragment">
-                Ridges in a pocket floor mean step-over. A snapped bit means
-                step-down. Don't fix the wrong one.
+                <b class="text-sn-theme">Outside for a part, inside for a hole.</b>{" "}
+                VCarve moves the path by half the bit&#39;s width for you, as long as you
+                pick the right side.
               </p>
             </section>
 
             <section>
-              <h2>Today</h2>
-              <ol>
-                <li class="fragment">Copy the class CAM template into your own OnShape</li>
-                <li class="fragment">Break its offset on purpose and watch where the bit goes</li>
-                <li class="fragment">Find the step-over and step-down, and see what the 10 mm default does</li>
-                <li class="fragment">Find the onion skin</li>
-              </ol>
+              <h2>3. How Deep, and How Much at a Time</h2>
+              <Image
+                src={PassDepth}
+                alt="Side view of a 4 mm pocket cut in three passes: 1.5 mm, then 3.0 mm, then the last 1.0 mm to 4.0 mm"
+                class="img-fluid"
+                width={640}
+              />
+              <p class="fragment">
+                <b>Cut depth</b> is how deep the toolpath goes in total.{" "}
+                <b>Pass depth</b> is how much it takes each time around. A small bit
+                cutting too deep in one pass snaps &mdash; so a 4 mm pocket at 1.5 mm
+                per pass is three passes, and a 12 mm outline is eight.
+              </p>
+            </section>
+
+            <section>
+              <h2>4. Which Bit</h2>
+              <p>
+                Bits come in many sizes. A bigger one cuts faster and is harder to
+                snap; a smaller one fits into tighter corners.
+              </p>
+              <p class="fragment">
+                The shop&#39;s router work uses a <b>1/8 in (3.175 mm) end mill</b>. You
+                choose it from VCarve&#39;s tool list, and VCarve uses its size for the
+                side of every line and the shape of every corner &mdash; Session 9&#39;s
+                topic.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>5. Where Is Zero?</h2>
+              <p>
+                Every move in the job is measured from one point. In VCarve&#39;s{" "}
+                <b>Job Setup</b> you say where it is: the <b>front-left corner</b> of the
+                sheet, on its <b>top surface</b>. You also type in the sheet&#39;s
+                thickness, <i>measured</i>, not read off the label.
+              </p>
+              <p class="fragment">
+                At the machine, you set the same point using its card. If the two do
+                not match, the whole job lands somewhere else.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>5. Where Is Zero?</h2>
+              <Image
+                src={SetupC}
+                alt="Session 3's Router Setup C: the stock clamped correctly, but zero set on the back-right corner of the stock"
+                class="img-fluid"
+                width={520}
+              />
+              <p class="fragment">
+                This is Session 3&#39;s Setup C: a zero on the wrong corner sends the bit
+                into the clamps. <b class="text-sn-theme">The file&#39;s zero and the
+                machine&#39;s zero have to be the same corner.</b>
+              </p>
+            </section>
+
+            <section>
+              <h2>OnShape Hands VCarve a DXF</h2>
+              <p>
+                VCarve works from flat lines. OnShape can export a <b>sketch</b> as a{" "}
+                <b>DXF</b>, so you draw the tray&#39;s outline, pocket, and holes in one
+                sketch and export just that.
+              </p>
+              <p class="fragment">
+                Same rule as every file so far: <b>a DXF is a finished shape</b>. To
+                change a dimension, change the sketch and export again.
+              </p>
+            </section>
+
+            <section>
+              <h2>Today: Prepare Only</h2>
+              <p>
+                You design the tray and build all of its toolpaths. Nothing is cut until
+                Session 10.
+              </p>
+              <p class="fragment">
+                VCarve&#39;s preview shows the cut before it happens. Use it the way you
+                used the air cut in Session 3: a free look at every mistake.
+              </p>
+            </section>
+
+            <section>
+              <h2>Key Terms</h2>
+              <div class="text-start">
+                <dl>
+                  <dt>Profile</dt>
+                  <dd>A toolpath that follows a line, outside, inside, or on it.</dd>
+                  <dt>Pocket</dt>
+                  <dd>A toolpath that clears out the area inside a shape to a depth.</dd>
+                  <dt>Pass Depth</dt>
+                  <dd>How deep the bit cuts on each pass around a toolpath.</dd>
+                  <dt>Job Setup</dt>
+                  <dd>VCarve&#39;s settings for the sheet&#39;s size, thickness, and zero point.</dd>
+                  <dt>DXF</dt>
+                  <dd>A file of flat lines, the form OnShape sketches take into VCarve.</dd>
+                </dl>
+              </div>
             </section>
 
             <section>
               <h2>Next Time</h2>
-              <p>Session 9: Apply CAM to a Practice Piece</p>
-              <p class="fragment">
-                Your own part in the template, toolpaths set up from scratch,
-                and simulated before anyone trusts it.
-              </p>
+              <p>Session 9: Why the Corners Are Round</p>
+              <p class="fragment">The bit&#39;s shape, holding the part down, and the order of the cuts.</p>
             </section>
           </Presentation>
         </section>
@@ -332,132 +223,50 @@ import SideArrowReversed from "../../../../assets/courses/eng-design-fab/img/cam
         <section id="build">
           <h2>Build</h2>
 
-          <h3>Step 1: Copy the CAM Template</h3>
-          <ol>
-            <li>
-              Open <b>CAM Template - Genmitsu</b> from the link your instructor
-              shares. You can view it but not change it.
-            </li>
-            <li>
-              Make your own copy: <b>&#8801; menu &rarr; Copy workspace&hellip;</b>{" "}
-              Name it <b>Session 8 - your name</b>.
-            </li>
-            <li>
-              In your copy, open the <b>CAM Studio</b> tab. Under{" "}
-              <b>My part &rarr; Setup</b> you'll find the bit and two
-              toolpaths. Write down which toolpath type each one is.
-            </li>
-          </ol>
-
-          <hr class="my-4" />
-
-          <h3>Step 2: Find the Arrow</h3>
-          <ol>
-            <li>Double-click <b>Two axis profile</b> to open it.</li>
-            <li>
-              Scroll to <b>Drive edges</b> and open it. The plate's bottom
-              outline lights up orange, with a red arrow across it.
-            </li>
-            <li>Open <b>Offset</b> and write down the <b>Compensation type</b>.</li>
-          </ol>
+          <h3>Design: The Tray</h3>
+          <p>
+            In OnShape, draw the tray in <b>one sketch</b>: the 120 &times; 70 outline,
+            the rounded 70 &times; 40 pocket, and the two &Oslash;10 holes. Right-click
+            the sketch and export it as a <b>DXF</b>, named{" "}
+            <b class="text-sn-theme">tray-</b> plus your name.
+          </p>
           <Image
-            src={SideArrowOut}
-            alt="CAM Studio's Two axis profile panel with Drive edges open: the plate's bottom outline is highlighted orange, and a small red arrow crosses the front edge pointing away from the plate"
-            width={720}
+            src={TrayDrawing}
+            alt="Dimensioned drawing of the tray: a 120 by 70 mm outline; a centered pocket 70 by 40 mm with 4 mm corner radii, 4 mm deep; two 10 mm through holes centered top to bottom, 12 mm from each end. 12 mm Baltic birch"
+            width={680}
             class="img-fluid d-block mx-auto my-3"
           />
-          <p>
-            Which way does the arrow point: away from the plate or into it?
-            Using the arrow rule, is this Outside or Inside?
-          </p>
 
           <hr class="my-4" />
 
-          <h3>Step 3: Break the Offset on Purpose</h3>
+          <h3>Prepare: Five Answers in VCarve</h3>
           <p>
-            <b>Before each change, write your prediction on your sheet:</b>{" "}
-            will the cut land outside the plate's edge, on it, or inside it?
-            Then make the change and look.
+            Open VCarve Pro and start a new job. Your instructor will show each screen
+            once; the Genmitsu card has the settings that are specific to the machine.
           </p>
           <ol>
             <li>
-              <b>Flip the arrow.</b> Click <b>Reverse</b>, the pen button next
-              to <b>Loop</b>, then <b>Ok</b>. Right-click <b>Setup &rarr;
-              Regenerate all toolpaths</b>, then click the <b>&#9654;</b> beside
-              Setup and choose <b>Verify</b>. Where does the cut land compared
-              with the plate's edge?
+              <b>Zero (Job Setup):</b> a sheet 150 &times; 100 mm, the thickness you{" "}
+              <b>measure</b> with calipers, Z zero on the <b>material surface</b>, and the
+              XY datum on the <b>front-left corner</b>.
+            </li>
+            <li><b>Line:</b> import your DXF and center it on the sheet.</li>
+            <li>
+              <b>Bit:</b> the 1/8 in end mill from the tool list. Check its pass depth is
+              1.5 mm.
             </li>
             <li>
-              <b>Flip it back, then try None.</b> Reverse the arrow again, set{" "}
-              <b>Compensation type</b> to <b>None</b>, and Ok. Regenerate and
-              Verify again.
+              Build <b>three toolpaths</b>, each with the right side and depth:
+              <ul>
+                <li><b>Pocket</b> the rounded rectangle, 4 mm deep.</li>
+                <li><b>Profile, inside</b>, the two holes, all the way through.</li>
+                <li><b>Profile, outside</b>, the outline, all the way through.</li>
+              </ul>
             </li>
             <li>
-              <b>Put it back.</b> Compensation type <b>Computer</b>, arrow
-              pointing away from the plate, regenerate.
+              <b>Preview</b> the toolpaths and look at every cut. Then save the VCarve
+              file; Session 9 adds tabs and the order before anything is cut.
             </li>
-          </ol>
-          <Image
-            src={SideArrowReversed}
-            alt="The same panel after clicking Reverse: the red arrow on the front edge now points into the plate, and the Reverse button's tooltip is showing"
-            width={720}
-            class="img-fluid d-block mx-auto my-3"
-          />
-          <p>
-            <b>If a toolpath turns red,</b> its outline got unpicked, usually
-            by the &times; next to <b>Loop</b>. Open it, click inside{" "}
-            <b>Drive edges</b>, and click the plate's bottom edge again with{" "}
-            <b>Toggle loop</b> on.
-          </p>
-
-          <hr class="my-4" />
-
-          <h3>Step 4: Step-Over and Step-Down</h3>
-          <ol>
-            <li>
-              Open <b>Two axis rough</b>, the pocket. Find the{" "}
-              <b>Step down</b> and <b>Step over</b> sections and write down
-              both values.
-            </li>
-            <li>
-              <b>Predict:</b> if Step down were CAM Studio's default of{" "}
-              <b>10 mm</b>, how many layers would it take to reach the
-              pocket's 6 mm floor?
-            </li>
-            <li>
-              <b>Look first.</b> Hover over <b>Two axis rough</b> and click
-              the <b>eye</b> button at the end of its row to show the
-              toolpath, then zoom in on the pocket. The red spiral is the bit
-              ramping down; the green lines stacked beside it are the bit
-              moving down from one layer to the next.
-            </li>
-            <li>
-              Set Step down to <b>10</b> and click <b>Ok</b>. Show the
-              toolpath again: editing hides it. What happened to the stacked
-              green lines? How many layers is the bit cutting now?
-            </li>
-            <li>Set Step down back to <b>1.5</b> and click <b>Ok</b>.</li>
-          </ol>
-
-          <hr class="my-4" />
-
-          <h3>Step 5: Find the Onion Skin</h3>
-          <p>
-            Open <b>Two axis profile</b> again and find <b>Heights</b>. Write
-            down the <b>End height</b> and what it's measured from. In your
-            own words: what does that number do to the plate when the job
-            finishes?
-          </p>
-
-          <hr class="my-4" />
-
-          <h3>Step 6: Which Fix?</h3>
-          <p>For each problem, name what's really wrong: the offset, the step-over, the step-down, or the toolpath type.</p>
-          <ol>
-            <li>A pocket comes out with thin uncut ridges between passes</li>
-            <li>A bit snaps on its first pass into a thick panel</li>
-            <li>A finished plate is about 6 mm smaller than drawn in both directions</li>
-            <li>A 28 mm button hole is programmed as a Drill with a 6 mm bit</li>
           </ol>
         </section>
 
@@ -467,12 +276,16 @@ import SideArrowReversed from "../../../../assets/courses/eng-design-fab/img/cam
         <section id="checkpoint">
           <h2>Checkpoint</h2>
 
-          <p>Before you move on, confirm you can answer these out loud, in your own words:</p>
-
-          <ul>
-            <li>Why does the same drawn line need a different offset depending on whether you're cutting a part out or cutting a hole into it?</li>
-            <li>What's the difference between what step-over fixes and what step-down fixes?</li>
-          </ul>
+          <div class="text-start">
+            <dl>
+              <dt>Are the holes Profile, inside, and not Drill?</dt>
+              <dd>A drill makes a hole one bit wide: 3.175 mm, not 10.</dd>
+              <dt>Is the outline outside and the holes inside?</dt>
+              <dd>Swap them and the tray comes out about 3 mm small, with holes about 3 mm too big: one bit&#39;s width each.</dd>
+              <dt>Is the thickness in Job Setup the one you measured?</dt>
+              <dd>Every &ldquo;all the way through&rdquo; depth depends on it.</dd>
+            </dl>
+          </div>
         </section>
 
         <Divider variant="8" classes="my-5" />
@@ -484,8 +297,9 @@ import SideArrowReversed from "../../../../assets/courses/eng-design-fab/img/cam
           <p>Answer these on your own. Reflections are individual, even when the rest of the session was team work.</p>
 
           <ol>
-            <li>How is today's offset problem the same problem as Unit 1's tolerance work, even though none of the vocabulary matches?</li>
-            <li>CAM Studio's default step-down would snap the Genmitsu's bit, so the class works from a template with safe settings already in it. What else in a template like that is worth getting right once, so nobody gets it wrong by accident?</li>
+            <li>Which of the five questions do you think is easiest to get wrong, and what would the tray look like if you did?</li>
+            <li>Why is a 10 mm hole made with a profile and not with a drill?</li>
+            <li>The file&#39;s zero and the machine&#39;s zero have to be the same corner. What happens to your tray if they are not?</li>
           </ol>
         </section>
 
@@ -496,9 +310,8 @@ import SideArrowReversed from "../../../../assets/courses/eng-design-fab/img/cam
           <h2>Submit</h2>
 
           <p>
-            Submit your sheet with your predictions and what you found, your
-            Step 6 answers, and your reflection. Keep your template copy;
-            Session 9 starts from it.
+            Submit your sheet: your DXF name, your Job Setup numbers, your three
+            toolpaths with their sides and depths, and your reflection.
           </p>
 
           <h1
