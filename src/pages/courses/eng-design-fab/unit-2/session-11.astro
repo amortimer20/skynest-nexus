@@ -1,7 +1,14 @@
 ---
+import { Image } from "astro:assets";
 import Presentation from "../../../../components/Presentation.astro";
 import Divider from "../../../../components/ui/Divider.astro";
 import Layout from "../../../../layouts/Layout.astro";
+
+import BoxJoints from "../../../../assets/courses/eng-design-fab/img/box-joints-diagram.svg";
+import OnshapeVariable from "../../../../assets/courses/eng-design-fab/img/onshape-variable-t.jpg";
+import OnshapePanelsSketch from "../../../../assets/courses/eng-design-fab/img/onshape-panels-sketch.jpg";
+import OnshapePanelsNamed from "../../../../assets/courses/eng-design-fab/img/onshape-panels-named.jpg";
+import FourSteps from "../../../../assets/courses/eng-design-fab/img/four-steps-diagram.svg";
 ---
 
 <Layout>
@@ -15,8 +22,8 @@ import Layout from "../../../../layouts/Layout.astro";
           <i class="si-arrow-left"></i> Back
         </a>
 
-        <h1>Session 11: Design Your Practice Build</h1>
-        
+        <h1>Session 11: Panels From Outside Dimensions</h1>
+
         <Divider variant="8" classes="mb-5" />
 
         <!-- Launch / Concept -->
@@ -24,92 +31,143 @@ import Layout from "../../../../layouts/Layout.astro";
           <Presentation>
             <section>
               <h2>Session 11</h2>
-              <h3 class="text-sn-theme">Design Your Practice Build</h3>
+              <h3 class="text-sn-theme">Panels From Outside Dimensions</h3>
             </section>
 
             <section>
-              <h2>One Full Rep, Before Real Stakes</h2>
+              <h2>The Cabinet Is a Box of Panels</h2>
               <p>
-                Design, program, cut, evaluate &mdash; the whole pipeline,
-                on something small, before Week 5's real client brief.
+                An arcade cabinet is a handful of flat panels cut from sheets and fastened
+                together. Before you build one for a client, you build a small one for
+                practice.
+              </p>
+              <p class="fragment">
+                <b class="text-sn-theme">The practice build is the cabinet in miniature:</b>{" "}
+                design the panels today, lay them out in VCarve in Session 12, and cut them
+                on the ShopBot in Session 13 &mdash; the machine that will cut your cabinet.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>A Client Gives You Outside Dimensions</h2>
+              <p>
+                Nobody asks for &ldquo;a side panel 108.4 mm wide.&rdquo; They ask for a
+                box <b>160 &times; 120 &times; 100 mm on the outside</b>. Every panel size
+                has to be worked out from that.
+              </p>
+              <p class="fragment">
+                <b>Predict:</b> the box is 120 mm wide on the outside. Is its side panel
+                120 mm wide?
               </p>
             </section>
 
             <section data-auto-animate>
-              <h2>The Build: A Shop Parts Tray</h2>
-              <p>A small tray with a recessed storage pocket &mdash; genuinely useful, genuinely bounded.</p>
-            </section>
-
-            <section data-auto-animate data-auto-animate-restart>
-              <h2>Required Features</h2>
-              <ul>
-                <li class="fragment">An outer boundary (Profile)</li>
-                <li class="fragment">A recessed interior pocket (Pocket)</li>
-                <li class="fragment">At least one hole (Drill)</li>
-              </ul>
-            </section>
-
-            <section data-auto-animate data-auto-animate-restart>
-              <h2>Size That Hole Deliberately</h2>
-              <p>
-                Session 8's catch applies to your own design now: a Drill
-                toolpath only makes a hole{" "}
-                <b class="text-sn-theme">exactly one bit wide</b>.
-              </p>
+              <h2>A Client Gives You Outside Dimensions</h2>
+              <Image
+                src={BoxJoints}
+                alt="Looking down into the open-top box: the front and back panels run the full 160 mm width; the side panels and the bottom sit between them; the box measures 160 by 120 mm outside"
+                class="img-fluid"
+                width={560}
+              />
               <p class="fragment">
-                So find out what bits you actually have, and size your hole
-                to one of them &mdash; before you model it, not after.
+                <b class="text-sn-theme">No.</b> The front and back run the full width. The
+                sides sit <i>between</i> them, so each side loses the thickness of the front
+                and the back: <b>120 &minus; 2t</b>.
               </p>
             </section>
 
             <section>
-              <h2>Why All Three</h2>
-              <p>
-                One small part, but it exercises everything from Week 3
-                &mdash; the same three toolpath types you'll need for real
-                arcade cabinet panels.
-              </p>
-            </section>
-
-            <section data-auto-animate>
-              <h2>Size Constraint</h2>
-              <p>Fits within roughly 6 in &times; 4 in of stock &mdash; small enough to design, cut, and evaluate all in this one week.</p>
-            </section>
-
-            <section data-auto-animate data-auto-animate-restart>
-              <h2>Material Choice</h2>
-              <p>
-                Choose plywood or MDF, and justify it &mdash; the same
-                reasoning skill from Session 2, now applied to your own
-                design instead of a hypothetical component.
+              <h2>A Panel Between Two Others Loses 2t</h2>
+              <div class="table-responsive">
+                <table class="table table-dark table-sm small">
+                  <thead>
+                    <tr><th>Panel</th><th>How many</th><th>Size</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr class="fragment"><td>Front, back</td><td>2</td><td>160 &times; 100</td></tr>
+                    <tr class="fragment"><td>Sides</td><td>2</td><td>(120 &minus; 2t) &times; 100</td></tr>
+                    <tr class="fragment"><td>Bottom, between all four</td><td>1</td><td>(160 &minus; 2t) &times; (120 &minus; 2t)</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="fragment">
+                <b>t</b> is the sheet&#39;s thickness &mdash; and that is the number nobody
+                can guess.
               </p>
             </section>
 
             <section data-auto-animate data-auto-animate-restart>
-              <h2>Two Things to Remember</h2>
-              <p><b class="text-sn-theme">This is real material choice, real toolpath choice.</b></p>
+              <h2>Measure t, Then Store It Once</h2>
+              <p>
+                A sheet sold as 1/4 in is rarely exactly 6.35 mm. Measure it with calipers
+                in a few places, and use what you measure.
+              </p>
               <p class="fragment">
-                Small stakes doesn't mean skip the reasoning &mdash; the
-                whole point is practicing it for real before it matters more.
+                Then store it in OnShape as a <b>Variable</b> named <code>t</code>, and size
+                every panel with an expression like <code>120 mm - 2*#t</code>. Change the
+                variable and every panel that depends on it changes with it.
               </p>
             </section>
 
             <section data-auto-animate>
-              <h2>Two Things to Remember</h2>
-              <p><b class="text-sn-theme">Design it to actually be cut this week.</b></p>
+              <h2>Measure t, Then Store It Once</h2>
+              <Image
+                src={OnshapeVariable}
+                alt="OnShape's Variable dialog with the variable t set to 5.8 mm, and the Features list showing #t = 5.8 mm"
+                class="img-fluid"
+                width={440}
+              />
               <p class="fragment">
-                An overly ambitious design that can't be programmed and cut
-                by Session 13 defeats the purpose &mdash; keep it genuinely
-                small.
+                The unit is part of the expression: <code>120 mm - 2*#t</code>, not{" "}
+                <code>120 - 2*#t</code>.
+              </p>
+            </section>
+
+            <section>
+              <h2>Draw the Panels Flat, in One Sketch</h2>
+              <Image
+                src={OnshapePanelsSketch}
+                alt="An OnShape sketch with five rectangles laid out flat: two 160 by 100, two 108.4 by 100, and one 148.4 by 108.4, the derived sizes shown with an fx symbol"
+                class="img-fluid"
+                width={600}
+              />
+              <p class="fragment">
+                Each panel is a rectangle, drawn flat, sized with <code>#t</code>. This
+                sketch is your <b>cut list</b>: it is exactly what the ShopBot will cut, and
+                Session 12 exports it straight to VCarve.
+              </p>
+            </section>
+
+            <section>
+              <h2>Prove It by Changing t</h2>
+              <p>
+                Extrude the sketch by <code>#t</code> and you have five panels. Now change{" "}
+                <code>t</code> to 12 mm.
+              </p>
+              <p class="fragment">
+                <b>The front and back must not change; the sides and bottom must shrink.</b>{" "}
+                A panel that stays the same when it should not was typed as a number instead
+                of an expression.
+              </p>
+            </section>
+
+            <section>
+              <h2>Design, the Same as Every Part</h2>
+              <Image
+                src={FourSteps}
+                alt="The four steps: Design, Prepare, Make, Inspect"
+                class="img-fluid"
+              />
+              <p class="fragment">
+                Today is Design. The difference from the bracket, the nameplate, and the
+                tray is that this part is <b>five parts that have to fit each other</b>.
               </p>
             </section>
 
             <section>
               <h2>Next Time</h2>
-              <p>Session 12: Program Its CAM</p>
-              <p class="fragment">
-                Turning today's design into an actual toolpath.
-              </p>
+              <p>Session 12: One Sheet, Many Panels</p>
+              <p class="fragment">Your five panels, laid out and prepared for the ShopBot.</p>
             </section>
           </Presentation>
         </section>
@@ -120,40 +178,61 @@ import Layout from "../../../../layouts/Layout.astro";
         <section id="build">
           <h2>Build</h2>
 
-          <h3>Step 1: Choose Your Material</h3>
-          <p>Plywood or MDF &mdash; state your choice and justify it using at least one property from Session 2.</p>
-
-          <hr class="my-4" />
-
-          <h3>Step 2: Sketch Your Tray</h3>
           <p>
-            On paper or in your notebook, rough out your tray's dimensions:
-            outer size (within 6 in &times; 4 in), pocket location and
-            depth, and where at least one hole goes.
+            Work in your group. The box is <b>160 &times; 120 &times; 100 mm outside, open
+            on top</b>, with a finger hole in the front.
           </p>
+
+          <h3>Step 1: Measure t</h3>
           <p>
-            <b class="text-sn-theme">Ask which bits are available</b> and
-            size your hole to match one of them, so a Drill toolpath can
-            actually make it. If you want a hole bigger than any available
-            bit, that's fine &mdash; but plan it as a second pocket, not a
-            drill.
+            Measure the practice sheet&#39;s thickness with calipers in three places and
+            average them. That average is <code>t</code>.
           </p>
 
           <hr class="my-4" />
 
-          <h3>Step 3: Model It in OnShape</h3>
+          <h3>Step 2: The Variable</h3>
           <p>
-            Build the part at real stock thickness. It must include a
-            profile boundary, an interior pocket, and at least one drilled
-            hole.
+            In a new OnShape Part Studio, set the workspace units to millimeters, then add a{" "}
+            <b>Variable</b> named <code>t</code> with your measured value.
           </p>
 
           <hr class="my-4" />
 
-          <h3>Step 4: Check It Against the Constraints</h3>
+          <h3>Step 3: The Cut-List Sketch</h3>
+          <ul>
+            <li>
+              In one sketch, draw five rectangles side by side with space between them, and
+              size them from the table on the slides. Use expressions with{" "}
+              <code>#t</code> for every size that depends on it.
+            </li>
+            <li>
+              On the <b>front</b> panel, draw a <b>&Oslash;25 finger hole</b>, centered left
+              to right, with its center 20 mm below the top edge.
+            </li>
+          </ul>
+          <Image
+            src={OnshapePanelsNamed}
+            alt="The five panels extruded flat by #t, listed in OnShape's Parts list as Front, Back, Left Side, Right Side, and Bottom"
+            width={700}
+            class="img-fluid d-block mx-auto my-3"
+          />
+
+          <hr class="my-4" />
+
+          <h3>Step 4: Extrude and Name</h3>
           <p>
-            Confirm your design fits within the size limit and includes all
-            three required features before moving on.
+            Extrude the sketch by <code>#t</code>. Name the five parts Front, Back, Left
+            Side, Right Side, and Bottom.
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>Step 5: Prove It</h3>
+          <p>
+            Change <code>t</code> to <b>12 mm</b> and write down every panel&#39;s new size.
+            Check that the front and back did not change and the sides and bottom did. Then
+            set <code>t</code> back to your measured value.
           </p>
         </section>
 
@@ -163,14 +242,16 @@ import Layout from "../../../../layouts/Layout.astro";
         <section id="checkpoint">
           <h2>Checkpoint</h2>
 
-          <p>Before you move on, confirm:</p>
-
-          <ul>
-            <li>Your design fits within roughly 6 in &times; 4 in</li>
-            <li>It includes a profile boundary, a pocket, and at least one hole</li>
-            <li>Your hole's diameter matches an available bit &mdash; or you've planned it as a pocket instead</li>
-            <li>Your material choice is justified with a real property, not just a preference</li>
-          </ul>
+          <div class="text-start">
+            <dl>
+              <dt>Did the sides and bottom change when t did?</dt>
+              <dd>If one stayed the same, its size was typed as a number. Fix it with an expression.</dd>
+              <dt>Is t back to your measured value?</dt>
+              <dd>Session 12 exports this sketch. A t of 12 would cut the wrong panels.</dd>
+              <dt>Is the finger hole on the front panel only?</dt>
+              <dd>The back has no hole.</dd>
+            </dl>
+          </div>
         </section>
 
         <Divider variant="8" classes="my-5" />
@@ -182,8 +263,9 @@ import Layout from "../../../../layouts/Layout.astro";
           <p>Answer these on your own. Reflections are individual, even when the rest of the session was team work.</p>
 
           <ol>
-            <li>Why did you choose the material you chose? Would a different choice have changed your pocket or hole design at all?</li>
-            <li>Session 12 turns this into a real toolpath. Which feature &mdash; the profile, the pocket, or the hole &mdash; are you most confident you'll program correctly on the first try?</li>
+            <li>Why is the side panel 120 &minus; 2t wide and not 120?</li>
+            <li>What would happen to the assembled box if you used the label&#39;s 6.35 mm for t, but the sheet was really 5.8 mm?</li>
+            <li>Your arcade cabinet will be built the same way. Name one cabinet panel that would sit between two others.</li>
           </ol>
         </section>
 
@@ -193,7 +275,10 @@ import Layout from "../../../../layouts/Layout.astro";
         <section id="submit">
           <h2>Submit</h2>
 
-          <p>Submit your material justification, your sketch, your OnShape part file, and your reflection.</p>
+          <p>
+            Submit your sheet: your three t measurements and the average, the five panel
+            sizes at your t and at 12 mm, and your reflection.
+          </p>
 
           <h1
             class="text-center mt-5 text-sn-theme border border-primary slow-flash"

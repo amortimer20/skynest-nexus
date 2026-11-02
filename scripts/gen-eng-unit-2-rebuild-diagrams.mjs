@@ -459,6 +459,41 @@ function trayDrawing() {
   return svg(X(t.w) + 60, Y(0) + 70, b);
 }
 
+// ---------------------------------------------------------------------------
+// Sessions 11-13: the practice box.
+
+export const BOX = { L: 160, W: 120, H: 100, t: 5.8, hole: 25, holeFromTop: 20, gap: 12 };
+
+function sheetLayout() {
+  const { L, W, H, t, gap } = BOX;
+  const side = W - 2 * t;
+  const S = 1.45; // px per mm
+  const sheet = [420, 300];
+  const ox = 40;
+  const oy = 50;
+  let b = "";
+  b += rect(ox, oy, sheet[0] * S, sheet[1] * S, { fill: "rgb(60,48,34)", stroke: WOOD_EDGEC });
+  b += text(ox + (sheet[0] * S) / 2, 34, "One sheet, five panels, laid out with a gap between them", { size: 16 });
+  const panels = [
+    { name: "Front", w: L, h: H, x: gap, y: gap, hole: true },
+    { name: "Back", w: L, h: H, x: gap * 2 + L, y: gap },
+    { name: "Side", w: side, h: H, x: gap, y: gap * 2 + H },
+    { name: "Side", w: side, h: H, x: gap * 2 + side, y: gap * 2 + H },
+    { name: "Bottom", w: L - 2 * t, h: W - 2 * t, x: gap * 3 + side * 2, y: gap * 2 + H },
+  ];
+  for (const p of panels) {
+    const x = ox + p.x * S;
+    const y = oy + p.y * S;
+    b += rect(x, y, p.w * S, p.h * S, { fill: WOODC, stroke: CYAN, width: 2 });
+    b += text(x + (p.w * S) / 2, y + (p.h * S) / 2 + 6, p.name, { size: 15 });
+    if (p.hole) {
+      b += `  <circle cx="${x + (p.w * S) / 2}" cy="${y + BOX.holeFromTop * S}" r="${(BOX.hole / 2) * S}" fill="rgb(20,20,32)" stroke="${WARN}" stroke-width="2" />\n`;
+    }
+  }
+  b += text(ox + (sheet[0] * S) / 2, oy + sheet[1] * S + 28, "Teal outlines: profile outside, last. Orange: the finger hole, profile inside, first.", { size: 14, fill: WARN });
+  return svg(ox * 2 + sheet[0] * S, oy + sheet[1] * S + 46, b);
+}
+
 /** An SVG in real millimeters, for the laser. Red hairline = cut, black fill = engrave. */
 function mmFile(w, h, body) {
   return `<?xml version="1.0" encoding="UTF-8"?>
@@ -521,6 +556,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   emit("inside-corner-diagram", insideCorner());
   emit("tabs-diagram", tabs());
   emit("tray-drawing", trayDrawing());
+  emit("sheet-layout-diagram", sheetLayout());
   const LASER = `${ROOT}/course-docs/assignments/eng-design-fab/unit-2/laser-files`;
   mkdirSync(LASER, { recursive: true });
   writeFileSync(`${LASER}/test-square-30mm.svg`, testSquare());
