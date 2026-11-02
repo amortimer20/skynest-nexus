@@ -1,0 +1,1342 @@
+---
+import Presentation from "../../../../components/Presentation.astro";
+import Divider from "../../../../components/ui/Divider.astro";
+import Layout from "../../../../layouts/Layout.astro";
+import { Image } from "astro:assets";
+import TargetImage from "../../../../assets/courses/ap-csp/img/lab-1-26-target.png";
+import ScatterImage from "../../../../assets/courses/ap-csp/img/lab-1-26-scatter.png";
+import NineImage from "../../../../assets/courses/ap-csp/img/lab-1-26-nine.png";
+import FireBackImage from "../../../../assets/courses/ap-csp/img/lab-1-26-fireback.png";
+import ClearedImage from "../../../../assets/courses/ap-csp/img/lab-1-26-cleared.png";
+import WrongOneImage from "../../../../assets/courses/ap-csp/img/lab-1-26-wrong-one.png";
+import Lab5FireImage from "../../../../assets/courses/ap-csp/img/lab-1-22-fire.png";
+import { Code } from "astro-expressive-code/components";
+
+//#region CodeSnippets
+const FigureFormula = `int x = formationX + col * spacingX;`;
+
+const FigureData = `int[] xs = { 40, 150, 260 };
+int[] ys = { 70, 50, 100 };
+
+for (int i = 0; i < xs.Length; i++)
+{
+    Console.WriteLine($"Invader {i} at ({xs[i]}, {ys[i]})");
+}`;
+
+const FigureDataOut = `Invader 0 at (40, 70)
+Invader 1 at (150, 50)
+Invader 2 at (260, 100)`;
+
+const FigureShort = `int[] xs = { 40, 150, 260, 370 };
+int[] ys = { 70, 50, 100 };
+
+for (int i = 0; i < xs.Length; i++)
+{
+    Console.WriteLine($"Invader {i} at ({xs[i]}, {ys[i]})");
+}`;
+
+const FigureShortOut = `Invader 0 at (40, 70)
+Invader 1 at (150, 50)
+Invader 2 at (260, 100)
+Unhandled exception. System.IndexOutOfRangeException: Index was outside the bounds of the array.
+   at Program.<Main>$(String[] args) in Program.cs:line 6`;
+
+const FigureLong = `int[] xs = { 40, 150, 260 };
+int[] ys = { 70, 50, 100, 140 };
+
+for (int i = 0; i < xs.Length; i++)
+{
+    Console.WriteLine($"Invader {i} at ({xs[i]}, {ys[i]})");
+}`;
+
+const FigureLongOut = `Invader 0 at (40, 70)
+Invader 1 at (150, 50)
+Invader 2 at (260, 100)`;
+
+const FigureNew = `bool[] hit = new bool[4];
+
+for (int i = 0; i < hit.Length; i++)
+{
+    Console.Write($"{hit[i]} ");
+}`;
+
+const FigureNewOut = `False False False False`;
+
+const FigureMark = `bool[] hit = new bool[4];
+
+hit[2] = true;
+
+for (int i = 0; i < hit.Length; i++)
+{
+    Console.Write($"{hit[i]} ");
+}`;
+
+const FigureMarkOut = `False False True False`;
+
+const FigureSkip = `for (int i = 0; i < xs.Length; i++)
+{
+    int x = formationX + xs[i];
+    int y = ys[i];
+
+    if (!hit[i])
+    {
+        Raylib.DrawRectangle(x, y, invaderWidth, invaderHeight, Color.Green);
+    }
+}`;
+
+const FigureCount = `bool[] hit = { false, true, false, true, true };
+int left = 0;
+
+for (int i = 0; i < hit.Length; i++)
+{
+    if (!hit[i])
+    {
+        left = left + 1;
+    }
+}
+
+Console.WriteLine($"Left: {left}");`;
+
+const FigureCountOut = `Left: 2`;
+
+const Task1 = `#:package Raylib-cs@8.0.0
+
+using Raylib_cs;
+
+int screenWidth = 640;
+int screenHeight = 480;
+
+int[] xs = { 40, 150, 260, 370, 440, 160, 270, 400 };
+int[] ys = { 70, 50, 100, 60, 130, 170, 200, 210 };
+
+int invaderWidth = 40;
+int invaderHeight = 24;
+
+Raylib.InitWindow(screenWidth, screenHeight, "Invaders");
+Raylib.SetTargetFPS(60);
+
+while (!Raylib.WindowShouldClose())
+{
+    Raylib.BeginDrawing();
+    Raylib.ClearBackground(Color.Black);
+
+    for (int i = 0; i < xs.Length; i++)
+    {
+        int x = xs[i];
+        int y = ys[i];
+
+        Raylib.DrawRectangle(x, y, invaderWidth, invaderHeight, Color.Green);
+        Raylib.DrawRectangle(x + 8, y + 6, 6, 6, Color.Black);
+        Raylib.DrawRectangle(x + 26, y + 6, 6, 6, Color.Black);
+    }
+
+    Raylib.DrawText($"Invaders: {xs.Length}", 10, 10, 20, Color.White);
+
+    Raylib.EndDrawing();
+}
+
+Raylib.CloseWindow();`;
+
+const Task2 = `#:package Raylib-cs@8.0.0
+
+using Raylib_cs;
+
+int screenWidth = 640;
+int screenHeight = 480;
+
+int[] xs = { 40, 150, 260, 370, 440, 160, 270, 400 };
+int[] ys = { 70, 50, 100, 60, 130, 170, 200, 210 };
+
+int invaderWidth = 40;
+int invaderHeight = 24;
+
+int formationX = 0;
+int speedX = 1;
+int sway = 160;
+
+Raylib.InitWindow(screenWidth, screenHeight, "Invaders");
+Raylib.SetTargetFPS(60);
+
+while (!Raylib.WindowShouldClose())
+{
+    formationX = formationX + speedX;
+
+    if (formationX >= sway || formationX <= 0)
+    {
+        speedX = 0 - speedX;
+    }
+
+    Raylib.BeginDrawing();
+    Raylib.ClearBackground(Color.Black);
+
+    for (int i = 0; i < xs.Length; i++)
+    {
+        int x = formationX + xs[i];
+        int y = ys[i];
+
+        Raylib.DrawRectangle(x, y, invaderWidth, invaderHeight, Color.Green);
+        Raylib.DrawRectangle(x + 8, y + 6, 6, 6, Color.Black);
+        Raylib.DrawRectangle(x + 26, y + 6, 6, 6, Color.Black);
+    }
+
+    Raylib.DrawText($"Invaders: {xs.Length}", 10, 10, 20, Color.White);
+
+    Raylib.EndDrawing();
+}
+
+Raylib.CloseWindow();`;
+
+const Task3 = `#:package Raylib-cs@8.0.0
+
+using Raylib_cs;
+
+int screenWidth = 640;
+int screenHeight = 480;
+
+int[] xs = { 40, 150, 260, 370, 440, 160, 270, 400 };
+int[] ys = { 70, 50, 100, 60, 130, 170, 200, 210 };
+
+int invaderWidth = 40;
+int invaderHeight = 24;
+
+int formationX = 0;
+int speedX = 1;
+int sway = 160;
+
+int groundY = 450;
+int cannonWidth = 50;
+int cannonHeight = 20;
+int cannonX = 295;
+int cannonY = groundY - cannonHeight;
+
+int shotX = 0;
+int shotY = 0;
+bool shotFlying = false;
+int shots = 0;
+
+Raylib.InitWindow(screenWidth, screenHeight, "Invaders");
+Raylib.SetTargetFPS(60);
+
+while (!Raylib.WindowShouldClose())
+{
+    formationX = formationX + speedX;
+
+    if (formationX >= sway || formationX <= 0)
+    {
+        speedX = 0 - speedX;
+    }
+
+    if (Raylib.IsKeyDown(KeyboardKey.Left))
+    {
+        cannonX = cannonX - 5;
+    }
+
+    if (Raylib.IsKeyDown(KeyboardKey.Right))
+    {
+        cannonX = cannonX + 5;
+    }
+
+    if (Raylib.IsKeyPressed(KeyboardKey.Space) && !shotFlying)
+    {
+        shotFlying = true;
+        shotX = cannonX + cannonWidth / 2;
+        shotY = cannonY;
+        shots = shots + 1;
+    }
+
+    if (shotFlying)
+    {
+        shotY = shotY - 8;
+
+        if (shotY < 0)
+        {
+            shotFlying = false;
+        }
+    }
+
+    Raylib.BeginDrawing();
+    Raylib.ClearBackground(Color.Black);
+
+    for (int i = 0; i < xs.Length; i++)
+    {
+        int x = formationX + xs[i];
+        int y = ys[i];
+
+        if (shotFlying && shotX >= x && shotX <= x + invaderWidth && shotY >= y && shotY <= y + invaderHeight)
+        {
+            shotFlying = false;
+        }
+
+        Raylib.DrawRectangle(x, y, invaderWidth, invaderHeight, Color.Green);
+        Raylib.DrawRectangle(x + 8, y + 6, 6, 6, Color.Black);
+        Raylib.DrawRectangle(x + 26, y + 6, 6, 6, Color.Black);
+    }
+
+    Raylib.DrawRectangle(0, groundY, screenWidth, 4, Color.Gray);
+    Raylib.DrawRectangle(cannonX, cannonY, cannonWidth, cannonHeight, Color.SkyBlue);
+
+    if (shotFlying)
+    {
+        Raylib.DrawRectangle(shotX - 2, shotY, 4, 12, Color.Yellow);
+    }
+
+    Raylib.DrawText($"Invaders: {xs.Length}", 10, 10, 20, Color.White);
+    Raylib.DrawText($"Shots: {shots}", 520, 10, 20, Color.White);
+
+    Raylib.EndDrawing();
+}
+
+Raylib.CloseWindow();`;
+
+const Task4 = `#:package Raylib-cs@8.0.0
+
+using Raylib_cs;
+
+int screenWidth = 640;
+int screenHeight = 480;
+
+int[] xs = { 40, 150, 260, 370, 440, 160, 270, 400 };
+int[] ys = { 70, 50, 100, 60, 130, 170, 200, 210 };
+bool[] hit = new bool[xs.Length];
+
+int invaderWidth = 40;
+int invaderHeight = 24;
+
+int formationX = 0;
+int speedX = 1;
+int sway = 160;
+
+int groundY = 450;
+int cannonWidth = 50;
+int cannonHeight = 20;
+int cannonX = 295;
+int cannonY = groundY - cannonHeight;
+
+int shotX = 0;
+int shotY = 0;
+bool shotFlying = false;
+int shots = 0;
+
+Raylib.InitWindow(screenWidth, screenHeight, "Invaders");
+Raylib.SetTargetFPS(60);
+
+while (!Raylib.WindowShouldClose())
+{
+    formationX = formationX + speedX;
+
+    if (formationX >= sway || formationX <= 0)
+    {
+        speedX = 0 - speedX;
+    }
+
+    if (Raylib.IsKeyDown(KeyboardKey.Left))
+    {
+        cannonX = cannonX - 5;
+    }
+
+    if (Raylib.IsKeyDown(KeyboardKey.Right))
+    {
+        cannonX = cannonX + 5;
+    }
+
+    if (Raylib.IsKeyPressed(KeyboardKey.Space) && !shotFlying)
+    {
+        shotFlying = true;
+        shotX = cannonX + cannonWidth / 2;
+        shotY = cannonY;
+        shots = shots + 1;
+    }
+
+    if (shotFlying)
+    {
+        shotY = shotY - 8;
+
+        if (shotY < 0)
+        {
+            shotFlying = false;
+        }
+    }
+
+    Raylib.BeginDrawing();
+    Raylib.ClearBackground(Color.Black);
+
+    int left = 0;
+
+    for (int i = 0; i < xs.Length; i++)
+    {
+        int x = formationX + xs[i];
+        int y = ys[i];
+
+        if (!hit[i] && shotFlying && shotX >= x && shotX <= x + invaderWidth && shotY >= y && shotY <= y + invaderHeight)
+        {
+            hit[i] = true;
+            shotFlying = false;
+        }
+
+        if (!hit[i])
+        {
+            Raylib.DrawRectangle(x, y, invaderWidth, invaderHeight, Color.Green);
+            Raylib.DrawRectangle(x + 8, y + 6, 6, 6, Color.Black);
+            Raylib.DrawRectangle(x + 26, y + 6, 6, 6, Color.Black);
+
+            left = left + 1;
+        }
+    }
+
+    Raylib.DrawRectangle(0, groundY, screenWidth, 4, Color.Gray);
+    Raylib.DrawRectangle(cannonX, cannonY, cannonWidth, cannonHeight, Color.SkyBlue);
+
+    if (shotFlying)
+    {
+        Raylib.DrawRectangle(shotX - 2, shotY, 4, 12, Color.Yellow);
+    }
+
+    Raylib.DrawText($"Invaders: {left}", 10, 10, 20, Color.White);
+    Raylib.DrawText($"Shots: {shots}", 520, 10, 20, Color.White);
+
+    if (left == 0)
+    {
+        Raylib.DrawText("CLEARED", 226, 220, 40, Color.Green);
+    }
+
+    Raylib.EndDrawing();
+}
+
+Raylib.CloseWindow();`;
+//#endregion
+---
+
+<Layout>
+  <div class="container my-4">
+    <div class="row justify-content-center">
+      <div class="col-sm-12 col-md-10">
+        <a href="/courses/ap-csp/" class="btn btn-sm btn-outline-light mb-3">
+          <i class="si-arrow-left"></i> Back
+        </a>
+
+        <h1>Activity 1.26: Raylib Lab 6 &mdash; Drawing From Data</h1>
+        <Divider variant="8" classes="mb-5" />
+
+        <!-- Target -->
+        <section id="target">
+          <h2>What You&#39;re Building</h2>
+
+          <p>
+            Eight invaders scattered across the sky, a cannon on the ground, and
+            this time{" "}
+            <b class="text-sn-theme">
+              an invader you hit stays gone.
+            </b>{" "}
+            Clear all eight in as few shots as you can.
+          </p>
+
+          <div class="text-center my-4">
+            <Image
+              src={TargetImage}
+              alt="Four green invaders left in a black window, a yellow shot climbing toward one of them from a blue cannon on the ground, and the corners reading Invaders: 4 and Shots: 5"
+              width={480}
+              class="img-fluid rounded"
+            />
+          </div>
+
+          <p>
+            In Lab 5 every invader came back on the very next frame, because
+            nothing in the program remembered that it had been hit.{" "}
+            <b>
+              Activities 1.23 through 1.25 built the tool that fixes it: an
+              array.
+            </b>{" "}
+            Today the positions come from arrays, and so does the memory of
+            which invaders are gone.
+          </p>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Launch / Concept -->
+        <section id="launch">
+          <Presentation>
+            <section>
+              <h2>Activity 1.26</h2>
+              <h3 class="text-sn-theme">
+                Raylib Lab 6 &mdash; Drawing From Data
+              </h3>
+            </section>
+
+            <section>
+              <h2>Key Concepts</h2>
+              <p>Positions Stored, Not Worked Out</p>
+              <p>Two Arrays Have to Agree</p>
+              <p>An Array That Remembers</p>
+              <p>Counting What Is Left</p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Lab 5&#39;s Invaders Would Not Stay Shot</h2>
+              <p>
+                Activity 1.22 ended on an optional challenge: a cannon, a shot,
+                and a counter for every hit. The shots landed and the counter
+                climbed.
+              </p>
+              <p class="fragment">
+                <b>Before the next slide, remember what happened to an invader
+                after you hit it.</b> If you did not try the challenge, guess.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Lab 5&#39;s Invaders Would Not Stay Shot</h2>
+              <div class="row align-items-center g-4">
+                <div class="col-7">
+                  <Image
+                    src={Lab5FireImage}
+                    alt="Lab 5's full formation of thirty-two invaders with a cannon firing at it; the corner reads Invaders: 32 and Hits: 24"
+                    width={360}
+                    class="img-fluid rounded"
+                  />
+                </div>
+                <div class="col-5 text-start">
+                  <p class="fragment">
+                    <b>Twenty-four hits, and all thirty-two still standing.</b>
+                  </p>
+                  <p class="fragment">
+                    Every frame, the nested loop drew every invader again,
+                    because that was all it knew how to do. There was no variable
+                    anywhere that said &ldquo;this one is gone.&rdquo;
+                  </p>
+                </div>
+              </div>
+              <p class="fragment text-sn-theme mt-3">
+                Fixing that takes one yes-or-no answer per invader, kept from one
+                frame to the next. An array can hold exactly that, and today you
+                build it.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>A Formula Can Only Draw a Pattern</h2>
+              <p>
+                Lab 5 worked out every invader&#39;s x with one line, and that
+                line is why the formation was a perfect grid:
+              </p>
+              <Code
+                code={FigureFormula}
+                frame="code"
+                lang="csharp"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                <b>Every invader lands exactly one spacing from the last.</b>{" "}
+                That is what a formula does well, and it is also all it can do. No
+                value of <code>col</code> puts an invader at 40, then 150, then
+                260 &mdash; those numbers follow no rule.
+              </p>
+              <p class="fragment">
+                <b class="text-sn-theme">So store the positions instead.</b> One
+                array holds every x and another holds every y, in the same order.
+                The loop reads them rather than working them out.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>A Formula Can Only Draw a Pattern</h2>
+              <Code
+                code={FigureData}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                showLineNumbers={false}
+                class="mb-2"
+              />
+              <Code
+                code={FigureDataOut}
+                frame="terminal"
+                lang="txt"
+                title="Demo"
+                showLineNumbers={false}
+                class="fragment"
+              />
+              <p class="fragment">
+                <b>Invader 1 is <code>xs[1]</code> and <code>ys[1]</code> together.</b>{" "}
+                These are Activity 1.25&#39;s parallel arrays, holding positions
+                instead of names and ages.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>The Drawing Follows the Data</h2>
+              <p>
+                In Task 1, the same loop draws invaders instead of printing them.
+                It runs <code>xs.Length</code> times, so it draws one invader per
+                number in the array.
+              </p>
+              <p class="fragment">
+                <b>Predict:</b> what happens if you add one more number to the end
+                of <code>xs</code> and one more to the end of <code>ys</code>, and
+                change nothing else?
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>The Drawing Follows the Data</h2>
+              <div class="row g-3 align-items-center">
+                <div class="col-6 text-center">
+                  <Image
+                    src={ScatterImage}
+                    alt="Eight green invaders scattered unevenly across a black window, with Invaders: 8 in the corner"
+                    width={300}
+                    class="img-fluid rounded"
+                  />
+                  <p class="text-body-secondary mt-2 mb-0">Eight numbers each</p>
+                </div>
+                <div class="col-6 text-center fragment">
+                  <Image
+                    src={NineImage}
+                    alt="The same eight invaders plus a ninth near the middle, with Invaders: 9 in the corner"
+                    width={300}
+                    class="img-fluid rounded"
+                  />
+                  <p class="text-body-secondary mt-2 mb-0">Nine numbers each</p>
+                </div>
+              </div>
+              <p class="fragment mt-3">
+                <b>A ninth invader, and the counter says 9.</b> Not one line of the
+                loop changed. In Lab 5, a different picture needed a different
+                formula; here it needs different data.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Two Arrays Have to Agree</h2>
+              <p>
+                <code>xs[2]</code> and <code>ys[2]</code> belong to the same invader
+                only because they share an index. <b>Nothing in C# connects the two
+                arrays</b> &mdash; you keep them in step yourself.
+              </p>
+              <p class="fragment">
+                <b>Predict:</b> <code>xs</code> gets a fourth number, but{" "}
+                <code>ys</code> still has three. The loop runs{" "}
+                <code>xs.Length</code> times. What happens on the fourth pass?
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Two Arrays Have to Agree</h2>
+              <Code
+                code={FigureShort}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                class="mb-2"
+              />
+              <Code
+                code={FigureShortOut}
+                frame="terminal"
+                lang="txt"
+                title="Demo"
+                showLineNumbers={false}
+                class="fragment"
+              />
+              <p class="fragment">
+                <b>Three invaders print, then it crashes on line 6</b>: on the
+                fourth pass <code>xs[3]</code> exists and <code>ys[3]</code> does
+                not. Activity 1.24&#39;s exception, from two arrays that stopped
+                agreeing.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>The Other Mismatch Makes No Noise</h2>
+              <p>
+                Now turn it around: <code>ys</code> has the extra number and{" "}
+                <code>xs</code> has three. <b>Predict again</b> before the output
+                appears.
+              </p>
+              <Code
+                code={FigureLong}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                class="mb-2"
+              />
+              <Code
+                code={FigureLongOut}
+                frame="terminal"
+                lang="txt"
+                title="Demo"
+                showLineNumbers={false}
+                class="fragment"
+              />
+              <p class="fragment">
+                <b>No crash, no warning, and no fourth invader.</b> The loop counts
+                with <code>xs.Length</code>, so it never asks for{" "}
+                <code>ys[3]</code>, and the 140 is never read.
+              </p>
+            </section>
+
+            <section>
+              <h2>A Loop Trusts the Array Its Test Names</h2>
+              <p>
+                Both demos ran the same loop. The only difference was which array
+                had the extra number.
+              </p>
+              <p class="fragment">
+                <b>If the other array is shorter, the program crashes</b> &mdash;
+                loudly, on the line that reached past its end, which at least
+                tells you where to look.
+              </p>
+              <p class="fragment">
+                <b>If the other array is longer, the extra data is quietly
+                ignored.</b> Nothing crashes and nothing warns you; an invader you
+                meant to add simply never appears.
+              </p>
+              <p class="fragment text-sn-theme">
+                That is why both arrays get their new number in the same edit,
+                every time. Task 1 has you break the agreement on purpose.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>One bool Per Invader</h2>
+              <p>
+                A single <code>bool</code> from Activity 1.11 can remember one
+                yes-or-no answer. <b>An array of <code>bool</code> remembers one per
+                invader</b>: <code>hit[3]</code> answers &ldquo;has invader 3
+                been hit?&rdquo;
+              </p>
+              <p class="fragment">
+                Activity 1.25 showed that <code>new int[4]</code> starts as four
+                zeros. <b>Predict what <code>new bool[4]</code> starts as.</b>
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>One bool Per Invader</h2>
+              <Code
+                code={FigureNew}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                showLineNumbers={false}
+                class="mb-2"
+              />
+              <Code
+                code={FigureNewOut}
+                frame="terminal"
+                lang="txt"
+                title="Demo"
+                showLineNumbers={false}
+                class="fragment"
+              />
+              <p class="fragment">
+                <b>Every element of a new <code>bool</code> array starts as{" "}
+                <code>false</code></b>, which C# prints as <code>False</code>. At
+                the start of the game no invader has been hit, so this is exactly
+                the starting value you want, and you do not have to set any of it.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Mark One, and It Stays Marked</h2>
+              <p>
+                Writing to one element changes that element and nothing else
+                &mdash; the way Activity 1.23 changed one cup.{" "}
+                <b>Predict the output.</b>
+              </p>
+              <Code
+                code={FigureMark}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                showLineNumbers={false}
+                class="mb-2"
+              />
+              <Code
+                code={FigureMarkOut}
+                frame="terminal"
+                lang="txt"
+                title="Demo"
+                showLineNumbers={false}
+                class="fragment"
+              />
+              <p class="fragment">
+                <b>Only index 2 changed.</b> In the game, a shot that lands on
+                invader <code>i</code> runs <code>hit[i] = true;</code>, and that
+                invader stays marked for the rest of the game.
+              </p>
+            </section>
+
+            <section>
+              <h2>Where It Is Declared Decides Whether It Remembers</h2>
+              <p>
+                Activity 1.22&#39;s Task 4 moved <code>int drawn = 0;</code>{" "}
+                above the game loop, and the counter never reset. The same rule
+                works in the other direction here.
+              </p>
+              <p class="fragment">
+                <b>Anything declared inside the game loop is created fresh on
+                every frame.</b> A <code>hit</code> array made there would be all{" "}
+                <code>false</code> again sixty times a second, and every invader
+                would come straight back &mdash; Lab 5&#39;s problem exactly.
+              </p>
+              <p class="fragment text-sn-theme">
+                So <code>hit</code> is declared once, above the game loop, next to
+                the arrays it belongs with. Task 5 has you move it inside on
+                purpose and watch.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Skip the Ones That Are Gone</h2>
+              <p>
+                The loop still visits every index, every frame.{" "}
+                <b>What changes is that it only draws an invader whose{" "}
+                <code>hit</code> is still <code>false</code>.</b> That is{" "}
+                <code>!hit[i]</code>, read as &ldquo;not hit.&rdquo;
+              </p>
+              <Code
+                code={FigureSkip}
+                frame="code"
+                lang="csharp"
+                showLineNumbers={false}
+              />
+            </section>
+
+            <section data-auto-animate>
+              <h2>Skip the Ones That Are Gone</h2>
+              <div class="row align-items-center g-4">
+                <div class="col-7">
+                  <Image
+                    src={TargetImage}
+                    alt="Four invaders left after four were shot, with a shot on its way to a fifth"
+                    width={360}
+                    class="img-fluid rounded"
+                  />
+                </div>
+                <div class="col-5 text-start">
+                  <p class="fragment">
+                    <b>Four were hit, so four are skipped.</b> Their positions are
+                    still in <code>xs</code> and <code>ys</code>; the loop just
+                    does not draw them.
+                  </p>
+                  <p class="fragment">
+                    Nothing was removed from any array. In C# an array&#39;s
+                    length is fixed the moment it is made, so &ldquo;gone&rdquo;
+                    has to be recorded rather than deleted.
+                  </p>
+                </div>
+              </div>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Count What Is Left</h2>
+              <p>
+                The game is over when no invader is left, and{" "}
+                <code>xs.Length</code> cannot tell you that &mdash; it is still 8
+                after every invader is gone.
+              </p>
+              <p class="fragment">
+                <b>Count the <code>false</code> elements instead</b>, with
+                Activity 1.20&#39;s counter pattern: start at 0 above the loop, and
+                add 1 for every invader that is not hit.
+              </p>
+              <p class="fragment text-sn-theme">
+                On the next slide, five invaders and three of them hit.{" "}
+                <b>Predict the count</b> before the output appears.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Count What Is Left</h2>
+              <Code
+                code={FigureCount}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                showLineNumbers={false}
+                class="mb-2"
+              />
+              <Code
+                code={FigureCountOut}
+                frame="terminal"
+                lang="txt"
+                title="Demo"
+                showLineNumbers={false}
+                class="fragment"
+              />
+              <p class="fragment">
+                <b>Two are <code>false</code>, so two are left.</b> In the game
+                this count restarts at 0 every frame, because it counts what is
+                left <i>now</i>.
+              </p>
+            </section>
+
+            <section>
+              <h2>Every Invader Is Still Three Lines You Cannot Reuse</h2>
+              <p>
+                The invader&#39;s body and two eyes are three{" "}
+                <code>DrawRectangle</code> calls, written once, inside the loop.
+                That is fine while the loop is the only place an invader appears.
+              </p>
+              <p class="fragment">
+                <b>Draw one anywhere else</b> &mdash; a title screen, a row of
+                lives along the bottom &mdash; and you copy all three lines, then
+                keep every copy in step whenever the invader changes. That is the
+                same agreement problem as parallel arrays, only with code instead
+                of data.
+              </p>
+              <p class="fragment text-sn-theme">
+                <b>Quarter 2 starts by giving a block of code a name of its own</b>,
+                so it is written once and used anywhere.
+              </p>
+            </section>
+
+            <section>
+              <h2>Today&#39;s Objectives</h2>
+              <ul>
+                <li>Drawing one shape per element, with positions read from arrays</li>
+                <li>Keeping parallel arrays the same length, and recognizing what happens when they are not</li>
+                <li>Using a <code>bool</code> array to remember something about each element</li>
+                <li>Counting the elements that match a condition, every frame</li>
+              </ul>
+            </section>
+
+            <section>
+              <h2>Key Terms</h2>
+              <div class="text-start">
+                <dl>
+                  <dt>Data-Driven Drawing</dt>
+                  <dd>
+                    A picture whose shapes come from values stored in arrays, so
+                    changing the data changes the picture without changing the
+                    code.
+                  </dd>
+                  <dt>Flag</dt>
+                  <dd>
+                    A <code>bool</code> that records whether something has
+                    happened, like whether an invader has been hit.
+                  </dd>
+                  <dt>Game State</dt>
+                  <dd>
+                    The values a game keeps from one frame to the next, declared
+                    above the game loop so they are not created fresh every frame.
+                  </dd>
+                </dl>
+              </div>
+            </section>
+          </Presentation>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Build -->
+        <section id="build">
+          <h2>Build</h2>
+
+          <p>
+            Everything today goes in a new program named{" "}
+            <b class="text-sn-theme">1-26-invaders</b>. Nothing carries over from
+            Lab 5, although a lot of it will look familiar.
+          </p>
+
+          <div class="alert alert-secondary" role="note">
+            <p class="mb-2">
+              <b class="text-sn-theme">How to read the code blocks.</b> Each
+              task&#39;s code block shows your{" "}
+              <b>whole program, from line 1</b>, as it should look when that
+              task is finished.
+            </p>
+            <p class="mb-0">
+              The green lines marked with a <b>+</b> are the ones you add or
+              change for that task &mdash; everything else is already in your
+              file. Do not type the <b>+</b> sign.
+            </p>
+          </div>
+
+          <div class="alert alert-secondary" role="note">
+            <p class="mb-0">
+              <b class="text-sn-theme">This lab needs the workspace</b>, not
+              Juicemind &mdash; same as Labs 1 through 5.{" "}
+              <b>Close the window to end the program.</b> Escape works too.
+            </p>
+          </div>
+
+          <hr class="my-4" />
+
+          <h3>Task 1: Positions From Data</h3>
+          <ul>
+            <li>
+              Write the code below and run it. You should get eight invaders
+              scattered across the top half of the window, matching the
+              picture, and a counter reading 8.
+            </li>
+            <li>
+              <b>Add a ninth invader.</b> Put <code>, 330</code> at the end of{" "}
+              <code>xs</code> and <code>, 140</code> at the end of{" "}
+              <code>ys</code>, then run it. Write down what changed, and which
+              lines you did <i>not</i> have to touch.
+            </li>
+            <li>
+              <b class="text-sn-theme">
+                Now take the <code>, 140</code> back out of <code>ys</code> only,
+                but predict first:
+              </b>{" "}
+              will the program draw eight invaders, nine, or something else?
+              Write your prediction down, run it, and record the exception and
+              the line number it names.
+            </li>
+            <li>
+              Take the <code>, 330</code> out of <code>xs</code> too, so both
+              arrays are back to eight numbers.
+            </li>
+          </ul>
+
+          <div class="row g-4 my-4 justify-content-center">
+            <div class="col-6 col-md-4 text-center">
+              <Image
+                src={ScatterImage}
+                alt="Eight green invaders scattered unevenly across the top half of a black window, with Invaders: 8 in the corner"
+                width={220}
+                class="img-fluid rounded"
+              />
+              <p class="text-body-secondary mt-2 mb-0">Eight invaders, from data</p>
+            </div>
+          </div>
+
+          <Code code={Task1} frame="code" lang="csharp" title="1-26-invaders" />
+
+          <hr class="my-4" />
+
+          <h3>Task 2: One Reference Point, Again</h3>
+          <ul>
+            <li>
+              Add <code>formationX</code>, <code>speedX</code>, and{" "}
+              <code>sway</code>, and the movement block at the top of the game
+              loop. Then add <code>formationX</code> to every x.
+            </li>
+            <li>
+              This is Lab 5&#39;s reference point, with one difference:{" "}
+              <b>the offsets now come from an array instead of from{" "}
+              <code>col * spacingX</code></b>. The formation sways from{" "}
+              <code>formationX</code> 0 to <code>formationX</code> 160 and back.
+            </li>
+            <li>
+              <b class="text-sn-theme">
+                Before you run it, work out how far right the invader at x 440
+                reaches
+              </b>{" "}
+              at the far end of the sway: its x in the array, plus the largest{" "}
+              <code>formationX</code>, plus <code>invaderWidth</code>. Then run it
+              and watch that invader at the right wall.
+            </li>
+            <li>
+              <b>Change the 440 in <code>xs</code> to 500</b> and run it. Describe
+              what happens at the right side of the window, and{" "}
+              <b>say which number did not know about your change</b>. Then put it
+              back to 440.
+            </li>
+          </ul>
+
+          <Code
+            code={Task2}
+            frame="code"
+            lang="csharp"
+            title="1-26-invaders"
+            ins={{ range: "14-16, 23, 25-28, 35" }}
+          />
+
+          <hr class="my-4" />
+
+          <h3>Task 3: Fire Back, Again</h3>
+          <ul>
+            <li>
+              Add the cannon, the shot, and the shot counter. <b>This is Lab
+              5&#39;s optional challenge, given in full</b>, so if you built it
+              in Activity 1.22 most of it will look familiar.
+            </li>
+            <li>
+              The arrow keys move the cannon and Space fires. A new shot can only
+              be fired once the last one has landed or left the top of the
+              window, because of <code>!shotFlying</code>.
+            </li>
+            <li>
+              The hit check is inside the loop, because that is the only place{" "}
+              <code>x</code> and <code>y</code> exist. Right now, all it does is
+              stop the shot.
+            </li>
+            <li>
+              <b class="text-sn-theme">Play for thirty seconds.</b> Write down
+              your shot count and the invader count when you stop. You are about
+              to fix exactly what you see.
+            </li>
+          </ul>
+
+          <Code
+            code={Task3}
+            frame="code"
+            lang="csharp"
+            title="1-26-invaders"
+            ins={{ range: "18-22, 24-27, 41-44, 46-49, 51-57, 59-61, 63-67, 77-80, 87-88, 90-93, 96" }}
+          />
+
+          <div class="row g-4 my-4 justify-content-center">
+            <div class="col-6 col-md-4 text-center">
+              <Image
+                src={FireBackImage}
+                alt="All eight invaders still on screen with a shot in flight; the corners read Invaders: 8 and Shots: 11"
+                width={220}
+                class="img-fluid rounded"
+              />
+              <p class="text-body-secondary mt-2 mb-0">
+                Eleven shots, eight invaders
+              </p>
+            </div>
+          </div>
+
+          <hr class="my-4" />
+
+          <h3>Task 4: Make It Stick</h3>
+          <ul>
+            <li>
+              Add <code>bool[] hit = new bool[xs.Length];</code> right under the
+              two position arrays. It is made from <code>xs.Length</code>, so it
+              always has one flag per invader.
+            </li>
+            <li>
+              <b>The hit check gains two things:</b> <code>!hit[i] &amp;&amp;</code>{" "}
+              at the front, so a dead invader cannot be hit again, and{" "}
+              <code>hit[i] = true;</code> inside, so a hit is remembered.
+            </li>
+            <li>
+              <b>Wrap the three drawing lines in <code>if (!hit[i])</code></b>,
+              and count each invader you draw. The three{" "}
+              <code>DrawRectangle</code> lines move one level in, so they are
+              marked &mdash; you are re-indenting them, not retyping them.
+            </li>
+            <li>
+              The counter now shows <code>left</code> instead of{" "}
+              <code>xs.Length</code>, and <code>CLEARED</code> appears when it
+              reaches 0.
+            </li>
+            <li>
+              <b class="text-sn-theme">
+                Before you run it, say what every element of <code>hit</code>{" "}
+                holds when the game starts.
+              </b>{" "}
+              Then play until you clear the screen, and write down your shot
+              count. Eight is perfect.
+            </li>
+          </ul>
+
+          <Code
+            code={Task4}
+            frame="code"
+            lang="csharp"
+            title="1-26-invaders"
+            ins={{ range: "10, 73, 80, 82, 86-90, 92-93, 104, 107-110" }}
+          />
+
+          <div class="row g-4 my-4 justify-content-center">
+            <div class="col-6 col-md-4 text-center">
+              <Image
+                src={ClearedImage}
+                alt="An empty black window with CLEARED in green across the middle; the corners read Invaders: 0 and Shots: 8"
+                width={220}
+                class="img-fluid rounded"
+              />
+              <p class="text-body-secondary mt-2 mb-0">Cleared in eight shots</p>
+            </div>
+          </div>
+
+          <hr class="my-4" />
+
+          <h3>Task 5: Break It on Purpose</h3>
+
+          <p>
+            Three changes, one at a time.{" "}
+            <b>Write down exactly what you see each time</b>, and put each one
+            back before the next.
+          </p>
+
+          <ol>
+            <li>
+              <b>
+                Move <code>bool[] hit = new bool[xs.Length];</code> from line 10
+                to inside the game loop
+              </b>
+              , just above <code>int left = 0;</code>. Play, and watch an
+              invader you hit, and the counter.
+            </li>
+            <li>
+              Put it back. Now change <code>hit[i] = true;</code> on line 82 to{" "}
+              <code>hit[0] = true;</code>. Shoot three or four invaders that are{" "}
+              <i>not</i> the one at the far left. Record which ones disappear,
+              and what the counter does.
+            </li>
+            <li>
+              Put it back. Now delete <code>!hit[i] &amp;&amp;</code> from the
+              start of the hit check on line 80. Shoot the invader that sits
+              just below another one &mdash; it is 160 in <code>xs</code> and 170
+              in <code>ys</code>, under the one at 150 and 50 &mdash; and then try
+              to shoot the one above it. Record what happens to your shots.
+            </li>
+          </ol>
+
+          <p>
+            <b class="text-sn-theme">
+              All three compile, none of them warns you, and none of them
+              crashes.
+            </b>{" "}
+            For each one, say what the <code>hit</code> array held that it should
+            not have, or did not hold that it should.
+          </p>
+
+          <p>
+            <b>There is no code block for this task.</b> When it is over, your
+            program is exactly what it was at the end of Task 4.
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>Challenge (Optional): Let the Data Set the Sway</h3>
+          <ul>
+            <li>
+              Task 2 showed that <code>sway</code> is a typed-in 160 that knows
+              nothing about the positions in <code>xs</code>. Move one invader
+              further right and the formation walks it off the screen.
+            </li>
+            <li>
+              <b>Work it out from the data instead.</b> Before{" "}
+              <code>sway</code> is declared, find the index of the largest number
+              in <code>xs</code> with Activity 1.25&#39;s best-arrow pattern.
+            </li>
+            <li>
+              Then set <code>sway</code> to{" "}
+              <code>screenWidth - invaderWidth - xs[widest]</code>, where{" "}
+              <code>widest</code> is that index. With the page&#39;s positions it
+              should still come out as 160.
+            </li>
+            <li>
+              <b class="text-sn-theme">
+                Test it the way Task 2 broke it:
+              </b>{" "}
+              change 440 to 500. The rightmost invader should now reach the
+              right wall exactly and turn around, with no other edit.
+            </li>
+          </ul>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Checkpoint -->
+        <section id="checkpoint">
+          <h2>Checkpoint</h2>
+
+          <p>Your Task 5 change 2 should look like this after a while.</p>
+
+          <div class="row g-4 my-4 justify-content-center">
+            <div class="col-8 col-md-6 text-center">
+              <Image
+                src={WrongOneImage}
+                alt="Seven invaders still on screen, a shot stopping at one of them, and the corners reading Invaders: 7 and Shots: 23"
+                width={320}
+                class="img-fluid rounded"
+              />
+              <p class="text-body-secondary mt-2 mb-0">
+                Task 5, change 2 &mdash; twenty-three shots in
+              </p>
+            </div>
+          </div>
+
+          <p>
+            <b class="text-sn-theme">The counter went to 7 and never moved
+            again.</b> Every hit marked index 0, so the invader at the far left
+            vanished on the first one and every invader you actually aimed at
+            stayed. The shots really were landing; the program was writing them
+            down against the wrong invader.
+          </p>
+
+          <ul class="mt-4">
+            <li>
+              Eight invaders drawn from <code>xs</code> and <code>ys</code>, and
+              you can point to the two numbers that place any one of them
+            </li>
+            <li>
+              Your Task 1 prediction is written next to the real result, with the
+              exception and its line number
+            </li>
+            <li>
+              Your Task 2 working for the right edge is written down, with what
+              happened at 500
+            </li>
+            <li>
+              An invader you hit stays gone, the counter goes down, and{" "}
+              <code>CLEARED</code> appears at 0
+            </li>
+            <li>
+              All three Task 5 results are recorded, with what <code>hit</code>{" "}
+              held in each
+            </li>
+          </ul>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Reflection -->
+        <section id="reflection">
+          <h2>Reflection</h2>
+
+          <p>Answer the following questions before submitting your work.</p>
+
+          <ol>
+            <li>
+              Lab 5 worked out every x from a formula; this lab read every x from
+              an array. Explain what the array let you draw that the formula could
+              not, and why adding a ninth invader took no change to the loop.
+            </li>
+            <li>
+              In Task 5&#39;s first change, an invader you hit came back on the
+              very next frame, the same thing that happened in Lab 5. Explain why
+              where <code>hit</code> is declared decides whether the game
+              remembers a hit.
+            </li>
+            <li>
+              In Task 5&#39;s third change, some shots stopped in empty space.
+              Explain what they were hitting, and why <code>!hit[i]</code> has to
+              be in the hit check as well as around the drawing.
+            </li>
+          </ol>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Submit -->
+        <section id="submit">
+          <h2>Submit</h2>
+
+          <p>Submit four things to the dropbox:</p>
+
+          <ol>
+            <li>
+              Your <b class="text-sn-theme">1-26-invaders</b> program file, with
+              eight invaders and <code>xs</code> back to its starting numbers.
+            </li>
+            <li>
+              Your Task 1 prediction and crash record, your Task 2 right-edge
+              working and what happened at 500, your Task 3 numbers, and the shot
+              count you cleared the screen in.
+            </li>
+            <li>All three Task 5 results, with what <code>hit</code> held in each.</li>
+            <li>Your three reflection answers.</li>
+          </ol>
+
+          <h1
+            class="text-center mt-5 text-sn-theme border border-primary slow-flash"
+          >
+            Activity Complete
+          </h1>
+        </section>
+      </div>
+    </div>
+  </div>
+</Layout>
