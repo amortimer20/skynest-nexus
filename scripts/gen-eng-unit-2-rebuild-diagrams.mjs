@@ -13,7 +13,7 @@
  *   node scripts/gen-eng-unit-2-rebuild-diagrams.mjs
  */
 
-import { writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -302,6 +302,70 @@ function processChoice() {
   return svg(840, 360, b);
 }
 
+// ---------------------------------------------------------------------------
+// Sessions 6-7: kerf, and the two laser test files.
+
+function kerf() {
+  const WOOD = "rgb(150,120,85)";
+  const BURN = "rgba(255,150,60,0.55)";
+  let b = "";
+  // left: a square part, drawn line dashed, the burned band straddling it
+  b += text(220, 40, "A square part comes out small", { size: 20, weight: "bold", fill: CYAN });
+  b += rect(80, 70, 280, 220, { fill: "rgb(60,48,34)" });
+  b += rect(122, 112, 196, 136, { fill: BURN });
+  b += rect(130, 120, 180, 120, { fill: WOOD });
+  b += rect(126, 116, 188, 128, { stroke: WHITE, width: 2 }).replace("/>", 'stroke-dasharray="7 5" />');
+  b += text(220, 318, "the beam burns away half its width", { size: 15, fill: DIM });
+  b += text(220, 338, "on each side of the drawn line", { size: 15, fill: DIM });
+  // right: a slot, comes out wide
+  b += text(660, 40, "A slot comes out wide", { size: 20, weight: "bold", fill: CYAN });
+  b += rect(520, 70, 280, 220, { fill: WOOD });
+  b += rect(630, 70, 60, 170, { fill: BURN });
+  b += rect(638, 70, 44, 162, { fill: "rgb(20,20,32)" });
+  b += `  <polyline points="634,70 634,236 686,236 686,70" fill="none" stroke="${WHITE}" stroke-width="2" stroke-dasharray="7 5" />\n`;
+  b += text(660, 318, "the hole gets the extra width", { size: 15, fill: DIM });
+  b += text(660, 338, "dashed: what you drew · orange: what burned", { size: 15, fill: WARN });
+  return svg(880, 360, b);
+}
+
+/** An SVG in real millimeters, for the laser. Red hairline = cut, black fill = engrave. */
+function mmFile(w, h, body) {
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="${w}mm" height="${h}mm" viewBox="0 0 ${w} ${h}">
+${body}</svg>
+`;
+}
+
+const CUT = 'fill="none" stroke="rgb(255,0,0)" stroke-width="0.1"';
+
+function testSquare() {
+  return mmFile(40, 40, `  <rect x="5" y="5" width="30" height="30" ${CUT} />\n`);
+}
+
+/** Nine slots from 2.6 to 3.4 mm, each labeled with its drawn width. */
+export const SLOT_WIDTHS = [2.6, 2.7, 2.8, 2.9, 3.0, 3.1, 3.2, 3.3, 3.4];
+
+function slotStrip() {
+  const pitch = 13;
+  const w = 10 + pitch * SLOT_WIDTHS.length;
+  const h = 34;
+  // the outline runs along the top edge and drops into each slot, 15 mm deep
+  let d = `M 0 0`;
+  SLOT_WIDTHS.forEach((s, i) => {
+    const cx = 10 + i * pitch + pitch / 2 - 3;
+    const l = +(cx - s / 2).toFixed(2);
+    const r = +(cx + s / 2).toFixed(2);
+    d += ` L ${l} 0 L ${l} 15 L ${r} 15 L ${r} 0`;
+  });
+  d += ` L ${w} 0 L ${w} ${h} L 0 ${h} Z`;
+  let body = `  <path d="${d}" ${CUT} />\n`;
+  SLOT_WIDTHS.forEach((s, i) => {
+    const cx = 10 + i * pitch + pitch / 2 - 3;
+    body += `  <text x="${cx}" y="25" text-anchor="middle" font-size="5" font-family="sans-serif" fill="black">${s.toFixed(1)}</text>\n`;
+  });
+  return mmFile(w, h, body);
+}
+
 function emit(name, body) {
   writeFileSync(`${IMG}/${name}.svg`, body);
   console.log(`wrote ${name}.svg`);
@@ -319,4 +383,10 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   emit("bm-flag-broken", grid(PROGRAMS.flagBroken, { accent: WARN }));
   emit("part-clues-diagram", partClues());
   emit("process-choice-diagram", processChoice());
+  emit("kerf-diagram", kerf());
+  const LASER = `${ROOT}/course-docs/assignments/eng-design-fab/unit-2/laser-files`;
+  mkdirSync(LASER, { recursive: true });
+  writeFileSync(`${LASER}/test-square-30mm.svg`, testSquare());
+  writeFileSync(`${LASER}/slot-strip.svg`, slotStrip());
+  console.log("wrote the laser test files into course-docs");
 }
