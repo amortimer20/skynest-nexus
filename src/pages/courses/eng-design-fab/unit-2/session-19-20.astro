@@ -1,6 +1,9 @@
 ---
+import { Image } from "astro:assets";
 import Divider from "../../../../components/ui/Divider.astro";
 import Layout from "../../../../layouts/Layout.astro";
+
+import FourSteps from "../../../../assets/courses/eng-design-fab/img/four-steps-diagram.svg";
 ---
 
 <Layout>
@@ -14,31 +17,33 @@ import Layout from "../../../../layouts/Layout.astro";
           <i class="si-arrow-left"></i> Back
         </a>
 
-        <h1>Sessions 19&ndash;20: CAM Programming</h1>
-        <p class="text-sn-theme">The Arcade Cabinet Project &mdash; Milestone 3 of 5</p>
+        <h1>Sessions 19&ndash;20: Prepare Every Part</h1>
+        <p class="text-sn-theme">The Arcade Cabinet Project &mdash; Milestone 3 of 5 &middot; Prepare</p>
+
         <Divider variant="8" classes="mb-5" />
 
         <!-- Launch / Concept -->
         <section id="launch">
           <h2>Nothing New to Learn Here</h2>
-          <p>
-            Every skill this milestone needs already exists from Weeks
-            3&ndash;4: toolpath types, offset, pocket/step-over,
-            step-down, tabs, sequencing, and your own pre-cut checklist.
-          </p>
+
+          <Image
+            src={FourSteps}
+            alt="The four steps: Design, Prepare, Make, Inspect, with Prepare highlighted as the only step that changes from machine to machine"
+            class="img-fluid d-block mx-auto my-3"
+            width={760}
+          />
 
           <p>
-            The difference is scale &mdash; your real cabinet has several
-            panels, not one small test coupon. Each one needs its own job,
-            programmed with the same discipline Session 9 and Session 12
-            already established.
+            Every skill this milestone needs already exists. You prepared a part for the
+            printer in Session 4, for the laser in Session 6, and for both routers in
+            Sessions 8&ndash;12. <b class="text-sn-theme">This milestone is the Prepare
+            step for every part of your cabinet</b>, on whichever machine you chose for it
+            in Milestone 2.
           </p>
-
           <p>
-            <b class="text-sn-theme">Bungee cords aren't part of this
-            project</b> &mdash; but every CNC safety protocol from Session 4
-            still applies to every panel you program and every test cut you
-            run.
+            The difference is scale. Your cabinet has more panels than the practice box,
+            possibly more than one sheet, and parts on all three machines.{" "}
+            <b>Each job gets checked before it runs, every time.</b>
           </p>
         </section>
 
@@ -48,49 +53,55 @@ import Layout from "../../../../layouts/Layout.astro";
         <section id="build">
           <h2>Build</h2>
 
-          <h3>Step 1: List Every Panel That Needs a CAM Job</h3>
+          <h3>Step 1: The Router Panels</h3>
+          <ol>
+            <li>Export your Milestone 2 cut-list sketch as a <b>DXF</b>.</li>
+            <li>
+              In VCarve, set up one job per sheet: the sheet&#39;s size, your measured{" "}
+              <code>t</code>, Z zero on top, XY datum front-left.
+            </li>
+            <li>
+              Lay out the panels with more than a bit&#39;s width between them and from the
+              edges. If they do not fit one sheet, split them across sheets, one job each.
+            </li>
+            <li>
+              Toolpaths, using Session 12&#39;s rules: holes and pockets first, inside
+              profiles for holes, outlines outside and last, tabs on every panel.
+            </li>
+            <li>
+              <b>Check every button and joystick hole against your measured hardware</b>{" "}
+              in the preview. They are inside profiles, never drills.
+            </li>
+          </ol>
+
+          <hr class="my-4" />
+
+          <h3>Step 2: The Laser Parts</h3>
           <p>
-            Go through your Milestone 2 assembly and list every distinct
-            flat panel that will be CNC-cut. Note which toolpath types
-            (profile, pocket, drill) each one actually needs &mdash; not
-            every panel needs all three.
-          </p>
-          <p>
-            <b class="text-sn-theme">Check every hole's diameter against
-            your available bits before you decide it's a drill.</b> This is
-            where Session 8's catch bites for real: your button and joystick
-            cutouts are far larger than any bit in the shop, so those are
-            pockets or interior profiles, not drills. Getting this wrong here
-            means discovering it at the machine in Milestone 4.
+            For anything your parts list sends to the laser &mdash; button labels, a
+            marquee, a speaker grille &mdash; make a drawing at <b>1:1</b> with no border,
+            export it as SVG, and open it in Pulse. <b>Check its size in Pulse</b>, and set
+            every shape to Cut or Engrave. Any hole or slot that something has to fit into
+            is drawn smaller by your Session 7 kerf.
           </p>
 
           <hr class="my-4" />
 
-          <h3>Step 2: Program Each Panel's Job</h3>
+          <h3>Step 3: The Printed Parts</h3>
           <p>
-            Export each panel from OnShape as STEP. For each one, set up a
-            Fusion Setup and program it: pocket and drill
-            operations first, profile cut last, with tabs. Use Outside
-            offset for panels being cut free, Inside for any interior
-            holes cut to exact size.
+            For anything your parts list sends to the printer, export an STL, slice it,
+            and choose its orientation so the load runs <b>along</b> the layers, as
+            Session 5&#39;s break test showed. Record the print time.
           </p>
 
           <hr class="my-4" />
 
-          <h3>Step 3: Simulate Every Job</h3>
+          <h3>Step 4: Check Every Job</h3>
           <p>
-            Run the simulation for each panel individually. Confirm
-            sequencing, offsets, and step-over/step-down choices before
-            moving to the next panel.
-          </p>
-
-          <hr class="my-4" />
-
-          <h3>Step 4: Run Your Pre-Cut Checklist, Per Panel</h3>
-          <p>
-            Apply your Session 10 checklist to each panel's job
-            individually &mdash; a checklist run once for the whole project
-            isn't the same as checking each actual job.
+            Run Session 12&#39;s eight-item pre-cut checklist on <b>every router sheet</b>,
+            and get your instructor&#39;s signature on each one. For the laser and printer
+            jobs, check the size in Pulse and the orientation in the slicer.{" "}
+            <b>No signature, no cut.</b>
           </p>
         </section>
 
@@ -100,13 +111,12 @@ import Layout from "../../../../layouts/Layout.astro";
         <section id="checkpoint">
           <h2>Checkpoint</h2>
 
-          <p>Before Milestone 4 begins, confirm for every panel:</p>
-
+          <p>Before Milestone 4 begins, confirm for every job:</p>
           <ul>
-            <li>Toolpath order is pocket/drill, then profile</li>
-            <li>Offset choice is justified for that specific panel</li>
-            <li>Tabs are included wherever a profile cut fully separates the part</li>
-            <li>Your pre-cut checklist has been run against that panel's actual job</li>
+            <li>Every router sheet has its own signed pre-cut checklist</li>
+            <li>Every hole that hardware fits into was checked against the measured hardware</li>
+            <li>Every laser part measures right in Pulse, with kerf allowed for any fit</li>
+            <li>Every printed part is oriented for its load, with its print time recorded</li>
           </ul>
         </section>
 
@@ -119,8 +129,8 @@ import Layout from "../../../../layouts/Layout.astro";
           <p>Answer these on your own. Reflections are individual, even when the rest of the session was team work.</p>
 
           <ol>
-            <li>Did programming multiple real panels change how you think about the pre-cut checklist, compared to applying it to just Sessions 12&ndash;13's single practice piece?</li>
-            <li>Milestone 4 is fabrication, and there is one router for the whole class. Which panel will your team cut first, and why that one before the others?</li>
+            <li>Did preparing a whole cabinet change how you think about the pre-cut checklist, compared to the practice box in Session 12?</li>
+            <li>Milestone 4 is fabrication, and there is one ShopBot for the whole class. Which sheet will your team cut first, and why that one before the others?</li>
           </ol>
         </section>
 
@@ -131,8 +141,8 @@ import Layout from "../../../../layouts/Layout.astro";
           <h2>Submit</h2>
 
           <p>
-            Submit your Fusion files for every panel, your per-panel
-            checklist run-throughs, and your reflection.
+            Submit your VCarve file for every sheet, your signed checklists, your laser and
+            printer files, and your reflection.
           </p>
 
           <h1
