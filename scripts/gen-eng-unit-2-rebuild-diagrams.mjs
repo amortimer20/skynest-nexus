@@ -136,7 +136,7 @@ function cadCamCnc() {
   let b = "";
   const cols = [
     { x: 30, title: "CAD", q: "What shape?", tool: "OnShape" },
-    { x: 350, title: "CAM", q: "How will it be made?", tool: "slicer · Pulse · Easel" },
+    { x: 350, title: "CAM", q: "How will it be made?", tool: "slicer · Pulse · VCarve" },
     { x: 670, title: "CNC", q: "Make it", tool: "printer · laser · router" },
   ];
   for (const c of cols) {
@@ -200,7 +200,7 @@ function fourSteps() {
   let b = "";
   const steps = [
     { name: "Design", q: "What shape?", tool: "OnShape" },
-    { name: "Prepare", q: "How will the machine make it?", tool: "slicer · Pulse · Easel" },
+    { name: "Prepare", q: "How will the machine make it?", tool: "slicer · Pulse · VCarve" },
     { name: "Make", q: "Run it safely", tool: "printer · laser · router" },
     { name: "Inspect", q: "Did it match the design?", tool: "calipers" },
   ];
@@ -329,7 +329,7 @@ function kerf() {
 }
 
 // ---------------------------------------------------------------------------
-// Sessions 8-10: the router, in Easel's words.
+// Sessions 8-10: the router, in VCarve's words.
 
 const WOODC = "rgb(150,120,85)";
 const WOOD_EDGEC = "rgb(200,170,130)";
@@ -388,7 +388,7 @@ function passDepth() {
   });
   b += line(40, 50, 40, 95, { width: 3, end: "arrow-c" });
   b += text(30, 80, "1.5", { size: 15, fill: CYAN, anchor: "end" });
-  b += text(380, 286, "Easel calls it Depth per Pass. Too much per pass snaps a small bit.", { size: 15, fill: WARN });
+  b += text(380, 286, "VCarve calls it Pass Depth. Too much per pass snaps a small bit.", { size: 15, fill: WARN });
   return svg(780, 306, b);
 }
 
