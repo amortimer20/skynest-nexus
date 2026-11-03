@@ -105,6 +105,7 @@ these decks work without a narrator.
 |---|---|---|---|
 | `foce/` | Lean | Full | The instructor narrates live and does not read from the slides, so the deck carries beats and reveals, not explanation. |
 | `ap-csp*/` | Fuller | Full | Students review these decks alone, outside class, so each slide has to explain itself too. |
+| `eng-design-fab/` unit 2 | Fuller | Full | **Self-teaching** (instructor's rule, 2026-11-03): a student must be able to learn the session from the deck and the page alone. Every new idea gets a plain explanation, a concrete example, and the reason it matters before it is used. Every task opens with what it does and why, before its steps. More substance, not more text per slide: split an idea across slides rather than crowd one. |
 
 The choreography is the same in both. The prose is not, and that is the
 intended difference — FoCE is expressive **without overtalking** because a
