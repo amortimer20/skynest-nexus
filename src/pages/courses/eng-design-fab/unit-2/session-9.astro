@@ -4,9 +4,11 @@ import Presentation from "../../../../components/Presentation.astro";
 import Divider from "../../../../components/ui/Divider.astro";
 import Layout from "../../../../layouts/Layout.astro";
 
+import PanelDrawing from "../../../../assets/courses/eng-design-fab/img/panel-drawing.svg";
+import HoleAsPocket from "../../../../assets/courses/eng-design-fab/img/hole-as-pocket-diagram.svg";
 import InsideCorner from "../../../../assets/courses/eng-design-fab/img/inside-corner-diagram.svg";
-import Tabs from "../../../../assets/courses/eng-design-fab/img/tabs-diagram.svg";
 import PartClues from "../../../../assets/courses/eng-design-fab/img/part-clues-diagram.svg";
+import LetterStrokes from "../../../../assets/courses/eng-design-fab/img/letter-strokes-diagram.svg";
 ---
 
 <Layout>
@@ -20,7 +22,7 @@ import PartClues from "../../../../assets/courses/eng-design-fab/img/part-clues-
           <i class="si-arrow-left"></i> Back
         </a>
 
-        <h1>Session 9: Why the Corners Are Round</h1>
+        <h1>Session 9: Holes, Labels, and Round Corners</h1>
 
         <Divider variant="8" classes="mb-5" />
 
@@ -29,114 +31,219 @@ import PartClues from "../../../../assets/courses/eng-design-fab/img/part-clues-
           <Presentation>
             <section>
               <h2>Session 9</h2>
-              <h3 class="text-sn-theme">Why the Corners Are Round</h3>
+              <h3 class="text-sn-theme">Holes, Labels, and Round Corners</h3>
+            </section>
+
+            <section>
+              <h2>Session 8 Cut Around the Panel</h2>
+              <p>
+                Your outline follows the panel&#39;s edge from the outside, so the panel comes
+                out whole. But an arcade panel also needs things cut <i>into</i> it: holes
+                for buttons, and a label so a player knows which side is theirs.
+              </p>
+              <p class="fragment">
+                <b class="text-sn-theme">Both are a new kind of cut: the bit clears away an
+                area instead of following a line.</b> Today you add a button hole and a
+                label to the same panel.
+              </p>
+            </section>
+
+            <section>
+              <h2>The Whole Panel</h2>
+              <Image
+                src={PanelDrawing}
+                alt="The mini control panel: 150 by 100 mm with 6 mm rounded corners, a 28 mm through hole whose center is 40 mm from the right edge and halfway up, and the label 1P, bold, 25 mm tall and 1.5 mm deep, 20 mm from the left edge. 12 mm Baltic birch"
+                class="img-fluid"
+                width={600}
+              />
+              <p class="fragment">
+                28 mm is the size of the arcade cabinet&#39;s button holes. &ldquo;1P&rdquo;
+                means player one.
+              </p>
             </section>
 
             <section data-auto-animate data-auto-animate-restart>
-              <h2>You Already Know the Clue</h2>
+              <h2>A Round Hole Is a Pocket</h2>
               <p>
-                In Session 2, a round inside corner was how you knew a part came off the
-                router. Today is why, and what it means for the tray you drew.
+                You could cut the hole the way you cut the outline: follow its edge, with the
+                bit on the inside. <b>Predict:</b> when that cut reaches the bottom, what is
+                left in the middle of the hole?
               </p>
             </section>
 
             <section data-auto-animate>
-              <h2>You Already Know the Clue</h2>
+              <h2>A Round Hole Is a Pocket</h2>
+              <Image
+                src={HoleAsPocket}
+                alt="Two holes from above. Left, Profile inside: the bit cuts a ring and leaves a loose disc in the middle, next to the spinning bit. Right, Pocket: the whole circle is cleared in rings, so nothing is left loose"
+                class="img-fluid"
+              />
+              <p class="fragment">
+                A disc of wood, cut loose right next to the bit: the same danger the onion
+                skin prevents on the outline. So the hole is a <b>pocket</b>: a toolpath that
+                clears <b class="text-sn-theme">everything</b> inside the edge you pick, ring
+                by ring, down to a depth. CAM Studio calls it <b>2-Axis rough</b>.
+              </p>
+            </section>
+
+            <section>
+              <h2>How a Pocket Clears an Area</h2>
+              <p>
+                A pocket goes around in rings, each one a little further in. How far it moves
+                in each time is the <b>step over</b>. The template uses a quarter of the
+                bit&#39;s width, so the rings overlap and leave no ridges.
+              </p>
+              <p class="fragment">
+                Then it steps down 1.5 mm and does it again. The button hole goes all the way
+                through, so its depth is <b>your board&#39;s thickness</b>: you type it in,
+                as a minus number, because it is measured down from the top.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>A Label Is a Pocket, Too</h2>
+              <p>
+                Each letter is a shape, and carving it means clearing out the area inside its
+                edge, 1.5 mm deep. That is a pocket. <b>Predict:</b> could the router carve
+                a name 10 mm tall, the size of small print on a sign?
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>A Label Is a Pocket, Too</h2>
+              <Image
+                src={LetterStrokes}
+                alt="Two letter strokes drawn to scale with the 3.175 mm bit. 11 mm letters have strokes about 2 mm wide, and the bit does not fit. 25 mm letters have strokes about 6 mm wide, and the bit fits and clears them"
+                class="img-fluid"
+              />
+              <p class="fragment">
+                No. The bit can only clear a space it fits into, and small letters are
+                thinner than the bit. CAM Studio tried 11 mm letters and failed.{" "}
+                <b class="text-sn-theme">Router labels are big and bold: at least 25 mm
+                tall.</b> Small, detailed text is the laser&#39;s job, the same rule as
+                Session 2.
+              </p>
+            </section>
+
+            <section>
+              <h2>Every Closed Shape Is One Pick</h2>
+              <p>
+                For a pocket, you pick the edge around each area to clear. A letter like
+                &ldquo;1&rdquo; is one closed shape. A &ldquo;P&rdquo; is two: its outside,
+                and the hole in its middle, which is called a <b>counter</b>.
+              </p>
+              <p class="fragment">
+                Pick both, and CAM Studio clears the P but leaves its middle standing, the
+                way the letter should look. &ldquo;1P&rdquo; is three picks.{" "}
+                <b class="text-sn-theme">Keep labels short</b>: a word like ARCADE is ten.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>A Round Bit Leaves Round Corners</h2>
+              <p>
+                In Session 2, a round inside corner was how you knew a part came off the
+                router. Now you can see why.
+              </p>
               <Image
                 src={PartClues}
                 alt="The clues each machine leaves: layer lines from the printer, a sharp inside corner from the laser, a round inside corner from the router"
                 class="img-fluid"
+                width={640}
               />
             </section>
 
-            <section data-auto-animate data-auto-animate-restart>
-              <h2>A Round Bit Leaves a Round Corner</h2>
+            <section data-auto-animate>
+              <h2>A Round Bit Leaves Round Corners</h2>
               <p>
                 The bit spins, so whatever it cuts, it cuts as a circle. <b>Predict:</b>{" "}
-                what happens to a pocket drawn with perfectly square corners?
+                what happens where two straight edges of a pocket meet in a square corner?
               </p>
-            </section>
-
-            <section data-auto-animate>
-              <h2>A Round Bit Leaves a Round Corner</h2>
               <Image
                 src={InsideCorner}
                 alt="Two pockets. Left, drawn with a square corner: the round bit cannot reach into the corner, leaving a small sliver of wood. Right, drawn with a corner radius equal to the bit's: the cut matches the drawing"
-                class="img-fluid"
+                class="img-fluid fragment"
               />
-              <p class="fragment">
-                <b class="text-sn-theme">Every inside corner comes out with the bit&#39;s
-                radius</b> &mdash; 1.6 mm for the 1/8 in bit &mdash; whatever the drawing
-                says. Your tray&#39;s pocket is drawn with 4 mm corners on purpose, so the
-                drawing and the part agree.
-              </p>
             </section>
 
             <section>
-              <h2>Outside Corners Are Fine</h2>
+              <h2>Where You Will See It</h2>
               <p>
-                An outside corner, like the tray&#39;s own corners, comes out sharp: the
-                bit simply goes around it.
+                <b class="text-sn-theme">Every inside corner comes out with the bit&#39;s
+                radius, 1.6 mm, whatever the drawing says.</b> On your panel, look where the
+                1&#39;s flag meets its stem and inside the P&#39;s counter.
               </p>
               <p class="fragment">
-                Only inside corners &mdash; pockets, slots, the inside of an L &mdash;
-                pay the bit&#39;s radius. A square peg will never fit a routed square
-                hole, which is why Session 2 sent that job to the laser.
+                Outside corners are fine: the bit just goes around them. The button hole is
+                round already, so it comes out as drawn. A square hole for a square switch
+                would not; that one goes to the laser.
               </p>
             </section>
 
             <section data-auto-animate data-auto-animate-restart>
-              <h2>A Cut-Out Part Is Loose at the End</h2>
+              <h2>The Outline Goes Last</h2>
               <p>
-                On the last pass of the outline, the bit cuts all the way through. For
-                that last moment the tray is a loose piece of wood next to a spinning
-                bit.
-              </p>
-              <p class="fragment">
-                <b>Predict:</b> what does a loose part do when the bit catches it?
+                The router cuts the toolpaths in the order they are listed. <b>Predict:</b>{" "}
+                which should be last: the label, the hole, or the outline?
               </p>
             </section>
 
             <section data-auto-animate>
-              <h2>A Cut-Out Part Is Loose at the End</h2>
-              <Image
-                src={Tabs}
-                alt="A part in a sheet with the cut channel around it, bridged by four small tabs that hold the part in place"
-                class="img-fluid"
-                width={560}
-              />
+              <h2>The Outline Goes Last</h2>
+              <div class="text-start">
+                <ol>
+                  <li><b>Label</b></li>
+                  <li><b>Button hole</b></li>
+                  <li><b>Outline</b></li>
+                </ol>
+              </div>
               <p class="fragment">
-                It can be thrown, or dragged into the bit and gouged.{" "}
-                <b class="text-sn-theme">Tabs</b> are short bridges VCarve leaves uncut
-                on the outline, so the part stays held in the sheet until the job ends.
-                You cut them afterward with a knife and sand them flat.
-              </p>
-            </section>
-
-            <section data-auto-animate data-auto-animate-restart>
-              <h2>The Outline Always Goes Last</h2>
-              <p>
-                VCarve cuts toolpaths in the order they appear in its list. The pocket
-                and the holes need the tray held firmly in the sheet while they are cut.
-              </p>
-              <p class="fragment">
-                <b class="text-sn-theme">So the outline is the last toolpath, every
-                time.</b> Cut it first, and the pocket is cut into a part that is only
-                held by its tabs.
+                The label and the hole are cut while the panel is still part of the whole
+                board, held firmly by the clamps. <b class="text-sn-theme">Cut the outline
+                first, and everything after it is cut into a panel held only by a 0.5 mm
+                skin.</b> The template is already in this order; keep it that way.
               </p>
             </section>
 
             <section>
-              <h2>The Preview Checks All of It</h2>
+              <h2>Changing the Design Means a New Version</h2>
               <p>
-                Before saving the job for the machine, preview it and check five things:
-                the right side of every line, the depths, rounded inside corners, the
-                tabs, and the outline last.
+                CAM Studio never cuts your live design. It cuts a saved <b>version</b> of it,
+                so a half-finished edit can never reach the machine.
               </p>
               <p class="fragment">
-                Then save the toolpaths for the Genmitsu, using the post on its card.
-                That file is what the machine runs in Session 10.
+                So today&#39;s order is: change the panel in OnShape, save a version, then
+                tell the CAM tab to <b>update</b> to it. Your outline keeps its edge; the two
+                new toolpaths wait for theirs.
               </p>
+            </section>
+
+            <section>
+              <h2>Posting: the File the Machine Reads</h2>
+              <p>
+                The machine does not read CAM Studio. <b>Posting</b> turns your toolpaths
+                into a list of moves in the machine&#39;s own language, the same kind of
+                list you ran by hand in Session 1.
+              </p>
+              <p class="fragment">
+                Name it with a version: <b class="text-sn-theme">panel-yourname-v1</b>. If you
+                change the design, the next file is v2, so nobody loads an old file by
+                mistake. The Genmitsu card has the one line to fix before it runs.
+              </p>
+            </section>
+
+            <section>
+              <h2>Key Terms</h2>
+              <div class="text-start">
+                <dl>
+                  <dt>Pocket</dt>
+                  <dd>A toolpath that clears out everything inside an edge, down to a depth.</dd>
+                  <dt>Step Over</dt>
+                  <dd>How far a pocket moves in for each ring.</dd>
+                  <dt>Counter</dt>
+                  <dd>The closed space inside a letter, like the middle of a P.</dd>
+                </dl>
+              </div>
             </section>
 
             <section>
@@ -145,18 +252,18 @@ import PartClues from "../../../../assets/courses/eng-design-fab/img/part-clues-
                 <dl>
                   <dt>Inside Corner</dt>
                   <dd>A corner the bit must cut into, which always comes out with the bit&#39;s radius.</dd>
-                  <dt>Tab</dt>
-                  <dd>A short uncut bridge that holds a part in the sheet until the job ends.</dd>
-                  <dt>Post-Processor</dt>
-                  <dd>The VCarve setting that writes a job in the language one machine reads.</dd>
+                  <dt>Version</dt>
+                  <dd>A saved, unchanging copy of a design; the only thing CAM Studio cuts.</dd>
+                  <dt>Post</dt>
+                  <dd>To turn toolpaths into a file of moves one machine can read.</dd>
                 </dl>
               </div>
             </section>
 
             <section>
               <h2>Next Time</h2>
-              <p>Session 10: Make and Inspect a Tray</p>
-              <p class="fragment">Zero, air cut, cut, and calipers.</p>
+              <p>Session 10: Make and Inspect a Control Panel</p>
+              <p class="fragment">Zero, cut, and calipers.</p>
             </section>
           </Presentation>
         </section>
@@ -167,45 +274,133 @@ import PartClues from "../../../../assets/courses/eng-design-fab/img/part-clues-
         <section id="build">
           <h2>Build</h2>
 
-          <h3>Prepare: See the Corners</h3>
+          <p>
+            Today you finish the panel&#39;s design, prepare its other two toolpaths, and post
+            the job for the Genmitsu. You work in your own documents from Session 8.
+          </p>
+
+          <h3>Step 1: Add the Button Hole</h3>
+          <p>
+            <b>Why:</b> the panel needs a hole for a button, and the design is where it
+            starts.
+          </p>
           <ol>
+            <li>Open your Panel document. Start a sketch on the panel&#39;s top face.</li>
             <li>
-              In your tray job, draw a <b>square</b> 30 &times; 30 mm in an empty corner
-              of the sheet with VCarve&#39;s own drawing tool. Pocket it 2 mm deep with the
-              1/8 in bit and preview it.
+              Draw a circle, 28 mm across. Its center is 40 mm from the right edge and
+              halfway up. Your panel is centered on the origin, so that is 35 mm right of
+              the origin, level with it.
             </li>
-            <li>
-              Zoom into one inside corner. <b>Predict</b> how it will change with the
-              1/4 in bit, then switch the bit, recalculate, and look again.
-            </li>
-            <li>Write down what you saw both times, then <b>delete the square and its toolpath</b>.</li>
+            <li><b>Extrude</b> it with <b>Remove</b>, <b>Through all</b>.</li>
           </ol>
 
           <hr class="my-4" />
 
-          <h3>Prepare: Tabs</h3>
+          <h3>Step 2: Add the Label</h3>
           <p>
-            Edit the outline&#39;s profile and turn on <b>tabs</b>: four, about 6 mm long
-            and 2 mm thick, spaced around the tray. Recalculate and preview: the outline
-            should stop short of cutting through at each tab.
+            <b>Why:</b> a label tells a player which side is theirs, and it is the same cut
+            the cabinet&#39;s labels will use.
           </p>
+          <ol>
+            <li>Start a new sketch on the top face and choose the <b>Text</b> tool.</li>
+            <li>
+              Click two corners on the left half of the panel to make the text box, and type{" "}
+              <b>1P</b>. Turn on <b>bold</b>.
+            </li>
+            <li>
+              Dimension the box&#39;s height to <b>25 mm</b>. Keep the letters at least 10 mm
+              from every edge and from the hole.
+            </li>
+            <li><b>Extrude</b> the letters with <b>Remove</b>, <b>1.5 mm</b> deep.</li>
+          </ol>
+          <Image
+            src={PanelDrawing}
+            alt="The finished panel: 150 by 100 mm with 6 mm rounded corners, a 28 mm through hole, and the label 1P, 25 mm tall and 1.5 mm deep"
+            width={600}
+            class="img-fluid d-block mx-auto my-3"
+          />
 
           <hr class="my-4" />
 
-          <h3>Prepare: The Order</h3>
+          <h3>Step 3: Save a Version and Update the CAM Tab</h3>
           <p>
-            In the toolpath list, put the toolpaths in this order: <b>the pocket, the
-            holes, and the outline last</b>. Preview the whole job once more and check
-            all five things from the slides.
+            <b>Why:</b> CAM Studio only sees saved versions, so your hole and label are
+            invisible to it until you make one.
           </p>
+          <ol>
+            <li>In your Panel document, create a version named <b>v2 hole and label</b>.</li>
+            <li>
+              In your Panel CAM document, in <b>Components</b>, click the blue update icon
+              on your panel (or right-click &rarr; <b>Update linked document</b>) &rarr;{" "}
+              <b>Update all</b>. The hole and the label appear.
+            </li>
+          </ol>
 
           <hr class="my-4" />
 
-          <h3>Prepare: Save for the Genmitsu</h3>
+          <h3>Step 4: The Button Hole Toolpath</h3>
           <p>
-            Save the toolpaths using <b>the post on the Genmitsu&#39;s card</b>, as{" "}
-            <b class="text-sn-theme">tray-</b> plus your name. Save the VCarve file
-            too. Your instructor checks your preview before Session 10.
+            <b>Why:</b> the toolpath needs to know which edge to clear inside, and how deep
+            &ldquo;through&rdquo; is for your board.
+          </p>
+          <ol>
+            <li>Edit the red <b>Button hole</b> toolpath and open <b>Drive edges</b>.</li>
+            <li>Click the hole&#39;s <b>top</b> edge. Hover until it lights up, then click.</li>
+            <li>
+              Open <b>Heights</b>. Set <b>End height</b> to minus your measured thickness: for
+              a 12.2 mm board, <b>-12.2</b>.
+            </li>
+            <li>Click <b>Ok</b>, then regenerate it.</li>
+          </ol>
+
+          <hr class="my-4" />
+
+          <h3>Step 5: The Label Toolpath</h3>
+          <p>
+            <b>Why:</b> every closed shape you want cleared has to be picked, including the P&#39;s
+            counter, or the P comes out as a solid blob.
+          </p>
+          <ol>
+            <li>Edit the red <b>Label</b> toolpath and open <b>Drive edges</b>.</li>
+            <li>
+              Pick three edges, each on a top edge, not inside a letter: the{" "}
+              <b>1</b>, the outside of the <b>P</b>, and the <b>counter</b> inside the P.{" "}
+              <b>Drive edges (3)</b> means you have them all.
+            </li>
+            <li>Click <b>Ok</b>, then regenerate it.</li>
+          </ol>
+
+          <hr class="my-4" />
+
+          <h3>Step 6: Verify the Whole Panel</h3>
+          <p>
+            <b>Why:</b> this is the last free look before the wood. Check it as if you were
+            the machine.
+          </p>
+          <p>
+            Check the order in the list: <b>Label, Button hole, Outline</b>. Then click
+            the <b>setup&#39;s</b> &#9654; button, choose <b>Verify</b>, and go to the end. Check
+            each of these:
+          </p>
+          <ul>
+            <li>The label is cleared to a flat floor, and the P&#39;s counter is still standing.</li>
+            <li>The button hole is open all the way through.</li>
+            <li>The panel stands in its outline channel, with the thin skin at the bottom.</li>
+            <li>Zoom in: the inside corners of the 1 and the P are round.</li>
+          </ul>
+
+          <hr class="my-4" />
+
+          <h3>Step 7: Post for the Genmitsu</h3>
+          <p>
+            <b>Why:</b> the machine reads moves, not CAM Studio.
+          </p>
+          <p>
+            Right-click the <b>setup</b> &rarr; <b>Post child operations</b>. Name the file{" "}
+            <b class="text-sn-theme">panel-</b> plus your name and <b>-v1</b>. Choose{" "}
+            <b>Store file in a new tab</b>, then <b>Export</b>. The file appears as a new
+            tab in your CAM document, kept beside the design that made it. Your instructor
+            checks your Verify before Session 10.
           </p>
         </section>
 
@@ -217,12 +412,12 @@ import PartClues from "../../../../assets/courses/eng-design-fab/img/part-clues-
 
           <div class="text-start">
             <dl>
-              <dt>Did the corners grow with the bigger bit?</dt>
-              <dd>They should: the radius doubled, from about 1.6 mm to about 3.2 mm.</dd>
-              <dt>Does the outline stop at each tab in the preview?</dt>
-              <dd>If it cuts straight through, tabs are off or their thickness is zero.</dd>
-              <dt>Is the outline last in the list?</dt>
-              <dd>The tray has to stay held while the pocket and holes are cut.</dd>
+              <dt>Is the button hole&#39;s end height minus your thickness?</dt>
+              <dd>Left at the template&#39;s -12, a thicker board keeps a floor in its hole.</dd>
+              <dt>Does the label toolpath say Drive edges (3)?</dt>
+              <dd>With two, the P&#39;s counter is missing, and the P comes out as a solid blob.</dd>
+              <dt>Is the outline last?</dt>
+              <dd>The panel has to stay held in the board while the label and the hole are cut.</dd>
             </dl>
           </div>
         </section>
@@ -236,9 +431,9 @@ import PartClues from "../../../../assets/courses/eng-design-fab/img/part-clues-
           <p>Answer these on your own. Reflections are individual, even when the rest of the session was team work.</p>
 
           <ol>
-            <li>Why is your tray&#39;s pocket drawn with 4 mm corners instead of square ones?</li>
-            <li>What could happen if the outline had no tabs, or if it were cut before the pocket?</li>
-            <li>An arcade control panel needs a square hole for a square switch. Which machine would you send it to, and why?</li>
+            <li>Why is the button hole cut as a pocket and not as a profile with the bit inside the edge?</li>
+            <li>A classmate wants to carve their initials 10 mm tall on the router. What will happen, and what would you tell them?</li>
+            <li>Why does the outline come last in the list of toolpaths?</li>
           </ol>
         </section>
 
@@ -249,8 +444,9 @@ import PartClues from "../../../../assets/courses/eng-design-fab/img/part-clues-
           <h2>Submit</h2>
 
           <p>
-            Submit your sheet: the two corner previews, your tab settings, the toolpath
-            order, the name of your saved file, and your reflection.
+            Submit your sheet: the hole&#39;s end height, the label&#39;s drive edges, the
+            toolpath order, what Verify showed, your posted file&#39;s name, and your
+            reflection.
           </p>
 
           <h1

@@ -136,7 +136,7 @@ function cadCamCnc() {
   let b = "";
   const cols = [
     { x: 30, title: "CAD", q: "What shape?", tool: "OnShape" },
-    { x: 350, title: "CAM", q: "How will it be made?", tool: "slicer · Pulse · VCarve" },
+    { x: 350, title: "CAM", q: "How will it be made?", tool: "slicer · Pulse · CAM Studio" },
     { x: 670, title: "CNC", q: "Make it", tool: "printer · laser · router" },
   ];
   for (const c of cols) {
@@ -200,7 +200,7 @@ function fourSteps() {
   let b = "";
   const steps = [
     { name: "Design", q: "What shape?", tool: "OnShape" },
-    { name: "Prepare", q: "How will the machine make it?", tool: "slicer · Pulse · VCarve" },
+    { name: "Prepare", q: "How will the machine make it?", tool: "slicer · Pulse · CAM Studio" },
     { name: "Make", q: "Run it safely", tool: "printer · laser · router" },
     { name: "Inspect", q: "Did it match the design?", tool: "calipers" },
   ];
@@ -329,7 +329,7 @@ function kerf() {
 }
 
 // ---------------------------------------------------------------------------
-// Sessions 8-10: the router, in VCarve's words.
+// Sessions 8-10: the router, in CAM Studio's words.
 
 const WOODC = "rgb(150,120,85)";
 const WOOD_EDGEC = "rgb(200,170,130)";
@@ -388,7 +388,7 @@ function passDepth() {
   });
   b += line(40, 50, 40, 95, { width: 3, end: "arrow-c" });
   b += text(30, 80, "1.5", { size: 15, fill: CYAN, anchor: "end" });
-  b += text(380, 286, "VCarve calls it Pass Depth. Too much per pass snaps a small bit.", { size: 15, fill: WARN });
+  b += text(380, 286, "CAM Studio calls it Step down. Too much per pass snaps a small bit.", { size: 15, fill: WARN });
   return svg(780, 306, b);
 }
 
@@ -413,6 +413,7 @@ function insideCorner() {
   return svg(900, 330, b);
 }
 
+// Session 12 still teaches VCarve tabs; retire this with its rewrite.
 function tabs() {
   let b = "";
   b += rect(40, 40, 600, 300, { fill: "rgb(60,48,34)" });
@@ -429,34 +430,124 @@ function tabs() {
   return svg(680, 390, b);
 }
 
-export const TRAY = { w: 120, h: 70, pocketW: 70, pocketH: 40, pocketR: 4, pocketDepth: 4, holeD: 10, holeX: 12 };
+/** Side view: the outline's last pass stops short, and the thin skin left holds the part. */
+function onionSkin() {
+  const S = 22; // px per mm
+  const T = 12;
+  const skin = 0.5;
+  const top = 60;
+  let b = "";
+  b += text(360, 32, "The outline, side view, on 12 mm stock", { size: 17 });
+  b += rect(40, top, 640, T * S, { fill: WOODC, stroke: WOOD_EDGEC });
+  // the cut channel: one bit wide, down to the skin
+  b += rect(330, top, 3.175 * S, (T - skin) * S, { fill: "rgb(20,20,32)" });
+  b += rect(330, top + (T - skin) * S, 3.175 * S, skin * S, { fill: WARN });
+  b += text(185, top + (T * S) / 2 + 6, "the part", { size: 18 });
+  b += text(560, top + (T * S) / 2 + 6, "the waste", { size: 18 });
+  b += line(366, top + T * S + 2, 366, top + T * S + 22, { stroke: WARN, width: 1.5 });
+  b += text(366, top + T * S + 40, "0.5 mm skin, left uncut", { size: 16, fill: WARN });
+  b += text(360, top + T * S + 70, "The skin holds the part still until the job ends. Then snap it out and sand the edge.", { size: 15, fill: DIM });
+  return svg(720, top + T * S + 90, b);
+}
 
-function trayDrawing() {
-  const t = TRAY;
-  const S = 5; // px per mm
+/** The mini control panel cut in Sessions 8-10: an outline, a button hole, a label. */
+export const PANEL = { w: 150, h: 100, r: 6, t: 12, holeD: 28, holeX: 110, holeY: 50, label: "1P", labelH: 25, labelX: 20, labelDepth: 1.5 };
+
+function panelDrawing({ outlineOnly = false } = {}) {
+  const p = PANEL;
+  const S = 4; // px per mm
   const ox = 90;
   const oy = 60;
   const X = (x) => ox + x * S;
-  const Y = (y) => oy + (t.h - y) * S;
+  const Y = (y) => oy + (p.h - y) * S;
   let b = "";
-  b += rect(X(0), Y(t.h), t.w * S, t.h * S, { stroke: WHITE, width: 2.5 });
-  const px = (t.w - t.pocketW) / 2;
-  const py = (t.h - t.pocketH) / 2;
-  b += `  <rect x="${X(px)}" y="${Y(py + t.pocketH)}" width="${t.pocketW * S}" height="${t.pocketH * S}" rx="${t.pocketR * S}" fill="rgba(27,212,215,0.15)" stroke="${CYAN}" stroke-width="2.5" />\n`;
-  for (const hx of [t.holeX, t.w - t.holeX]) {
-    b += `  <circle cx="${X(hx)}" cy="${Y(t.h / 2)}" r="${(t.holeD / 2) * S}" fill="none" stroke="${WARN}" stroke-width="2.5" />\n`;
+  b += `  <rect x="${X(0)}" y="${Y(p.h)}" width="${p.w * S}" height="${p.h * S}" rx="${p.r * S}" fill="none" stroke="${WHITE}" stroke-width="2.5" />\n`;
+  if (!outlineOnly) {
+    b += `  <circle cx="${X(p.holeX)}" cy="${Y(p.holeY)}" r="${(p.holeD / 2) * S}" fill="none" stroke="${WARN}" stroke-width="2.5" />\n`;
+    // cap height is about 0.72 of the font size
+    const base = p.holeY - p.labelH / 2;
+    b += `  <text x="${X(p.labelX)}" y="${Y(base)}" fill="rgba(27,212,215,0.15)" stroke="${CYAN}" stroke-width="2" font-size="${(p.labelH / 0.72) * S}" font-weight="bold" ${FONT}>${p.label}</text>\n`;
+    b += text(X(p.holeX), Y(p.holeY) + 6, `Ø${p.holeD} thru`, { size: 16, fill: WARN });
+    b += text(X(p.holeX), Y(p.holeY) + (p.holeD / 2) * S + 22, `center ${p.w - p.holeX} from the right edge,`, { size: 13, fill: DIM });
+    b += text(X(p.holeX), Y(p.holeY) + (p.holeD / 2) * S + 38, "halfway up", { size: 13, fill: DIM });
+    b += text(X(p.labelX), Y(p.holeY + p.labelH / 2) - 12, `${p.label}: bold, ${p.labelH} tall, ${p.labelDepth} mm deep, ${p.labelX} from the left edge`, { size: 14, fill: CYAN, anchor: "start" });
   }
   // dimensions
-  b += line(X(0), Y(0) + 30, X(t.w), Y(0) + 30, { stroke: DIM, width: 1.5 });
-  b += text(X(t.w / 2), Y(0) + 52, `${t.w}`, { size: 18 });
-  b += line(X(0) - 30, Y(0), X(0) - 30, Y(t.h), { stroke: DIM, width: 1.5 });
-  b += text(X(0) - 40, Y(t.h / 2) + 6, `${t.h}`, { size: 18, anchor: "end" });
-  b += text(X(t.w / 2), Y(t.h / 2) - 6, `pocket ${t.pocketW} × ${t.pocketH}, R${t.pocketR}`, { size: 16, fill: CYAN });
-  b += text(X(t.w / 2), Y(t.h / 2) + 18, `${t.pocketDepth} mm deep`, { size: 16, fill: CYAN });
-  b += text(X(t.holeX), Y(t.h / 2) - 34, `Ø${t.holeD} thru`, { size: 15, fill: WARN });
-  b += text(X(t.holeX), Y(t.h / 2) + 46, `${t.holeX} from edge`, { size: 13, fill: DIM });
-  b += text(X(t.w / 2), Y(t.h) - 20, "Tray, 12 mm Baltic birch · all dimensions mm · holes centered top to bottom", { size: 15, fill: DIM });
-  return svg(X(t.w) + 60, Y(0) + 70, b);
+  b += line(X(0), Y(0) + 30, X(p.w), Y(0) + 30, { stroke: DIM, width: 1.5 });
+  b += text(X(p.w / 2), Y(0) + 52, `${p.w}`, { size: 18 });
+  b += line(X(0) - 30, Y(0), X(0) - 30, Y(p.h), { stroke: DIM, width: 1.5 });
+  b += text(X(0) - 40, Y(p.h / 2) + 6, `${p.h}`, { size: 18, anchor: "end" });
+  b += text(X(p.w) - 4, Y(p.h) + 22, `R${p.r}`, { size: 14, fill: DIM, anchor: "end" });
+  const title = outlineOnly
+    ? `Session 8: the outline only · ${p.t} mm Baltic birch · mm`
+    : `Mini control panel · ${p.t} mm Baltic birch · all dimensions mm`;
+  b += text(X(p.w / 2), Y(p.h) - 20, title, { size: 15, fill: DIM });
+  return svg(X(p.w) + 60, Y(0) + 70, b);
+}
+
+/** CAM Studio machines a part, not a sketch: the sketch is extruded to the measured thickness. */
+function sketchToPart() {
+  let b = "";
+  b += text(170, 34, "Sketch", { size: 22, weight: "bold", fill: CYAN });
+  b += `  <rect x="50" y="80" width="240" height="160" rx="14" fill="none" stroke="${WHITE}" stroke-width="2.5" stroke-dasharray="8 5" />\n`;
+  b += text(170, 280, "flat lines, no thickness", { size: 15, fill: DIM });
+  b += text(170, 302, "CAM Studio cannot cut it", { size: 15, fill: WARN });
+  b += line(320, 160, 420, 160, { width: 3, end: "arrow-c" });
+  b += text(370, 140, "Extrude", { size: 16, fill: CYAN });
+  b += text(370, 190, "to the board's", { size: 14, fill: DIM });
+  b += text(370, 208, "measured t", { size: 14, fill: DIM });
+  b += text(600, 34, "Part", { size: 22, weight: "bold", fill: CYAN });
+  // a slab in oblique view
+  b += poly([[470, 120], [690, 120], [740, 80], [520, 80]], { fill: "rgb(185,150,110)", stroke: WOOD_EDGEC });
+  b += poly([[470, 120], [690, 120], [690, 200], [470, 200]], { fill: WOODC, stroke: WOOD_EDGEC });
+  b += poly([[690, 120], [740, 80], [740, 160], [690, 200]], { fill: "rgb(120,95,68)", stroke: WOOD_EDGEC });
+  b += line(760, 82, 760, 158, { stroke: WARN, width: 2 });
+  b += text(770, 126, "t", { size: 20, weight: "bold", fill: WARN, anchor: "start" });
+  b += text(600, 280, "a solid as thick as the real board", { size: 15, fill: DIM });
+  b += text(600, 302, "CAM Studio can cut this", { size: 15, fill: CYAN });
+  return svg(820, 320, b);
+}
+
+/** Why router text must be big: a letter's stroke has to be wider than the bit. */
+function letterStrokes() {
+  const S = 22; // px per mm
+  const bit = 3.175;
+  let b = "";
+  const cols = [
+    { x: 200, stroke: 2, title: "11 mm letters", note: "stroke about 2 mm:", note2: "the bit does not fit", ok: false },
+    { x: 560, stroke: 6, title: "25 mm letters", note: "stroke about 6 mm:", note2: "the bit fits and clears it", ok: true },
+  ];
+  for (const c of cols) {
+    const w = c.stroke * S;
+    b += text(c.x, 34, c.title, { size: 20, weight: "bold", fill: CYAN });
+    b += rect(c.x - w / 2, 60, w, 180, { fill: "rgb(20,20,32)", stroke: WHITE, width: 2 });
+    b += `  <circle cx="${c.x}" cy="150" r="${(bit / 2) * S}" fill="${c.ok ? CYAN_FILL : "rgba(255,150,60,0.35)"}" stroke="${c.ok ? CYAN : WARN}" stroke-width="2.5" />\n`;
+    b += text(c.x, 272, c.note, { size: 15, fill: DIM });
+    b += text(c.x, 292, c.note2, { size: 15, fill: c.ok ? CYAN : WARN });
+  }
+  b += text(380, 326, "The circle is the 1/8 in (3.175 mm) bit, to scale.", { size: 15, fill: DIM });
+  return svg(760, 344, b);
+}
+
+/** Two ways to cut a round hole, from above. */
+function holeAsPocket() {
+  const R = 84;
+  const bitR = 11;
+  let b = "";
+  const cols = [
+    { x: 200, title: "Profile, inside", note: "cuts a ring and leaves a loose disc", note2: "next to the spinning bit", ok: false },
+    { x: 580, title: "Pocket", note: "clears the whole circle,", note2: "so nothing is left loose", ok: true },
+  ];
+  for (const c of cols) {
+    b += text(c.x, 34, c.title, { size: 20, weight: "bold", fill: CYAN });
+    b += rect(c.x - 130, 60, 260, 220, { fill: WOODC, stroke: WOOD_EDGEC });
+    b += `  <circle cx="${c.x}" cy="170" r="${R}" fill="rgb(20,20,32)" />\n`;
+    if (!c.ok) b += `  <circle cx="${c.x}" cy="170" r="${R - 2 * bitR}" fill="${WARN}" />\n`;
+    else for (let r = R - bitR; r > 0; r -= 1.6 * bitR) b += `  <circle cx="${c.x}" cy="170" r="${r}" fill="none" stroke="${CYAN}" stroke-width="1.5" stroke-dasharray="5 4" />\n`;
+    b += text(c.x, 310, c.note, { size: 15, fill: DIM });
+    b += text(c.x, 330, c.note2, { size: 15, fill: c.ok ? CYAN : WARN });
+  }
+  return svg(780, 350, b);
 }
 
 // ---------------------------------------------------------------------------
@@ -555,7 +646,12 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   emit("pass-depth-diagram", passDepth());
   emit("inside-corner-diagram", insideCorner());
   emit("tabs-diagram", tabs());
-  emit("tray-drawing", trayDrawing());
+  emit("onion-skin-side-diagram", onionSkin());
+  emit("panel-drawing", panelDrawing());
+  emit("panel-outline-drawing", panelDrawing({ outlineOnly: true }));
+  emit("sketch-to-part-diagram", sketchToPart());
+  emit("letter-strokes-diagram", letterStrokes());
+  emit("hole-as-pocket-diagram", holeAsPocket());
   emit("sheet-layout-diagram", sheetLayout());
   const LASER = `${ROOT}/course-docs/assignments/eng-design-fab/unit-2/laser-files`;
   mkdirSync(LASER, { recursive: true });

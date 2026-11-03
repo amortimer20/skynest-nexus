@@ -4,12 +4,17 @@ import Presentation from "../../../../components/Presentation.astro";
 import Divider from "../../../../components/ui/Divider.astro";
 import Layout from "../../../../layouts/Layout.astro";
 
+import SketchToPart from "../../../../assets/courses/eng-design-fab/img/sketch-to-part-diagram.svg";
+import PanelDrawing from "../../../../assets/courses/eng-design-fab/img/panel-drawing.svg";
+import PanelOutline from "../../../../assets/courses/eng-design-fab/img/panel-outline-drawing.svg";
 import RouterDecisions from "../../../../assets/courses/eng-design-fab/img/router-decisions-diagram.svg";
-import ToolpathTypes from "../../../../assets/courses/eng-design-fab/img/toolpath-types-diagram.svg";
 import ProfileSides from "../../../../assets/courses/eng-design-fab/img/profile-sides-diagram.svg";
 import PassDepth from "../../../../assets/courses/eng-design-fab/img/pass-depth-diagram.svg";
-import TrayDrawing from "../../../../assets/courses/eng-design-fab/img/tray-drawing.svg";
+import OnionSkin from "../../../../assets/courses/eng-design-fab/img/onion-skin-side-diagram.svg";
 import SetupC from "../../../../assets/courses/eng-design-fab/img/setup-c.svg";
+import OutlineArrow from "../../../../assets/courses/eng-design-fab/img/cam-studio-outline-arrow.jpg";
+import RedToolpaths from "../../../../assets/courses/eng-design-fab/img/cam-studio-red-toolpaths.jpg";
+import Verify from "../../../../assets/courses/eng-design-fab/img/cam-studio-verify.jpg";
 ---
 
 <Layout>
@@ -23,7 +28,7 @@ import SetupC from "../../../../assets/courses/eng-design-fab/img/setup-c.svg";
           <i class="si-arrow-left"></i> Back
         </a>
 
-        <h1>Session 8: What the Router Needs to Know</h1>
+        <h1>Session 8: Cut a Panel Out</h1>
 
         <Divider variant="8" classes="mb-5" />
 
@@ -32,28 +37,85 @@ import SetupC from "../../../../assets/courses/eng-design-fab/img/setup-c.svg";
           <Presentation>
             <section>
               <h2>Session 8</h2>
-              <h3 class="text-sn-theme">What the Router Needs to Know</h3>
+              <h3 class="text-sn-theme">Cut a Panel Out</h3>
             </section>
 
             <section>
-              <h2>The Laser&#39;s Kerf Was a Fraction of a Millimeter</h2>
+              <h2>The Laser Only Needed Lines</h2>
               <p>
-                In Session 7, the beam took away a few tenths of a millimeter, and you
-                had to measure carefully to find it.
+                In Session 7 you sent the laser a flat drawing. It burned along each line,
+                and the beam went through the sheet whether it was 3 mm or 6 mm thick.
               </p>
               <p class="fragment">
-                <b class="text-sn-theme">The router&#39;s bit is 3.175 mm across.</b>{" "}
-                It is the third machine, the one that cuts thick wood and carves
-                pockets &mdash; and almost every decision you make for it comes back to
-                that bit being a real, round tool with a real width.
+                <b class="text-sn-theme">The router cuts thick wood in layers, so it has to
+                know how deep the wood goes.</b> A flat drawing cannot tell it that. This
+                block is about the third machine, and today you prepare your first part for
+                it: a plain panel, cut out of a board.
               </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>CAM Studio Cuts a Part, Not a Sketch</h2>
+              <p>
+                A <b>sketch</b> is flat lines with no thickness. A <b>part</b> is a solid,
+                and its thickness is what tells the router how far down to cut.
+              </p>
+              <p class="fragment">
+                So the first step for every router job is the one you already know from the
+                printer: draw the outline in a sketch, then <b>extrude</b> it into a solid.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>CAM Studio Cuts a Part, Not a Sketch</h2>
+              <Image
+                src={SketchToPart}
+                alt="Left, a dashed rounded rectangle labeled Sketch: flat lines, no thickness, CAM Studio cannot cut it. An arrow labeled Extrude, to the board's measured t, points right to a solid slab labeled Part, with its thickness t marked: a solid as thick as the real board, CAM Studio can cut this"
+                class="img-fluid"
+              />
+              <p class="fragment">
+                <b class="text-sn-theme">Extrude it to the thickness you measure, not the
+                one on the label.</b> CAM Studio measures every depth from your part. Model
+                12 mm and clamp an 18 mm board, and every cut stops 6 mm short: the outline
+                never comes through.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Your First Router Part</h2>
+              <p>
+                Sessions 8, 9, and 10 build one part: a <b>mini control panel</b>, the
+                arcade cabinet&#39;s panel at small size. It has an outline, a button hole,
+                and a label.
+              </p>
+              <Image
+                src={PanelDrawing}
+                alt="The mini control panel: 150 by 100 mm with 6 mm rounded corners, a 28 mm through hole whose center is 40 mm from the right edge and halfway up, and the label 1P, bold, 25 mm tall and 1.5 mm deep, 20 mm from the left edge. 12 mm Baltic birch"
+                class="img-fluid"
+                width={560}
+              />
+            </section>
+
+            <section data-auto-animate>
+              <h2>Your First Router Part</h2>
+              <p>
+                <b class="text-sn-theme">Today is only the outline.</b> Session 9 adds the
+                hole and the label, and Session 10 cuts the whole panel.
+              </p>
+              <Image
+                src={PanelOutline}
+                alt="The same panel with only its outline: 150 by 100 mm with 6 mm rounded corners"
+                class="img-fluid"
+                width={560}
+              />
             </section>
 
             <section data-auto-animate data-auto-animate-restart>
               <h2>A Drawing Leaves Five Questions Open</h2>
               <p>
-                Your OnShape drawing says what shape the tray is. It does not say how a
-                spinning bit should make it.
+                Your OnShape part says what shape the panel is. It does not say how a
+                spinning bit should make it. Before the router can cut, someone has to answer
+                five questions.
               </p>
             </section>
 
@@ -65,31 +127,56 @@ import SetupC from "../../../../assets/courses/eng-design-fab/img/setup-c.svg";
                 class="img-fluid"
               />
               <p class="fragment">
-                Answering them is the Prepare step for the router, and you do it in{" "}
-                <b>VCarve Pro</b>. The next five slides take them one at a time.
+                Answering them is the <b>Prepare</b> step for the router. Each answer becomes
+                one setting in a <b>toolpath</b>: the route the bit follows, and how.
               </p>
             </section>
 
             <section>
-              <h2>1. Which Line: Three Kinds of Toolpath</h2>
-              <Image
-                src={ToolpathTypes}
-                alt="Three toolpath types: Profile cuts along the outline; Pocket clears out an interior area; Drill plunges straight down at a point"
-                class="img-fluid"
-              />
+              <h2>The Template Answers Three of Them</h2>
+              <p>
+                You will not build a toolpath from nothing. You copy a <b>template</b>: a
+                CAM Studio job your instructor set up once for the Genmitsu.
+              </p>
+              <div class="table-responsive">
+                <table class="table table-dark table-sm small">
+                  <thead>
+                    <tr><th>Question</th><th>Who answers it</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr class="fragment"><td>3. How deep, and how much per pass</td><td>The template</td></tr>
+                    <tr class="fragment"><td>4. Which bit</td><td>The template: the 1/8 in (3.175 mm) end mill</td></tr>
+                    <tr class="fragment"><td>5. Where is zero</td><td>The template: the board&#39;s front-left corner, on top</td></tr>
+                    <tr class="fragment"><td>1. Which line, and 2. Which side</td><td><b class="text-sn-theme">You</b>, for every part</td></tr>
+                  </tbody>
+                </table>
+              </div>
               <p class="fragment">
-                <b>Profile</b> follows a line, <b>Pocket</b> clears an area to a depth,
-                and <b>Drill</b> plunges straight down. A drilled hole is exactly as
-                wide as the bit, so a 10 mm hole is a profile, not a drill.
+                You still need to understand all five, because a wrong answer to any of them
+                shows up in the wood. The next slides take them one at a time.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>1. Which Line: the Bottom Edge</h2>
+              <p>
+                A toolpath follows edges of your part, called its <b>drive edges</b>. For an
+                outline, you pick the edge that runs all the way around the bottom of the
+                panel.
+              </p>
+              <p class="fragment">
+                <b>Why the bottom?</b> The template stops the outline a set distance above
+                the edge you pick. Pick the bottom, and that distance is measured from the
+                bottom of the board, whatever its thickness.
               </p>
             </section>
 
             <section data-auto-animate data-auto-animate-restart>
               <h2>2. Which Side of the Line</h2>
               <p>
-                A bit has width, so following your line with its center would cut half
-                a bit into your part. <b>Predict:</b> to cut out a tray at full size,
-                should the bit run outside the line, inside it, or on it?
+                The bit is 3.175 mm wide. If its center ran right on your edge, half the bit
+                would cut into the panel. <b>Predict:</b> to cut the panel out at full size,
+                should the bit run outside the edge, inside it, or on it?
               </p>
             </section>
 
@@ -101,9 +188,26 @@ import SetupC from "../../../../assets/courses/eng-design-fab/img/setup-c.svg";
                 class="img-fluid"
               />
               <p class="fragment">
-                <b class="text-sn-theme">Outside for a part, inside for a hole.</b>{" "}
-                VCarve moves the path by half the bit&#39;s width for you, as long as you
-                pick the right side.
+                <b class="text-sn-theme">Outside for a part you keep.</b> A toolpath that
+                follows an edge like this is called a <b>profile</b>. Cut on the wrong side,
+                and the panel comes out one bit&#39;s width small each way: 146.8 &times;
+                96.8 mm instead of 150 &times; 100.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>2. Which Side of the Line</h2>
+              <Image
+                src={OutlineArrow}
+                alt="CAM Studio with an outline toolpath open. The panel's bottom edge is highlighted all the way around, and two red arrows sit on it: one along the edge and one pointing away from the part"
+                class="img-fluid"
+                width={720}
+              />
+              <p class="fragment">
+                CAM Studio draws two red arrows on the edge you pick. One points along the
+                edge; the other points across it, to one side.{" "}
+                <b class="text-sn-theme">The side arrow points where the bit goes.</b> For a
+                part you keep, it points away from the part.
               </p>
             </section>
 
@@ -113,41 +217,63 @@ import SetupC from "../../../../assets/courses/eng-design-fab/img/setup-c.svg";
                 src={PassDepth}
                 alt="Side view of a 4 mm pocket cut in three passes: 1.5 mm, then 3.0 mm, then the last 1.0 mm to 4.0 mm"
                 class="img-fluid"
-                width={640}
+                width={600}
               />
               <p class="fragment">
-                <b>Cut depth</b> is how deep the toolpath goes in total.{" "}
-                <b>Pass depth</b> is how much it takes each time around. A small bit
-                cutting too deep in one pass snaps &mdash; so a 4 mm pocket at 1.5 mm
-                per pass is three passes, and a 12 mm outline is eight.
+                A small bit cutting too deep in one go snaps, so the router cuts in layers
+                called <b>passes</b>. CAM Studio calls the depth of each one the{" "}
+                <b>step down</b>. The template sets it to 1.5 mm, so a 12 mm outline takes
+                eight passes around the panel.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>3. How Deep: Not Quite Through</h2>
+              <p>
+                On the last pass of an outline, the bit reaches the bottom of the board, and
+                the panel is cut loose. <b>Predict:</b> what does a loose piece of wood do
+                next to a bit spinning at 6,000 RPM?
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>3. How Deep: Not Quite Through</h2>
+              <Image
+                src={OnionSkin}
+                alt="Side view of 12 mm stock: the part on the left, the waste on the right, and the cut channel between them stopping 0.5 mm above the bottom, leaving a thin skin"
+                class="img-fluid"
+                width={560}
+              />
+              <p class="fragment">
+                It can be thrown, or dragged into the bit and gouged. So the template stops
+                the outline 0.5 mm short of the bottom. That thin layer is an{" "}
+                <b class="text-sn-theme">onion skin</b>: it holds the panel still until the
+                job ends. You snap the panel out and sand the edge.
               </p>
             </section>
 
             <section>
               <h2>4. Which Bit</h2>
               <p>
-                Bits come in many sizes. A bigger one cuts faster and is harder to
-                snap; a smaller one fits into tighter corners.
+                Bits come in many sizes. A bigger one cuts faster and is harder to break; a
+                smaller one fits into tighter places.
               </p>
               <p class="fragment">
-                The shop&#39;s router work uses a <b>1/8 in (3.175 mm) end mill</b>. You
-                choose it from VCarve&#39;s tool list, and VCarve uses its size for the
-                side of every line and the shape of every corner &mdash; Session 9&#39;s
-                topic.
+                The template uses the shop&#39;s <b>1/8 in (3.175 mm) end mill</b>, a flat-bottomed
+                bit that cuts with its sides and its tip. Its width is the number behind the
+                side arrow, and Session 9 shows what its round shape does to corners.
               </p>
             </section>
 
             <section data-auto-animate data-auto-animate-restart>
               <h2>5. Where Is Zero?</h2>
               <p>
-                Every move in the job is measured from one point. In VCarve&#39;s{" "}
-                <b>Job Setup</b> you say where it is: the <b>front-left corner</b> of the
-                sheet, on its <b>top surface</b>. You also type in the sheet&#39;s
-                thickness, <i>measured</i>, not read off the label.
+                Every move in the job is measured from one point, called <b>zero</b>. The
+                template puts it at the board&#39;s <b>front-left corner, on top</b>.
               </p>
               <p class="fragment">
-                At the machine, you set the same point using its card. If the two do
-                not match, the whole job lands somewhere else.
+                At the machine, you set zero at that same corner, using its card. If the file
+                and the machine disagree, the whole job lands somewhere else.
               </p>
             </section>
 
@@ -157,37 +283,52 @@ import SetupC from "../../../../assets/courses/eng-design-fab/img/setup-c.svg";
                 src={SetupC}
                 alt="Session 3's Router Setup C: the stock clamped correctly, but zero set on the back-right corner of the stock"
                 class="img-fluid"
-                width={520}
+                width={500}
               />
               <p class="fragment">
-                This is Session 3&#39;s Setup C: a zero on the wrong corner sends the bit
-                into the clamps. <b class="text-sn-theme">The file&#39;s zero and the
-                machine&#39;s zero have to be the same corner.</b>
+                This is Session 3&#39;s Setup C: zero on the wrong corner sends the bit into
+                the clamps.{" "}
+                <b class="text-sn-theme">The file&#39;s zero and the machine&#39;s zero have
+                to be the same corner.</b>
               </p>
             </section>
 
-            <section>
-              <h2>OnShape Hands VCarve a DXF</h2>
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Red Means &ldquo;Pick My Edges&rdquo;</h2>
               <p>
-                VCarve works from flat lines. OnShape can export a <b>sketch</b> as a{" "}
-                <b>DXF</b>, so you draw the tray&#39;s outline, pocket, and holes in one
-                sketch and export just that.
+                When you swap your panel into the template, every toolpath keeps its
+                settings but loses the edges it followed, because those edges belonged to the
+                template&#39;s sample part.
               </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Red Means &ldquo;Pick My Edges&rdquo;</h2>
+              <Image
+                src={RedToolpaths}
+                alt="CAM Studio's job list after swapping in a new part: the machine, setup, and tool are still there, and the two toolpaths are shown in red"
+                class="img-fluid"
+                width={720}
+              />
               <p class="fragment">
-                Same rule as every file so far: <b>a DXF is a finished shape</b>. To
-                change a dimension, change the sketch and export again.
+                <b class="text-sn-theme">Red is not broken.</b> It means the toolpath is
+                waiting for you to answer &ldquo;which line?&rdquo; Today you answer it for the{" "}
+                <b>Outline</b> only. The others stay red until Session 9.
               </p>
             </section>
 
             <section>
               <h2>Today: Prepare Only</h2>
-              <p>
-                You design the tray and build all of its toolpaths. Nothing is cut until
-                Session 10.
-              </p>
+              <Image
+                src={Verify}
+                alt="CAM Studio's Verify view: the stock shown as the cut would leave it, with a slider and play controls below"
+                class="img-fluid"
+                width={680}
+              />
               <p class="fragment">
-                VCarve&#39;s preview shows the cut before it happens. Use it the way you
-                used the air cut in Session 3: a free look at every mistake.
+                Nothing is cut until Session 10. CAM Studio&#39;s <b>Verify</b> shows the cut
+                before it happens, the way the air cut did in Session 3: a free look at
+                every mistake.
               </p>
             </section>
 
@@ -195,24 +336,38 @@ import SetupC from "../../../../assets/courses/eng-design-fab/img/setup-c.svg";
               <h2>Key Terms</h2>
               <div class="text-start">
                 <dl>
+                  <dt>Part</dt>
+                  <dd>A solid with real thickness; the thing CAM Studio cuts.</dd>
+                  <dt>Toolpath</dt>
+                  <dd>The route the bit follows, with its depth and side.</dd>
+                  <dt>Drive Edges</dt>
+                  <dd>The edges of your part a toolpath follows.</dd>
                   <dt>Profile</dt>
-                  <dd>A toolpath that follows a line, outside, inside, or on it.</dd>
-                  <dt>Pocket</dt>
-                  <dd>A toolpath that clears out the area inside a shape to a depth.</dd>
-                  <dt>Pass Depth</dt>
-                  <dd>How deep the bit cuts on each pass around a toolpath.</dd>
-                  <dt>Job Setup</dt>
-                  <dd>VCarve&#39;s settings for the sheet&#39;s size, thickness, and zero point.</dd>
-                  <dt>DXF</dt>
-                  <dd>A file of flat lines, the form OnShape sketches take into VCarve.</dd>
+                  <dd>A toolpath that follows an edge, with the bit outside, inside, or on it.</dd>
+                </dl>
+              </div>
+            </section>
+
+            <section>
+              <h2>Key Terms</h2>
+              <div class="text-start">
+                <dl>
+                  <dt>Pass and Step Down</dt>
+                  <dd>One layer of a cut, and how deep each layer goes.</dd>
+                  <dt>Onion Skin</dt>
+                  <dd>A thin layer left at the bottom of a cut-out to hold the part still.</dd>
+                  <dt>Zero</dt>
+                  <dd>The point every move is measured from: the board&#39;s front-left corner, on top.</dd>
+                  <dt>Template</dt>
+                  <dd>A CAM Studio job set up once, which you copy and give your own part.</dd>
                 </dl>
               </div>
             </section>
 
             <section>
               <h2>Next Time</h2>
-              <p>Session 9: Why the Corners Are Round</p>
-              <p class="fragment">The bit&#39;s shape, holding the part down, and the order of the cuts.</p>
+              <p>Session 9: Holes, Labels, and Round Corners</p>
+              <p class="fragment">The button hole and the label, and why a round bit cannot cut a square corner.</p>
             </section>
           </Presentation>
         </section>
@@ -223,51 +378,116 @@ import SetupC from "../../../../assets/courses/eng-design-fab/img/setup-c.svg";
         <section id="build">
           <h2>Build</h2>
 
-          <h3>Design: The Tray</h3>
           <p>
-            In OnShape, draw the tray in <b>one sketch</b>: the 120 &times; 70 outline,
-            the rounded 70 &times; 40 pocket, and the two &Oslash;10 holes. Right-click
-            the sketch and export it as a <b>DXF</b>, named{" "}
-            <b class="text-sn-theme">tray-</b> plus your name.
+            Today you design the panel&#39;s outline and prepare its first toolpath. You do
+            it alone; each student needs their own panel and their own CAM job.
           </p>
+
+          <h3>Step 1: Measure the Board</h3>
+          <p>
+            <b>Why:</b> your part has to be exactly as thick as the wood, or every depth is
+            wrong. With calipers, measure a sample of the panel stock in three places and
+            write down the average. Expect something near 12 mm, but use your number.
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>Step 2: Design the Outline</h3>
+          <p>
+            <b>Why:</b> CAM Studio cuts a solid part, so the outline has to become one.
+          </p>
+          <ol>
+            <li>
+              Make a new OnShape document named <b class="text-sn-theme">Panel</b> plus your
+              name. In <b>Workspace units</b>, check that lengths are in millimeters.
+            </li>
+            <li>
+              On the <b>Top</b> plane, sketch a <b>center-point rectangle</b> on the origin,
+              150 &times; 100 mm. Round all four corners with the sketch <b>Fillet</b>, 6 mm.
+            </li>
+            <li>
+              <b>Extrude</b> the sketch by the thickness <b>you measured</b> in Step 1.
+            </li>
+            <li>
+              In the <b>Parts</b> list, rename <i>Part 1</i> to <b>Panel</b>. Every new part
+              is called <i>Part 1</i>, and in CAM Studio you will see two of them.
+            </li>
+          </ol>
           <Image
-            src={TrayDrawing}
-            alt="Dimensioned drawing of the tray: a 120 by 70 mm outline; a centered pocket 70 by 40 mm with 4 mm corner radii, 4 mm deep; two 10 mm through holes centered top to bottom, 12 mm from each end. 12 mm Baltic birch"
-            width={680}
+            src={PanelOutline}
+            alt="The panel's outline: 150 by 100 mm with 6 mm rounded corners"
+            width={560}
             class="img-fluid d-block mx-auto my-3"
           />
 
           <hr class="my-4" />
 
-          <h3>Prepare: Five Answers in VCarve</h3>
+          <h3>Step 3: Copy the Template and Bring In Your Panel</h3>
           <p>
-            Open VCarve Pro and start a new job. Your instructor will show each screen
-            once; the Genmitsu card has the settings that are specific to the machine.
+            <b>Why:</b> the template already holds the machine, the bit, zero, and safe
+            depths, so the only questions left are yours: which line and which side.
           </p>
           <ol>
             <li>
-              <b>Zero (Job Setup):</b> a sheet 150 &times; 100 mm, the thickness you{" "}
-              <b>measure</b> with calipers, Z zero on the <b>material surface</b>, and the
-              XY datum on the <b>front-left corner</b>.
-            </li>
-            <li><b>Line:</b> import your DXF and center it on the sheet.</li>
-            <li>
-              <b>Bit:</b> the 1/8 in end mill from the tool list. Check its pass depth is
-              1.5 mm.
+              Open <b>CAM Template - Genmitsu</b> from the link on the board, and make a
+              copy of it (the <b>&equiv;</b> menu). Name the copy <b>Panel CAM</b> plus your
+              name.
             </li>
             <li>
-              Build <b>three toolpaths</b>, each with the right side and depth:
-              <ul>
-                <li><b>Pocket</b> the rounded rectangle, 4 mm deep.</li>
-                <li><b>Profile, inside</b>, the two holes, all the way through.</li>
-                <li><b>Profile, outside</b>, the outline, all the way through.</li>
-              </ul>
+              In the copy&#39;s <b>CAM Studio</b> tab: <b>Insert part</b> &rarr;{" "}
+              <b>Other documents</b> &rarr; your Panel document &rarr; its Part Studio
+              &rarr; click your panel. If it says the document has changes since the last
+              version, click <b>Create a version</b>. CAM Studio only uses saved versions.
             </li>
             <li>
-              <b>Preview</b> the toolpaths and look at every cut. Then save the VCarve
-              file; Session 9 adds tabs and the order before anything is cut.
+              Point the job at your panel: right-click the job &rarr; <b>Edit</b> &rarr; in{" "}
+              <b>Bodies</b>, remove the sample (&times;) and click a face of your panel
+              &rarr; &check;. <b>The stock&#39;s height should change to your measured
+              thickness.</b> If it does not, the wrong part is selected.
+            </li>
+            <li>
+              In <b>Components</b>, right-click the sample part and <b>Delete</b> it. Your
+              toolpaths turn red: that is expected.
             </li>
           </ol>
+
+          <hr class="my-4" />
+
+          <h3>Step 4: Pick the Outline&#39;s Edge and Side</h3>
+          <p>
+            <b>Why:</b> this is the one decision the template cannot make for you.
+          </p>
+          <ol>
+            <li>
+              Open the <b>Outline</b> toolpath (right-click &rarr; Edit) and expand{" "}
+              <b>Drive edges</b>.
+            </li>
+            <li>
+              Turn on <b>Toggle loop</b>, then click the panel&#39;s <b>bottom</b> edge. The
+              whole bottom edge should light up, all the way around.
+            </li>
+            <li>
+              Find the <b>side arrow</b>. It must point <b>away</b> from the panel. If it
+              points in, click <b>Reverse</b>, the pen icon beside the loop.
+            </li>
+            <li>
+              Click <b>Ok</b>, then the toolpath&#39;s <b>regenerate</b> button. Leave{" "}
+              <b>Label</b> and <b>Button hole</b> red for now.
+            </li>
+          </ol>
+
+          <hr class="my-4" />
+
+          <h3>Step 5: Look Before You Cut</h3>
+          <p>
+            <b>Why:</b> Verify is the free mistake. A wrong side or a missing pass shows up
+            here, not in the wood.
+          </p>
+          <p>
+            Click the Outline&#39;s <b>&#9654;</b> button, then <b>Verify</b>. When it says
+            it is ready, press <b>Go to end</b>. You should see the panel standing in a
+            channel one bit wide, with a thin floor left at the bottom.
+          </p>
         </section>
 
         <Divider variant="8" classes="my-5" />
@@ -278,12 +498,12 @@ import SetupC from "../../../../assets/courses/eng-design-fab/img/setup-c.svg";
 
           <div class="text-start">
             <dl>
-              <dt>Are the holes Profile, inside, and not Drill?</dt>
-              <dd>A drill makes a hole one bit wide: 3.175 mm, not 10.</dd>
-              <dt>Is the outline outside and the holes inside?</dt>
-              <dd>Swap them and the tray comes out about 3 mm small, with holes about 3 mm too big: one bit&#39;s width each.</dd>
-              <dt>Is the thickness in Job Setup the one you measured?</dt>
-              <dd>Every &ldquo;all the way through&rdquo; depth depends on it.</dd>
+              <dt>Is your part extruded to the thickness you measured?</dt>
+              <dd>The stock height in CAM Studio shows it. A label thickness or a guess makes every depth wrong.</dd>
+              <dt>Did the whole bottom edge light up?</dt>
+              <dd>If only one side or the top edge lit up, clear it and pick again with Toggle loop on.</dd>
+              <dt>Does the side arrow point away from the panel?</dt>
+              <dd>Pointing in, the panel comes out 146.8 &times; 96.8 mm, one bit&#39;s width small each way.</dd>
             </dl>
           </div>
         </section>
@@ -297,9 +517,9 @@ import SetupC from "../../../../assets/courses/eng-design-fab/img/setup-c.svg";
           <p>Answer these on your own. Reflections are individual, even when the rest of the session was team work.</p>
 
           <ol>
-            <li>Which of the five questions do you think is easiest to get wrong, and what would the tray look like if you did?</li>
-            <li>Why is a 10 mm hole made with a profile and not with a drill?</li>
-            <li>The file&#39;s zero and the machine&#39;s zero have to be the same corner. What happens to your tray if they are not?</li>
+            <li>Why does CAM Studio need your panel extruded to the board&#39;s real thickness? What would happen if you modeled 12 mm and clamped an 18 mm board?</li>
+            <li>Your side arrow points into the panel instead of away from it. What size does the panel come out, and why?</li>
+            <li>Why does the outline stop 0.5 mm above the bottom of the board instead of cutting all the way through?</li>
           </ol>
         </section>
 
@@ -310,8 +530,8 @@ import SetupC from "../../../../assets/courses/eng-design-fab/img/setup-c.svg";
           <h2>Submit</h2>
 
           <p>
-            Submit your sheet: your DXF name, your Job Setup numbers, your three
-            toolpaths with their sides and depths, and your reflection.
+            Submit your sheet: your measured thickness, the name of your CAM copy, the
+            outline&#39;s edge and side, what Verify showed, and your reflection.
           </p>
 
           <h1
