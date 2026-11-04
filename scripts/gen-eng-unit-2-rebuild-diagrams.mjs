@@ -413,23 +413,6 @@ function insideCorner() {
   return svg(900, 330, b);
 }
 
-// Session 12 still teaches VCarve tabs; retire this with its rewrite.
-function tabs() {
-  let b = "";
-  b += rect(40, 40, 600, 300, { fill: "rgb(60,48,34)" });
-  // the cut channel around the part, broken by four tabs
-  const P = [140, 100, 400, 180];
-  b += rect(P[0] - 10, P[1] - 10, P[2] + 20, P[3] + 20, { fill: "rgb(20,20,32)" });
-  b += rect(P[0], P[1], P[2], P[3], { fill: WOODC, stroke: WOOD_EDGEC });
-  for (const [x, y, w, h] of [[230, 90, 24, 10], [430, 90, 24, 10], [230, 280, 24, 10], [430, 280, 24, 10]]) {
-    b += rect(x, y, w, h, { fill: WARN });
-  }
-  b += text(340, 200, "the part", { size: 18 });
-  b += text(340, 76, "tabs: thin bridges left uncut", { size: 16, fill: WARN });
-  b += text(340, 372, "They hold the part in the sheet until the job ends; then you cut them by hand.", { size: 15, fill: DIM });
-  return svg(680, 390, b);
-}
-
 /** Side view: the outline's last pass stops short, and the thin skin left holds the part. */
 function onionSkin() {
   const S = 22; // px per mm
@@ -553,36 +536,55 @@ function holeAsPocket() {
 // ---------------------------------------------------------------------------
 // Sessions 11-13: the practice box.
 
-export const BOX = { L: 160, W: 120, H: 100, t: 5.8, hole: 25, holeFromTop: 20, gap: 12 };
+/** gap: between panels, over twice the 1/8 in bit. margin: the job's stock offset on every side. */
+export const BOX = { L: 160, W: 120, H: 100, t: 5.8, hole: 25, holeFromTop: 20, gap: 8, margin: 15 };
+
+/** The Genmitsu layout: sides turned so the back row fits its 400 mm travel. y runs from the front. */
+export function boxLayout(t = BOX.t) {
+  const { L, W, H, gap, margin: m } = BOX;
+  const inner = W - 2 * t;
+  const row2 = m + H + gap;
+  const panels = [
+    { name: "Front", w: L, h: H, x: m, y: m, hole: true },
+    { name: "Back", w: L, h: H, x: m + L + gap, y: m },
+    { name: "Side", w: H, h: inner, x: m, y: row2 },
+    { name: "Side", w: H, h: inner, x: m + H + gap, y: row2 },
+    { name: "Bottom", w: L - 2 * t, h: inner, x: m + 2 * (H + gap), y: row2 },
+  ];
+  const w = 2 * (H + gap) + (L - 2 * t);
+  const h = H + gap + inner;
+  return { panels, layout: [w, h], stock: [w + 2 * m, h + 2 * m] };
+}
 
 function sheetLayout() {
-  const { L, W, H, t, gap } = BOX;
-  const side = W - 2 * t;
-  const S = 1.45; // px per mm
-  const sheet = [420, 300];
-  const ox = 40;
-  const oy = 50;
+  const { gap, margin: m } = BOX;
+  const { panels, layout, stock } = boxLayout();
+  const S = 1.5; // px per mm
+  const ox = 50;
+  const oy = 56;
+  const X = (x) => ox + x * S;
+  const Y = (y) => oy + (stock[1] - y) * S;
   let b = "";
-  b += rect(ox, oy, sheet[0] * S, sheet[1] * S, { fill: "rgb(60,48,34)", stroke: WOOD_EDGEC });
-  b += text(ox + (sheet[0] * S) / 2, 34, "One sheet, five panels, laid out with a gap between them", { size: 16 });
-  const panels = [
-    { name: "Front", w: L, h: H, x: gap, y: gap, hole: true },
-    { name: "Back", w: L, h: H, x: gap * 2 + L, y: gap },
-    { name: "Side", w: side, h: H, x: gap, y: gap * 2 + H },
-    { name: "Side", w: side, h: H, x: gap * 2 + side, y: gap * 2 + H },
-    { name: "Bottom", w: L - 2 * t, h: W - 2 * t, x: gap * 3 + side * 2, y: gap * 2 + H },
-  ];
+  b += text(X(stock[0] / 2), 32, "One board, five panels, at t = 5.8", { size: 17 });
+  b += rect(X(0), Y(stock[1]), stock[0] * S, stock[1] * S, { fill: "rgb(60,48,34)", stroke: WOOD_EDGEC });
   for (const p of panels) {
-    const x = ox + p.x * S;
-    const y = oy + p.y * S;
-    b += rect(x, y, p.w * S, p.h * S, { fill: WOODC, stroke: CYAN, width: 2 });
-    b += text(x + (p.w * S) / 2, y + (p.h * S) / 2 + 6, p.name, { size: 15 });
+    b += rect(X(p.x), Y(p.y + p.h), p.w * S, p.h * S, { fill: WOODC, stroke: CYAN, width: 2 });
+    b += text(X(p.x + p.w / 2), Y(p.y + p.h / 2) + 6, p.name, { size: 15 });
     if (p.hole) {
-      b += `  <circle cx="${x + (p.w * S) / 2}" cy="${y + BOX.holeFromTop * S}" r="${(BOX.hole / 2) * S}" fill="rgb(20,20,32)" stroke="${WARN}" stroke-width="2" />\n`;
+      b += `  <circle cx="${X(p.x + p.w / 2)}" cy="${Y(p.y + p.h - BOX.holeFromTop)}" r="${(BOX.hole / 2) * S}" fill="rgb(20,20,32)" stroke="${WARN}" stroke-width="2.5" />\n`;
     }
   }
-  b += text(ox + (sheet[0] * S) / 2, oy + sheet[1] * S + 28, "Teal outlines: profile outside, last. Orange: the finger hole, profile inside, first.", { size: 14, fill: WARN });
-  return svg(ox * 2 + sheet[0] * S, oy + sheet[1] * S + 46, b);
+  // the gap between Front and Back, and the margin on the left
+  const g = panels[1];
+  b += text(X(g.x - gap / 2), Y(g.y) + 16, `${gap}`, { size: 13, fill: CYAN });
+  b += text(X(m / 2), Y(g.y + g.h / 2) + 5, `${m}`, { size: 13, fill: DIM });
+  // zero: the stock's front-left corner
+  b += `  <circle cx="${X(0)}" cy="${Y(0)}" r="6" fill="${WARN}" />\n`;
+  b += text(X(0) + 4, Y(0) + 24, "zero: front-left corner, on top", { size: 14, fill: WARN, anchor: "start" });
+  b += text(X(stock[0]), Y(0) + 24, `stock ${stock[0].toFixed(1)} × ${stock[1].toFixed(1)}`, { size: 14, fill: DIM, anchor: "end" });
+  b += text(X(stock[0] / 2), Y(0) + 50, `Panels ${layout[0].toFixed(1)} × ${layout[1].toFixed(1)}, ${gap} mm apart, with a ${m} mm margin all round`, { size: 14, fill: DIM });
+  b += text(X(stock[0] / 2), Y(0) + 72, "Orange: the finger hole, a pocket, cut first. Teal: five outlines, cut last.", { size: 14, fill: CYAN });
+  return svg(X(stock[0]) + ox, Y(0) + 86, b);
 }
 
 /** An SVG in real millimeters, for the laser. Red hairline = cut, black fill = engrave. */
@@ -645,7 +647,6 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   emit("profile-sides-diagram", profileSides());
   emit("pass-depth-diagram", passDepth());
   emit("inside-corner-diagram", insideCorner());
-  emit("tabs-diagram", tabs());
   emit("onion-skin-side-diagram", onionSkin());
   emit("panel-drawing", panelDrawing());
   emit("panel-outline-drawing", panelDrawing({ outlineOnly: true }));
