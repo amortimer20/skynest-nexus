@@ -328,6 +328,86 @@ function kerf() {
   return svg(880, 360, b);
 }
 
+/** Calipers across the square twice; kerf is 30 minus the average. */
+function measureSquare() {
+  const WOOD = "rgb(150,120,85)";
+  const JAW = "rgb(200,200,215)";
+  let b = "";
+  const sq = (x, y, label, horizontal) => {
+    let s = rect(x, y, 180, 180, { fill: WOOD });
+    if (horizontal) {
+      s += rect(x - 22, y + 50, 18, 80, { fill: JAW });
+      s += rect(x + 184, y + 50, 18, 80, { fill: JAW });
+      s += line(x - 4, y + 200, x + 184, y + 200, { stroke: CYAN, width: 2, end: "arrow-c" }).replace("/>", 'marker-start="url(#arrow-c)" />');
+    } else {
+      s += rect(x + 50, y - 22, 80, 18, { fill: JAW });
+      s += rect(x + 50, y + 184, 80, 18, { fill: JAW });
+      s += line(x + 200, y - 4, x + 200, y + 184, { stroke: CYAN, width: 2, end: "arrow-c" }).replace("/>", 'marker-start="url(#arrow-c)" />');
+    }
+    s += text(x + 90, y + 260, label, { size: 18, weight: "bold", fill: CYAN });
+    return s;
+  };
+  b += sq(70, 50, "1. measure across", true);
+  b += sq(400, 50, "2. turn it, measure again", false);
+  b += text(660, 120, "3. average the two", { size: 18, anchor: "start" });
+  b += text(660, 160, "4. kerf = 30 − average", { size: 18, anchor: "start", fill: WARN, weight: "bold" });
+  b += text(660, 200, "example: 29.82 and 29.80", { size: 15, anchor: "start", fill: DIM });
+  b += text(660, 222, "average 29.81, kerf 0.19 mm", { size: 15, anchor: "start", fill: DIM });
+  b += text(660, 262, "grey: the caliper jaws,", { size: 15, anchor: "start", fill: DIM });
+  b += text(660, 284, "flat against the cut edges", { size: 15, anchor: "start", fill: DIM });
+  return svg(900, 340, b);
+}
+
+/** The slot strip, drawn widths labeled, a scrap pushed into one slot. */
+function slotTest() {
+  const WOOD = "rgb(150,120,85)";
+  const SCRAP = "rgb(200,170,130)";
+  const k = 6; // px per mm
+  const x0 = 30;
+  const y0 = 150;
+  let b = "";
+  let d = `M ${x0} ${y0}`;
+  const pitch = 13;
+  const total = 10 + pitch * SLOT_WIDTHS.length;
+  SLOT_WIDTHS.forEach((s, i) => {
+    const cx = x0 + (10 + i * pitch + pitch / 2 - 3) * k;
+    d += ` L ${cx - (s * k) / 2} ${y0} L ${cx - (s * k) / 2} ${y0 + 15 * k} L ${cx + (s * k) / 2} ${y0 + 15 * k} L ${cx + (s * k) / 2} ${y0}`;
+    b += text(cx, y0 + 25 * k, s.toFixed(1), { size: 16, fill: "rgb(40,30,20)", weight: "bold" });
+  });
+  d += ` L ${x0 + total * k} ${y0} L ${x0 + total * k} ${y0 + 34 * k} L ${x0} ${y0 + 34 * k} Z`;
+  b = `  <path d="${d}" fill="${WOOD}" stroke="${WOOD_EDGEC}" stroke-width="2" />\n` + b;
+  // the scrap, edge-on, held above the 2.9 slot
+  const i = 3;
+  const cx = x0 + (10 + i * pitch + pitch / 2 - 3) * k;
+  b += rect(cx - 1.5 * k, 30, 3 * k, 95, { fill: SCRAP, stroke: WHITE, width: 1 });
+  b += line(cx + 30, 50, cx + 30, 125, { stroke: CYAN, width: 3, end: "arrow-c" });
+  b += text(cx + 44, 70, "push a scrap of the same sheet", { size: 16, anchor: "start" });
+  b += text(cx + 44, 92, "edge-first into each slot", { size: 16, anchor: "start" });
+  b += text(x0, y0 + 34 * k + 34, "Record each slot: loose · snug · will not go in", { size: 17, anchor: "start", fill: CYAN, weight: "bold" });
+  return svg(x0 * 2 + total * k, y0 + 34 * k + 50, b);
+}
+
+/** The nameplate's three inspected dimensions. */
+function nameplateInspect() {
+  const WOOD = "rgb(150,120,85)";
+  const k = 7;
+  const x = 80;
+  const y = 70;
+  let b = rect(x, y, 80 * k, 30 * k, { fill: WOOD });
+  b += `  <circle cx="${x + 6 * k}" cy="${y + 15 * k}" r="${2.5 * k}" fill="rgb(20,20,32)" />\n`;
+  b += text(x + 47 * k, y + 19 * k, "ALEX", { size: 64, fill: "rgb(70,50,30)", weight: "bold" });
+  const dim = (x1, y1, x2, y2) => line(x1, y1, x2, y2, { stroke: CYAN, width: 2, end: "arrow-c" }).replace("/>", 'marker-start="url(#arrow-c)" />');
+  b += dim(x, y - 30, x + 80 * k, y - 30);
+  b += text(x + 40 * k, y - 40, "length: 80", { size: 18, weight: "bold", fill: CYAN });
+  b += dim(x + 80 * k + 30, y, x + 80 * k + 30, y + 30 * k);
+  b += text(x + 80 * k + 42, y + 15 * k + 6, "height: 30", { size: 18, weight: "bold", fill: CYAN, anchor: "start" });
+  b += line(x + 6 * k - 2.5 * k, y + 30 * k + 30, x + 6 * k + 2.5 * k, y + 30 * k + 30, { stroke: CYAN, width: 2 });
+  b += line(x + 6 * k, y + 15 * k + 2.5 * k, x + 6 * k, y + 30 * k + 30, { stroke: DIM, width: 1, dash: "4 4" });
+  b += text(x + 6 * k, y + 30 * k + 56, "hole: Ø5", { size: 18, weight: "bold", fill: CYAN });
+  b += text(x + 40 * k, y + 30 * k + 56, "each within ± 0.5 mm of the drawing", { size: 17, fill: WARN });
+  return svg(x + 80 * k + 200, y + 30 * k + 80, b);
+}
+
 // ---------------------------------------------------------------------------
 // Sessions 8-10: the router, in CAM Studio's words.
 
@@ -643,6 +723,9 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   emit("part-clues-diagram", partClues());
   emit("process-choice-diagram", processChoice());
   emit("kerf-diagram", kerf());
+  emit("measure-square-diagram", measureSquare());
+  emit("slot-test-diagram", slotTest());
+  emit("nameplate-inspect-diagram", nameplateInspect());
   emit("router-decisions-diagram", routerDecisions());
   emit("profile-sides-diagram", profileSides());
   emit("pass-depth-diagram", passDepth());
