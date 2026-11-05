@@ -1,5 +1,6 @@
 ---
 import { Image } from "astro:assets";
+import { Code } from "astro-expressive-code/components";
 import Presentation from "../../../../components/Presentation.astro";
 import Divider from "../../../../components/ui/Divider.astro";
 import Layout from "../../../../layouts/Layout.astro";
@@ -7,6 +8,28 @@ import Layout from "../../../../layouts/Layout.astro";
 import FourSteps from "../../../../assets/courses/eng-design-fab/img/four-steps-diagram.svg";
 import RouterDecisions from "../../../../assets/courses/eng-design-fab/img/router-decisions-diagram.svg";
 import PanelDrawing from "../../../../assets/courses/eng-design-fab/img/panel-drawing.svg";
+import BlankLayout from "../../../../assets/courses/eng-design-fab/img/blank-layout-diagram.svg";
+import ZProbe from "../../../../assets/courses/eng-design-fab/img/z-probe-diagram.svg";
+import Download from "../../../../assets/courses/eng-design-fab/img/s10-onshape-download.jpg";
+
+// The first lines of a real posted file (2026-11-05), so students see the line they delete.
+const FileTop = `( PROGRAM NUMBER : 0001 )
+( POST FILE   : grbl.py )
+( POST VERSION: 1.223.757 )
+( CAM SYSTEM  : CamStudio, Version 1.223.3427.5156eafdd )
+( CAM FILE    : My part )
+( MACHINE     : 3AxInventablesX-Carve-default )
+( CREATED ON  : 2026-11-05T13:29:52 )
+( CREATED BY  : MW PPFramework v2.18.0 )
+G21
+G17
+( Operation: Label )
+T1 M6 (D3.175 mm End mill)
+S6000 M3
+G0 G90 G54 G94 ( Work plane )`;
+
+const shot = "img-fluid d-block mx-auto my-3 border rounded";
+const diagram = "img-fluid d-block mx-auto my-3";
 ---
 
 <Layout>
@@ -58,7 +81,7 @@ import PanelDrawing from "../../../../assets/courses/eng-design-fab/img/panel-dr
                 <ol>
                   <li class="fragment"><b>Home the machine</b> after it is switched on or reconnected. It does not know where it is until it does.</li>
                   <li class="fragment"><b>Load the right file</b>, the newest version, and delete the one line the card names.</li>
-                  <li class="fragment"><b>Zero on the corner the file uses</b>: the board&#39;s front-left corner, on top.</li>
+                  <li class="fragment"><b>Zero on the corner the file uses</b>: the panel&#39;s front-left corner, 10 mm in from the board&#39;s, on top.</li>
                   <li class="fragment"><b>Air cut first</b>, with the bit raised, and stay at the E-stop for the whole run.</li>
                 </ol>
               </div>
@@ -75,6 +98,30 @@ import PanelDrawing from "../../../../assets/courses/eng-design-fab/img/panel-dr
                 When the job ends, wait for the spindle to stop, vacuum, and unclamp. Press
                 the panel out of the board: the onion skin breaks along the outline. Sand the
                 edge smooth.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Zero Is the Panel&#39;s Corner</h2>
+              <p>
+                Your file&#39;s zero is the front-left corner of the <b>panel</b>, and the bit
+                cuts 1.6 mm outside the panel all the way round. <b>Predict:</b> what happens
+                if you zero on the corner of the 170 &times; 120 board instead?
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Zero Is the Panel&#39;s Corner</h2>
+              <Image
+                src={BlankLayout}
+                alt="The 170 by 120 blank with the panel 10 mm in from every edge, a clamp at each corner, and zero at the panel's front-left corner, 10 mm in X and 10 mm in Y from the blank's corner"
+                class="img-fluid"
+                width={560}
+              />
+              <p class="fragment">
+                The outline would run off the board&#39;s front and left edges and through the
+                front-left clamp. <b class="text-sn-theme">Jog to the board&#39;s corner, move
+                10 mm in X and 10 mm in Y, then Zero XY.</b>
               </p>
             </section>
 
@@ -120,7 +167,7 @@ import PanelDrawing from "../../../../assets/courses/eng-design-fab/img/panel-dr
                     <tr class="fragment"><td>The panel about 3 mm small each way</td><td>2. Which side: the outline&#39;s arrow</td></tr>
                     <tr class="fragment"><td>A floor left in the hole, or the panel will not break free</td><td>3. How deep: the thickness you modeled and typed</td></tr>
                     <tr class="fragment"><td>The label much deeper or shallower than 1.5 mm</td><td>5. Where is zero: Z set on the board&#39;s top?</td></tr>
-                    <tr class="fragment"><td>Everything shifted, or cut into a clamp</td><td>5. Where is zero: X and Y on the front-left corner?</td></tr>
+                    <tr class="fragment"><td>Everything shifted, or cut into a clamp</td><td>5. Where is zero: X and Y 10 mm in from the board&#39;s front-left corner?</td></tr>
                   </tbody>
                 </table>
               </div>
@@ -165,14 +212,60 @@ import PanelDrawing from "../../../../assets/courses/eng-design-fab/img/panel-dr
             Groups cut one at a time, in the order on the board. A panel takes about 15
             minutes, so the groups that do not reach the machine today cut first thing in
             Session 11. Your operator follows the Genmitsu card from the top, with your
-            instructor watching:
+            instructor watching.
           </p>
+
+          <h4>1. Get the File Ready</h4>
+          <ol>
+            <li>
+              In your Panel CAM document, open the posted file&#39;s tab and click{" "}
+              <b>Download</b>. Use the newest version: <b>-v2</b> replaces <b>-v1</b>.
+            </li>
+          </ol>
+          <Image src={Download} alt="The posted file's tab, panel-yourname-v1.NC, with its tab and the Download button outlined in red" width={600} class={shot} />
+          <ol start="2">
+            <li>
+              Open the file in <b>Notepad</b> (right-click it &rarr; <b>Open with</b> &rarr;{" "}
+              <b>Notepad</b>). Near the top is a line starting <code>T1 M6</code>. Delete that
+              whole line and save. The Genmitsu refuses it with <code>error:20</code>.
+            </li>
+          </ol>
+          <Code code={FileTop} frame="code" lang="txt" title="panel-yourname-v1.NC, the first 14 lines" del={{ range: "12" }} />
+
+          <h4>2. Set Up the Machine</h4>
           <ol>
             <li>Glasses on, vacuum on, the computer set so it will not sleep during the job.</li>
-            <li>Clamp a board at least 170 &times; 120 mm at its corners, outside the panel&#39;s path.</li>
-            <li>Connect and <b>Home</b>, as the card shows.</li>
-            <li>Load the posted file and delete the line the card names.</li>
-            <li>Zero X and Y on the board&#39;s front-left corner and Z on its top.</li>
+            <li>
+              Power on and connect in <b>Candle</b>. If it says <b>Alarm</b>, press{" "}
+              <b>Home</b>. Never Unlock.
+            </li>
+            <li>
+              Clamp a 170 &times; 120 mm board at its <b>four corners</b>. The panel sits 10 mm
+              in from every edge, so the corners are the only place a clamp is clear of the
+              bit.
+            </li>
+          </ol>
+          <Image src={BlankLayout} alt="The 170 by 120 blank from above: the 150 by 100 panel 10 mm in from every edge, the bit's dashed path just outside it, a clamp at each corner, and the zero point at the panel's front-left corner, reached by moving 10 mm in X and 10 mm in Y from the blank's corner" width={640} class={diagram} />
+          <ol start="4">
+            <li>
+              Jog the bit to the board&#39;s <b>front-left corner</b>. Then move it{" "}
+              <b>10 mm right</b> (X+) and <b>10 mm back</b> (Y+), and press <b>Zero XY</b>.
+              Your file&#39;s zero is the panel&#39;s corner, not the board&#39;s.
+            </li>
+            <li>
+              Put the probe puck on the board under the bit, clip on, and run{" "}
+              <b>Z-probe</b>. Then type <code>G10 L20 P1 Z20</code> in the console and press
+              Enter. Put the puck and clip away.
+            </li>
+          </ol>
+          <Image src={ZProbe} alt="Side view: the bit touching the top of a 20 mm puck that sits on the board. G10 L20 P1 Z20 makes the puck's top Z 20, so the board's top is Z 0" width={560} class={diagram} />
+
+          <h4>3. Run It</h4>
+          <ol>
+            <li>
+              Load the file in Candle. The preview&#39;s outline must sit where the board is.
+              If it does not, it is the wrong file or the wrong zero.
+            </li>
             <li>Run the <b>air cut</b> and watch it, then the real job. Stay at the E-stop.</li>
             <li>When it ends, vacuum, unclamp, press the panel out, and sand the edge.</li>
           </ol>

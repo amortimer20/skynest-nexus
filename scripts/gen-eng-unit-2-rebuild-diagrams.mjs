@@ -353,7 +353,7 @@ function measureSquare() {
   b += text(660, 160, "4. kerf = 30 − average", { size: 18, anchor: "start", fill: WARN, weight: "bold" });
   b += text(660, 200, "example: 29.82 and 29.80", { size: 15, anchor: "start", fill: DIM });
   b += text(660, 222, "average 29.81, kerf 0.19 mm", { size: 15, anchor: "start", fill: DIM });
-  b += text(660, 262, "grey: the caliper jaws,", { size: 15, anchor: "start", fill: DIM });
+  b += text(660, 262, "gray: the caliper jaws,", { size: 15, anchor: "start", fill: DIM });
   b += text(660, 284, "flat against the cut edges", { size: 15, anchor: "start", fill: DIM });
   return svg(900, 340, b);
 }
@@ -705,6 +705,74 @@ function slotStrip() {
   return mmFile(w, h, body);
 }
 
+/** Session 10: where the panel sits in its 170 x 120 blank, the clamps, and XY zero. */
+function blankLayout() {
+  const k = 3;
+  const x0 = 120;
+  const y0 = 50;
+  const W = 170 * k;
+  const H = 120 * k;
+  const CLAMP = "rgb(200,200,215)";
+  let b = rect(x0, y0, W, H, { fill: WOODC });
+  // the bit's path, 1.6 mm outside the panel's edge
+  const off = 1.6 * k;
+  b += `  <rect x="${x0 + 10 * k - off}" y="${y0 + 10 * k - off}" width="${150 * k + 2 * off}" height="${100 * k + 2 * off}" rx="${6 * k + off}" fill="none" stroke="${WHITE}" stroke-width="2" stroke-dasharray="6 5" />
+`;
+  b += `  <rect x="${x0 + 10 * k}" y="${y0 + 10 * k}" width="${150 * k}" height="${100 * k}" rx="${6 * k}" fill="none" stroke="${CYAN}" stroke-width="3" />
+`;
+  for (const [cx, cy] of [[x0, y0], [x0 + W - 22, y0], [x0, y0 + H - 22], [x0 + W - 22, y0 + H - 22]]) {
+    b += rect(cx + 2, cy + 2, 20, 20, { fill: CLAMP, stroke: "rgb(60,60,75)", width: 1 });
+  }
+  b += text(x0 + W / 2, y0 + H / 2 - 10, "the panel, 150 × 100", { size: 20, fill: CYAN, weight: "bold" });
+  b += text(x0 + W / 2, y0 + H / 2 + 18, "dashed: the bit's path, just outside it", { size: 15 });
+  // the move from the blank's corner to zero
+  const cx = x0;
+  const cy = y0 + H;
+  b += line(cx, cy + 22, cx + 10 * k, cy + 22, { stroke: WARN, width: 2, end: "arrow-w" });
+  b += text(cx + 5 * k, cy + 44, "+10 X", { size: 15, fill: WARN, weight: "bold" });
+  b += line(cx - 22, cy, cx - 22, cy - 10 * k, { stroke: WARN, width: 2, end: "arrow-w" });
+  b += text(cx - 30, cy - 5 * k + 5, "+10 Y", { size: 15, fill: WARN, weight: "bold", anchor: "end" });
+  b += `  <circle cx="${x0 + 10 * k}" cy="${y0 + H - 10 * k}" r="7" fill="${WARN}" stroke="${WHITE}" stroke-width="2" />
+`;
+  b += text(x0 + 10 * k + 14, y0 + H - 10 * k - 12, "Zero XY here", { size: 16, fill: WARN, weight: "bold", anchor: "start" });
+  // side labels
+  b += text(x0 + W + 18, y0 + 18, "clamps: the four", { size: 15, anchor: "start" });
+  b += text(x0 + W + 18, y0 + 38, "corners, outside", { size: 15, anchor: "start" });
+  b += text(x0 + W + 18, y0 + 58, "the dashed path", { size: 15, anchor: "start" });
+  b += text(x0 + W + 18, y0 + H - 40, "blank:", { size: 15, anchor: "start", fill: DIM });
+  b += text(x0 + W + 18, y0 + H - 20, "170 × 120", { size: 15, anchor: "start", fill: DIM });
+  b += text(x0 + W / 2, y0 + H + 80, "FRONT: you stand here", { size: 16, fill: DIM, weight: "bold" });
+  return svg(x0 + W + 170, y0 + H + 100, b);
+}
+
+/** Session 10: why Z-probe on a 20 mm puck is followed by G10 L20 P1 Z20. */
+function zProbe() {
+  const k = 5;
+  const base = 330;
+  const sx = 80;
+  let b = rect(40, base, 560, 24, { fill: PLATE });
+  b += text(320, base + 17, "spoilboard", { size: 14, fill: DIM });
+  b += rect(sx, base - 12 * k, 420, 12 * k, { fill: WOODC });
+  b += text(sx + 110, base - 6 * k + 6, "your board", { size: 16, fill: "rgb(40,30,20)", weight: "bold" });
+  const px = 330;
+  const top = base - 12 * k;
+  b += rect(px, top - 20 * k, 90, 20 * k, { fill: "rgb(200,170,90)", stroke: WHITE, width: 1 });
+  b += text(px + 45, top - 10 * k + 6, "puck", { size: 16, fill: "rgb(40,30,20)", weight: "bold" });
+  // the bit touching the puck
+  b += rect(px + 37, top - 20 * k - 80, 16, 80, { fill: "rgb(190,190,205)" });
+  b += line(px + 45, top - 20 * k, px + 45, top - 20 * k, {});
+  b += text(px + 70, top - 20 * k - 50, "1. Z-probe: the bit", { size: 15, anchor: "start" });
+  b += text(px + 70, top - 20 * k - 30, "touches the puck's top", { size: 15, anchor: "start" });
+  // the 20 mm dimension
+  b += line(px + 110, top - 20 * k, px + 110, top, { stroke: CYAN, width: 2, end: "arrow-c" }).replace("/>", 'marker-start="url(#arrow-c)" />');
+  b += text(px + 120, top - 10 * k + 6, "20 mm", { size: 16, fill: CYAN, weight: "bold", anchor: "start" });
+  b += text(40, 40, "2. G10 L20 P1 Z20 tells Candle: the puck's top is Z 20,", { size: 16, fill: WARN, weight: "bold", anchor: "start" });
+  b += text(40, 64, "so the board's top, 20 mm lower, is Z 0. Then remove the puck.", { size: 16, fill: WARN, weight: "bold", anchor: "start" });
+  b += line(sx - 10, top, sx + 420 + 20, top, { stroke: WARN, width: 2, dash: "6 4" });
+  b += text(sx - 16, top + 5, "Z 0", { size: 15, fill: WARN, weight: "bold", anchor: "end" });
+  return svg(640, base + 40, b);
+}
+
 function emit(name, body) {
   writeFileSync(`${IMG}/${name}.svg`, body);
   console.log(`wrote ${name}.svg`);
@@ -737,6 +805,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   emit("letter-strokes-diagram", letterStrokes());
   emit("hole-as-pocket-diagram", holeAsPocket());
   emit("sheet-layout-diagram", sheetLayout());
+  emit("blank-layout-diagram", blankLayout());
+  emit("z-probe-diagram", zProbe());
   const LASER = `${ROOT}/course-docs/assignments/eng-design-fab/unit-2/laser-files`;
   mkdirSync(LASER, { recursive: true });
   writeFileSync(`${LASER}/test-square-30mm.svg`, testSquare());
