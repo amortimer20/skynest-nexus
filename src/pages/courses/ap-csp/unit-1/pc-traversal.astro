@@ -1,0 +1,280 @@
+---
+import Divider from "../../../../components/ui/Divider.astro";
+import Layout from "../../../../layouts/Layout.astro";
+import { Code } from "astro-expressive-code/components";
+
+//#region CodeSnippets
+const CardList = `aList[i]
+LENGTH(aList)`;
+
+const CardForEach = `FOR EACH item IN aList
+{
+  <block of statements>
+}`;
+
+const CardRepeat = `REPEAT n TIMES
+{
+  <block of statements>
+}`;
+
+const CardDisplay = `DISPLAY(expression)`;
+
+const WorkedCs = `int[] scores = { 7, 3, 9 };
+
+for (int i = 0; i < scores.Length; i++)
+{
+    Console.WriteLine(scores[i]);
+}`;
+
+const WorkedPseudo = `scores ← [7, 3, 9]
+i ← 1
+
+REPEAT LENGTH(scores) TIMES
+{
+  DISPLAY(scores[i])
+  i ← i + 1
+}`;
+
+const One = `scores ← [7, 3, 9]
+
+FOR EACH s IN scores
+{
+  DISPLAY(s)
+}`;
+
+const Two = `values ← [4, 8, 15]
+total ← 0
+i ← 1
+
+REPEAT LENGTH(values) TIMES
+{
+  total ← total + values[i]
+  i ← i + 1
+}
+
+DISPLAY(total)`;
+
+const Three = `items ← [5, 10, 15, 20]
+count ← 0
+
+FOR EACH v IN items
+{
+  IF(v > 8)
+  {
+    count ← count + 1
+  }
+}
+
+DISPLAY(count)`;
+//#endregion
+---
+
+<Layout>
+  <div class="container my-4">
+    <div class="row justify-content-center">
+      <div class="col-sm-12 col-md-10">
+        <a
+          href="/courses/ap-csp/unit-1/cc-set-1-25"
+          class="btn btn-sm btn-outline-light mb-3"
+        >
+          <i class="si-arrow-left"></i> Back to Challenge Set 14
+        </a>
+
+        <h1>Pseudocode Challenge: Walking a List</h1>
+
+        <h4>
+          Difficulty&nbsp;&nbsp;
+          <i class="si-star text-sn-green"></i><i class="si-star text-sn-green"
+          ></i>
+        </h4>
+
+        <Divider variant="8" classes="mb-5" />
+
+        <section id="objective">
+          <h2>Objective</h2>
+
+          <p>
+            Three problems on getting through a list one element at a time
+            &mdash; Activity 1.25, in AP exam notation.{" "}
+            <b class="text-sn-theme">
+              The exam has no loop like C#&#39;s <code>for</code>
+            </b>, so the counting version has to be built by hand. That
+            hand-built loop is one of the most common patterns on the exam.
+          </p>
+
+          <p>
+            <b>Work these on paper. There is no computer on exam day.</b> All
+            three are traces, and two of them ask one more question after the
+            trace.
+          </p>
+        </section>
+
+        <hr />
+
+        <section id="reference">
+          <h2>What You Are Allowed to Use</h2>
+
+          <p>
+            The reference sheet&#39;s lists and loops. Arithmetic,{" "}
+            <code>IF</code>, and comparison work the way they did in earlier
+            pseudocode challenges.
+          </p>
+
+          <div class="row g-3 my-4">
+            <div class="col-md-6">
+              <Code code={CardList} frame="code" lang="txt" title="Reading a list" showLineNumbers={false} />
+            </div>
+            <div class="col-md-6">
+              <Code code={CardDisplay} frame="code" lang="txt" title="Display" showLineNumbers={false} />
+            </div>
+            <div class="col-md-6">
+              <Code code={CardForEach} frame="code" lang="txt" title="Every element, first to last" showLineNumbers={false} />
+            </div>
+            <div class="col-md-6">
+              <Code code={CardRepeat} frame="code" lang="txt" title="A fixed number of times" showLineNumbers={false} />
+            </div>
+          </div>
+
+          <p>Four rules that catch people:</p>
+
+          <ul>
+            <li>
+              <b class="text-sn-theme">
+                <code>FOR EACH</code> hands you the values, not the positions.
+              </b>{" "}
+              Inside the loop, <code>item</code> is <i>7</i>, then <i>3</i>,
+              then <i>9</i> &mdash; never an index. C# has a loop like this too,{" "}
+              <code>foreach</code>, and it comes later in the course.
+            </li>
+            <li>
+              <b class="text-sn-theme">
+                <code>REPEAT n TIMES</code> has no counter of its own.
+              </b>{" "}
+              If you need a position, you keep it yourself: start it before the
+              loop and add one to it inside.
+            </li>
+            <li>
+              <b>The first element is <code>aList[1]</code></b>, so a hand-kept
+              index starts at 1, not 0.
+            </li>
+            <li>
+              <b>An index below 1 or above the length stops the program</b>,
+              the same as C#.
+            </li>
+          </ul>
+
+          <p>
+            And <code>DISPLAY</code> puts a space after each value, so several
+            values end up on one line.
+          </p>
+        </section>
+
+        <hr />
+
+        <section id="worked">
+          <h2>Worked Example</h2>
+
+          <p>Every score, written both ways.</p>
+
+          <div class="row g-3 my-4">
+            <div class="col-md-6">
+              <Code code={WorkedCs} frame="code" lang="csharp" title="C#" showLineNumbers={false} />
+            </div>
+            <div class="col-md-6">
+              <Code code={WorkedPseudo} frame="code" lang="txt" title="Exam Notation" showLineNumbers={false} />
+            </div>
+          </div>
+
+          <p>
+            <b class="text-sn-theme">
+              Three things the C# <code>for</code> line does in one place, the
+              exam version does in three.
+            </b>{" "}
+            <code>int i = 0</code> becomes <code>i ← 1</code> before the loop,
+            because the exam counts from 1. <code>i &lt; scores.Length</code>{" "}
+            becomes <code>REPEAT LENGTH(scores) TIMES</code>. And{" "}
+            <code>i++</code> becomes <code>i ← i + 1</code> as the last line
+            inside the loop. Both show <code>7</code>, <code>3</code>, and{" "}
+            <code>9</code>: the C# on three lines, the exam version on one, as{" "}
+            <code>7 3 9</code>.
+          </p>
+        </section>
+
+        <hr />
+
+        <section id="problems">
+          <h2>The Problems</h2>
+
+          <h3>1 &mdash; Trace</h3>
+
+          <p>What does this display?</p>
+
+          <Code code={One} frame="code" lang="txt" title="Problem 1" showLineNumbers={false} class="mb-3" />
+
+          <hr class="my-4" />
+
+          <h3>2 &mdash; Trace</h3>
+
+          <p>
+            What does this display?{" "}
+            <b>Build a small table of <code>i</code> and <code>total</code></b>{" "}
+            as you go, one row per time through the loop.
+          </p>
+
+          <Code code={Two} frame="code" lang="txt" title="Problem 2" showLineNumbers={false} class="mb-3" />
+
+          <p class="mt-3">
+            <b>Then answer this:</b> what goes wrong if{" "}
+            <code>i ← i + 1</code> moves to be the <i>first</i> line inside the
+            loop instead of the last? Trace it again to find out.
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>3 &mdash; Trace</h3>
+
+          <p>What does this display?</p>
+
+          <Code code={Three} frame="code" lang="txt" title="Problem 3" showLineNumbers={false} class="mb-3" />
+
+          <p class="mt-3">
+            <b>Then answer this:</b> rewrite the whole program with{" "}
+            <code>REPEAT LENGTH(items) TIMES</code> and a hand-kept index
+            instead of <code>FOR EACH</code>. It must display the same thing.
+          </p>
+        </section>
+
+        <hr />
+
+        <section id="submit">
+          <h2>Submit</h2>
+
+          <ul>
+            <li>What Problem 1 displays</li>
+            <li>
+              Problem 2&#39;s table, what it displays, and what moving the
+              increment does
+            </li>
+            <li>What Problem 3 displays, and your rewrite</li>
+            <li>
+              One sentence: which problem took you longest, and what slowed you
+              down?
+            </li>
+          </ul>
+
+          <p>
+            <b>This is graded on completion, not accuracy.</b> Show your working
+            for the traces &mdash; a wrong answer with visible reasoning is worth
+            more to both of us than a right one with none.
+          </p>
+        </section>
+
+        <h1
+          class="text-center mt-5 text-sn-theme border border-primary slow-flash"
+        >
+          Commence Challenge
+        </h1>
+      </div>
+    </div>
+  </div>
+</Layout>
