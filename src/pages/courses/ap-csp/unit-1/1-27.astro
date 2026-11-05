@@ -1,0 +1,464 @@
+---
+import Presentation from "../../../../components/Presentation.astro";
+import Divider from "../../../../components/ui/Divider.astro";
+import Layout from "../../../../layouts/Layout.astro";
+import { Code } from "astro-expressive-code/components";
+
+//#region CodeSnippets
+const Trace1 = `int a = 3;
+int b = 4;
+int c = a + b * 2;
+
+Console.WriteLine(c);`;
+
+const Trace2 = `int total = 0;
+
+for (int i = 1; i <= 4; i++)
+{
+    if (i % 2 == 0)
+    {
+        total = total + i;
+    }
+}
+
+Console.WriteLine(total);`;
+
+const Trace3 = `int boxes = 17;
+int perCrate = 5;
+
+Console.WriteLine(boxes / perCrate);`;
+
+const Trace4 = `boxes ← 17
+perCrate ← 5
+
+DISPLAY(boxes / perCrate)`;
+
+const Trace5 = `int[] a = { 1, 2, 3 };
+int[] b = a;
+b[0] = 99;
+
+Console.WriteLine(a[0]);`;
+
+const Trace6 = `list ← [1, 2, 3]
+copy ← list
+copy[1] ← 99
+
+DISPLAY(list[1])`;
+//#endregion
+---
+
+<Layout>
+  <div class="container my-4">
+    <div class="row justify-content-center">
+      <div class="col-sm-12 col-md-10">
+        <a href="/courses/ap-csp/" class="btn btn-sm btn-outline-light mb-3">
+          <i class="si-arrow-left"></i> Back
+        </a>
+
+        <h1>Activity 1.27: Quarter 1 Review</h1>
+
+        <Divider variant="8" classes="mb-5" />
+
+        <!-- Launch / Concept -->
+        <section id="launch">
+          <Presentation>
+            <section>
+              <h2>Activity 1.27</h2>
+              <h3 class="text-sn-theme">Quarter 1 Review</h3>
+            </section>
+
+            <section>
+              <h2>Key Concepts</h2>
+              <p>Three Things Build Every Program</p>
+              <p>Two Bugs Stop the Program</p>
+              <p>Most Bugs Make No Noise</p>
+              <p>Where the Two Notations Disagree</p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Three Things Build Every Program</h2>
+              <p>
+                Twenty-six activities ago you printed one line. Since then you
+                have written games, quizzes, and an invasion.{" "}
+                <b>Predict:</b> every one of those programs was built from the
+                same three things. What are they?
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Three Things Build Every Program</h2>
+              <div class="text-start">
+                <dl>
+                  <dt>Sequencing</dt>
+                  <dd>Statements run one after another, top to bottom (Activity 1.4 on).</dd>
+                  <dt class="fragment">Selection</dt>
+                  <dd class="fragment">
+                    The program chooses a path with <code>if</code> and{" "}
+                    <code>else</code> (Activities 1.12 to 1.16).
+                  </dd>
+                  <dt class="fragment">Iteration</dt>
+                  <dd class="fragment">
+                    The program repeats with <code>while</code> and{" "}
+                    <code>for</code> (Activities 1.17 to 1.21).
+                  </dd>
+                </dl>
+              </div>
+              <p class="fragment">
+                <b class="text-sn-theme">
+                  Every algorithm on the AP exam is built from those three, and
+                  you have all of them.
+                </b>{" "}
+                Arrays gave the loops something to walk; they are data, not a
+                fourth building block. Quarter 2 adds ways to <i>organize</i> the
+                three, not new ones.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Two Bugs Stop the Program</h2>
+              <p>
+                Some mistakes C# will not run past. The program stops with an
+                exception, and the message names the line.{" "}
+                <b>Predict:</b> which two have you met?
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Two Bugs Stop the Program</h2>
+              <ul class="text-start">
+                <li class="fragment">
+                  <code>int.Parse</code> given text that is not a number stops
+                  with a <code>FormatException</code> (Activity 1.9).
+                </li>
+                <li class="fragment">
+                  An index below 0 or at <code>.Length</code> or above stops with
+                  an <code>IndexOutOfRangeException</code> (Activity 1.24).
+                </li>
+              </ul>
+              <p class="fragment">
+                <b class="text-sn-theme">
+                  These are the easy ones.
+                </b>{" "}
+                A crash is loud, it happens every time, and it points at the line.
+                The exam agrees on the second: an index outside the list ends the
+                program there too.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Most Bugs Make No Noise</h2>
+              <p>
+                Here are seven bugs from this quarter.{" "}
+                <b>Predict:</b> how many of them stop the program with an
+                error?
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Most Bugs Make No Noise</h2>
+              <ul class="text-start">
+                <li class="fragment"><code>47 / 6</code> is <code>7</code>, not 7.83 (Activity 1.6)</li>
+                <li class="fragment">A branch that never runs, because an earlier one catches its cases (1.13)</li>
+                <li class="fragment">A loop that never ends, because nothing inside changes its test (1.17)</li>
+                <li class="fragment">A maximum started above the data, so it never changes (1.20)</li>
+                <li class="fragment">Two names for one array, so changing one changes the other (1.23)</li>
+                <li class="fragment">A results loop starting at <code>i = 1</code>, skipping the first element (1.25)</li>
+                <li class="fragment">A hit check without <code>!hit[i]</code>, stopping shots on a ghost (1.26)</li>
+              </ul>
+              <p class="fragment">
+                <b class="text-sn-theme">None of them.</b> Every one runs to
+                the end and prints a wrong answer, or never ends at all. That is
+                the real lesson of the quarter: <b>a program that runs is not a
+                program that works.</b>
+              </p>
+            </section>
+
+            <section>
+              <h2>A Silent Bug Is Caught by a Prediction</h2>
+              <p>
+                No error message will ever point at those seven. The only thing
+                that catches them is knowing what the answer should be{" "}
+                <i>before</i> you run the program, and noticing when it is not.
+              </p>
+              <p class="fragment">
+                <b class="text-sn-theme">
+                  That is why the Break It on Purpose tasks kept asking for a
+                  prediction first.
+                </b>{" "}
+                It is also how you will read code on the exam, where there is no
+                computer to run it on.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Where the Two Notations Disagree</h2>
+              <p>
+                You have been learning two languages at once: C#, which you run,
+                and the exam&#39;s notation, which you read.{" "}
+                <b>Predict:</b> name one piece of code that gives a different
+                answer in each.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Where the Two Notations Disagree</h2>
+              <div class="table-responsive">
+                <table class="table table-dark table-sm small">
+                  <thead>
+                    <tr><th></th><th>C#</th><th>Exam</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr class="fragment"><td>Dividing <code>17</code> by <code>5</code></td><td><code>3</code></td><td><code>3.4</code></td></tr>
+                    <tr class="fragment"><td>A random 1 to 5</td><td><code>Next(1, 6)</code></td><td><code>RANDOM(1, 5)</code></td></tr>
+                    <tr class="fragment"><td>The first element</td><td><code>a[0]</code></td><td><code>aList[1]</code></td></tr>
+                    <tr class="fragment"><td>One list into another</td><td>One array, two names</td><td>A copy</td></tr>
+                    <tr class="fragment"><td>Showing a value</td><td><code>WriteLine</code> ends the line</td><td><code>DISPLAY</code> adds a space</td></tr>
+                    <tr class="fragment"><td>A chain of choices</td><td><code>else if</code></td><td>An <code>IF</code> nested in the <code>ELSE</code></td></tr>
+                    <tr class="fragment"><td>A condition loop</td><td><code>while</code> runs while true</td><td><code>REPEAT UNTIL</code> runs until true</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="fragment">
+                <b class="text-sn-theme">
+                  Each row is worth points on the exam, every year.
+                </b>{" "}
+                The checkpoint pairs several of them on purpose.
+              </p>
+            </section>
+
+            <section>
+              <h2>Today: Six Traces, Then the Checkpoint</h2>
+              <p>
+                Six short programs to work out on paper, then the Quarter 1
+                checkpoint.
+              </p>
+              <p class="fragment">
+                <b class="text-sn-theme">
+                  Traces 3 and 4 are a pair, and so are 5 and 6.
+                </b>{" "}
+                The same program in each notation, with a different answer. Get
+                them wrong now rather than in the checkpoint, and definitely
+                rather than in May.
+              </p>
+            </section>
+
+            <section>
+              <h2>Today&#39;s Objectives</h2>
+              <ul>
+                <li>Tracing programs in C# and in exam notation</li>
+                <li>Naming the three building blocks of every program</li>
+                <li>Telling a bug that crashes from a bug that is silent</li>
+                <li>Saying where the two notations give different answers</li>
+              </ul>
+            </section>
+
+            <section>
+              <h2>Key Terms</h2>
+              <div class="text-start">
+                <dl>
+                  <dt>Sequencing</dt>
+                  <dd>Statements running one after another, in order.</dd>
+                  <dt>Selection</dt>
+                  <dd>Choosing which statements run, based on a condition.</dd>
+                  <dt>Iteration</dt>
+                  <dd>Repeating statements, a set number of times or until a condition changes.</dd>
+                </dl>
+              </div>
+            </section>
+          </Presentation>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Warm-up traces -->
+        <section id="traces">
+          <h2>Warm-Up: Six Traces</h2>
+
+          <p>
+            Work each one out <b>on paper</b>. Do not run them. Write your answer
+            on your sheet before you move to the next.
+          </p>
+
+          <p>
+            Three are C# and three are exam notation.{" "}
+            <b class="text-sn-theme">
+              Traces 3 and 4 are the same program in each notation, and so are 5
+              and 6
+            </b>{" "}
+            &mdash; and in each pair the answers are different.
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>Trace 1 &mdash; C#</h3>
+          <Code code={Trace1} frame="code" lang="csharp" title="Trace 1" showLineNumbers={false} />
+
+          <hr class="my-4" />
+
+          <h3>Trace 2 &mdash; C#</h3>
+          <Code code={Trace2} frame="code" lang="csharp" title="Trace 2" showLineNumbers={false} />
+
+          <hr class="my-4" />
+
+          <h3>Trace 3 &mdash; C#</h3>
+          <Code code={Trace3} frame="code" lang="csharp" title="Trace 3" showLineNumbers={false} />
+
+          <hr class="my-4" />
+
+          <h3>Trace 4 &mdash; Exam Notation</h3>
+          <p>Trace 3, in exam notation.</p>
+          <Code code={Trace4} frame="code" lang="txt" title="Trace 4" showLineNumbers={false} />
+
+          <hr class="my-4" />
+
+          <h3>Trace 5 &mdash; C#</h3>
+          <Code code={Trace5} frame="code" lang="csharp" title="Trace 5" showLineNumbers={false} />
+
+          <hr class="my-4" />
+
+          <h3>Trace 6 &mdash; Exam Notation</h3>
+          <p>
+            Trace 5, in exam notation. If you get the same value for both, reread
+            Activity 1.23.
+          </p>
+          <Code code={Trace6} frame="code" lang="txt" title="Trace 6" showLineNumbers={false} />
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Checklist -->
+        <section id="checklist">
+          <h2>Before the Checkpoint</h2>
+
+          <p>
+            You should be able to do every one of these without looking anything
+            up. If one is shaky, that is where to spend your review &mdash; and
+            Question Set 8&#39;s <i>unsure</i> marks are a good place to start.
+          </p>
+
+          <h4>Data</h4>
+          <ul>
+            <li>Declare a variable with its type, and change it later</li>
+            <li>Tell an <code>int</code>, a <code>double</code>, a <code>string</code>, and a <code>bool</code> apart</li>
+            <li>Turn typed input into a number with <code>int.Parse</code> or <code>double.Parse</code>, and say what happens when the text is not a number</li>
+            <li>Predict what dividing two <code>int</code>s gives, and avoid it when you need the decimal</li>
+            <li>Show a number to two decimal places with <code>:F2</code></li>
+          </ul>
+
+          <h4>Decisions</h4>
+          <ul>
+            <li>Write <code>if</code>, <code>else if</code>, and <code>else</code></li>
+            <li>Order a chain so no branch is unreachable</li>
+            <li>Combine conditions with <code>&amp;&amp;</code>, <code>||</code>, and <code>!</code></li>
+            <li>Say which numbers <code>Random.Shared.Next(a, b)</code> can give</li>
+          </ul>
+
+          <h4>Repetition</h4>
+          <ul>
+            <li>Write a <code>while</code> loop and a <code>for</code> loop</li>
+            <li>Name the setup, the test, and the change in either one</li>
+            <li>Explain what makes a loop infinite</li>
+            <li>Use a counter, an accumulator, and a running maximum</li>
+            <li>Predict how many times a nested loop&#39;s inside runs</li>
+          </ul>
+
+          <h4>Arrays</h4>
+          <ul>
+            <li>Create an array, and read or change one element</li>
+            <li>Reach the last element with <code>.Length - 1</code></li>
+            <li>Walk an array with the standard <code>for</code> loop, and say why its test is <code>&lt;</code></li>
+            <li>Check that an index is valid before using it</li>
+            <li>Explain why two names can share one array</li>
+          </ul>
+
+          <h4>Exam Notation</h4>
+          <ul>
+            <li>Read <code>←</code> as assignment and <code>=</code> as equals</li>
+            <li>Rewrite an <code>else if</code> chain as nested <code>IF</code> and <code>ELSE</code></li>
+            <li>Turn a <code>while</code> condition into a <code>REPEAT UNTIL</code> one</li>
+            <li>Keep your own counter inside <code>REPEAT n TIMES</code>, and walk a list with <code>FOR EACH</code></li>
+            <li>Index a list from 1, and know that <code>←</code> copies it</li>
+            <li>Know that <code>/</code> does not cut off decimals, <code>RANDOM</code> includes both ends, and <code>DISPLAY</code> adds a space</li>
+          </ul>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Checkpoint -->
+        <section id="checkpoint">
+          <h2>The Checkpoint</h2>
+
+          <p>
+            The Quarter 1 checkpoint is <b>40 minutes, on paper, in exam
+            format</b>: sixteen multiple-choice questions, then one written
+            question about a broken program.
+          </p>
+
+          <ul>
+            <li>Everything from Activity 1.1 through 1.26 is fair game</li>
+            <li>
+              C# and exam notation are mixed together, with no warning about
+              which is which &mdash; the way the exam does it
+            </li>
+            <li>Two questions ask you to select <i>all</i> that apply</li>
+            <li>No computer. Work on paper, as you did with the traces</li>
+          </ul>
+
+          <p>
+            <b class="text-sn-theme">Pace yourself.</b> The multiple choice is
+            about 28 minutes, which is exam pace, and the written question gets
+            the rest. If a question is taking too long, mark it, move on, and
+            come back. Leaving one blank to answer three others is the right
+            trade, and it is a skill worth practicing now.
+          </p>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Reflection -->
+        <section id="reflection">
+          <h2>Reflection</h2>
+
+          <p>Answer these after the checkpoint, honestly. They are not graded on being flattering.</p>
+
+          <ol>
+            <li>
+              Which of the seven silent bugs from the slides have you written
+              yourself this quarter? Describe the one that took you longest to
+              find, and how you found it.
+            </li>
+            <li>
+              Explain why a bug that stops the program is easier to fix than one
+              that runs and prints a wrong answer. Use one example of each from
+              this quarter.
+            </li>
+            <li>
+              Which difference between C# and exam notation still catches you
+              most, and what will you do about it before the exam in May?
+            </li>
+          </ol>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Submit -->
+        <section id="submit">
+          <h2>Submit</h2>
+
+          <p>Submit two things to the dropbox:</p>
+
+          <ol>
+            <li>Your answers to the six traces.</li>
+            <li>Your three reflection answers.</li>
+          </ol>
+
+          <h1
+            class="text-center mt-5 text-sn-theme border border-primary slow-flash"
+          >
+            Quarter 1 Complete
+          </h1>
+        </section>
+      </div>
+    </div>
+  </div>
+</Layout>
