@@ -1,5 +1,6 @@
 ---
 import { Image } from "astro:assets";
+import { Code } from "astro-expressive-code/components";
 import Presentation from "../../../../components/Presentation.astro";
 import Divider from "../../../../components/ui/Divider.astro";
 import Layout from "../../../../layouts/Layout.astro";
@@ -7,6 +8,28 @@ import Layout from "../../../../layouts/Layout.astro";
 import FourSteps from "../../../../assets/courses/eng-design-fab/img/four-steps-diagram.svg";
 import BoxJoints from "../../../../assets/courses/eng-design-fab/img/box-joints-diagram.svg";
 import OnionSkin from "../../../../assets/courses/eng-design-fab/img/onion-skin-side-diagram.svg";
+import BlankLayout from "../../../../assets/courses/eng-design-fab/img/blank-layout-diagram.svg";
+import BoardLayout from "../../../../assets/courses/eng-design-fab/img/board-layout-diagram.svg";
+import ZProbe from "../../../../assets/courses/eng-design-fab/img/z-probe-diagram.svg";
+import Download from "../../../../assets/courses/eng-design-fab/img/s13-onshape-download.jpg";
+
+const shot = "img-fluid d-block mx-auto my-3 border rounded";
+const diagram = "img-fluid d-block mx-auto my-3";
+
+const FileTop = `( PROGRAM NUMBER : 0001 )
+( POST FILE   : grbl.py )
+( POST VERSION: 1.223.757 )
+( CAM SYSTEM  : CamStudio, Version 1.223.3427.5156eafdd )
+( CAM FILE    : My part )
+( MACHINE     : 3AxInventablesX-Carve-default )
+( CREATED ON  : 2026-11-05T18:32:47 )
+( CREATED BY  : MW PPFramework v2.18.0 )
+G21
+G17
+( Operation: Finger hole )
+T1 M6 (D3.175 mm End mill)
+S6000 M3
+G0 G90 G54 G94 ( Work plane )`;
 ---
 
 <Layout>
@@ -69,6 +92,37 @@ import OnionSkin from "../../../../assets/courses/eng-design-fab/img/onion-skin-
               <p class="fragment">
                 That is what the air cut is for. Watch it all the way round, every panel:
                 the bit must stay inside the margin and away from every clamp.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Zero Is the Board&#39;s Corner Now</h2>
+              <Image
+                src={BlankLayout}
+                alt="Session 10's blank: the panel 10 mm in from every edge, and zero reached by moving 10 mm in X and 10 mm in Y from the blank's corner"
+                class="img-fluid"
+                width={520}
+              />
+              <p class="fragment">
+                For the control panel, you moved 10 mm in before Zero XY, because the
+                file&#39;s zero was the panel&#39;s corner. <b>Predict:</b> where is your box
+                file&#39;s zero?
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Zero Is the Board&#39;s Corner Now</h2>
+              <Image
+                src={BoardLayout}
+                alt="The 400 by 250 board with the five panels, the job's 394.4 by 246.4 stock dashed from its front-left corner, a clamp in each corner of the margin, and zero on the board's own front-left corner"
+                class="img-fluid"
+                width={560}
+              />
+              <p class="fragment">
+                <b class="text-sn-theme">On the board&#39;s own corner.</b> Your 15 mm stock
+                offsets put the margin inside the file, so the file&#39;s zero is the
+                stock&#39;s corner, and the stock starts at the board&#39;s corner. Move 10 mm
+                in out of habit and every panel shifts 10 mm toward the far clamps.
               </p>
             </section>
 
@@ -156,22 +210,73 @@ import OnionSkin from "../../../../assets/courses/eng-design-fab/img/onion-skin-
 
           <h3>Make: Cut on the Genmitsu</h3>
           <p>
-            Groups cut one at a time, in the order on the board, with the signed checklist in
-            hand. Your operator follows the Genmitsu card from the top, with these points for
-            a whole board:
+            <b>Why:</b> the whole board, all five panels, in one job. Groups cut one at a time,
+            in the order on the board, with the signed Session 12 checklist in hand. Your
+            operator follows the Genmitsu card from the top, with your instructor watching.
           </p>
+
+          <h4>1. Get the File Ready</h4>
           <ol>
-            <li>Download the newest version of your box file and delete the <code>T1 M6</code> line.</li>
             <li>
-              Clamp the board at its four corners, <b>inside the 15 mm margin</b>, where the
-              bit never goes.
+              In your Box CAM document, open the posted file&#39;s tab and click{" "}
+              <b>Download</b>. Use the newest version: <b>-v2</b> replaces <b>-v1</b>.
             </li>
-            <li>Zero X and Y on the board&#39;s front-left corner and Z on its top.</li>
+          </ol>
+          <Image src={Download} alt="The posted file's tab, box-test-v1.NC, with its tab and the Download button outlined in red" width={500} class={shot} />
+          <ol start="2">
             <li>
-              In Candle, the preview&#39;s stock outline must sit on the board. Then run the{" "}
-              <b>air cut</b> and watch every panel&#39;s path.
+              Open the file in <b>Notepad</b> (right-click it &rarr; <b>Open with</b> &rarr;{" "}
+              <b>Notepad</b>). Delete the whole line that starts <code>T1 M6</code> and save,
+              exactly as for the control panel.
             </li>
-            <li>Run the real cut. Stay within reach of the E-stop until the spindle stops.</li>
+          </ol>
+          <Code code={FileTop} frame="code" lang="txt" title="box-yourgroup-v1.NC, the first 14 lines" del={{ range: "12" }} />
+
+          <h4>2. Set Up the Machine</h4>
+          <ol>
+            <li>Glasses on, vacuum on, the computer set so it will not sleep during the job.</li>
+            <li>
+              Power on and connect in <b>Candle</b>. If it says <b>Alarm</b>, press{" "}
+              <b>Home</b>. Never Unlock.
+            </li>
+            <li>
+              Lay the board with its long side across the machine. Clamp it at its{" "}
+              <b>four corners</b>, each clamp inside the 15 mm margin, where the bit never
+              goes. Push the board: nothing moves.
+            </li>
+          </ol>
+          <Image src={BoardLayout} alt="The 400 by 250 board from above: five panels, the job's stock dashed from the front-left corner, a clamp in each corner of the margin, and zero on the board's own front-left corner" width={640} class={diagram} />
+          <ol start="4">
+            <li>
+              Jog the bit to the board&#39;s <b>front-left corner</b> and press{" "}
+              <b>Zero XY</b>. <b>Do not move 10 mm in</b> this time: the margin is already
+              in the file.
+            </li>
+            <li>
+              Put the probe puck on the board under the bit, clip on, and run{" "}
+              <b>Z-probe</b>. Then type <code>G10 L20 P1 Z20</code> in the console and press
+              Enter. Put the puck and clip away.
+            </li>
+          </ol>
+          <Image src={ZProbe} alt="Side view: the bit touching the top of a 20 mm puck that sits on the board. G10 L20 P1 Z20 makes the puck's top Z 20, so the board's top is Z 0" width={560} class={diagram} />
+
+          <h4>3. Run It</h4>
+          <ol>
+            <li>
+              Load the file in Candle. The preview&#39;s outline must sit on the board, with
+              its front-left corner on the board&#39;s. If it does not, it is the wrong file
+              or the wrong zero.
+            </li>
+            <li>
+              Run the <b>air cut</b> and watch the bit go all the way round, every panel. It
+              must stay inside the margin and clear of every clamp. If it comes near one,
+              stop and call your instructor.
+            </li>
+            <li>
+              Run the real cut. Stay within reach of the E-stop until the spindle stops.
+              The job takes about 12 minutes of cutting.
+            </li>
+            <li>When it ends, vacuum the board, then unclamp it.</li>
           </ol>
           <p>
             <b>While other groups cut</b>, help snap out and sand finished panels, and get

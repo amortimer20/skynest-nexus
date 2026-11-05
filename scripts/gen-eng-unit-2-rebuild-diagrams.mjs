@@ -773,6 +773,41 @@ function zProbe() {
   return svg(640, base + 40, b);
 }
 
+/** Session 13: the 400 × 250 board clamped in its margin, zeroed on its own corner. */
+function boardLayout() {
+  const { margin: m } = BOX;
+  const { panels, stock } = boxLayout();
+  const board = [400, 250];
+  const S = 1.5;
+  const ox = 70;
+  const oy = 40;
+  const X = (x) => ox + x * S;
+  const Y = (y) => oy + (board[1] - y) * S;
+  const CLAMP = "rgb(200,200,215)";
+  let b = rect(X(0), Y(board[1]), board[0] * S, board[1] * S, { fill: "rgb(60,48,34)", stroke: WOOD_EDGEC });
+  // the job's stock, starting at the board's corner
+  b += `  <rect x="${X(0)}" y="${Y(stock[1])}" width="${stock[0] * S}" height="${stock[1] * S}" fill="none" stroke="${DIM}" stroke-width="2" stroke-dasharray="6 5" />\n`;
+  for (const p of panels) {
+    b += rect(X(p.x), Y(p.y + p.h), p.w * S, p.h * S, { fill: WOODC, stroke: CYAN, width: 2 });
+    b += text(X(p.x + p.w / 2), Y(p.y + p.h / 2) + 6, p.name, { size: 15, fill: "rgb(40,30,20)", weight: "bold" });
+    if (p.hole) {
+      b += `  <circle cx="${X(p.x + p.w / 2)}" cy="${Y(p.y + p.h - BOX.holeFromTop)}" r="${(BOX.hole / 2) * S}" fill="rgb(20,20,32)" stroke="${WARN}" stroke-width="2.5" />\n`;
+    }
+  }
+  // clamps sit in the corners, inside the 15 mm margin
+  const c = 12;
+  for (const [cx, cy] of [[0, 0], [board[0] - c, 0], [0, board[1] - c], [board[0] - c, board[1] - c]]) {
+    b += rect(X(cx) + 1, Y(cy + c) + 1, c * S - 2, c * S - 2, { fill: CLAMP, stroke: "rgb(60,60,75)", width: 1 });
+  }
+  b += `  <circle cx="${X(0)}" cy="${Y(0)}" r="7" fill="${WARN}" stroke="${WHITE}" stroke-width="2" />\n`;
+  b += text(X(0) + 4, Y(0) + 26, "Zero XY on the board's own corner: no move in this time", { size: 15, fill: WARN, weight: "bold", anchor: "start" });
+  b += text(X(m / 2), Y(stock[1] / 2) + 5, `${m}`, { size: 13, fill: DIM });
+  b += text(X(board[0] / 2), Y(0) + 50, `Dashed: the job's stock, ${stock[0].toFixed(1)} × ${stock[1].toFixed(1)}, inside the 400 × 250 board`, { size: 14, fill: DIM });
+  b += text(X(board[0] / 2), Y(0) + 72, "Gray squares: clamps, in the margin where the bit never goes", { size: 14, fill: DIM });
+  b += text(X(board[0] / 2), Y(0) + 96, "FRONT: you stand here", { size: 16, fill: DIM, weight: "bold" });
+  return svg(X(board[0]) + ox, Y(0) + 112, b);
+}
+
 function emit(name, body) {
   writeFileSync(`${IMG}/${name}.svg`, body);
   console.log(`wrote ${name}.svg`);
@@ -807,6 +842,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   emit("sheet-layout-diagram", sheetLayout());
   emit("blank-layout-diagram", blankLayout());
   emit("z-probe-diagram", zProbe());
+  emit("board-layout-diagram", boardLayout());
   const LASER = `${ROOT}/course-docs/assignments/eng-design-fab/unit-2/laser-files`;
   mkdirSync(LASER, { recursive: true });
   writeFileSync(`${LASER}/test-square-30mm.svg`, testSquare());
