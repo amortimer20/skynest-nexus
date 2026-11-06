@@ -7,6 +7,8 @@ import { Code } from "astro-expressive-code/components";
 
 import ButtonPulldownCircuitDiagram from "../../../../assets/courses/foce/img/button-pulldown-circuit-diagram.svg";
 import RedBoardPin33 from "../../../../assets/courses/foce/img/redboard-rp2350-pin-33.svg";
+import Breadboard from "../../../../assets/courses/foce/img/breadboard-base.svg";
+import BuildButton from "../../../../assets/courses/foce/img/breadboard-build-button.svg";
 
 //#region CodeSnippets
 const Figure1 = `led.value(1)             # setting: turn this pin on
@@ -501,13 +503,35 @@ Average: 235 ms`;
 
           <Image src={ButtonPulldownCircuitDiagram} alt="Circuit diagram showing a push button between the 3V3 pin and GPIO 33, with a dashed outline indicating the internal pull-down resistor inside the board holding the pin at 0 when the button is open" width={560} class="my-3" />
 
-          <!-- PHOTO: button wired alongside the five-LED array -->
-          <div
-            class="border border-secondary rounded p-4 my-3 text-center text-secondary"
-            style="border-style: dashed !important;"
-          >
-            [PHOTO PLACEHOLDER &mdash; Task 1: Button Wired Beside the Five-LED Array]
+          <p>
+            With the USB cable unplugged, press the button into the board so
+            it straddles the gap down the middle, just left of the red LED:
+          </p>
+
+          <table class="table table-dark table-sm my-3">
+            <thead>
+              <tr><th>Part</th><th>Where it goes</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Button legs</td><td>e9, e11, f9, f11</td></tr>
+              <tr><td>Wire from the <code>3V3</code> pin</td><td>d9 (above the top-left leg)</td></tr>
+              <tr><td>Wire from GPIO 33</td><td>i11 (below the bottom-right leg)</td></tr>
+            </tbody>
+          </table>
+
+          <div class="diagram-layers my-3">
+            <Image src={Breadboard} alt="A breadboard" />
+            <Image src={BuildButton} alt="2.6's five-LED array unchanged, plus a push button straddling the center gap with its legs in e9, e11, f9, and f11, just left of the red LED. A red wire from 3V3 lands in d9, above the top-left leg, and a pink wire from GPIO 33 lands in i11, below the bottom-right leg." />
           </div>
+
+          <p>
+            <b>The two wires go to opposite corners of the button.</b> A
+            button's four legs are two pairs that are always joined, and
+            pressing it joins the pairs to each other. Opposite corners are
+            never in the same pair, so this wiring works whichever way round
+            the button went in. If the array stays lit with nothing pressed,
+            your two wires are on legs of the same pair.
+          </p>
 
           <Code code={Task1} frame="code" lang="python" title="Reaction Timer" mark={{ range: "11,24" }} />
 

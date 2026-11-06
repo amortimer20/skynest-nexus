@@ -180,6 +180,7 @@ const PIN_WIRE = {
   30: "rgb(50,180,90)",
   31: "rgb(60,140,230)",
   32: "rgb(170,90,220)",
+  33: "rgb(235,90,160)",
 };
 
 // The nearest rail hole at or left of a column: columns 1, 7, 13, 19 and 25
@@ -241,11 +242,34 @@ const bottomGndWire = () => [
   `<text x="36" y="${RAIL.botMinus + 28}" fill="white" font-size="15" font-weight="bold" ${FONT}>to GND</text>`,
 ].join("\n  ");
 
+// 2.7's push button, straddling the center channel with its legs in e9,
+// e11, f9 and f11: top-half strips 9 and 11 sit under the red channel's
+// resistor, so nothing is connected to them. 3V3 comes in to d9 and GPIO 33
+// to i11, on opposite corners, which are switched whichever way the button
+// is turned. Both arrive from the left, like the GND wires, and leave
+// bottom-half columns 12-23 free.
+export const BUTTON = { legs: [9, 11], v3: "d9", pin: "i11" };
+
+function button() {
+  const [c1, c2] = BUTTON.legs;
+  const x1 = colX(c1) - 12, x2 = colX(c2) + 12, y1 = rowY("e") - 12, y2 = rowY("f") + 12;
+  return [
+    wire(40, hy(BUTTON.v3), hx(BUTTON.v3), hy(BUTTON.v3), RED),
+    `<text x="36" y="${hy(BUTTON.v3) - 14}" fill="${RED}" font-size="15" font-weight="bold" ${FONT}>to 3V3</text>`,
+    wire(40, hy(BUTTON.pin), hx(BUTTON.pin), hy(BUTTON.pin), PIN_WIRE[33]),
+    `<text x="36" y="${hy(BUTTON.pin) - 14}" fill="${PIN_WIRE[33]}" font-size="15" font-weight="bold" ${FONT}>to GPIO 33</text>`,
+    `<rect x="${x1}" y="${y1}" width="${x2 - x1}" height="${y2 - y1}" rx="4" fill="rgb(60,60,65)" stroke="rgb(30,30,30)" stroke-width="2" />`,
+    ...[c1, c2].flatMap((c) => ["e", "f"].map((r) => `<circle cx="${colX(c)}" cy="${rowY(r)}" r="4" fill="rgb(160,160,160)" />`)),
+    `<circle cx="${(x1 + x2) / 2}" cy="${(y1 + y2) / 2}" r="20" fill="rgb(25,25,25)" stroke="rgb(110,110,110)" stroke-width="2" />`,
+  ].join("\n  ");
+}
+
 // source "3v3": 2.2's always-on build, fed from the + rail.
 // source "gpio": 2.3 on. The 3V3 wire and the red jumper are gone, and each
 // LED is a channel driven by its own GPIO pin.
-function build({ reversed = false, source = "3v3", channels = CHANNELS.slice(0, 1), bottom = [], gnd = true, callout = true } = {}) {
+function build({ reversed = false, source = "3v3", channels = CHANNELS.slice(0, 1), bottom = [], btn = false, gnd = true, callout = true } = {}) {
   const parts = [];
+  if (btn) parts.push(button());
   if (gnd) parts.push(gndWire());
   if (bottom.length) parts.push(bottomGndWire());
   for (const ch of bottom) parts.push(bottomChannel(ch));
@@ -700,3 +724,7 @@ emit("led-array-order", arrayFrame([0, 1, 2, 3, 4], "all five on, in list order"
 // Task 2's chase with a logging Pin and a fake clock: leds[i] is the only one
 // lit from 0.1·i s until 0.1·(i + 1) s.
 for (let i = 0; i < 5; i++) emit(`led-array-chase-${i}`, arrayFrame([i], `at ${(i / 10).toFixed(1)} s`));
+
+// ---------------------------------------------------------------- 2.7 button
+
+emit("breadboard-build-button", build({ source: "gpio", channels: CHANNELS, bottom: BOTTOM_CHANNELS, btn: true }));
