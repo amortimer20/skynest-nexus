@@ -213,12 +213,42 @@ function channel({ c0, pin, color }, { callout = false } = {}) {
   ].join("\n  ");
 }
 
+// 2.6's fourth and fifth LEDs, in the bottom half. Each is 2.4's channel
+// mirrored top to bottom: the GPIO wire drops from the header through a
+// top-half column no channel uses (29 or 3) to f, the resistor runs along g,
+// the LED sits in h, and a jumper takes j down to the bottom − rail. GPIO 31
+// runs leftward so its LED sits under 30's, and 32 sits at the far left, so
+// the array reads as one path: along the top, then back along the bottom.
+export const BOTTOM_CHANNELS = [
+  { col: 29, dir: -1, pin: 31, color: "red" },
+  { col: 3, dir: 1, pin: 32, color: "yellow" },
+];
+
+function bottomChannel({ col, dir, pin, color }) {
+  const top = 30;
+  const anode = col + 4 * dir, cathode = col + 5 * dir;
+  return [
+    wire(colX(col), top, colX(col), rowY("f"), PIN_WIRE[pin]),
+    `<text x="${colX(col)}" y="${top - 12}" text-anchor="middle" fill="${PIN_WIRE[pin]}" font-size="15" font-weight="bold" ${FONT}>GPIO ${pin}</text>`,
+    resistor(Math.min(col, anode), Math.max(col, anode), rowY("g")),
+    ledTop(anode, cathode, rowY("h"), { color, callout: false }),
+    wire(colX(cathode), rowY("j"), colX(railCol(anode)), RAIL.botMinus, "rgb(30,30,30)", { arc: -30 }),
+  ].join("\n  ");
+}
+
+const bottomGndWire = () => [
+  wire(40, RAIL.botMinus, colX(2), RAIL.botMinus, "rgb(30,30,30)"),
+  `<text x="36" y="${RAIL.botMinus + 28}" fill="white" font-size="15" font-weight="bold" ${FONT}>to GND</text>`,
+].join("\n  ");
+
 // source "3v3": 2.2's always-on build, fed from the + rail.
 // source "gpio": 2.3 on. The 3V3 wire and the red jumper are gone, and each
 // LED is a channel driven by its own GPIO pin.
-function build({ reversed = false, source = "3v3", channels = CHANNELS.slice(0, 1), gnd = true, callout = true } = {}) {
+function build({ reversed = false, source = "3v3", channels = CHANNELS.slice(0, 1), bottom = [], gnd = true, callout = true } = {}) {
   const parts = [];
   if (gnd) parts.push(gndWire());
+  if (bottom.length) parts.push(bottomGndWire());
+  for (const ch of bottom) parts.push(bottomChannel(ch));
   if (source === "3v3") {
     const b = BUILD;
     parts.push(wire(40, RAIL.topPlus, colX(2), RAIL.topPlus, RED));
@@ -237,21 +267,61 @@ function build({ reversed = false, source = "3v3", channels = CHANNELS.slice(0, 
 
 // ---------------------------------------------------------------- LED frames
 
+// One LED seen from the front, lit or dark.
+function dome(x, y, color, on) {
+  const c = LED[color];
+  return [
+    on ? `<circle cx="${x}" cy="${y}" r="52" fill="${c.fill}" fill-opacity="0.22" />` : "",
+    `<path d="M ${x - 30} ${y + 34} L ${x - 30} ${y} A 30 30 0 0 1 ${x + 30} ${y} L ${x + 30} ${y + 34} Z" fill="${on ? c.fill : c.dim}" stroke="${on ? "white" : "rgb(90,90,90)"}" stroke-width="2" />`,
+    on ? `<ellipse cx="${x - 10}" cy="${y - 8}" rx="8" ry="12" fill="white" fill-opacity="0.45" />` : "",
+  ].join("");
+}
+
 // A row of LEDs seen from the front, some lit: one frame of a light sequence.
 function ledFrame(colors, lit, caption) {
   const w = 120 * colors.length + 40;
-  const parts = colors.map((color, i) => {
-    const c = LED[color];
-    const x = 80 + i * 120, y = 78;
-    const on = lit.includes(i);
-    return [
-      on ? `<circle cx="${x}" cy="${y}" r="52" fill="${c.fill}" fill-opacity="0.22" />` : "",
-      `<path d="M ${x - 30} ${y + 34} L ${x - 30} ${y} A 30 30 0 0 1 ${x + 30} ${y} L ${x + 30} ${y + 34} Z" fill="${on ? c.fill : c.dim}" stroke="${on ? "white" : "rgb(90,90,90)"}" stroke-width="2" />`,
-      on ? `<ellipse cx="${x - 10}" cy="${y - 8}" rx="8" ry="12" fill="white" fill-opacity="0.45" />` : "",
-    ].join("");
-  });
+  const parts = colors.map((color, i) => dome(80 + i * 120, 78, color, lit.includes(i)));
   parts.push(label(w / 2, 158, caption, { color: "lightgray", size: 22 }));
   return svg(w, 172, parts.join("\n  "));
+}
+
+// 2.6's five LEDs where they sit on the board, in list order: three along
+// the top (28, 29, 30), then 31 under 30 and 32 at the far left of the
+// bottom row. x follows each LED's breadboard columns.
+const ARRAY = [
+  { pin: 28, color: "red", col: 12.5, row: 0 },
+  { pin: 29, color: "yellow", col: 18.5, row: 0 },
+  { pin: 30, color: "green", col: 24.5, row: 0 },
+  { pin: 31, color: "red", col: 24.5, row: 1 },
+  { pin: 32, color: "yellow", col: 7.5, row: 1 },
+];
+const arrX = (a) => 70 + (a.col - 7.5) * 26;
+const arrY = (a) => (a.row ? 210 : 80);
+
+// One frame of an animation on the array. With order on, the path the list
+// walks is drawn behind the LEDs and each one is labeled with its position.
+function arrayFrame(lit, caption, { order = false } = {}) {
+  const w = 582, h = order ? 340 : 322;
+  const parts = [];
+  if (order) {
+    // Each step is a dashed line with an arrowhead halfway along it, where
+    // the LEDs cannot cover it.
+    for (let i = 0; i + 1 < ARRAY.length; i++) {
+      const [x1, y1, x2, y2] = [arrX(ARRAY[i]), arrY(ARRAY[i]) + 8, arrX(ARRAY[i + 1]), arrY(ARRAY[i + 1]) + 8];
+      const deg = (Math.atan2(y2 - y1, x2 - x1) * 180) / Math.PI;
+      parts.push(
+        `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${CYAN}" stroke-width="4" stroke-dasharray="10 8" />`,
+        `<path d="M -11 -10 L 11 0 L -11 10 Z" fill="${CYAN}" transform="translate(${(x1 + x2) / 2} ${(y1 + y2) / 2}) rotate(${deg})" />`,
+      );
+    }
+  }
+  ARRAY.forEach((a, i) => {
+    parts.push(dome(arrX(a), arrY(a), a.color, lit.includes(i)));
+    if (order) parts.push(label(arrX(a), a.row ? arrY(a) + 72 : arrY(a) - 46, `leds[${i}]`, { size: 18, color: "white", bold: true }));
+  });
+  // Chase frames show small, five to a grid, so their captions are larger.
+  parts.push(label(w / 2, h - 14, caption, { color: "lightgray", size: order ? 22 : 36 }));
+  return svg(w, h, parts.join("\n  "));
 }
 
 // Three branches from three pins, each through its own resistor and LED, to
@@ -622,3 +692,11 @@ function flashTimeline(times, pause, seconds = 2) {
 
 emit("flash-timeline-2-0.5", flashTimeline(2, 0.5));
 emit("flash-timeline-5-0.2", flashTimeline(5, 0.2));
+
+// ---------------------------------------------------------------- 2.6 array
+
+emit("breadboard-build-five-led", build({ source: "gpio", channels: CHANNELS, bottom: BOTTOM_CHANNELS }));
+emit("led-array-order", arrayFrame([0, 1, 2, 3, 4], "all five on, in list order", { order: true }));
+// Task 2's chase with a logging Pin and a fake clock: leds[i] is the only one
+// lit from 0.1·i s until 0.1·(i + 1) s.
+for (let i = 0; i < 5; i++) emit(`led-array-chase-${i}`, arrayFrame([i], `at ${(i / 10).toFixed(1)} s`));

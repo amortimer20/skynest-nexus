@@ -7,6 +7,16 @@ import { Code } from "astro-expressive-code/components";
 
 import FiveLedArrayCircuitDiagram from "../../../../assets/courses/foce/img/five-led-array-circuit-diagram.svg";
 import RedBoardPins28To32 from "../../../../assets/courses/foce/img/redboard-rp2350-pins-28-32.svg";
+import Breadboard from "../../../../assets/courses/foce/img/breadboard-base.svg";
+import BuildFive from "../../../../assets/courses/foce/img/breadboard-build-five-led.svg";
+import ArrayOrder from "../../../../assets/courses/foce/img/led-array-order.svg";
+import Chase0 from "../../../../assets/courses/foce/img/led-array-chase-0.svg";
+import Chase1 from "../../../../assets/courses/foce/img/led-array-chase-1.svg";
+import Chase2 from "../../../../assets/courses/foce/img/led-array-chase-2.svg";
+import Chase3 from "../../../../assets/courses/foce/img/led-array-chase-3.svg";
+import Chase4 from "../../../../assets/courses/foce/img/led-array-chase-4.svg";
+
+const chaseFrames = [Chase0, Chase1, Chase2, Chase3, Chase4];
 
 //#region CodeSnippets
 const Figure1 = `led1 = Pin(28, Pin.OUT)
@@ -358,11 +368,37 @@ print("Goodbye.")
           <hr class="my-4" />
 
           <h3>Task 1: Wire the Array and Light It Up</h3>
-          <ul>
-            <li>Keep Activity 2.4's three LEDs and add two more, with their own resistors, on GPIO 31 and 32.</li>
-            <li>Store all five <code>Pin</code> objects in one list named <code>leds</code>.</li>
-            <li>Turn every LED on with a single <code>for</code> loop, to prove all five are wired correctly.</li>
-          </ul>
+          <p>
+            With the USB cable unplugged, keep Activity 2.4's three channels
+            and build two more in the empty bottom half of the board. Each
+            is the same channel as before, flipped upside down: the wire
+            lands in row f, the resistor runs along row g, the LED sits in
+            row h, and the ground jumper goes down from row j.
+          </p>
+
+          <table class="table table-dark table-sm my-3">
+            <thead>
+              <tr><th>Part</th><th>Pin 31 (under 30)</th><th>Pin 32 (far left)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Wire from the RedBoard</td><td>GPIO 31 → f29</td><td>GPIO 32 → f3</td></tr>
+              <tr><td>Resistor</td><td>g29 → g25</td><td>g3 → g7</td></tr>
+              <tr><td>LED (long leg first)</td><td>h25, h24</td><td>h7, h8</td></tr>
+              <tr><td>Ground jumper</td><td>j24 → bottom &minus; rail at column 24</td><td>j8 → bottom &minus; rail at column 6</td></tr>
+            </tbody>
+          </table>
+
+          <p>
+            <b>The bottom &minus; rail needs its own GND wire.</b> The rails
+            on the two edges of a breadboard are not connected to each other,
+            so run a second wire from a GND pin on the RedBoard to the bottom
+            &minus; rail, the way you did for the top one.
+          </p>
+
+          <div class="diagram-layers my-3">
+            <Image src={Breadboard} alt="A breadboard" />
+            <Image src={BuildFive} alt="Five LED channels. Along the top, as in 2.4: red on GPIO 28, yellow on 29, green on 30. In the bottom half: GPIO 31's wire drops to f29, its resistor runs g29 to g25, and its LED sits in h25 and h24, right under the green LED, with a jumper from j24 to the bottom minus rail. GPIO 32's wire drops to f3, its resistor runs g3 to g7, and its LED sits in h7 and h8 at the far left, with a jumper from j8 to the bottom minus rail. A second GND wire feeds the bottom minus rail." />
+          </div>
 
           <p>
             The two new pins sit immediately to the left of 30 in the same
@@ -376,20 +412,21 @@ print("Goodbye.")
           <Image src={FiveLedArrayCircuitDiagram} alt="Circuit diagram showing five LEDs, each with its own resistor, wired to GPIO 28 through 32 and sharing a common ground, labeled with their list positions leds[0] through leds[4]" width={640} class="my-3" />
 
           <p>
-            <b>Plug them in physically left to right in list order.</b> The
-            order the LEDs sit in your breadboard is the order the animation
-            appears to move. If your chase looks like it is jumping around
-            instead of sweeping, the wiring order does not match the list
-            order &mdash; the code is probably fine.
+            <b>The order on the board has to match the order in the list.</b>{" "}
+            Every animation walks the list from <code>leds[0]</code> to{" "}
+            <code>leds[4]</code>, so that is the path the light appears to
+            travel: left to right along the top, down to 31 under 30, then
+            back along the bottom to 32. If your chase looks like it is
+            jumping around instead of traveling, the wiring order does not
+            match the list order &mdash; the code is probably fine.
           </p>
 
-          <!-- PHOTO: five LEDs wired in a row, all lit -->
-          <div
-            class="border border-secondary rounded p-4 my-3 text-center text-secondary"
-            style="border-style: dashed !important;"
-          >
-            [PHOTO PLACEHOLDER &mdash; Task 1: Five LEDs Wired in a Row, All Lit]
-          </div>
+          <Image src={ArrayOrder} alt="The five LEDs where they sit on the board, all lit, joined by an arrowed path in list order: leds[0] red, leds[1] yellow, and leds[2] green left to right along the top, then down to leds[3] red under the green one, then left along the bottom to leds[4] yellow at the far left" width={480} class="img-fluid d-block mx-auto my-3" />
+
+          <ul>
+            <li>Create the program and store all five <code>Pin</code> objects in one list named <code>leds</code>.</li>
+            <li>Turn every LED on with a single <code>for</code> loop, to prove all five are wired correctly. <b>All five should light.</b> If one doesn't, fix its channel before you go on.</li>
+          </ul>
 
           <Code code={Task1} frame="code" lang="python" title="LED Array Animation" mark={{ range: "4-10" }} />
 
@@ -403,12 +440,15 @@ print("Goodbye.")
 
           <Code code={Task2} frame="code" lang="python" title="LED Array Animation" mark={{ range: "12-15" }} ins={{ range: "14-15" }} />
 
-          <!-- PHOTO: chase animation mid-sweep, one LED lit -->
-          <div
-            class="border border-secondary rounded p-4 my-3 text-center text-secondary"
-            style="border-style: dashed !important;"
-          >
-            [PHOTO PLACEHOLDER &mdash; Task 2: Chase Mid-Sweep, One LED Lit]
+          <p>
+            Each LED is the only one lit for 0.1 s, in list order, so one
+            light travels the whole path in half a second:
+          </p>
+
+          <div class="row row-cols-2 row-cols-md-3 g-2 my-3">
+            {chaseFrames.map((frame, i) => (
+              <div class="col"><Image src={frame} alt={`At ${(i / 10).toFixed(1)} seconds: only leds[${i}] lit`} class="img-fluid border border-secondary rounded p-2" /></div>
+            ))}
           </div>
 
           <hr class="my-4" />
