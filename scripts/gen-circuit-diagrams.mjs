@@ -142,6 +142,7 @@ export const LED = {
   red: { fill: RED, stroke: "rgb(140,10,20)", shine: "rgb(255,110,120)", dim: "rgb(75,20,25)" },
   yellow: { fill: "rgb(250,205,30)", stroke: "rgb(150,115,0)", shine: "rgb(255,240,150)", dim: "rgb(80,70,20)" },
   green: { fill: "rgb(40,195,80)", stroke: "rgb(10,110,40)", shine: "rgb(150,240,170)", dim: "rgb(20,65,35)" },
+  blue: { fill: "rgb(45,110,235)", stroke: "rgb(15,50,130)", shine: "rgb(150,190,255)", dim: "rgb(20,35,80)" },
 };
 
 function ledTop(ca, cc, y, { color = "red", callout = true } = {}) {
@@ -305,12 +306,12 @@ function pot() {
 
 // The array build: channels from..n-1, plus whatever 2.7 and 2.8 add. gnd:
 // false draws the channels alone, for a layer added over another.
-function arrayBuild({ from = 0, n = 5, gnd = true, btn = false, knob = false } = {}) {
+function arrayBuild({ from = 0, n = 5, gnd = true, btn = false, knob = false, channels = ARRAY_CHANNELS } = {}) {
   const parts = [];
   if (gnd) parts.push(gndWire());
   if (btn) parts.push(v3Wire(), button());
   if (knob) parts.push(pot());
-  for (const ch of ARRAY_CHANNELS.slice(from, n)) parts.push(arrayChannel(ch));
+  for (const ch of channels.slice(from, n)) parts.push(arrayChannel(ch));
   return svg(BB_W, BB_H, parts.join("\n  "));
 }
 
@@ -763,7 +764,14 @@ for (let i = 0; i < 5; i++) emit(`led-array-chase-${i}`, arrayFrame([i], `at ${(
 
 // ---------------------------------------------------------------- 2.7 button
 
-emit("breadboard-build-button", arrayBuild({ btn: true }));
+// 2.7 follows the Arduino camp's reaction game: 31 and 32 come off, and the
+// three channels left hold a blue GO light, a green "fast," and a red "slow."
+export const REACTION_CHANNELS = [
+  { col: 13, pin: 28, color: "blue" },
+  { col: 16, pin: 29, color: "green" },
+  { col: 19, pin: 30, color: "red" },
+];
+emit("breadboard-build-button", arrayBuild({ btn: true, n: 3, channels: REACTION_CHANNELS }));
 
 // ---------------------------------------------------------------- 2.8 knob
 

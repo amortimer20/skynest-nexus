@@ -21,33 +21,33 @@ stop = time.ticks_ms()
 print(time.ticks_diff(stop, start), "ms")`;
 const Task1 = `from machine import Pin
 
-yellow = Pin(29, Pin.OUT)
+blue = Pin(28, Pin.OUT)
 button = Pin(33, Pin.IN, Pin.PULL_DOWN)
 
 while True:
     if button.value() == 1:
-        yellow.value(1)
+        blue.value(1)
     else:
-        yellow.value(0)
+        blue.value(0)
 `;
 const Task2 = `from machine import Pin
 import time
 import random
 
-yellow = Pin(29, Pin.OUT)
+blue = Pin(28, Pin.OUT)
 button = Pin(33, Pin.IN, Pin.PULL_DOWN)
 
 while True:
-    print("When the yellow LED turns on, push the button!")
+    print("When the blue LED turns on, push the button!")
     time.sleep_ms(random.randint(2000, 4000))
-    yellow.value(1)
+    blue.value(1)
     start = time.ticks_ms()
 
     while button.value() == 0:
         pass
 
     react_time = time.ticks_diff(time.ticks_ms(), start)
-    yellow.value(0)
+    blue.value(0)
 
     print("Your reaction time was", react_time, "ms")
     time.sleep(3)
@@ -56,22 +56,22 @@ const Task3 = `from machine import Pin
 import time
 import random
 
-red = Pin(28, Pin.OUT)
-yellow = Pin(29, Pin.OUT)
-green = Pin(30, Pin.OUT)
+blue = Pin(28, Pin.OUT)
+green = Pin(29, Pin.OUT)
+red = Pin(30, Pin.OUT)
 button = Pin(33, Pin.IN, Pin.PULL_DOWN)
 
 while True:
-    print("When the yellow LED turns on, push the button!")
+    print("When the blue LED turns on, push the button!")
     time.sleep_ms(random.randint(2000, 4000))
-    yellow.value(1)
+    blue.value(1)
     start = time.ticks_ms()
 
     while button.value() == 0:
         pass
 
     react_time = time.ticks_diff(time.ticks_ms(), start)
-    yellow.value(0)
+    blue.value(0)
 
     if react_time <= 215:
         green.value(1)
@@ -83,9 +83,9 @@ while True:
     green.value(0)
     red.value(0)
 `;
-const Output1 = `When the yellow LED turns on, push the button!
+const Output1 = `When the blue LED turns on, push the button!
 Your reaction time was 243 ms
-When the yellow LED turns on, push the button!
+When the blue LED turns on, push the button!
 Your reaction time was 198 ms`;
 //#endregion
 ---
@@ -225,10 +225,9 @@ Your reaction time was 198 ms`;
           <h2>Build</h2>
 
           <p>
-            Keep Activity 2.6's five-LED array wired exactly as it is. The
-            game uses three of its LEDs: yellow (GPIO 29) is the GO signal,
-            green (GPIO 30) means fast, and red (GPIO 28) means slow. Create a
-            new MicroPython script named{" "}
+            Today's game needs three LEDs, not five. A blue LED is the GO
+            signal, green means your reaction was fast, and red means it was
+            slow. Create a new MicroPython script named{" "}
             <b class="text-sn-theme">2-7-reaction-timer</b>.
           </p>
 
@@ -238,7 +237,7 @@ Your reaction time was 198 ms`;
           <ul>
             <li>Wire one push button between the <code>3V3</code> pin and GPIO 33.</li>
             <li>Create the button as an input pin with an internal pull-down.</li>
-            <li>Light the yellow LED while the button is held, and turn it off when released.</li>
+            <li>Light the blue LED while the button is held, and turn it off when released.</li>
           </ul>
 
           <p>
@@ -256,7 +255,8 @@ Your reaction time was 198 ms`;
           <Image src={ButtonPulldownCircuitDiagram} alt="Circuit diagram showing a push button between the 3V3 pin and GPIO 33, with a dashed outline indicating the internal pull-down resistor inside the board holding the pin at 0 when the button is open" width={560} class="my-3" />
 
           <p>
-            With the USB cable unplugged, press the button into the empty left
+            With the USB cable unplugged, change Activity 2.6's array into the
+            game's three lights, then press the button into the empty left
             side of the board so it straddles the gap down the middle. The{" "}
             <code>3V3</code> wire goes to the top + rail rather than straight
             to the button, so the parts you add in later activities can share
@@ -268,6 +268,10 @@ Your reaction time was 198 ms`;
               <tr><th>Part</th><th>Where it goes</th></tr>
             </thead>
             <tbody>
+              <tr><td>GPIO 31 and 32's wires, LEDs, and resistors</td><td>Take them off</td></tr>
+              <tr><td>LED on GPIO 28 (e13, e14)</td><td>Swap in a blue LED, long leg in e13</td></tr>
+              <tr><td>LED on GPIO 29 (e16, e17)</td><td>Swap in a green LED, long leg in e16</td></tr>
+              <tr><td>LED on GPIO 30 (e19, e20)</td><td>Swap in a red LED, long leg in e19</td></tr>
               <tr><td>Button legs</td><td>e8, e10, f8, f10</td></tr>
               <tr><td>Wire from the <code>3V3</code> pin</td><td>Top + rail</td></tr>
               <tr><td>Jumper</td><td>Top + rail to a8 (above the left leg)</td></tr>
@@ -277,7 +281,7 @@ Your reaction time was 198 ms`;
 
           <div class="diagram-layers my-3">
             <Image src={Breadboard} alt="A breadboard" />
-            <Image src={BuildButton} alt="2.6's five-LED array unchanged, plus a push button straddling the center gap with its legs in e8, e10, f8, and f10. A red wire from 3V3 lands on the top plus rail, a red jumper runs from the rail down to a8, and a pink wire from GPIO 33 lands in a10." />
+            <Image src={BuildButton} alt="Three LEDs in a row: blue on GPIO 28 in e13 and e14, green on GPIO 29 in e16 and e17, and red on GPIO 30 in e19 and e20, each with its resistor up into the top minus rail. A push button straddles the center gap with its legs in e8, e10, f8, and f10. A red wire from 3V3 lands on the top plus rail, a red jumper runs from the rail down to a8, and a pink wire from GPIO 33 lands in a10." />
           </div>
 
           <p>
@@ -286,7 +290,7 @@ Your reaction time was 198 ms`;
             the pairs to each other. The button only fits across the gap one
             way, and then each pair straddles the gap: e8 is joined to f8, and
             e10 to f10. So a8 and a10 are on different pairs, and only a press
-            connects them. If the LED stays lit with nothing pressed, one of
+            connects them. If the blue LED stays lit with nothing pressed, one of
             your wires is in the bottom half, on the same pair as the other.
           </p>
 
@@ -297,7 +301,7 @@ Your reaction time was 198 ms`;
           <h3>Task 2: The Reaction Test</h3>
           <ul>
             <li>Import <code>time</code> and <code>random</code>.</li>
-            <li>Each time round the loop, wait a random 2&ndash;4 seconds, then light the yellow LED as the <b>GO</b> signal.</li>
+            <li>Each time round the loop, wait a random 2&ndash;4 seconds, then light the blue LED as the <b>GO</b> signal.</li>
             <li>Start timing at GO, stop when the button is pressed, and print the reaction time.</li>
           </ul>
 
@@ -323,7 +327,7 @@ Your reaction time was 198 ms`;
             <li>Leave the result showing for 5 seconds, then turn both off before the next round.</li>
           </ul>
 
-          <Code code={Task3} frame="code" lang="python" title="Reaction Timer" mark={{ range: "22-25" }} ins={{ range: "5,7,22-26,28-30" }} />
+          <Code code={Task3} frame="code" lang="python" title="Reaction Timer" mark={{ range: "22-25" }} ins={{ range: "6-7,22-26,28-30" }} />
 
           <hr class="my-4" />
 
@@ -345,7 +349,7 @@ Your reaction time was 198 ms`;
           <Code code={Output1} frame="terminal" lang="txt" showLineNumbers={false} />
 
           <ul>
-            <li>The yellow LED lights after a random wait of 2&ndash;4 seconds</li>
+            <li>The blue LED lights after a random wait of 2&ndash;4 seconds</li>
             <li>Reaction times land somewhere around 150&ndash;400 ms</li>
             <li>Green lights for 215 ms or less, red for anything slower, and both go off after 5 seconds</li>
             <li>The next round starts on its own</li>
@@ -362,8 +366,8 @@ Your reaction time was 198 ms`;
 
           <ol>
             <li>What does <code>Pin.PULL_DOWN</code> do, and what would an unpressed input pin read without it?</li>
-            <li>The wait before the yellow LED is random. What would a fixed three-second wait let a player do, and how would that spoil the measurement?</li>
-            <li>Hold the button down before the yellow LED comes on, and keep holding it. What reaction time does the program print? Use the inner <code>while</code> loop to explain why.</li>
+            <li>The wait before the blue LED is random. What would a fixed three-second wait let a player do, and how would that spoil the measurement?</li>
+            <li>Hold the button down before the blue LED comes on, and keep holding it. What reaction time does the program print? Use the inner <code>while</code> loop to explain why.</li>
           </ol>
         </section>
 
