@@ -225,14 +225,14 @@ function channel({ c0, pin, color }, { callout = false } = {}) {
 // its GPIO wire drops from the header into a(c), the LED sits in e(c) (long
 // leg) and e(c+1), and the resistor runs from a(c+1) straight up into the
 // top − rail. No jumpers. The five sit in one row in pin order; c+1 is
-// always a rail column (14, 17, 20, 23, 26). GND feeds the top − rail, as
+// always a rail column (17, 20, 23, 26, 29). GND feeds the top − rail, as
 // in 2.2 and 2.3.
 export const ARRAY_CHANNELS = [
-  { col: 13, pin: 28, color: "red" },
-  { col: 16, pin: 29, color: "yellow" },
-  { col: 19, pin: 30, color: "green" },
-  { col: 22, pin: 31, color: "red" },
-  { col: 25, pin: 32, color: "yellow" },
+  { col: 16, pin: 28, color: "red" },
+  { col: 19, pin: 29, color: "yellow" },
+  { col: 22, pin: 30, color: "green" },
+  { col: 25, pin: 31, color: "red" },
+  { col: 28, pin: 32, color: "yellow" },
 ];
 
 // A resistor standing upright between two points in one column.
@@ -779,9 +779,9 @@ for (let i = 0; i < 5; i++) emit(`led-array-chase-${i}`, arrayFrame([i], `at ${(
 // 2.7 follows the Arduino camp's reaction game: 31 and 32 come off, and the
 // three channels left hold a blue GO light, a green "fast," and a red "slow."
 export const REACTION_CHANNELS = [
-  { col: 13, pin: 28, color: "blue" },
-  { col: 16, pin: 29, color: "green" },
-  { col: 19, pin: 30, color: "red" },
+  { col: 16, pin: 28, color: "blue" },
+  { col: 19, pin: 29, color: "green" },
+  { col: 22, pin: 30, color: "red" },
 ];
 emit("breadboard-build-button", arrayBuild({ btn: true, n: 3, channels: REACTION_CHANNELS }));
 
