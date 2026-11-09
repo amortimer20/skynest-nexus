@@ -1,0 +1,965 @@
+---
+import Presentation from "../../../../components/Presentation.astro";
+import Divider from "../../../../components/ui/Divider.astro";
+import Layout from "../../../../layouts/Layout.astro";
+import { Code } from "astro-expressive-code/components";
+
+//#region CodeSnippets
+const FigureRepeat = `Console.WriteLine("=========================");
+Console.WriteLine("     MISSION CONTROL");
+Console.WriteLine("=========================");
+Console.WriteLine("Fuel loaded.");
+Console.WriteLine("=========================");
+Console.WriteLine("     MISSION CONTROL");
+Console.WriteLine("=========================");
+Console.WriteLine("Crew aboard.");
+Console.WriteLine("=========================");
+Console.WriteLine("     MISSION CONTROL");
+Console.WriteLine("=========================");`;
+
+const FigureDefine = `void PrintBanner()
+{
+    Console.WriteLine("=========================");
+    Console.WriteLine("     MISSION CONTROL");
+    Console.WriteLine("=========================");
+}`;
+
+const FigureDefineOut = `2-1-mission-control.cs(1,6): warning CS8321: The local function 'PrintBanner' is declared but never used`;
+
+const FigureCall = `PrintBanner();
+Console.WriteLine("Systems nominal.");
+PrintBanner();
+
+void PrintBanner()
+{
+    Console.WriteLine("=========================");
+    Console.WriteLine("     MISSION CONTROL");
+    Console.WriteLine("=========================");
+}`;
+
+const FigureCallOut = `=========================
+     MISSION CONTROL
+=========================
+Systems nominal.
+=========================
+     MISSION CONTROL
+=========================`;
+
+const FigureFlow = `Console.WriteLine("1. Before the call");
+SayHello();
+Console.WriteLine("4. After the call");
+
+void SayHello()
+{
+    Console.WriteLine("2. Inside the method");
+    Console.WriteLine("3. Still inside");
+}`;
+
+const FigureFlowOut = `1. Before the call
+2. Inside the method
+3. Still inside
+4. After the call`;
+
+const FigureNested = `Console.WriteLine("A");
+Outer();
+Console.WriteLine("E");
+
+void Outer()
+{
+    Console.WriteLine("B");
+    Inner();
+    Console.WriteLine("D");
+}
+
+void Inner()
+{
+    Console.WriteLine("C");
+}`;
+
+const FigureNestedOut = `A
+B
+C
+D
+E`;
+
+const FigureNoParens = `PrintBanner;
+
+void PrintBanner()
+{
+    Console.WriteLine("MISSION CONTROL");
+}`;
+
+const FigureNoParensOut = `2-1-mission-control.cs(1,1): error CS0201: Only assignment, call, increment, decrement, await, and new object expressions can be used as a statement
+
+The build failed. Fix the build errors and run again.`;
+
+const FigureAbove = `void PrintBanner()
+{
+    Console.WriteLine("=========================");
+    Console.WriteLine("     MISSION CONTROL");
+    Console.WriteLine("=========================");
+}
+
+PrintBanner();
+Console.WriteLine("Systems nominal.");
+PrintBanner();`;
+
+const Task1 = `PrintBanner();
+
+void PrintBanner()
+{
+    Console.WriteLine("=========================");
+    Console.WriteLine("     MISSION CONTROL");
+    Console.WriteLine("=========================");
+}`;
+
+const Task2 = `PrintBanner();
+Console.WriteLine("Fuel loaded.");
+PrintBanner();
+Console.WriteLine("Crew aboard.");
+PrintBanner();
+Console.WriteLine("All systems go.");
+
+void PrintBanner()
+{
+    Console.WriteLine("=========================");
+    Console.WriteLine("     MISSION CONTROL");
+    Console.WriteLine("=========================");
+}`;
+
+const Task3 = `PrintBanner();
+Console.WriteLine("Fuel loaded.");
+PrintBanner();
+Console.WriteLine("Crew aboard.");
+PrintBanner();
+Console.WriteLine("All systems go.");
+Countdown();
+Console.WriteLine("The rocket has cleared the tower.");
+
+void PrintBanner()
+{
+    Console.WriteLine("=========================");
+    Console.WriteLine("     MISSION CONTROL");
+    Console.WriteLine("=========================");
+}
+
+void Countdown()
+{
+    for (int i = 3; i >= 1; i--)
+    {
+        Console.WriteLine($"T-minus {i}");
+    }
+
+    Console.WriteLine("LIFTOFF!");
+}`;
+
+const Task4 = `PrintBanner();
+Console.WriteLine("Fuel loaded.");
+PrintBanner();
+Console.WriteLine("Crew aboard.");
+PrintBanner();
+Console.WriteLine("All systems go.");
+Countdown();
+Console.WriteLine("The rocket has cleared the tower.");
+// Call PrintFooter here.
+
+void PrintBanner()
+{
+    Console.WriteLine("=========================");
+    Console.WriteLine("     MISSION CONTROL");
+    Console.WriteLine("=========================");
+}
+
+void Countdown()
+{
+    for (int i = 3; i >= 1; i--)
+    {
+        Console.WriteLine($"T-minus {i}");
+    }
+
+    Console.WriteLine("LIFTOFF!");
+}
+
+// Write a method named PrintFooter here. It prints three lines:
+//   a line of 25 dashes, then END OF LOG, then the dashes again.`;
+
+const NotationCs = `PrintBanner();
+
+void PrintBanner()
+{
+    Console.WriteLine("MISSION CONTROL");
+}`;
+
+const NotationExam = `PROCEDURE printBanner()
+{
+    DISPLAY("MISSION CONTROL")
+}
+
+printBanner()`;
+
+const ExampleOutput = `=========================
+     MISSION CONTROL
+=========================
+Fuel loaded.
+=========================
+     MISSION CONTROL
+=========================
+Crew aboard.
+=========================
+     MISSION CONTROL
+=========================
+All systems go.
+T-minus 3
+T-minus 2
+T-minus 1
+LIFTOFF!
+The rocket has cleared the tower.
+-------------------------
+       END OF LOG
+-------------------------`;
+//#endregion
+---
+
+<Layout>
+  <div class="container my-4">
+    <div class="row justify-content-center">
+      <div class="col-sm-12 col-md-10">
+        <a href="/courses/ap-csp/" class="btn btn-sm btn-outline-light mb-3">
+          <i class="si-arrow-left"></i> Back
+        </a>
+
+        <h1>Activity 2.1: Methods: Defining and Calling</h1>
+        <Divider variant="8" classes="mb-5" />
+
+        <!-- Launch / Concept -->
+        <section id="launch">
+          <Presentation>
+            <section>
+              <h2>Activity 2.1</h2>
+              <h3 class="text-sn-theme">Methods: Defining and Calling</h3>
+            </section>
+
+            <section>
+              <h2>Key Concepts</h2>
+              <p>You Have Been Calling Methods All Along</p>
+              <p>Defining Is Not Running</p>
+              <p>Where the Program Goes During a Call</p>
+              <p>One Place for Each Idea</p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Quarter 1 Programs Say Everything Twice</h2>
+              <p>
+                Every program you wrote in Quarter 1 ran from the top line to the
+                bottom line. <b>When you wanted the same output twice, you typed
+                it twice.</b> Here is a launch log that shows its banner three
+                times.
+              </p>
+              <p class="fragment">
+                Read it and ask: what happens when the banner has to say{" "}
+                <b>FLIGHT CONTROL</b> instead?
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Quarter 1 Programs Say Everything Twice</h2>
+              <Code
+                code={FigureRepeat}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                <b>Three copies means three places to edit</b>, and nothing
+                checks that you found all three. Miss one and the program still
+                runs &mdash; it just shows two different banners, and nobody
+                notices until a user does.
+              </p>
+            </section>
+
+            <section>
+              <h2>You Have Been Calling Methods Since Activity 1.1</h2>
+              <p>
+                <code>Console.WriteLine</code>, <code>Console.ReadLine</code>,{" "}
+                <code>int.Parse</code>, <code>Random.Shared.Next</code> &mdash;
+                every one of them is a <b class="text-sn-theme">method</b>: a
+                named block of code that somebody else wrote once, and that you
+                run by writing its name followed by parentheses.
+              </p>
+              <p class="fragment">
+                You never saw the code inside <code>WriteLine</code>, and you
+                never needed to. <b>Today you write methods of your own</b>, so
+                that a block like the banner exists in exactly one place and
+                every other line just uses its name.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Give the Block a Name</h2>
+              <p>
+                A method definition has two parts. The first line, the{" "}
+                <b>header</b>, gives the method its name. The lines between the
+                braces, the <b>body</b>, are the code the name stands for.
+              </p>
+              <p class="fragment">
+                Here is the banner, given the name <code>PrintBanner</code>.{" "}
+                <b>Predict what this program prints when you run it.</b>
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Give the Block a Name</h2>
+              <Code
+                code={FigureDefine}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                showLineNumbers={false}
+                class="mb-2"
+              />
+              <Code
+                code={FigureDefineOut}
+                frame="terminal"
+                lang="txt"
+                title="Demo"
+                showLineNumbers={false}
+                class="fragment"
+              />
+              <p class="fragment">
+                <b>Nothing prints.</b> The program builds, runs, and ends having
+                done nothing, and the compiler&#39;s warning says why: the method
+                is declared &mdash; defined &mdash; but never used.
+              </p>
+            </section>
+
+            <section>
+              <h2>Defining Is Not Running</h2>
+              <p>
+                <b class="text-sn-theme">Defining</b> a method teaches C# what a
+                name means. It is a recipe written on a card: the card says how to
+                make the dish, but writing it down does not cook anything.
+              </p>
+              <p class="fragment">
+                <b class="text-sn-theme">Calling</b> the method is what runs its
+                body. A call is the method&#39;s name followed by{" "}
+                <code>()</code> and a semicolon &mdash; exactly the way you have
+                always written <code>Console.WriteLine()</code>.
+              </p>
+              <p class="fragment">
+                C# names a method written inside your main program a{" "}
+                <b>local function</b>, which is why the warning says{" "}
+                <code>local function</code>. For this course it is a method, and
+                the compiler&#39;s word is just its own.
+              </p>
+            </section>
+
+            <section>
+              <h2>Read the Header Piece by Piece</h2>
+              <p><code>void PrintBanner()</code> has three parts:</p>
+              <div class="text-start">
+                <ul>
+                  <li class="fragment">
+                    <code>void</code> &mdash; this method does its job and hands
+                    nothing back. Activity 2.3 writes methods that <i>do</i> hand
+                    back a value, and they replace <code>void</code> with a type
+                    like <code>int</code>.
+                  </li>
+                  <li class="fragment">
+                    <code>PrintBanner</code> &mdash; the name. C# method names
+                    start with a capital letter, like <code>WriteLine</code>, and
+                    name what the method <b>does</b>.
+                  </li>
+                  <li class="fragment">
+                    <code>()</code> &mdash; empty today. Activity 2.2 puts
+                    something in them.
+                  </li>
+                </ul>
+              </div>
+              <p class="fragment">
+                <b>There is no semicolon after the header.</b> The header and its
+                braces are one piece; a semicolon would cut them apart.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Defined Once, Called Twice</h2>
+              <p>
+                Add two calls above the definition and one line of your own
+                between them. The body exists once in the file.{" "}
+                <b>Predict how many banners appear.</b>
+              </p>
+              <Code
+                code={FigureCall}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                showLineNumbers={false}
+                class="mb-2"
+              />
+            </section>
+
+            <section data-auto-animate>
+              <h2>Defined Once, Called Twice</h2>
+              <Code
+                code={FigureCall}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                showLineNumbers={false}
+                class="mb-2"
+              />
+              <Code
+                code={FigureCallOut}
+                frame="terminal"
+                lang="txt"
+                title="Demo"
+                showLineNumbers={false}
+                class="fragment"
+              />
+              <p class="fragment">
+                <b>Two banners from one body.</b> Change the wording inside the
+                braces and both banners change, because there is only one place
+                for the wording to live.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>A Call Is a Round Trip</h2>
+              <p>
+                Until today a program ran straight down the file. <b>A call
+                breaks that.</b> When the program reaches a call, it jumps into
+                the method, runs the whole body, and then comes back to the line
+                right after the call.
+              </p>
+              <p class="fragment">
+                The lines in this demo are numbered by the order they print, not
+                the order they appear. <b>Check that the numbers are right.</b>
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>A Call Is a Round Trip</h2>
+              <Code
+                code={FigureFlow}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                class="mb-2"
+              />
+              <Code
+                code={FigureFlowOut}
+                frame="terminal"
+                lang="txt"
+                title="Demo"
+                showLineNumbers={false}
+                class="fragment"
+              />
+              <p class="fragment">
+                Line 2 sends the program down to line 7. After line 8, the body
+                is finished, so it returns to <b>line 3</b> &mdash; the line right
+                after the call &mdash; and carries on from there.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>A Method Can Call a Method</h2>
+              <p>
+                A method body can hold any code you know, including a call to
+                another method. <b>Each call is its own round trip</b>, and the
+                inner one finishes before the outer one carries on.
+              </p>
+              <p class="fragment">
+                <b>Predict the order of the five letters</b> before the next
+                slide.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>A Method Can Call a Method</h2>
+              <Code
+                code={FigureNested}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                class="mb-2"
+              />
+              <Code
+                code={FigureNestedOut}
+                frame="terminal"
+                lang="txt"
+                title="Demo"
+                showLineNumbers={false}
+                class="fragment"
+              />
+              <p class="fragment">
+                <b>A, B, C, D, E &mdash; in alphabetical order, even though the
+                file is not.</b> <code>Inner</code> runs inside{" "}
+                <code>Outer</code>&#39;s round trip, so <code>D</code> waits for{" "}
+                <code>C</code>, and <code>E</code> waits for all of it.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>The Parentheses Are the Call</h2>
+              <p>
+                <code>PrintBanner</code> on its own is just the name.{" "}
+                <code>PrintBanner()</code> is the instruction to run it.{" "}
+                <b>Predict what happens if you leave the parentheses off.</b>
+              </p>
+              <Code
+                code={FigureNoParens}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                class="mb-2"
+              />
+            </section>
+
+            <section data-auto-animate>
+              <h2>The Parentheses Are the Call</h2>
+              <Code
+                code={FigureNoParens}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                class="mb-2"
+              />
+              <Code
+                code={FigureNoParensOut}
+                frame="terminal"
+                lang="txt"
+                title="Demo"
+                showLineNumbers={false}
+                class="fragment"
+              />
+              <p class="fragment">
+                <b>C# refuses to build it.</b> A name alone is not an
+                instruction &mdash; the error&#39;s list of things that <i>can</i>{" "}
+                be a statement includes &ldquo;call,&rdquo; and without{" "}
+                <code>()</code> this is not one. The fix is two characters.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Main Program First, Methods Below It</h2>
+              <p>
+                Every demo so far put the calls at the top and the definition
+                underneath. <b>C# reads all of a file&#39;s methods before it runs
+                any line</b>, so a call can sit above the method it calls.
+              </p>
+              <p class="fragment">
+                The other order works too. This version defines first and calls
+                after, and prints exactly what &ldquo;Defined Once, Called
+                Twice&rdquo; printed.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Main Program First, Methods Below It</h2>
+              <Code
+                code={FigureAbove}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                <b>This course puts the main program at the top and every method
+                below it.</b> Read from line 1 and you see what the program does
+                first; scroll down only when you want to know how a step works.
+                Keep the main program together &mdash; never a method in the
+                middle of it.
+              </p>
+            </section>
+
+            <section>
+              <h2>The Point Is One Place, Not Less Typing</h2>
+              <p>
+                A method does save typing, but that is the small reason.{" "}
+                <b>The real reason is that each idea gets one place to live.</b>
+              </p>
+              <p class="fragment">
+                A block copied five times is a bug waiting for someone to edit
+                four copies out of five. A method edited once is right
+                everywhere it is called, today and every time the program grows.
+              </p>
+              <p class="fragment text-sn-theme">
+                <b>Repeated code is a warning sign.</b> When you notice you are
+                typing the same lines again, that is the moment to write a
+                method.
+              </p>
+            </section>
+
+            <section>
+              <h2>Today&#39;s Objectives</h2>
+              <ul>
+                <li>Defining a method with <code>void Name()</code> and a body in braces</li>
+                <li>Calling a method by its name followed by <code>()</code></li>
+                <li>Explaining the difference between defining and calling</li>
+                <li>Tracing where the program goes during a call, and where it comes back to</li>
+              </ul>
+            </section>
+
+            <section>
+              <h2>Key Terms</h2>
+              <div class="text-start">
+                <dl>
+                  <dt>Method</dt>
+                  <dd>
+                    A named block of code that runs when it is called. C#&#39;s
+                    word for it.
+                  </dd>
+                  <dt>Procedure</dt>
+                  <dd>
+                    The exam&#39;s word for the same thing. Other languages
+                    say <i>function</i>.
+                  </dd>
+                  <dt>Define</dt>
+                  <dd>Write the header and body. Nothing runs yet.</dd>
+                  <dt>Call</dt>
+                  <dd>
+                    Run a method by writing its name followed by{" "}
+                    <code>()</code>.
+                  </dd>
+                  <dt>Flow of control</dt>
+                  <dd>
+                    The order in which a program&#39;s lines actually run. A call
+                    jumps into the method and returns to the line right after
+                    it.
+                  </dd>
+                </dl>
+              </div>
+            </section>
+          </Presentation>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Build -->
+        <section id="build">
+          <h2>Build</h2>
+
+          <p>
+            Today you write the launch log for a rocket in a new program named{" "}
+            <b class="text-sn-theme">2-1-mission-control</b>. It shows a banner
+            between status messages, counts down, and closes the log &mdash;
+            and every one of those jobs ends up as a method of its own.
+          </p>
+
+          <div class="alert alert-secondary" role="note">
+            <p class="mb-2">
+              <b class="text-sn-theme">How to read the code blocks.</b> Each
+              task&#39;s code block shows your{" "}
+              <b>whole program, from line 1</b>, as it should look when that
+              task is finished.
+            </p>
+            <p class="mb-0">
+              The green lines marked with a <b>+</b> are the ones you add or
+              change for that task &mdash; everything else is already in your
+              file. Do not type the <b>+</b> sign.
+            </p>
+          </div>
+
+          <hr class="my-4" />
+
+          <h3>Task 1: Define It and Call It</h3>
+          <ul>
+            <li>
+              Write the code below and run it. Line 1 is the call; lines 3 to 8
+              are the definition.
+            </li>
+            <li>
+              <b class="text-sn-theme">Delete line 1 and run it again.</b> Write
+              down what printed, and copy the warning code and the words after
+              it. Then put line 1 back.
+            </li>
+          </ul>
+
+          <Code code={Task1} frame="code" lang="csharp" title="2-1-mission-control" />
+
+          <hr class="my-4" />
+
+          <h3>Task 2: Three Calls, One Body</h3>
+          <ul>
+            <li>
+              Add the five lines below the first call, so the banner appears
+              three times with a status message after each one. Run it.
+            </li>
+            <li>
+              <b class="text-sn-theme">
+                Now make every banner say <code>FLIGHT CONTROL</code>.
+              </b>{" "}
+              Run it, check all three banners changed, and{" "}
+              <b>write down how many lines you edited</b>. Then change it back to{" "}
+              <code>MISSION CONTROL</code>.
+            </li>
+          </ul>
+
+          <Code
+            code={Task2}
+            frame="code"
+            lang="csharp"
+            title="2-1-mission-control"
+            ins={{ range: "2-6" }}
+          />
+
+          <hr class="my-4" />
+
+          <h3>Task 3: Follow the Round Trip</h3>
+          <ul>
+            <li>
+              Add the <code>Countdown</code> method below{" "}
+              <code>PrintBanner</code>, and the two new lines at the end of the
+              main program. The body of a method can hold any code you know
+              &mdash; this one is Activity 1.19&#39;s counting-down loop.
+            </li>
+            <li>
+              <b class="text-sn-theme">Before you run it</b>, write down the last
+              six lines you expect the program to print, in order. Then run it
+              and compare.
+            </li>
+            <li>
+              Line 7 sends the program into <code>Countdown</code>, whose header
+              is line 17. Write down the line number it comes back to when{" "}
+              <code>Countdown</code> is finished.
+            </li>
+          </ul>
+
+          <Code
+            code={Task3}
+            frame="code"
+            lang="csharp"
+            title="2-1-mission-control"
+            ins={{ range: "7-8, 17-25" }}
+          />
+
+          <hr class="my-4" />
+
+          <h3>Task 4: A Method of Your Own</h3>
+          <ul>
+            <li>
+              Replace the two comments at the bottom with a method named{" "}
+              <code>PrintFooter</code>. It prints a line of 25 dashes, then{" "}
+              <code>END OF LOG</code>, then the dashes again.
+            </li>
+            <li>
+              Replace the comment on line 9 with a call to it, so the log ends
+              with the footer. <b>Write the definition and the call both</b>{" "}
+              &mdash; either one without the other is Task 1 again.
+            </li>
+            <li>
+              Run it and compare your output with the Checkpoint below. Centering{" "}
+              <code>END OF LOG</code> is up to you.
+            </li>
+          </ul>
+
+          <Code
+            code={Task4}
+            frame="code"
+            lang="csharp"
+            title="2-1-mission-control"
+            ins={{ range: "9, 28-29" }}
+          />
+
+          <hr class="my-4" />
+
+          <h3>Task 5: Break It on Purpose</h3>
+
+          <p>
+            Three changes, one at a time. <b>Each one stops the program from
+            building.</b> Write down the error code and the line number the
+            message gives, then put the change back before the next one.
+          </p>
+
+          <ol>
+            <li>
+              On line 3, delete the parentheses so it says{" "}
+              <code>PrintBanner;</code>.
+            </li>
+            <li>
+              On line 1, change the capital <code>P</code> to a small one:{" "}
+              <code>printBanner();</code>. Notice that lines 3 and 5 still use
+              the capital.
+            </li>
+            <li>
+              Add a semicolon to the end of the <code>Countdown</code> header, so
+              it reads <code>void Countdown();</code>.
+            </li>
+          </ol>
+
+          <p>
+            For each one, <b>say in your own words what C# was objecting
+            to</b> &mdash; the message is written for programmers, and part of
+            the job is translating it.
+          </p>
+
+          <p>
+            <b>There is no code block for this task.</b> When it is over, your
+            program is exactly what it was at the end of Task 4.
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>Challenge (Optional): One Rule, One Place</h3>
+          <ul>
+            <li>
+              <code>PrintBanner</code> prints the same line of{" "}
+              <code>=</code> signs twice. Write a method named{" "}
+              <code>PrintRule</code> that prints that line once, and call it
+              twice from inside <code>PrintBanner</code>.
+            </li>
+            <li>
+              The output must not change at all. <b>Check it line by line</b>{" "}
+              against your Task 4 output.
+            </li>
+            <li>
+              Now make the rule 30 characters long. Count how many lines you
+              edited, and compare that with what it would have taken before
+              the Challenge.
+            </li>
+          </ul>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Exam Notation -->
+        <section id="exam-notation">
+          <h2>Same Idea, Exam Notation</h2>
+
+          <p>
+            The exam calls a method a <b>procedure</b>, and the reference sheet
+            writes it with the word <code>PROCEDURE</code>.
+          </p>
+
+          <div class="row g-3 my-4">
+            <div class="col-md-6">
+              <Code code={NotationCs} frame="code" lang="csharp" title="C#" showLineNumbers={false} />
+            </div>
+            <div class="col-md-6">
+              <Code code={NotationExam} frame="code" lang="txt" title="Exam Notation" showLineNumbers={false} />
+            </div>
+          </div>
+
+          <h4>1. PROCEDURE Takes the Place of void</h4>
+
+          <p>
+            The exam has no <code>void</code>. Every procedure starts with the
+            word <code>PROCEDURE</code>, whether or not it hands a value back
+            &mdash; the difference shows up inside the body instead, which is
+            Activity 2.3.
+          </p>
+
+          <h4 class="mt-4">2. A Call Looks the Same in Both</h4>
+
+          <p>
+            <code>printBanner()</code> on the exam, <code>PrintBanner();</code>{" "}
+            in C#: the name, then parentheses. <b>The exam has no semicolons</b>,
+            and its procedure names start with a small letter, the way the
+            reference sheet writes <code>procName</code>. Either way, a call has
+            to match the definition&#39;s name letter for letter &mdash;
+            Task 5&#39;s number 2.
+          </p>
+
+          <h4 class="mt-4">3. Three Words, One Idea</h4>
+
+          <p>
+            <b>Procedure, method, and function all mean a named group of
+            instructions.</b> The College Board&#39;s own course description
+            says the name depends on the language. Read any of the three on the
+            exam as the thing you wrote today.
+          </p>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Checkpoint -->
+        <section id="checkpoint">
+          <h2>Checkpoint</h2>
+
+          <p>
+            The finished program&#39;s output. Your footer may be centered
+            differently.
+          </p>
+
+          <Code
+            code={ExampleOutput}
+            frame="terminal"
+            lang="txt"
+            showLineNumbers={false}
+            title="Example Output"
+            mark={[
+              { label: "Three calls, one body", range: "1-11" },
+              { label: "The round trip", range: "13-16" },
+              { label: "Your method", range: "18-20" },
+            ]}
+          />
+
+          <ul class="mt-4">
+            <li><code>PrintBanner</code>&#39;s body appears once in the file, and the banner prints three times</li>
+            <li>Every method is defined below the main program, and every one is called</li>
+            <li>Your <code>PrintFooter</code> prints the last three lines</li>
+            <li>
+              You recorded the Task 1 warning, the Task 2 edit count, your
+              Task 3 prediction and return line, and all three Task 5 errors
+            </li>
+          </ul>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Reflection -->
+        <section id="reflection">
+          <h2>Reflection</h2>
+
+          <p>Answer the following questions before submitting your work.</p>
+
+          <ol>
+            <li>
+              Deleting the call in Task 1 printed nothing, and the warning said
+              the method was declared but never used. Use that to explain the
+              difference between defining a method and calling it.
+            </li>
+            <li>
+              Task 2 asked how many lines you edited to change every banner. How
+              many would it have been with the banner typed out three times, and
+              why does one place matter more than the typing it saves?
+            </li>
+            <li>
+              In Task 3, line 7 called <code>Countdown</code>. Describe where the
+              program went when it reached that line, and where it went when{" "}
+              <code>Countdown</code> was finished.
+            </li>
+          </ol>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Submit -->
+        <section id="submit">
+          <h2>Submit</h2>
+
+          <p>Submit four things to the dropbox:</p>
+
+          <ol>
+            <li>
+              Your <b class="text-sn-theme">2-1-mission-control</b> program file.
+            </li>
+            <li>
+              Your Task 1 warning, Task 2 edit count, and Task 3 prediction and
+              return line.
+            </li>
+            <li>All three Task 5 errors, each with its line and what it meant.</li>
+            <li>Your three reflection answers.</li>
+          </ol>
+
+          <h1
+            class="text-center mt-5 text-sn-theme border border-primary slow-flash"
+          >
+            Activity Complete
+          </h1>
+        </section>
+      </div>
+    </div>
+  </div>
+</Layout>
