@@ -1,0 +1,871 @@
+---
+import Presentation from "../../../../components/Presentation.astro";
+import Divider from "../../../../components/ui/Divider.astro";
+import Layout from "../../../../layouts/Layout.astro";
+import { Code } from "astro-expressive-code/components";
+
+//#region CodeSnippets
+const FigureOneEach = `GreetAvery();
+GreetBlake();
+
+void GreetAvery()
+{
+    Console.WriteLine("Welcome aboard, Avery.");
+}
+
+void GreetBlake()
+{
+    Console.WriteLine("Welcome aboard, Blake.");
+}`;
+
+const FigureGreet = `Greet("Avery");
+Greet("Blake");
+Greet("Casey");
+
+void Greet(string name)
+{
+    Console.WriteLine($"Welcome aboard, {name}.");
+}`;
+
+const FigureGreetOut = `Welcome aboard, Avery.
+Welcome aboard, Blake.
+Welcome aboard, Casey.`;
+
+const FigureSwap = `CrewLine("Avery", "Captain");
+CrewLine("Captain", "Avery");
+
+void CrewLine(string name, string role)
+{
+    Console.WriteLine($"{name} - {role}");
+}`;
+
+const FigureSwapOut = `Avery - Captain
+Captain - Avery`;
+
+const FigureSeat = `AssignSeat("Avery", 1);
+AssignSeat(1, "Avery");
+
+void AssignSeat(string name, int seat)
+{
+    Console.WriteLine($"{name} takes seat {seat}.");
+}`;
+
+const FigureSeatOut = `2-2-crew-boarding.cs(2,12): error CS1503: Argument 1: cannot convert from 'int' to 'string'
+2-2-crew-boarding.cs(2,15): error CS1503: Argument 2: cannot convert from 'string' to 'int'
+
+The build failed. Fix the build errors and run again.`;
+
+const FigureEmpty = `Greet();
+
+void Greet(string name)
+{
+    Console.WriteLine($"Welcome aboard, {name}.");
+}`;
+
+const FigureEmptyOut = `2-2-crew-boarding.cs(1,1): error CS7036: There is no argument given that corresponds to the required parameter 'name' of 'Greet(string)'
+
+The build failed. Fix the build errors and run again.`;
+
+const FigureCountdown = `Countdown(3);
+Countdown(5);
+
+void Countdown(int from)
+{
+    for (int i = from; i >= 1; i--)
+    {
+        Console.WriteLine($"T-minus {i}");
+    }
+
+    Console.WriteLine("LIFTOFF!");
+}`;
+
+const FigureCountdownOut = `T-minus 3
+T-minus 2
+T-minus 1
+LIFTOFF!
+T-minus 5
+T-minus 4
+T-minus 3
+T-minus 2
+T-minus 1
+LIFTOFF!`;
+
+const Task1 = `Greet("Avery");
+Greet("Blake");
+
+void Greet(string name)
+{
+    Console.WriteLine($"Welcome aboard, {name}.");
+}`;
+
+const Task2 = `Greet("Avery");
+Greet("Blake");
+CrewLine("Avery", "Pilot");
+CrewLine("Blake", "Engineer");
+
+void Greet(string name)
+{
+    Console.WriteLine($"Welcome aboard, {name}.");
+}
+
+void CrewLine(string name, string role)
+{
+    Console.WriteLine($"{name} - {role}");
+}`;
+
+const Task3 = `Greet("Avery");
+Greet("Blake");
+CrewLine("Avery", "Pilot");
+CrewLine("Blake", "Engineer");
+AssignSeat("Avery", 1);
+AssignSeat("Blake", 2);
+
+void Greet(string name)
+{
+    Console.WriteLine($"Welcome aboard, {name}.");
+}
+
+void CrewLine(string name, string role)
+{
+    Console.WriteLine($"{name} - {role}");
+}
+
+void AssignSeat(string name, int seat)
+{
+    Console.WriteLine($"{name} takes seat {seat}.");
+}`;
+
+const Task4 = `Greet("Avery");
+Greet("Blake");
+CrewLine("Avery", "Pilot");
+CrewLine("Blake", "Engineer");
+AssignSeat("Avery", 1);
+AssignSeat("Blake", 2);
+Countdown(3);
+Console.WriteLine("Launch scrubbed. Resetting the clock.");
+Countdown(5);
+
+void Greet(string name)
+{
+    Console.WriteLine($"Welcome aboard, {name}.");
+}
+
+void CrewLine(string name, string role)
+{
+    Console.WriteLine($"{name} - {role}");
+}
+
+void AssignSeat(string name, int seat)
+{
+    Console.WriteLine($"{name} takes seat {seat}.");
+}
+
+// Write a method named Countdown here. It takes one int parameter named from.
+//   It counts down from "from" to 1, one "T-minus" line each,
+//   then prints LIFTOFF! -- Activity 2.1's countdown, but starting at "from".`;
+
+const NotationCs = `Greet("Avery");
+
+void Greet(string name)
+{
+    Console.WriteLine($"Welcome, {name}");
+}`;
+
+const NotationExam = `PROCEDURE greet(name)
+{
+    DISPLAY("Welcome,")
+    DISPLAY(name)
+}
+
+greet("Avery")`;
+
+const ExampleOutput = `Welcome aboard, Avery.
+Welcome aboard, Blake.
+Avery - Pilot
+Blake - Engineer
+Avery takes seat 1.
+Blake takes seat 2.
+T-minus 3
+T-minus 2
+T-minus 1
+LIFTOFF!
+Launch scrubbed. Resetting the clock.
+T-minus 5
+T-minus 4
+T-minus 3
+T-minus 2
+T-minus 1
+LIFTOFF!`;
+//#endregion
+---
+
+<Layout>
+  <div class="container my-4">
+    <div class="row justify-content-center">
+      <div class="col-sm-12 col-md-10">
+        <a href="/courses/ap-csp/" class="btn btn-sm btn-outline-light mb-3">
+          <i class="si-arrow-left"></i> Back
+        </a>
+
+        <h1>Activity 2.2: Parameters</h1>
+        <Divider variant="8" classes="mb-5" />
+
+        <!-- Launch / Concept -->
+        <section id="launch">
+          <Presentation>
+            <section>
+              <h2>Activity 2.2</h2>
+              <h3 class="text-sn-theme">Parameters</h3>
+            </section>
+
+            <section>
+              <h2>Key Concepts</h2>
+              <p>One Method, Many Inputs</p>
+              <p>Parameters and Arguments</p>
+              <p>Matched by Position</p>
+              <p>A Parameter That Changes What Happens</p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Activity 2.1&#39;s Methods Do the Same Thing Every Time</h2>
+              <p>
+                <code>PrintBanner</code> always printed{" "}
+                <code>MISSION CONTROL</code>. <code>Countdown</code> always
+                started at 3. <b>A method from Activity 2.1 cannot be asked to do
+                its job a little differently</b> &mdash; it does exactly one
+                thing.
+              </p>
+              <p class="fragment">
+                So here is what welcoming two crew members looks like with only
+                Activity 2.1&#39;s tools.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Activity 2.1&#39;s Methods Do the Same Thing Every Time</h2>
+              <Code
+                code={FigureOneEach}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                <b>Two methods that differ by one word.</b> A crew of seven would
+                need seven, and a crew member whose name you only learn when the
+                program runs could not be welcomed at all. Activity 2.1 removed
+                repeated blocks; this is the repetition it left behind.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Leave a Blank, Fill It In When You Call</h2>
+              <p>
+                The fix is to write the method once with a <b>blank</b> where the
+                name goes. Inside the header&#39;s parentheses &mdash; empty in
+                Activity 2.1 &mdash; you write <code>string name</code>: a type
+                and a name, exactly like declaring a variable in Activity 1.5.
+              </p>
+              <p class="fragment">
+                Each call then puts a value in its parentheses, and{" "}
+                <code>name</code> holds that value while the body runs.{" "}
+                <b>Predict the three lines this prints.</b>
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Leave a Blank, Fill It In When You Call</h2>
+              <Code
+                code={FigureGreet}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                class="mb-2"
+              />
+              <Code
+                code={FigureGreetOut}
+                frame="terminal"
+                lang="txt"
+                title="Demo"
+                showLineNumbers={false}
+                class="fragment"
+              />
+              <p class="fragment">
+                <b>One method, three different lines.</b> On the first call{" "}
+                <code>name</code> is <code>"Avery"</code>, on the second{" "}
+                <code>"Blake"</code>, on the third <code>"Casey"</code>. Line 7
+                never changes; what fills its blank does.
+              </p>
+            </section>
+
+            <section>
+              <h2>Two Words for the Two Ends of the Blank</h2>
+              <p>
+                <b class="text-sn-theme">Parameter</b> &mdash;{" "}
+                <code>name</code>, the variable in the method&#39;s header. It is
+                the blank, and it has a type.
+              </p>
+              <p class="fragment">
+                <b class="text-sn-theme">Argument</b> &mdash;{" "}
+                <code>"Avery"</code>, the value in the call&#39;s parentheses. It
+                is what fills the blank, this time.
+              </p>
+              <p class="fragment">
+                One parameter, many arguments: <code>name</code> appears once in
+                the file, and every call brings its own argument.{" "}
+                <b>The exam uses both words and expects you to know which is
+                which.</b>
+              </p>
+            </section>
+
+            <section>
+              <h2>A Parameter Lives Only Inside Its Method</h2>
+              <p>
+                <code>name</code> exists while <code>Greet</code>&#39;s body runs,
+                and only there. Each call makes a fresh <code>name</code> holding
+                that call&#39;s argument, and it disappears when the body ends.
+              </p>
+              <p class="fragment">
+                <b>That is why three calls cannot interfere with each other.</b>{" "}
+                The <code>"Avery"</code> from the first call is gone before{" "}
+                <code>"Blake"</code> arrives. Activity 2.5 takes this idea
+                further.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Two Parameters Are Matched by Position</h2>
+              <p>
+                A method can take more than one parameter, separated by commas,
+                each with its own type. <b>The first argument fills the first
+                parameter, the second fills the second</b> &mdash; by position,
+                never by meaning.
+              </p>
+              <p class="fragment">
+                Both calls below build. <b>Predict both lines</b>, and decide
+                which one is nonsense.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Two Parameters Are Matched by Position</h2>
+              <Code
+                code={FigureSwap}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                class="mb-2"
+              />
+              <Code
+                code={FigureSwapOut}
+                frame="terminal"
+                lang="txt"
+                title="Demo"
+                showLineNumbers={false}
+                class="fragment"
+              />
+              <p class="fragment">
+                <b>Line 2 runs and prints nonsense, with no error.</b> C# only
+                knows that both parameters are <code>string</code>s, and{" "}
+                <code>"Captain"</code> is a perfectly good string. Nothing in the
+                language knows a rank is not a name.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>C# Catches a Swap Only When the Types Differ</h2>
+              <p>
+                Now the two parameters have <b>different</b> types: a{" "}
+                <code>string</code> for the name and an <code>int</code> for the
+                seat. <b>Predict what happens to the swapped call on line
+                2.</b>
+              </p>
+              <Code
+                code={FigureSeat}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                class="mb-2"
+              />
+            </section>
+
+            <section data-auto-animate>
+              <h2>C# Catches a Swap Only When the Types Differ</h2>
+              <Code
+                code={FigureSeat}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                class="mb-2"
+              />
+              <Code
+                code={FigureSeatOut}
+                frame="terminal"
+                lang="txt"
+                title="Demo"
+                showLineNumbers={false}
+                class="fragment"
+              />
+              <p class="fragment">
+                <b>It refuses to build</b>, once for each argument: a number
+                cannot fill a <code>string</code> blank, and text cannot fill an{" "}
+                <code>int</code> one. The types caught this swap. They could not
+                catch the last one, because there both blanks were the same type.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>A Blank Cannot Be Left Empty</h2>
+              <p>
+                <code>Greet</code> has a parameter. <b>Predict what happens if a
+                call gives it no argument at all.</b>
+              </p>
+              <Code
+                code={FigureEmpty}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                class="mb-2"
+              />
+            </section>
+
+            <section data-auto-animate>
+              <h2>A Blank Cannot Be Left Empty</h2>
+              <Code
+                code={FigureEmpty}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                class="mb-2"
+              />
+              <Code
+                code={FigureEmptyOut}
+                frame="terminal"
+                lang="txt"
+                title="Demo"
+                showLineNumbers={false}
+                class="fragment"
+              />
+              <p class="fragment">
+                <b>C# will not run a call with a blank unfilled.</b> The message
+                names the parameter that is missing, <code>name</code>, and the
+                method that needed it. Every parameter needs an argument, every
+                time.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>A Parameter Can Change What the Method Does</h2>
+              <p>
+                <code>Greet</code> only drops its argument into a sentence. A
+                parameter can do more than that: it can decide{" "}
+                <b>how many times a loop runs</b>. Here is Activity 2.1&#39;s{" "}
+                <code>Countdown</code> with one change &mdash; the loop starts
+                at <code>from</code> instead of at 3.
+              </p>
+              <p class="fragment">
+                <b>Predict how many lines the two calls print.</b>
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>A Parameter Can Change What the Method Does</h2>
+              <Code
+                code={FigureCountdown}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                class="mb-2"
+              />
+              <Code
+                code={FigureCountdownOut}
+                frame="terminal"
+                lang="txt"
+                title="Demo"
+                showLineNumbers={false}
+                class="fragment"
+              />
+              <p class="fragment">
+                <b>Four lines, then six.</b> The same body ran a different
+                number of times, because <code>from</code> set where the loop
+                began. The argument did not just appear in the output &mdash; it
+                changed what the method did.
+              </p>
+            </section>
+
+            <section>
+              <h2>This Is a Create Task Requirement</h2>
+              <p>
+                The Create Performance Task asks for a procedure you wrote that
+                uses one or more parameters that{" "}
+                <b>&ldquo;have an effect on the functionality of the
+                procedure.&rdquo;</b>
+              </p>
+              <p class="fragment">
+                <code>Countdown</code> qualifies: change <code>from</code> and the
+                loop runs a different number of times. Whether{" "}
+                <code>Greet</code> does is a real question &mdash; its argument
+                changes the output, but it never decides anything. You will
+                argue it in today&#39;s reflection.
+              </p>
+              <p class="fragment text-sn-theme">
+                <b>You are writing the thing the task asks for, months before the
+                task.</b>
+              </p>
+            </section>
+
+            <section>
+              <h2>Today&#39;s Objectives</h2>
+              <ul>
+                <li>Defining a method with one or more typed parameters</li>
+                <li>Telling a parameter from an argument</li>
+                <li>Predicting what swapped and missing arguments do, and which ones C# catches</li>
+                <li>Using a parameter to change what a method does, not just what it prints</li>
+              </ul>
+            </section>
+
+            <section>
+              <h2>Key Terms</h2>
+              <div class="text-start">
+                <dl>
+                  <dt>Parameter</dt>
+                  <dd>
+                    A variable in a method&#39;s header, with a type. It is the
+                    blank the method fills in from each call.
+                  </dd>
+                  <dt>Argument</dt>
+                  <dd>
+                    The value written in a call&#39;s parentheses. It fills the
+                    matching parameter for that one call.
+                  </dd>
+                  <dt>Matched by position</dt>
+                  <dd>
+                    The first argument goes to the first parameter, the second to
+                    the second, whatever their names mean.
+                  </dd>
+                </dl>
+              </div>
+            </section>
+          </Presentation>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Build -->
+        <section id="build">
+          <h2>Build</h2>
+
+          <p>
+            Today you board the crew for launch in a new program named{" "}
+            <b class="text-sn-theme">2-2-crew-boarding</b>. Every crew member is
+            welcomed, listed, and seated by the same three methods, and the
+            countdown can start from any number.
+          </p>
+
+          <div class="alert alert-secondary" role="note">
+            <p class="mb-2">
+              <b class="text-sn-theme">How to read the code blocks.</b> Each
+              task&#39;s code block shows your{" "}
+              <b>whole program, from line 1</b>, as it should look when that
+              task is finished.
+            </p>
+            <p class="mb-0">
+              The green lines marked with a <b>+</b> are the ones you add or
+              change for that task &mdash; everything else is already in your
+              file. Do not type the <b>+</b> sign.
+            </p>
+          </div>
+
+          <hr class="my-4" />
+
+          <h3>Task 1: One Blank</h3>
+          <ul>
+            <li>
+              Write the code below and run it. <code>name</code> on line 4 is the
+              parameter; <code>"Avery"</code> and <code>"Blake"</code> are the
+              arguments.
+            </li>
+            <li>
+              Add a third call with <b>your own name</b> as the argument, and run
+              it. Then take that call back out.
+            </li>
+          </ul>
+
+          <Code code={Task1} frame="code" lang="csharp" title="2-2-crew-boarding" />
+
+          <hr class="my-4" />
+
+          <h3>Task 2: Two Blanks, Same Type</h3>
+          <ul>
+            <li>
+              Add <code>CrewLine</code> below <code>Greet</code>, and the two
+              calls on lines 3 and 4. Run it.
+            </li>
+            <li>
+              <b class="text-sn-theme">
+                Swap the two arguments on line 3
+              </b>{" "}
+              so it reads <code>CrewLine("Pilot", "Avery");</code> and run it.{" "}
+              <b>Write down exactly what printed</b>, and whether there was an
+              error. Then swap them back.
+            </li>
+          </ul>
+
+          <Code
+            code={Task2}
+            frame="code"
+            lang="csharp"
+            title="2-2-crew-boarding"
+            ins={{ range: "3-4, 11-14" }}
+          />
+
+          <hr class="my-4" />
+
+          <h3>Task 3: Two Blanks, Different Types</h3>
+          <ul>
+            <li>
+              Add <code>AssignSeat</code> and its two calls. Its second parameter
+              is an <code>int</code>, so its argument is a number with no quotes.
+            </li>
+            <li>
+              <b class="text-sn-theme">
+                Swap the two arguments on line 5
+              </b>{" "}
+              so it reads <code>AssignSeat(1, "Avery");</code> and run it. Write
+              down the error code, how many errors there were, and what each one
+              said it could not convert. Then swap them back.
+            </li>
+          </ul>
+
+          <Code
+            code={Task3}
+            frame="code"
+            lang="csharp"
+            title="2-2-crew-boarding"
+            ins={{ range: "5-6, 18-21" }}
+          />
+
+          <hr class="my-4" />
+
+          <h3>Task 4: A Countdown That Starts Anywhere</h3>
+          <ul>
+            <li>
+              Add the three new lines to the main program. The program will not
+              build yet: lines 7 and 9 call a method that does not exist.
+            </li>
+            <li>
+              Replace the comments at the bottom with <code>Countdown</code>. It
+              is Activity 2.1&#39;s countdown with one parameter,{" "}
+              <code>int from</code>, and the loop starts at <code>from</code>{" "}
+              instead of at 3.
+            </li>
+            <li>
+              Run it and check it against the Checkpoint below:{" "}
+              <b>four countdown lines the first time, six the second</b>, from
+              one method.
+            </li>
+          </ul>
+
+          <Code
+            code={Task4}
+            frame="code"
+            lang="csharp"
+            title="2-2-crew-boarding"
+            ins={{ range: "7-9, 26-28" }}
+          />
+
+          <hr class="my-4" />
+
+          <h3>Task 5: Break It on Purpose</h3>
+
+          <p>
+            Three changes, one at a time. <b>Write down exactly what happens</b>,
+            and put each one back before the next.
+          </p>
+
+          <ol>
+            <li>
+              Change line 1 to <code>Greet();</code> &mdash; no argument.
+            </li>
+            <li>
+              Change line 1 to <code>Greet(Avery);</code> &mdash; the quotes
+              gone.
+            </li>
+            <li>
+              Change line 7 to <code>Countdown(0);</code>.
+            </li>
+          </ol>
+
+          <p>
+            <b class="text-sn-theme">
+              Two of these stop the build. One builds and runs.
+            </b>{" "}
+            For the two errors, write the code and say in your own words what C#
+            was objecting to. For the one that runs, write what it printed in
+            place of the first countdown, and say why C# had no reason to
+            object.
+          </p>
+
+          <p>
+            <b>There is no code block for this task.</b> When it is over, your
+            program is exactly what it was at the end of Task 4.
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>Challenge (Optional): One Second, Thirty Seconds</h3>
+          <ul>
+            <li>
+              Write a method <code>Hold</code> with one <code>int</code>{" "}
+              parameter, <code>seconds</code>. It prints{" "}
+              <code>Holding for 30 seconds.</code> &mdash; but for 1 it must say{" "}
+              <code>Holding for 1 second.</code>, with no <i>s</i>.
+            </li>
+            <li>
+              You need an <code>if</code> inside the method that looks at the
+              parameter. Call it with 1 and with 30, and check both.
+            </li>
+            <li>
+              This parameter changes which line runs, not just what it prints.
+              That is the strongest kind of &ldquo;effect on the
+              functionality.&rdquo;
+            </li>
+          </ul>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Exam Notation -->
+        <section id="exam-notation">
+          <h2>Same Idea, Exam Notation</h2>
+
+          <p>
+            The reference sheet writes a procedure with parameters as{" "}
+            <code>PROCEDURE procName(parameter1, parameter2, ...)</code> and a
+            call as <code>procName(arg1, arg2, ...)</code>.
+          </p>
+
+          <div class="row g-3 my-4">
+            <div class="col-md-6">
+              <Code code={NotationCs} frame="code" lang="csharp" title="C#" showLineNumbers={false} />
+            </div>
+            <div class="col-md-6">
+              <Code code={NotationExam} frame="code" lang="txt" title="Exam Notation" showLineNumbers={false} />
+            </div>
+          </div>
+
+          <h4>1. Exam Parameters Have No Types</h4>
+
+          <p>
+            <code>PROCEDURE greet(name)</code> &mdash; just the name. <b>C# makes
+            you write <code>string name</code></b>, and that type is exactly what
+            let C# catch Task 3&#39;s swap. On the exam nothing catches either
+            swap, so read the order of the arguments carefully.
+          </p>
+
+          <h4 class="mt-4">2. Arguments Are Matched by Position, Both Places</h4>
+
+          <p>
+            The reference sheet says it directly: <code>arg1</code> is assigned
+            to <code>parameter1</code>, <code>arg2</code> to{" "}
+            <code>parameter2</code>, and so on. Task 2&#39;s swap means the same
+            thing on the exam as it did in your program.
+          </p>
+
+          <h4 class="mt-4">3. The Exam Has No Interpolation</h4>
+
+          <p>
+            There is no <code>$"..."</code> on the reference sheet. To show a
+            word and a value on one line, the exam uses two{" "}
+            <code>DISPLAY</code> calls, and{" "}
+            <b><code>DISPLAY</code> adds a space after each value</b>, so the
+            panel prints <code>Welcome, Avery</code> with the space supplied by
+            the first call.
+          </p>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Checkpoint -->
+        <section id="checkpoint">
+          <h2>Checkpoint</h2>
+
+          <p>The finished program&#39;s output.</p>
+
+          <Code
+            code={ExampleOutput}
+            frame="terminal"
+            lang="txt"
+            showLineNumbers={false}
+            title="Example Output"
+            mark={[
+              { label: "Countdown(3)", range: "7-10" },
+              { label: "Countdown(5)", range: "12-17" },
+            ]}
+          />
+
+          <ul class="mt-4">
+            <li>Every crew line comes from one of three methods, each defined once</li>
+            <li><code>Countdown</code> has one body, and prints four lines for 3 and six for 5</li>
+            <li>Every method is below the main program</li>
+            <li>
+              You recorded the Task 2 swap, the Task 3 errors, and all three
+              Task 5 results
+            </li>
+          </ul>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Reflection -->
+        <section id="reflection">
+          <h2>Reflection</h2>
+
+          <p>Answer the following questions before submitting your work.</p>
+
+          <ol>
+            <li>
+              In <code>Greet("Avery")</code> and its definition, which is the
+              parameter and which is the argument? Say where each one appears in
+              your program.
+            </li>
+            <li>
+              Task 2&#39;s swap printed nonsense with no error, but Task 3&#39;s
+              swap would not build. Explain what C# could check in Task 3 that it
+              could not check in Task 2.
+            </li>
+            <li>
+              The Create task needs a procedure whose parameter has an effect on
+              its functionality. Does <code>Greet</code> qualify? Does{" "}
+              <code>Countdown</code>? Argue each in a sentence.
+            </li>
+          </ol>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Submit -->
+        <section id="submit">
+          <h2>Submit</h2>
+
+          <p>Submit four things to the dropbox:</p>
+
+          <ol>
+            <li>
+              Your <b class="text-sn-theme">2-2-crew-boarding</b> program file.
+            </li>
+            <li>Your Task 2 swap output and your Task 3 errors.</li>
+            <li>All three Task 5 results, with what each meant.</li>
+            <li>Your three reflection answers.</li>
+          </ol>
+
+          <h1
+            class="text-center mt-5 text-sn-theme border border-primary slow-flash"
+          >
+            Activity Complete
+          </h1>
+        </section>
+      </div>
+    </div>
+  </div>
+</Layout>
