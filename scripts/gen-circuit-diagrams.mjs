@@ -356,29 +356,30 @@ function ledFrame(colors, lit, caption) {
   return svg(w, 172, parts.join("\n  "));
 }
 
-// The five LEDs as they sit on the board: one row, in list order.
-const arrX = (i) => 71 + i * 110;
+// The LEDs as they sit on the board: one row, in list order, centered.
+const arrX = (i, count) => 291 + (i - (count - 1) / 2) * 110;
 const ARR_Y = 92;
 
 // One frame of an animation on the array. With order on, the path the list
 // walks is drawn behind the LEDs and each one is labeled with its position.
-function arrayFrame(lit, caption, { order = false } = {}) {
+function arrayFrame(lit, caption, { order = false, channels = ARRAY_CHANNELS } = {}) {
   const w = 582, h = order ? 240 : 214;
   const parts = [];
   if (order) {
     // Each step is a dashed line with an arrowhead halfway along it, where
     // the LEDs cannot cover it.
-    for (let i = 0; i + 1 < ARRAY_CHANNELS.length; i++) {
-      const [x1, x2, y] = [arrX(i), arrX(i + 1), ARR_Y + 8];
+    for (let i = 0; i + 1 < channels.length; i++) {
+      const [x1, x2, y] = [arrX(i, channels.length), arrX(i + 1, channels.length), ARR_Y + 8];
       parts.push(
         `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="${CYAN}" stroke-width="4" stroke-dasharray="10 8" />`,
         `<path d="M -11 -10 L 11 0 L -11 10 Z" fill="${CYAN}" transform="translate(${(x1 + x2) / 2} ${y})" />`,
       );
     }
   }
-  ARRAY_CHANNELS.forEach((a, i) => {
-    parts.push(dome(arrX(i), ARR_Y, a.color, lit.includes(i)));
-    if (order) parts.push(label(arrX(i), ARR_Y + 72, `leds[${i}]`, { size: 18, color: "white", bold: true }));
+  channels.forEach((a, i) => {
+    const x = arrX(i, channels.length);
+    parts.push(dome(x, ARR_Y, a.color, lit.includes(i)));
+    if (order) parts.push(label(x, ARR_Y + 72, `leds[${i}]`, { size: 18, color: "white", bold: true }));
   });
   // Chase frames show small, five to a grid, so their captions are larger.
   parts.push(label(w / 2, h - 14, caption, { color: "lightgray", size: order ? 22 : 36 }));
@@ -775,6 +776,7 @@ emit("breadboard-build-button", arrayBuild({ btn: true, n: 3, channels: REACTION
 
 // ---------------------------------------------------------------- 2.8 knob
 
-emit("breadboard-build-pot", arrayBuild({ btn: true, knob: true }));
+// 2.8 keeps 2.7's three lights and adds the knob; the bar is three tall.
+emit("breadboard-build-pot", arrayBuild({ btn: true, knob: true, n: 3, channels: REACTION_CHANNELS }));
 // Task 4's bar: the first height LEDs in list order lit, the rest dark.
-for (let n = 0; n <= 5; n++) emit(`led-array-bar-${n}`, arrayFrame([0, 1, 2, 3, 4].slice(0, n), `height ${n}`));
+for (let n = 0; n <= 3; n++) emit(`led-array-bar-${n}`, arrayFrame([0, 1, 2].slice(0, n), `height ${n}`, { channels: REACTION_CHANNELS }));

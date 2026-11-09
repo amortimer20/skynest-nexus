@@ -13,23 +13,21 @@ import Bar0 from "../../../../assets/courses/foce/img/led-array-bar-0.svg";
 import Bar1 from "../../../../assets/courses/foce/img/led-array-bar-1.svg";
 import Bar2 from "../../../../assets/courses/foce/img/led-array-bar-2.svg";
 import Bar3 from "../../../../assets/courses/foce/img/led-array-bar-3.svg";
-import Bar4 from "../../../../assets/courses/foce/img/led-array-bar-4.svg";
-import Bar5 from "../../../../assets/courses/foce/img/led-array-bar-5.svg";
 
-const barFrames = [Bar0, Bar1, Bar2, Bar3, Bar4, Bar5];
+const barFrames = [Bar0, Bar1, Bar2, Bar3];
 
 //#region CodeSnippets
 const Figure1 = `button.value()   # 0 or 1. Nothing else.
 pot.read_u16()   # 0, 1, 2, ... all the way to 65535`;
 const Figure2 = `pot = ADC(Pin(40))
 reading = pot.read_u16()`;
-const Figure3 = `# 65536 possible readings, 5 LEDs.
-height = reading * (5 + 1) // 65536`;
+const Figure3 = `# 65536 possible readings, 3 LEDs.
+height = reading * (3 + 1) // 65536`;
 const FigureReturn = `def bar_height(reading, led_count):
     return reading * (led_count + 1) // 65536
 
 
-height = bar_height(reading, 5)`;
+height = bar_height(reading, 3)`;
 const Figure4 = `for led in leds:      # every LED, same treatment
     led.value(1)
 
@@ -67,8 +65,6 @@ leds = [
     Pin(28, Pin.OUT),
     Pin(29, Pin.OUT),
     Pin(30, Pin.OUT),
-    Pin(31, Pin.OUT),
-    Pin(32, Pin.OUT),
 ]
 pot = ADC(Pin(40))
 
@@ -89,8 +85,6 @@ leds = [
     Pin(28, Pin.OUT),
     Pin(29, Pin.OUT),
     Pin(30, Pin.OUT),
-    Pin(31, Pin.OUT),
-    Pin(32, Pin.OUT),
 ]
 pot = ADC(Pin(40))
 
@@ -115,11 +109,9 @@ while True:
     time.sleep(0.1)
 `;
 const Output1 = `reading: 148     bar: 0
-reading: 11302   bar: 1
-reading: 24907   bar: 2
-reading: 38455   bar: 3
-reading: 51100   bar: 4
-reading: 65216   bar: 5`;
+reading: 17302   bar: 1
+reading: 38455   bar: 2
+reading: 65216   bar: 3`;
 //#endregion
 ---
 
@@ -200,13 +192,13 @@ reading: 65216   bar: 5`;
             <section data-auto-animate data-auto-animate-restart>
               <h2>Too Big a Number</h2>
               <p>
-                65,536 possible readings. Five LEDs. Those do not line up, so
+                65,536 possible readings. Three LEDs. Those do not line up, so
                 the reading has to be <b class="text-sn-theme">scaled</b> down
                 before it can mean anything to the array.
               </p>
               <Code code={Figure3} frame="code" lang="python" showLineNumbers={false} />
               <p class="fragment">
-                Six buckets, because "no LEDs" is a valid answer too. Integer
+                Four buckets, because "no LEDs" is a valid answer too. Integer
                 division from Activity 1.4 does the whole job.
               </p>
             </section>
@@ -229,7 +221,7 @@ reading: 65216   bar: 5`;
               <h2>Now You Need Positions</h2>
               <p>
                 Every animation in 2.6 treated all five LEDs the same way. A
-                bar graph does not &mdash; it lights the <i>first three</i>{" "}
+                bar graph does not &mdash; it lights the <i>first two</i>{" "}
                 and leaves the rest dark.
               </p>
               <Code code={Figure4} frame="code" lang="python" showLineNumbers={false} />
@@ -262,7 +254,7 @@ reading: 65216   bar: 5`;
                   <dt>Potentiometer</dt>
                   <dd>A knob that divides a voltage; its middle leg reports the slider's position.</dd>
                   <dt>Scaling</dt>
-                  <dd>Converting a value from one range into another, here 0&ndash;65535 down to 0&ndash;5.</dd>
+                  <dd>Converting a value from one range into another, here 0&ndash;65535 down to 0&ndash;3.</dd>
                   <dt>Return Value</dt>
                   <dd>The value a function hands back to whoever called it, using <code>return</code>.</dd>
                 </dl>
@@ -278,8 +270,8 @@ reading: 65216   bar: 5`;
           <h2>Build</h2>
 
           <p>
-            Leave Activity 2.6's five-LED array and 2.7's button wired exactly
-            as they are. Create a new
+            Leave 2.7's board wired exactly as it is: the blue, green, and red
+            LEDs and the button. The three LEDs become a bar graph today. Create a new
             MicroPython program named{" "}
             <b class="text-sn-theme">2-8-analog-input</b>.
           </p>
@@ -328,7 +320,7 @@ reading: 65216   bar: 5`;
 
           <div class="diagram-layers my-3">
             <Image src={Breadboard} alt="A breadboard" />
-            <Image src={BuildPot} alt="The five-LED array and the button unchanged, plus a potentiometer in the top left corner with its legs in c3, c4, and c5. A black jumper runs from a3 to the top minus rail, a red jumper from a5 to the top plus rail, and a brown wire from A0 lands in e4." />
+            <Image src={BuildPot} alt="2.7's three LEDs and the button unchanged, plus a potentiometer in the top left corner with its legs in c3, c4, and c5. A black jumper runs from a3 to the top minus rail, a red jumper from a5 to the top plus rail, and a brown wire from A0 lands in e4." />
           </div>
 
           <p>
@@ -362,9 +354,9 @@ reading: 65216   bar: 5`;
 
           <h3>Task 3: Scale the Reading</h3>
           <ul>
-            <li>Bring the five-LED array into this script.</li>
+            <li>Bring the three LEDs into this script as a list, in board order.</li>
             <li>Write <code>bar_height(reading, led_count)</code> that converts a reading into a whole number of LEDs.</li>
-            <li>Print the reading and the height side by side, and check the height climbs 0, 1, 2, 3, 4, 5 as you turn.</li>
+            <li>Print the reading and the height side by side, and check the height climbs 0, 1, 2, 3 as you turn.</li>
           </ul>
 
           <p>
@@ -375,7 +367,7 @@ reading: 65216   bar: 5`;
             that only printed it would leave Task 4 nothing to work with.
           </p>
 
-          <Code code={Task3} frame="code" lang="python" title="Analog Input" mark={{ range: "14-15" }} ins={{ range: "4-10,14-15,20" }} />
+          <Code code={Task3} frame="code" lang="python" title="Analog Input" mark={{ range: "12-13" }} ins={{ range: "4-8,12-13,18" }} />
 
           <hr class="my-4" />
 
@@ -391,15 +383,15 @@ reading: 65216   bar: 5`;
             read the code below.
           </p>
 
-          <Code code={Task4} frame="code" lang="python" title="Analog Input" mark={{ range: "18-23" }} ins={{ range: "18-23,28-31" }} />
+          <Code code={Task4} frame="code" lang="python" title="Analog Input" mark={{ range: "16-21" }} ins={{ range: "16-21,26-29" }} />
 
           <p>
             Turn the knob from one end to the other and the bar grows one LED
             at a time, in list order: left to right along the row. With the
-            knob near the middle, the first three are lit:
+            knob near the middle, the first two are lit:
           </p>
 
-          <div class="row row-cols-2 row-cols-md-3 g-2 my-3">
+          <div class="row row-cols-2 row-cols-md-4 g-2 my-3">
             {barFrames.map((frame, n) => (
               <div class="col"><Image src={frame} alt={n === 0 ? "Bar height 0: every LED dark" : `Bar height ${n}: leds[0] to leds[${n - 1}] lit, the rest dark`} class="img-fluid border border-secondary rounded p-2" /></div>
             ))}
@@ -427,7 +419,7 @@ reading: 65216   bar: 5`;
 
           <ul>
             <li>The bar follows the knob smoothly, with no jumps of more than one LED</li>
-            <li>Fully one way gives no LEDs lit; fully the other gives all five</li>
+            <li>Fully one way gives no LEDs lit; fully the other gives all three</li>
             <li>The printed height never goes below 0 or above 5</li>
             <li>Holding the knob still leaves the reading roughly &mdash; but perhaps not exactly &mdash; steady</li>
           </ul>
