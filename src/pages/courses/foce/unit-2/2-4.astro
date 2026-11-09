@@ -6,7 +6,7 @@ import Layout from "../../../../layouts/Layout.astro";
 import { Code } from "astro-expressive-code/components";
 
 import Breadboard from "../../../../assets/courses/foce/img/breadboard-base.svg";
-import BuildGpio28 from "../../../../assets/courses/foce/img/breadboard-build-gpio28-plain.svg";
+import BuildArray28 from "../../../../assets/courses/foce/img/breadboard-array-28.svg";
 import Add2930 from "../../../../assets/courses/foce/img/breadboard-add-29-30.svg";
 import BuildThree from "../../../../assets/courses/foce/img/breadboard-build-three-led.svg";
 import SchematicThree from "../../../../assets/courses/foce/img/schematic-three-led.svg";
@@ -136,8 +136,8 @@ time.sleep(0.2)`;
               <h2>One Pin Was One Switch</h2>
               <div class="diagram-layers">
                 <Image src={Breadboard} alt="A breadboard" />
-                <Image src={BuildGpio28} alt="2.3's build: one LED on GPIO 28" />
-                <Image src={Add2930} alt="Two more LEDs, each with its own resistor, on GPIO 29 and GPIO 30" class="fragment" />
+                <Image src={BuildArray28} alt="One LED on GPIO 28, its wire in a15, the LED across the center gap, and its resistor from j15 down to the minus rail" />
+                <Image src={Add2930} alt="Two more LEDs built the same way in columns 18 and 21, on GPIO 29 and GPIO 30" class="fragment" />
               </div>
               <p class="fragment text-sn-theme">
                 A countdown needs three switches: three pins, three LEDs.
@@ -251,8 +251,9 @@ time.sleep(0.2)`;
           <h2>Build</h2>
 
           <p>
-            Keep yesterday's LED on GPIO 28 exactly where it is. Today adds two
-            more beside it.
+            Today the board gets three LEDs, and by Activity 2.6 it will have
+            five. Yesterday's layout took six columns and a jumper for one LED,
+            so you will rebuild it smaller first.
           </p>
 
           <div class="alert alert-secondary" role="note">
@@ -269,26 +270,44 @@ time.sleep(0.2)`;
           <hr class="my-4" />
 
           <h3>Task 1: Two More Channels</h3>
-          <p>With the USB cable unplugged, build two more copies of yesterday's LED, six columns apart:</p>
+          <p>
+            With the USB cable unplugged, take yesterday's LED, resistor, and
+            wires off the board. Then build three channels, each in a single
+            column:
+          </p>
 
           <table class="table table-dark table-sm my-3">
             <thead>
-              <tr><th>Part</th><th>Yellow LED (pin 29)</th><th>Green LED (pin 30)</th></tr>
+              <tr><th>Part</th><th>Red LED (pin 28)</th><th>Yellow LED (pin 29)</th><th>Green LED (pin 30)</th></tr>
             </thead>
             <tbody>
-              <tr><td>Wire from the RedBoard</td><td>GPIO 29 → a14</td><td>GPIO 30 → a20</td></tr>
-              <tr><td>Resistor</td><td>b14 → b18</td><td>b20 → b24</td></tr>
-              <tr><td>LED (long leg first)</td><td>c18, c19</td><td>c24, c25</td></tr>
-              <tr><td>Ground jumper</td><td>a19 → &minus; rail at column 18</td><td>a25 → &minus; rail at column 24</td></tr>
+              <tr><td>Wire from the RedBoard</td><td>GPIO 28 → a15</td><td>GPIO 29 → a18</td><td>GPIO 30 → a21</td></tr>
+              <tr><td>LED across the center gap (long leg in e)</td><td>e15, f15</td><td>e18, f18</td><td>e21, f21</td></tr>
+              <tr><td>Resistor</td><td>j15 → bottom &minus; rail</td><td>j18 → bottom &minus; rail</td><td>j21 → bottom &minus; rail</td></tr>
             </tbody>
           </table>
 
+          <p>
+            Then one wire from a <code>GND</code> pin to the bottom &minus; rail,
+            which all three resistors share.
+          </p>
+
           <div class="diagram-layers my-3">
             <Image src={Breadboard} alt="A breadboard" />
-            <Image src={BuildThree} alt="Three LED channels: red on GPIO 28 in columns 8 to 13, yellow on GPIO 29 in columns 14 to 19, green on GPIO 30 in columns 20 to 25, each with its own resistor and a ground jumper to the minus rail" />
+            <Image src={BuildThree} alt="Three LED channels in columns 15, 18, and 21: wires from GPIO 28, 29, and 30 land in row a, each LED stands across the center gap with its long leg in row e, and each resistor runs from row j over the bottom plus rail into the bottom minus rail. A black wire from GND lands on the bottom minus rail." />
           </div>
 
-          <div class="text-center my-3">
+          <p>
+            <b>Each LED's whole loop is one column.</b> The wire feeds the top
+            half of the column, the LED carries the current across the gap into
+            the bottom half, and the resistor takes it over the + rail, without
+            touching it, into the &minus; rail. The resistor comes after the
+            LED this time. That is fine: in a single loop the same current flows
+            through every part, so the resistor limits it from either side.
+            Keep the LED's flat side toward row f.
+          </p>
+
+<div class="text-center my-3">
             <Image src={Pins28To30} alt="The RedBoard with GPIO 28, 29, and 30 highlighted together on the top header" width={560} class="img-fluid" />
             <p class="text-body-secondary mt-2 mb-0">28, 29, and 30 sit side by side on the top header.</p>
           </div>

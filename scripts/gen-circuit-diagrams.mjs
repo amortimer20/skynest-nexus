@@ -196,12 +196,9 @@ const gndWire = () => [
 // from the RedBoard's header above the board to a(c0), the resistor runs
 // b(c0) to b(c0+4), the LED's anode is c(c0+4) and its cathode c(c0+5), and a
 // jumper takes a(c0+5) up and left to the top − rail at column c0+4, so it
-// never lands in a column a GPIO wire crosses. 2.3 is the c0 = 8 channel.
-export const CHANNELS = [
-  { c0: 8, pin: 28, color: "red" },
-  { c0: 14, pin: 29, color: "yellow" },
-  { c0: 20, pin: 30, color: "green" },
-];
+// never lands in a column a GPIO wire crosses. This is 2.3's build; 2.4
+// rebuilds it as the first one-column channel of the array below.
+export const CHANNELS = [{ c0: 8, pin: 28, color: "red" }];
 
 function channel({ c0, pin, color }, { callout = false } = {}) {
   const top = 30;
@@ -214,26 +211,64 @@ function channel({ c0, pin, color }, { callout = false } = {}) {
   ].join("\n  ");
 }
 
-// 2.6's fourth and fifth LEDs, in the bottom half. Each is 2.4's channel
-// mirrored top to bottom: the GPIO wire drops from the header through a
-// top-half column no channel uses (29 or 3) to f, the resistor runs along g,
-// the LED sits in h, and a jumper takes j down to the bottom − rail. GPIO 31
-// runs leftward so its LED sits under 30's, and 32 sits at the far left, so
-// the array reads as one path: along the top, then back along the bottom.
-export const BOTTOM_CHANNELS = [
-  { col: 29, dir: -1, pin: 31, color: "red" },
-  { col: 3, dir: 1, pin: 32, color: "yellow" },
+// ---------------------------------------------------------------- the array
+
+// From 2.4 on, each LED is a one-column channel: its GPIO wire drops from
+// the header into a(c), the LED straddles the center gap with its anode in
+// e(c) and its cathode in f(c), and the resistor runs from j(c) over the
+// bottom + rail into the bottom − rail. No jumpers, and the LEDs sit in one
+// row in pin order. 2.4 builds 28-30, 2.6 adds 31 and 32; columns 1-13 stay
+// free for the button, the knob, and 2.9-2.10's parts. Every column here is
+// a rail column, so each resistor drops straight down.
+export const ARRAY_CHANNELS = [
+  { col: 15, pin: 28, color: "red" },
+  { col: 18, pin: 29, color: "yellow" },
+  { col: 21, pin: 30, color: "green" },
+  { col: 24, pin: 31, color: "red" },
+  { col: 27, pin: 32, color: "yellow" },
 ];
 
-function bottomChannel({ col, dir, pin, color }) {
-  const top = 30;
-  const anode = col + 4 * dir, cathode = col + 5 * dir;
+// A resistor standing upright between two holes in one column.
+function resistorV(c, y1, y2) {
+  const x = colX(c);
+  const by = (y1 + y2) / 2 - 26;
+  const bands = ["rgb(240,130,0)", "rgb(240,130,0)", "rgb(120,60,20)", "rgb(200,160,40)"];
   return [
-    wire(colX(col), top, colX(col), rowY("f"), PIN_WIRE[pin]),
-    `<text x="${colX(col)}" y="${top - 12}" text-anchor="middle" fill="${PIN_WIRE[pin]}" font-size="15" font-weight="bold" ${FONT}>GPIO ${pin}</text>`,
-    resistor(Math.min(col, anode), Math.max(col, anode), rowY("g")),
-    ledTop(anode, cathode, rowY("h"), { color, callout: false }),
-    wire(colX(cathode), rowY("j"), colX(railCol(anode)), RAIL.botMinus, "rgb(30,30,30)", { arc: -30 }),
+    `<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" stroke="rgb(150,150,150)" stroke-width="3" />`,
+    `<rect x="${x - 10}" y="${by}" width="20" height="52" rx="9" fill="rgb(225,195,140)" stroke="rgb(150,120,70)" stroke-width="1.5" />`,
+    ...bands.map((b, i) => `<rect x="${x - 10}" y="${by + 9 + i * (i === 3 ? 10 : 9)}" width="20" height="5" fill="${b}" />`),
+    `<circle cx="${x}" cy="${y1}" r="4" fill="rgb(160,160,160)" />`,
+    `<circle cx="${x}" cy="${y2}" r="4" fill="rgb(160,160,160)" />`,
+  ].join("\n  ");
+}
+
+// An LED seen from above, standing across the center gap: anode in e, cathode
+// in f, its rim flattened on the cathode side (down).
+function ledGap(c, color) {
+  const l = LED[color];
+  const x = colX(c), ya = rowY("e"), yc = rowY("f");
+  const cy = (ya + yc) / 2;
+  const r = 17, flatY = cy + 13, dx = Math.sqrt(r * r - 13 * 13);
+  return [
+    `<line x1="${x}" y1="${ya}" x2="${x}" y2="${yc}" stroke="rgb(150,150,150)" stroke-width="3" />`,
+    `<path d="M ${x - dx} ${flatY} A ${r} ${r} 0 1 1 ${x + dx} ${flatY} Z" fill="${l.fill}" stroke="${l.stroke}" stroke-width="2" />`,
+    `<circle cx="${x}" cy="${cy}" r="9" fill="${l.shine}" fill-opacity="0.7" />`,
+    `<circle cx="${x}" cy="${ya}" r="4" fill="rgb(160,160,160)" />`,
+    `<circle cx="${x}" cy="${yc}" r="4" fill="rgb(160,160,160)" />`,
+  ].join("\n  ");
+}
+
+// A GPIO wire dropping from the header above the board into a top-half hole.
+const pinWire = (c, pin, row = "a") => [
+  wire(colX(c), 30, colX(c), rowY(row), PIN_WIRE[pin]),
+  `<text x="${colX(c)}" y="18" text-anchor="middle" fill="${PIN_WIRE[pin]}" font-size="15" font-weight="bold" ${FONT}>GPIO ${pin}</text>`,
+].join("\n  ");
+
+function arrayChannel({ col, pin, color }) {
+  return [
+    pinWire(col, pin),
+    ledGap(col, color),
+    resistorV(col, rowY("j"), RAIL.botMinus),
   ].join("\n  ");
 }
 
@@ -242,54 +277,47 @@ const bottomGndWire = () => [
   `<text x="36" y="${RAIL.botMinus + 28}" fill="white" font-size="15" font-weight="bold" ${FONT}>to GND</text>`,
 ].join("\n  ");
 
-// 2.7's push button, straddling the center channel with its legs in e9,
-// e11, f9 and f11: top-half strips 9 and 11 sit under the red channel's
-// resistor, so nothing is connected to them. 3V3 comes in to d9 and GPIO 33
-// to i11, on opposite corners, which are switched whichever way the button
-// is turned. Both arrive from the left, like the GND wires, and leave
-// bottom-half columns 12-23 free.
-export const BUTTON = { legs: [9, 11], v3: "d9", pin: "i11" };
+// 2.7 puts 3V3 on the bottom + rail, so the button and every later part can
+// take it from there with a short jumper.
+const bottomV3Wire = () => [
+  wire(40, RAIL.botPlus, colX(2), RAIL.botPlus, RED),
+  `<text x="36" y="${RAIL.botPlus - 14}" fill="${RED}" font-size="15" font-weight="bold" ${FONT}>to 3V3</text>`,
+].join("\n  ");
 
-function button({ railFed = false } = {}) {
+// 2.7's push button straddles the gap at e8, e10, f8 and f10. GPIO 33 drops
+// into a10, above the top-right leg, and a jumper from the + rail lands in
+// j8, below the bottom-left leg: opposite corners, which are switched
+// whichever way the button is turned.
+export const BUTTON = { legs: [8, 10], pin: "a10", v3: "j8" };
+
+function button() {
   const [c1, c2] = BUTTON.legs;
   const x1 = colX(c1) - 12, x2 = colX(c2) + 12, y1 = rowY("e") - 12, y2 = rowY("f") + 12;
   return [
-    ...(railFed ? [] : [
-      wire(40, hy(BUTTON.v3), hx(BUTTON.v3), hy(BUTTON.v3), RED),
-      `<text x="36" y="${hy(BUTTON.v3) - 14}" fill="${RED}" font-size="15" font-weight="bold" ${FONT}>to 3V3</text>`,
-    ]),
-    wire(40, hy(BUTTON.pin), hx(BUTTON.pin), hy(BUTTON.pin), PIN_WIRE[33]),
-    `<text x="36" y="${hy(BUTTON.pin) - 14}" fill="${PIN_WIRE[33]}" font-size="15" font-weight="bold" ${FONT}>to GPIO 33</text>`,
+    pinWire(Number(BUTTON.pin.slice(1)), 33, BUTTON.pin[0]),
+    wire(hx(BUTTON.v3), hy(BUTTON.v3), hx(BUTTON.v3), RAIL.botPlus, RED),
     `<rect x="${x1}" y="${y1}" width="${x2 - x1}" height="${y2 - y1}" rx="4" fill="rgb(60,60,65)" stroke="rgb(30,30,30)" stroke-width="2" />`,
     ...[c1, c2].flatMap((c) => ["e", "f"].map((r) => `<circle cx="${colX(c)}" cy="${rowY(r)}" r="4" fill="rgb(160,160,160)" />`)),
     `<circle cx="${(x1 + x2) / 2}" cy="${(y1 + y2) / 2}" r="20" fill="rgb(25,25,25)" stroke="rgb(110,110,110)" stroke-width="2" />`,
   ].join("\n  ");
 }
 
-// 2.8's potentiometer, in top-half columns 4-6 (column 3 carries GPIO 32's
-// wire past), leaving bottom columns 12-23 free for 2.9 and 2.10. The board
-// has one 3V3 pin, and the knob and the button both need it, so its wire
-// moves from d9 to the top + rail, as in 2.2, and both parts take 3V3 from
-// the rail: a jumper + rail -> a9 for the button, which also clears row d
-// for the knob. GND leg a4 to the − rail, 3V3 leg a6 to the + rail, and the
-// wiper's strip, e5, to A0, arriving from the left like the other off-board
-// wires.
-export const POT = { legs: [4, 5, 6], row: "c", gnd: "a4", v3: "a6", wiper: "e5", share: "a9" };
+// 2.8's potentiometer, in the bottom half at columns 3-5 with its legs in
+// row h. Its outer legs take the two rails right below it: j3 to the − rail
+// and j5 to the + rail. The wiper's strip takes A0 at f4, arriving from the
+// left like the other off-board wires.
+export const POT = { legs: [3, 4, 5], row: "h", gnd: "j3", v3: "j5", wiper: "f4" };
 const A0_WIRE = "rgb(165,105,55)";
 
 function pot() {
-  const [g, w, v] = POT.legs;
   const y = rowY(POT.row);
-  const x1 = colX(g) - 12, x2 = colX(v) + 12, y1 = rowY("b") - 12, y2 = rowY("d") + 12;
-  const cx = colX(w), cy = (y1 + y2) / 2;
+  const x1 = colX(POT.legs[0]) - 12, x2 = colX(POT.legs[2]) + 12, y1 = rowY("g") - 12, y2 = rowY("i") + 12;
+  const cx = colX(POT.legs[1]), cy = (y1 + y2) / 2;
   return [
-    wire(40, RAIL.topPlus, colX(2), RAIL.topPlus, RED),
-    `<text x="36" y="${RAIL.topPlus + 28}" fill="${RED}" font-size="15" font-weight="bold" ${FONT}>to 3V3</text>`,
-    wire(hx(POT.share), hy(POT.share), hx(POT.share), RAIL.topPlus, RED),
-    wire(hx(POT.v3), hy(POT.v3), hx(POT.v3), RAIL.topPlus, RED),
-    wire(hx(POT.gnd), hy(POT.gnd), hx(POT.gnd), RAIL.topMinus, "rgb(30,30,30)"),
+    wire(hx(POT.gnd), hy(POT.gnd), hx(POT.gnd), RAIL.botMinus, "rgb(30,30,30)"),
+    wire(hx(POT.v3), hy(POT.v3), hx(POT.v3), RAIL.botPlus, RED),
     wire(40, hy(POT.wiper), hx(POT.wiper), hy(POT.wiper), A0_WIRE),
-    `<text x="36" y="${hy(POT.wiper) + 24}" fill="${A0_WIRE}" font-size="15" font-weight="bold" ${FONT}>to A0</text>`,
+    `<text x="36" y="${hy(POT.wiper) - 14}" fill="${A0_WIRE}" font-size="15" font-weight="bold" ${FONT}>to A0</text>`,
     `<rect x="${x1}" y="${y1}" width="${x2 - x1}" height="${y2 - y1}" rx="5" fill="rgb(40,95,185)" stroke="rgb(20,50,110)" stroke-width="2" />`,
     ...POT.legs.map((c) => `<circle cx="${colX(c)}" cy="${y}" r="4" fill="rgb(160,160,160)" />`),
     `<circle cx="${cx}" cy="${cy}" r="19" fill="rgb(235,235,235)" stroke="rgb(120,120,120)" stroke-width="2" />`,
@@ -297,16 +325,23 @@ function pot() {
   ].join("\n  ");
 }
 
-// source "3v3": 2.2's always-on build, fed from the + rail.
-// source "gpio": 2.3 on. The 3V3 wire and the red jumper are gone, and each
-// LED is a channel driven by its own GPIO pin.
-function build({ reversed = false, source = "3v3", channels = CHANNELS.slice(0, 1), bottom = [], btn = false, knob = false, gnd = true, callout = true } = {}) {
+// The array build: channels from..n-1, plus whatever 2.7 and 2.8 add. gnd:
+// false draws the channels alone, for a layer added over another.
+function arrayBuild({ from = 0, n = 5, gnd = true, btn = false, knob = false } = {}) {
   const parts = [];
-  if (btn) parts.push(button({ railFed: knob }));
+  if (gnd) parts.push(bottomGndWire());
+  if (btn) parts.push(bottomV3Wire(), button());
   if (knob) parts.push(pot());
+  for (const ch of ARRAY_CHANNELS.slice(from, n)) parts.push(arrayChannel(ch));
+  return svg(BB_W, BB_H, parts.join("\n  "));
+}
+
+// source "3v3": 2.2's always-on build, fed from the + rail.
+// source "gpio": 2.3. The 3V3 wire and the red jumper are gone, and the LED
+// is driven by GPIO 28.
+function build({ reversed = false, source = "3v3", gnd = true, callout = true } = {}) {
+  const parts = [];
   if (gnd) parts.push(gndWire());
-  if (bottom.length) parts.push(bottomGndWire());
-  for (const ch of bottom) parts.push(bottomChannel(ch));
   if (source === "3v3") {
     const b = BUILD;
     parts.push(wire(40, RAIL.topPlus, colX(2), RAIL.topPlus, RED));
@@ -317,8 +352,7 @@ function build({ reversed = false, source = "3v3", channels = CHANNELS.slice(0, 
     const [a, c] = reversed ? [b.led.cathode, b.led.anode] : [b.led.anode, b.led.cathode];
     parts.push(ledTop(Number(a.slice(1)), Number(c.slice(1)), hy(a)));
   } else {
-    const lone = callout && channels.length === 1;
-    for (const ch of channels) parts.push(channel(ch, { callout: lone }));
+    for (const ch of CHANNELS) parts.push(channel(ch, { callout }));
   }
   return svg(BB_W, BB_H, parts.join("\n  "));
 }
@@ -343,47 +377,37 @@ function ledFrame(colors, lit, caption) {
   return svg(w, 172, parts.join("\n  "));
 }
 
-// 2.6's five LEDs where they sit on the board, in list order: three along
-// the top (28, 29, 30), then 31 under 30 and 32 at the far left of the
-// bottom row. x follows each LED's breadboard columns.
-const ARRAY = [
-  { pin: 28, color: "red", col: 12.5, row: 0 },
-  { pin: 29, color: "yellow", col: 18.5, row: 0 },
-  { pin: 30, color: "green", col: 24.5, row: 0 },
-  { pin: 31, color: "red", col: 24.5, row: 1 },
-  { pin: 32, color: "yellow", col: 7.5, row: 1 },
-];
-const arrX = (a) => 70 + (a.col - 7.5) * 26;
-const arrY = (a) => (a.row ? 210 : 80);
+// The five LEDs as they sit on the board: one row, in list order.
+const arrX = (i) => 71 + i * 110;
+const ARR_Y = 92;
 
 // One frame of an animation on the array. With order on, the path the list
 // walks is drawn behind the LEDs and each one is labeled with its position.
 function arrayFrame(lit, caption, { order = false } = {}) {
-  const w = 582, h = order ? 340 : 322;
+  const w = 582, h = order ? 240 : 214;
   const parts = [];
   if (order) {
     // Each step is a dashed line with an arrowhead halfway along it, where
     // the LEDs cannot cover it.
-    for (let i = 0; i + 1 < ARRAY.length; i++) {
-      const [x1, y1, x2, y2] = [arrX(ARRAY[i]), arrY(ARRAY[i]) + 8, arrX(ARRAY[i + 1]), arrY(ARRAY[i + 1]) + 8];
-      const deg = (Math.atan2(y2 - y1, x2 - x1) * 180) / Math.PI;
+    for (let i = 0; i + 1 < ARRAY_CHANNELS.length; i++) {
+      const [x1, x2, y] = [arrX(i), arrX(i + 1), ARR_Y + 8];
       parts.push(
-        `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${CYAN}" stroke-width="4" stroke-dasharray="10 8" />`,
-        `<path d="M -11 -10 L 11 0 L -11 10 Z" fill="${CYAN}" transform="translate(${(x1 + x2) / 2} ${(y1 + y2) / 2}) rotate(${deg})" />`,
+        `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="${CYAN}" stroke-width="4" stroke-dasharray="10 8" />`,
+        `<path d="M -11 -10 L 11 0 L -11 10 Z" fill="${CYAN}" transform="translate(${(x1 + x2) / 2} ${y})" />`,
       );
     }
   }
-  ARRAY.forEach((a, i) => {
-    parts.push(dome(arrX(a), arrY(a), a.color, lit.includes(i)));
-    if (order) parts.push(label(arrX(a), a.row ? arrY(a) + 72 : arrY(a) - 46, `leds[${i}]`, { size: 18, color: "white", bold: true }));
+  ARRAY_CHANNELS.forEach((a, i) => {
+    parts.push(dome(arrX(i), ARR_Y, a.color, lit.includes(i)));
+    if (order) parts.push(label(arrX(i), ARR_Y + 72, `leds[${i}]`, { size: 18, color: "white", bold: true }));
   });
   // Chase frames show small, five to a grid, so their captions are larger.
   parts.push(label(w / 2, h - 14, caption, { color: "lightgray", size: order ? 22 : 36 }));
   return svg(w, h, parts.join("\n  "));
 }
 
-// Three branches from three pins, each through its own resistor and LED, to
-// one shared ground.
+// Three branches from three pins, each through its own LED and resistor, to
+// one shared ground, in the order the array wires them.
 function schematicThreeLed() {
   const rows = [[28, 70], [29, 170], [30, 270]];
   const parts = [];
@@ -391,16 +415,16 @@ function schematicThreeLed() {
     parts.push(
       `<circle cx="110" cy="${y}" r="6" fill="${CYAN}" />`,
       label(96, y + 7, `GPIO ${pin}`, { anchor: "end", color: CYAN, bold: true }),
-      `<line x1="110" y1="${y}" x2="210" y2="${y}" stroke="white" stroke-width="3" />`,
-      zigzagH(210, 310, y),
-      `<line x1="310" y1="${y}" x2="420" y2="${y}" stroke="white" stroke-width="3" />`,
-      ledSymbol(440, y, "right"),
-      `<line x1="458" y1="${y}" x2="600" y2="${y}" stroke="white" stroke-width="3" />`,
+      `<line x1="110" y1="${y}" x2="222" y2="${y}" stroke="white" stroke-width="3" />`,
+      ledSymbol(240, y, "right"),
+      `<line x1="258" y1="${y}" x2="360" y2="${y}" stroke="white" stroke-width="3" />`,
+      zigzagH(360, 460, y),
+      `<line x1="460" y1="${y}" x2="600" y2="${y}" stroke="white" stroke-width="3" />`,
       `<circle cx="600" cy="${y}" r="5" fill="white" />`,
     );
   }
   parts.push(
-    label(260, 50, "330 Ω", { size: 16, color: "lightgray" }),
+    label(410, 50, "330 Ω", { size: 16, color: "lightgray" }),
     `<line x1="600" y1="70" x2="600" y2="320" stroke="white" stroke-width="3" />`,
     ground(600, 320),
     label(650, 352, "GND", { anchor: "start", color: CYAN, bold: true }),
@@ -711,8 +735,9 @@ emit("ohms-law-triangle", ohmTriangle());
 emit("ohms-law-solve-v", ohmSolve("V"));
 emit("ohms-law-solve-i", ohmSolve("I"));
 emit("ohms-law-solve-r", ohmSolve("R"));
-emit("breadboard-build-three-led", build({ source: "gpio", channels: CHANNELS }));
-emit("breadboard-add-29-30", build({ source: "gpio", channels: CHANNELS.slice(1), gnd: false }));
+emit("breadboard-array-28", arrayBuild({ n: 1 }));
+emit("breadboard-build-three-led", arrayBuild({ n: 3 }));
+emit("breadboard-add-29-30", arrayBuild({ from: 1, n: 3, gnd: false }));
 emit("schematic-three-led", schematicThreeLed());
 const RYG = ["red", "yellow", "green"];
 // Captions match a run of the countdown with a logging Pin and a fake clock:
@@ -723,7 +748,6 @@ emit("led-frame-ryg-2s", ledFrame(RYG, [0, 1, 2], "at 2 s"));
 emit("led-frame-ryg-only-1s", ledFrame(RYG, [1], "at 1 s"));
 emit("led-frame-ryg-only-2s", ledFrame(RYG, [2], "at 2 s"));
 // The 2.3 build without its callout, for slides that add channels on top of it
-emit("breadboard-build-gpio28-plain", build({ source: "gpio", callout: false }));
 
 // ---------------------------------------------------------------- timelines
 
@@ -753,7 +777,7 @@ emit("flash-timeline-5-0.2", flashTimeline(5, 0.2));
 
 // ---------------------------------------------------------------- 2.6 array
 
-emit("breadboard-build-five-led", build({ source: "gpio", channels: CHANNELS, bottom: BOTTOM_CHANNELS }));
+emit("breadboard-build-five-led", arrayBuild());
 emit("led-array-order", arrayFrame([0, 1, 2, 3, 4], "all five on, in list order", { order: true }));
 // Task 2's chase with a logging Pin and a fake clock: leds[i] is the only one
 // lit from 0.1·i s until 0.1·(i + 1) s.
@@ -761,10 +785,10 @@ for (let i = 0; i < 5; i++) emit(`led-array-chase-${i}`, arrayFrame([i], `at ${(
 
 // ---------------------------------------------------------------- 2.7 button
 
-emit("breadboard-build-button", build({ source: "gpio", channels: CHANNELS, bottom: BOTTOM_CHANNELS, btn: true }));
+emit("breadboard-build-button", arrayBuild({ btn: true }));
 
 // ---------------------------------------------------------------- 2.8 knob
 
-emit("breadboard-build-pot", build({ source: "gpio", channels: CHANNELS, bottom: BOTTOM_CHANNELS, btn: true, knob: true }));
+emit("breadboard-build-pot", arrayBuild({ btn: true, knob: true }));
 // Task 4's bar: the first height LEDs in list order lit, the rest dark.
 for (let n = 0; n <= 5; n++) emit(`led-array-bar-${n}`, arrayFrame([0, 1, 2, 3, 4].slice(0, n), `height ${n}`));
