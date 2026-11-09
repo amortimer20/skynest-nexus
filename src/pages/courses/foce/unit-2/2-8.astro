@@ -7,6 +7,16 @@ import { Code } from "astro-expressive-code/components";
 
 import PotentiometerCircuitDiagram from "../../../../assets/courses/foce/img/potentiometer-circuit-diagram.svg";
 import RedBoardPinA0 from "../../../../assets/courses/foce/img/redboard-rp2350-pin-a0.svg";
+import Breadboard from "../../../../assets/courses/foce/img/breadboard-base.svg";
+import BuildPot from "../../../../assets/courses/foce/img/breadboard-build-pot.svg";
+import Bar0 from "../../../../assets/courses/foce/img/led-array-bar-0.svg";
+import Bar1 from "../../../../assets/courses/foce/img/led-array-bar-1.svg";
+import Bar2 from "../../../../assets/courses/foce/img/led-array-bar-2.svg";
+import Bar3 from "../../../../assets/courses/foce/img/led-array-bar-3.svg";
+import Bar4 from "../../../../assets/courses/foce/img/led-array-bar-4.svg";
+import Bar5 from "../../../../assets/courses/foce/img/led-array-bar-5.svg";
+
+const barFrames = [Bar0, Bar1, Bar2, Bar3, Bar4, Bar5];
 
 //#region CodeSnippets
 const Figure1 = `button.value()   # 0 or 1. Nothing else.
@@ -245,7 +255,9 @@ reading: 65216   bar: 5`;
           <h2>Build</h2>
 
           <p>
-            Leave Activity 2.6's five-LED array exactly as it is. Create a new
+            Leave Activity 2.6's five-LED array and 2.7's button wired. The
+            only change to them is where the <code>3V3</code> wire lands, in
+            Task 1. Create a new
             MicroPython program named{" "}
             <b class="text-sn-theme">2-8-analog-input</b>.
           </p>
@@ -275,13 +287,40 @@ reading: 65216   bar: 5`;
 
           <Image src={PotentiometerCircuitDiagram} alt="Circuit diagram of a potentiometer with its outer legs on 3V3 and GND and its wiper connected to analog pin A0" width={560} class="my-3" />
 
-          <!-- PHOTO: potentiometer wired beside the five-LED array -->
-          <div
-            class="border border-secondary rounded p-4 my-3 text-center text-secondary"
-            style="border-style: dashed !important;"
-          >
-            [PHOTO PLACEHOLDER &mdash; Task 1: Potentiometer Wired Beside the Five-LED Array]
+          <p>
+            The board has only one <code>3V3</code> pin, and the button's wire
+            is already in it. The knob needs <code>3V3</code> too, so move that
+            wire to the top + rail and give each part a short jumper from the
+            rail. With the USB cable unplugged, wire the knob into the empty
+            corner at the top left of the board:
+          </p>
+
+          <table class="table table-dark table-sm my-3">
+            <thead>
+              <tr><th>Part</th><th>Where it goes</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Wire from the <code>3V3</code> pin</td><td>Moves from d9 to the top + rail</td></tr>
+              <tr><td>Jumper for the button</td><td>Top + rail to a9</td></tr>
+              <tr><td>Potentiometer legs</td><td>c4, c5, c6 (the middle leg in c5)</td></tr>
+              <tr><td>Jumper for one outer leg</td><td>a4 to the top &minus; rail</td></tr>
+              <tr><td>Jumper for the other outer leg</td><td>a6 to the top + rail</td></tr>
+              <tr><td>Wire from <code>A0</code></td><td>e5 (below the middle leg)</td></tr>
+            </tbody>
+          </table>
+
+          <div class="diagram-layers my-3">
+            <Image src={Breadboard} alt="A breadboard" />
+            <Image src={BuildPot} alt="The five-LED array and the button unchanged, except that the red wire from 3V3 now lands on the top + rail, and a short red jumper runs from the + rail to a9. A potentiometer sits in the top-left corner with its legs in c4, c5, and c6. A black jumper runs from a4 to the top minus rail, a red jumper from a6 to the top + rail, and a brown wire from A0 lands in e5." />
           </div>
+
+          <p>
+            <b>The top + rail is now <code>3V3</code> for the whole board.</b>{" "}
+            The button still gets <code>3V3</code> in column 9, only now through
+            the jumper into a9 instead of the wire into d9, so 2.7's code would
+            still work unchanged. Any part that needs <code>3V3</code> from here
+            on takes a jumper from the rail.
+          </p>
 
           <Code code={Task1} frame="code" lang="python" title="Analog Input" mark={{ range: "1,4,7" }} />
 
@@ -329,12 +368,17 @@ reading: 65216   bar: 5`;
 
           <Code code={Task4} frame="code" lang="python" title="Analog Input" mark={{ range: "18-23" }} ins={{ range: "18-23,28-31" }} />
 
-          <!-- PHOTO: bar graph mid-range, three LEDs lit -->
-          <div
-            class="border border-secondary rounded p-4 my-3 text-center text-secondary"
-            style="border-style: dashed !important;"
-          >
-            [PHOTO PLACEHOLDER &mdash; Task 4: Bar Graph at Mid-Range, Three LEDs Lit]
+          <p>
+            Turn the knob from one end to the other and the bar grows one LED
+            at a time, in list order. On your board that means it follows the
+            same path as 2.6's chase: along the top, then back along the bottom.
+            With the knob near the middle, the three LEDs along the top are lit:
+          </p>
+
+          <div class="row row-cols-2 row-cols-md-3 g-2 my-3">
+            {barFrames.map((frame, n) => (
+              <div class="col"><Image src={frame} alt={n === 0 ? "Bar height 0: every LED dark" : `Bar height ${n}: leds[0] to leds[${n - 1}] lit, the rest dark`} class="img-fluid border border-secondary rounded p-2" /></div>
+            ))}
           </div>
 
           <hr class="my-4" />
