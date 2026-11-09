@@ -25,6 +25,11 @@ const Figure2 = `pot = ADC(Pin(40))
 reading = pot.read_u16()`;
 const Figure3 = `# 65536 possible readings, 5 LEDs.
 height = reading * (5 + 1) // 65536`;
+const FigureReturn = `def bar_height(reading, led_count):
+    return reading * (led_count + 1) // 65536
+
+
+height = bar_height(reading, 5)`;
 const Figure4 = `for led in leds:      # every LED, same treatment
     led.value(1)
 
@@ -142,6 +147,7 @@ reading: 65216   bar: 5`;
               <h2>Key Concepts</h2>
               <p>Analog Input</p>
               <p>Scaling a Range</p>
+              <p>Returning a Value</p>
               <p>Position in a List</p>
             </section>
 
@@ -206,6 +212,20 @@ reading: 65216   bar: 5`;
             </section>
 
             <section data-auto-animate data-auto-animate-restart>
+              <h2>Functions That Hand Something Back</h2>
+              <p>
+                Every function you wrote in 2.5 and 2.6 <i>did</i> something.
+                None of them <b class="text-sn-theme">gave you a value</b>.
+              </p>
+              <Code code={FigureReturn} frame="code" lang="python" showLineNumbers={false} />
+              <p class="fragment">
+                <code>return</code> ends the function and hands its answer
+                back to whoever called it &mdash; so you can store it,
+                print it, or pass it to another function.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
               <h2>Now You Need Positions</h2>
               <p>
                 Every animation in 2.6 treated all five LEDs the same way. A
@@ -226,6 +246,7 @@ reading: 65216   bar: 5`;
                 <li>Reading a potentiometer with <code>ADC</code> and <code>read_u16()</code></li>
                 <li>Explaining how an analog pin differs from a digital one</li>
                 <li>Scaling a 0&ndash;65535 reading down onto a smaller range</li>
+                <li>Returning a value from a function so the caller can use it</li>
                 <li>Lighting the first N LEDs to show a value as a bar</li>
               </ul>
             </section>
@@ -242,6 +263,8 @@ reading: 65216   bar: 5`;
                   <dd>A knob that divides a voltage; its middle leg reports the slider's position.</dd>
                   <dt>Scaling</dt>
                   <dd>Converting a value from one range into another, here 0&ndash;65535 down to 0&ndash;5.</dd>
+                  <dt>Return Value</dt>
+                  <dd>The value a function hands back to whoever called it, using <code>return</code>.</dd>
                 </dl>
               </div>
             </section>
@@ -322,7 +345,7 @@ reading: 65216   bar: 5`;
 
           <h3>Task 2: Find Its Real Range</h3>
           <ul>
-            <li>Track the lowest and highest readings you have seen, the same way you tracked your best reaction time in 2.7.</li>
+            <li>Track the lowest and highest readings you have seen: keep a variable for each, and replace it whenever a new reading goes past it.</li>
             <li>Turn the knob all the way in both directions.</li>
             <li><b>Write down the two numbers you actually get.</b> You will need them next session.</li>
           </ul>
@@ -343,6 +366,14 @@ reading: 65216   bar: 5`;
             <li>Write <code>bar_height(reading, led_count)</code> that converts a reading into a whole number of LEDs.</li>
             <li>Print the reading and the height side by side, and check the height climbs 0, 1, 2, 3, 4, 5 as you turn.</li>
           </ul>
+
+          <p>
+            <code>bar_height</code> is the first function you have written that{" "}
+            <b>returns</b> its answer instead of printing it. The{" "}
+            <code>print</code> in the loop shows the height, but Task 4 needs
+            the number itself, to decide how many LEDs to light. A function
+            that only printed it would leave Task 4 nothing to work with.
+          </p>
 
           <Code code={Task3} frame="code" lang="python" title="Analog Input" mark={{ range: "14-15" }} ins={{ range: "4-10,14-15,20" }} />
 
