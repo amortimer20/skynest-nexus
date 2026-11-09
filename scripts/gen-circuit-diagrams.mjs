@@ -270,13 +270,14 @@ const v3Wire = () => [
   `<text x="36" y="${RAIL.topPlus + 28}" fill="${RED}" font-size="15" font-weight="bold" ${FONT}>to 3V3</text>`,
 ].join("\n  ");
 
-// 2.7's push button straddles the gap at e7, e9, f7 and f9. A button only
+// 2.7's push button straddles the gap at e9, e11, f9 and f11. A button only
 // fits across the gap one way, and the two legs on the same side are the
 // pair a press connects, so both connections go in the top half: GPIO 33's
-// wire to a7 and a jumper from the + rail to a9. The 10K pull-down runs from
-// c7, on the pin's strip, to c10, and a jumper takes a10 up to the − rail:
-// with the button open, that is the pin's only path, and it leads to GND.
-export const BUTTON = { legs: [7, 9], pin: "a7", v3: "a9", pull: ["c7", "c10"], gnd: "a10" };
+// wire to a9 and a jumper from the + rail to a11. The 10K pull-down runs
+// left from c9, on the pin's strip, to c6, and a jumper takes a6 up to the
+// − rail: with the button open, that is the pin's only path, and it leads to
+// GND. Spread this way, nothing crosses: GND at 6, the pin at 9, 3V3 at 11.
+export const BUTTON = { legs: [9, 11], pin: "a9", v3: "a11", pull: ["c6", "c9"], gnd: "a6" };
 
 function button() {
   const [c1, c2] = BUTTON.legs;
