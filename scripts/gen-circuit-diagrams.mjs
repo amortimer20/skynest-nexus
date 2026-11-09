@@ -213,22 +213,22 @@ function channel({ c0, pin, color }, { callout = false } = {}) {
 
 // ---------------------------------------------------------------- the array
 
-// From 2.4 on, each LED is a one-column channel: its GPIO wire drops from
-// the header into a(c), the LED straddles the center gap with its anode in
-// e(c) and its cathode in f(c), and the resistor runs from j(c) over the
-// bottom + rail into the bottom − rail. No jumpers, and the LEDs sit in one
-// row in pin order. 2.4 builds 28-30, 2.6 adds 31 and 32; columns 1-13 stay
-// free for the button, the knob, and 2.9-2.10's parts. Every column here is
-// a rail column, so each resistor drops straight down.
+// From 2.4 on, everything lives in the top half, next to the rails, the way
+// the Arduino camp board does it. Each LED takes two neighboring columns:
+// its GPIO wire drops from the header into a(c), the LED sits in e(c) (long
+// leg) and e(c+1), and the resistor runs from a(c+1) straight up into the
+// top − rail. No jumpers. The five sit in one row in pin order; c+1 is
+// always a rail column (14, 17, 20, 23, 26). GND feeds the top − rail, as
+// in 2.2 and 2.3.
 export const ARRAY_CHANNELS = [
-  { col: 15, pin: 28, color: "red" },
-  { col: 18, pin: 29, color: "yellow" },
-  { col: 21, pin: 30, color: "green" },
-  { col: 24, pin: 31, color: "red" },
-  { col: 27, pin: 32, color: "yellow" },
+  { col: 13, pin: 28, color: "red" },
+  { col: 16, pin: 29, color: "yellow" },
+  { col: 19, pin: 30, color: "green" },
+  { col: 22, pin: 31, color: "red" },
+  { col: 25, pin: 32, color: "yellow" },
 ];
 
-// A resistor standing upright between two holes in one column.
+// A resistor standing upright between two points in one column.
 function resistorV(c, y1, y2) {
   const x = colX(c);
   const by = (y1 + y2) / 2 - 26;
@@ -242,82 +242,60 @@ function resistorV(c, y1, y2) {
   ].join("\n  ");
 }
 
-// An LED seen from above, standing across the center gap: anode in e, cathode
-// in f, its rim flattened on the cathode side (down).
-function ledGap(c, color) {
-  const l = LED[color];
-  const x = colX(c), ya = rowY("e"), yc = rowY("f");
-  const cy = (ya + yc) / 2;
-  const r = 17, flatY = cy + 13, dx = Math.sqrt(r * r - 13 * 13);
-  return [
-    `<line x1="${x}" y1="${ya}" x2="${x}" y2="${yc}" stroke="rgb(150,150,150)" stroke-width="3" />`,
-    `<path d="M ${x - dx} ${flatY} A ${r} ${r} 0 1 1 ${x + dx} ${flatY} Z" fill="${l.fill}" stroke="${l.stroke}" stroke-width="2" />`,
-    `<circle cx="${x}" cy="${cy}" r="9" fill="${l.shine}" fill-opacity="0.7" />`,
-    `<circle cx="${x}" cy="${ya}" r="4" fill="rgb(160,160,160)" />`,
-    `<circle cx="${x}" cy="${yc}" r="4" fill="rgb(160,160,160)" />`,
-  ].join("\n  ");
-}
-
 // A GPIO wire dropping from the header above the board into a top-half hole.
-const pinWire = (c, pin, row = "a") => [
-  wire(colX(c), 30, colX(c), rowY(row), PIN_WIRE[pin]),
+const pinWire = (c, pin) => [
+  wire(colX(c), 30, colX(c), rowY("a"), PIN_WIRE[pin]),
   `<text x="${colX(c)}" y="18" text-anchor="middle" fill="${PIN_WIRE[pin]}" font-size="15" font-weight="bold" ${FONT}>GPIO ${pin}</text>`,
 ].join("\n  ");
 
 function arrayChannel({ col, pin, color }) {
   return [
     pinWire(col, pin),
-    ledGap(col, color),
-    resistorV(col, rowY("j"), RAIL.botMinus),
+    resistorV(col + 1, RAIL.topMinus, rowY("a")),
+    ledTop(col, col + 1, rowY("e"), { color, callout: false }),
   ].join("\n  ");
 }
 
-const bottomGndWire = () => [
-  wire(40, RAIL.botMinus, colX(2), RAIL.botMinus, "rgb(30,30,30)"),
-  `<text x="36" y="${RAIL.botMinus + 28}" fill="white" font-size="15" font-weight="bold" ${FONT}>to GND</text>`,
+// 2.7 puts 3V3 on the top + rail, so the button and the knob can both take
+// it from there with a short jumper.
+const v3Wire = () => [
+  wire(40, RAIL.topPlus, colX(2), RAIL.topPlus, RED),
+  `<text x="36" y="${RAIL.topPlus + 28}" fill="${RED}" font-size="15" font-weight="bold" ${FONT}>to 3V3</text>`,
 ].join("\n  ");
 
-// 2.7 puts 3V3 on the bottom + rail, so the button and every later part can
-// take it from there with a short jumper.
-const bottomV3Wire = () => [
-  wire(40, RAIL.botPlus, colX(2), RAIL.botPlus, RED),
-  `<text x="36" y="${RAIL.botPlus - 14}" fill="${RED}" font-size="15" font-weight="bold" ${FONT}>to 3V3</text>`,
-].join("\n  ");
-
-// 2.7's push button straddles the gap at e8, e10, f8 and f10. GPIO 33 drops
-// into a10, above the top-right leg, and a jumper from the + rail lands in
-// j8, below the bottom-left leg: opposite corners, which are switched
-// whichever way the button is turned.
-export const BUTTON = { legs: [8, 10], pin: "a10", v3: "j8" };
+// 2.7's push button straddles the gap at e8, e10, f8 and f10. A button only
+// fits across the gap one way, and the two legs on the same side are the
+// pair a press connects, so both connections go in the top half: a jumper
+// from the + rail to a8 and GPIO 33's wire to a10.
+export const BUTTON = { legs: [8, 10], v3: "a8", pin: "a10" };
 
 function button() {
   const [c1, c2] = BUTTON.legs;
   const x1 = colX(c1) - 12, x2 = colX(c2) + 12, y1 = rowY("e") - 12, y2 = rowY("f") + 12;
   return [
-    pinWire(Number(BUTTON.pin.slice(1)), 33, BUTTON.pin[0]),
-    wire(hx(BUTTON.v3), hy(BUTTON.v3), hx(BUTTON.v3), RAIL.botPlus, RED),
+    wire(hx(BUTTON.v3), RAIL.topPlus, hx(BUTTON.v3), hy(BUTTON.v3), RED),
+    pinWire(Number(BUTTON.pin.slice(1)), 33),
     `<rect x="${x1}" y="${y1}" width="${x2 - x1}" height="${y2 - y1}" rx="4" fill="rgb(60,60,65)" stroke="rgb(30,30,30)" stroke-width="2" />`,
     ...[c1, c2].flatMap((c) => ["e", "f"].map((r) => `<circle cx="${colX(c)}" cy="${rowY(r)}" r="4" fill="rgb(160,160,160)" />`)),
     `<circle cx="${(x1 + x2) / 2}" cy="${(y1 + y2) / 2}" r="20" fill="rgb(25,25,25)" stroke="rgb(110,110,110)" stroke-width="2" />`,
   ].join("\n  ");
 }
 
-// 2.8's potentiometer, in the bottom half at columns 3-5 with its legs in
-// row h. Its outer legs take the two rails right below it: j3 to the − rail
-// and j5 to the + rail. The wiper's strip takes A0 at f4, arriving from the
-// left like the other off-board wires.
-export const POT = { legs: [3, 4, 5], row: "h", gnd: "j3", v3: "j5", wiper: "f4" };
+// 2.8's potentiometer, at the left end of the top half with its legs in c3,
+// c4 and c5: a3 up to the − rail, a5 up to the + rail, and A0 into e4 from
+// the left, like the other off-board wires.
+export const POT = { legs: [3, 4, 5], row: "c", gnd: "a3", v3: "a5", wiper: "e4" };
 const A0_WIRE = "rgb(165,105,55)";
 
 function pot() {
   const y = rowY(POT.row);
-  const x1 = colX(POT.legs[0]) - 12, x2 = colX(POT.legs[2]) + 12, y1 = rowY("g") - 12, y2 = rowY("i") + 12;
+  const x1 = colX(POT.legs[0]) - 12, x2 = colX(POT.legs[2]) + 12, y1 = rowY("b") - 12, y2 = rowY("d") + 12;
   const cx = colX(POT.legs[1]), cy = (y1 + y2) / 2;
   return [
-    wire(hx(POT.gnd), hy(POT.gnd), hx(POT.gnd), RAIL.botMinus, "rgb(30,30,30)"),
-    wire(hx(POT.v3), hy(POT.v3), hx(POT.v3), RAIL.botPlus, RED),
+    wire(hx(POT.gnd), hy(POT.gnd), hx(POT.gnd), RAIL.topMinus, "rgb(30,30,30)"),
+    wire(hx(POT.v3), hy(POT.v3), hx(POT.v3), RAIL.topPlus, RED),
     wire(40, hy(POT.wiper), hx(POT.wiper), hy(POT.wiper), A0_WIRE),
-    `<text x="36" y="${hy(POT.wiper) - 14}" fill="${A0_WIRE}" font-size="15" font-weight="bold" ${FONT}>to A0</text>`,
+    `<text x="36" y="${hy(POT.wiper) + 24}" fill="${A0_WIRE}" font-size="15" font-weight="bold" ${FONT}>to A0</text>`,
     `<rect x="${x1}" y="${y1}" width="${x2 - x1}" height="${y2 - y1}" rx="5" fill="rgb(40,95,185)" stroke="rgb(20,50,110)" stroke-width="2" />`,
     ...POT.legs.map((c) => `<circle cx="${colX(c)}" cy="${y}" r="4" fill="rgb(160,160,160)" />`),
     `<circle cx="${cx}" cy="${cy}" r="19" fill="rgb(235,235,235)" stroke="rgb(120,120,120)" stroke-width="2" />`,
@@ -329,8 +307,8 @@ function pot() {
 // false draws the channels alone, for a layer added over another.
 function arrayBuild({ from = 0, n = 5, gnd = true, btn = false, knob = false } = {}) {
   const parts = [];
-  if (gnd) parts.push(bottomGndWire());
-  if (btn) parts.push(bottomV3Wire(), button());
+  if (gnd) parts.push(gndWire());
+  if (btn) parts.push(v3Wire(), button());
   if (knob) parts.push(pot());
   for (const ch of ARRAY_CHANNELS.slice(from, n)) parts.push(arrayChannel(ch));
   return svg(BB_W, BB_H, parts.join("\n  "));
