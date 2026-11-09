@@ -123,11 +123,17 @@ export const BUILD = {
   minusJumper: { hole: "a13", rail: 14 },
 };
 
-function resistor(c1, c2, y) {
+// Color bands: 330 ohm is orange, orange, brown, gold; 10K is brown, black,
+// orange, gold.
+const BANDS = {
+  330: ["rgb(240,130,0)", "rgb(240,130,0)", "rgb(120,60,20)", "rgb(200,160,40)"],
+  10000: ["rgb(120,60,20)", "rgb(30,30,30)", "rgb(240,130,0)", "rgb(200,160,40)"],
+};
+
+function resistor(c1, c2, y, ohms = 330) {
   const x1 = colX(c1), x2 = colX(c2);
   const bx = (x1 + x2) / 2 - 26;
-  // 330 ohm, 5%: orange, orange, brown, gold
-  const bands = ["rgb(240,130,0)", "rgb(240,130,0)", "rgb(120,60,20)", "rgb(200,160,40)"];
+  const bands = BANDS[ohms];
   return [
     `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="rgb(150,150,150)" stroke-width="3" />`,
     `<rect x="${bx}" y="${y - 10}" width="52" height="20" rx="9" fill="rgb(225,195,140)" stroke="rgb(150,120,70)" stroke-width="1.5" />`,
@@ -264,11 +270,13 @@ const v3Wire = () => [
   `<text x="36" y="${RAIL.topPlus + 28}" fill="${RED}" font-size="15" font-weight="bold" ${FONT}>to 3V3</text>`,
 ].join("\n  ");
 
-// 2.7's push button straddles the gap at e8, e10, f8 and f10. A button only
+// 2.7's push button straddles the gap at e7, e9, f7 and f9. A button only
 // fits across the gap one way, and the two legs on the same side are the
-// pair a press connects, so both connections go in the top half: a jumper
-// from the + rail to a8 and GPIO 33's wire to a10.
-export const BUTTON = { legs: [8, 10], v3: "a8", pin: "a10" };
+// pair a press connects, so both connections go in the top half: GPIO 33's
+// wire to a7 and a jumper from the + rail to a9. The 10K pull-down runs from
+// c7, on the pin's strip, to c10, and a jumper takes a10 up to the − rail:
+// with the button open, that is the pin's only path, and it leads to GND.
+export const BUTTON = { legs: [7, 9], pin: "a7", v3: "a9", pull: ["c7", "c10"], gnd: "a10" };
 
 function button() {
   const [c1, c2] = BUTTON.legs;
@@ -276,6 +284,8 @@ function button() {
   return [
     wire(hx(BUTTON.v3), RAIL.topPlus, hx(BUTTON.v3), hy(BUTTON.v3), RED),
     pinWire(Number(BUTTON.pin.slice(1)), 33),
+    resistor(Number(BUTTON.pull[0].slice(1)), Number(BUTTON.pull[1].slice(1)), hy(BUTTON.pull[0]), 10000),
+    wire(hx(BUTTON.gnd), hy(BUTTON.gnd), hx(BUTTON.gnd), RAIL.topMinus, "rgb(30,30,30)"),
     `<rect x="${x1}" y="${y1}" width="${x2 - x1}" height="${y2 - y1}" rx="4" fill="rgb(60,60,65)" stroke="rgb(30,30,30)" stroke-width="2" />`,
     ...[c1, c2].flatMap((c) => ["e", "f"].map((r) => `<circle cx="${colX(c)}" cy="${rowY(r)}" r="4" fill="rgb(160,160,160)" />`)),
     `<circle cx="${(x1 + x2) / 2}" cy="${(y1 + y2) / 2}" r="20" fill="rgb(25,25,25)" stroke="rgb(110,110,110)" stroke-width="2" />`,
