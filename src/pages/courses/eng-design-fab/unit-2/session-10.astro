@@ -4,351 +4,561 @@ import { Code } from "astro-expressive-code/components";
 import Presentation from "../../../../components/Presentation.astro";
 import Divider from "../../../../components/ui/Divider.astro";
 import Layout from "../../../../layouts/Layout.astro";
-
-import FourSteps from "../../../../assets/courses/eng-design-fab/img/four-steps-diagram.svg";
-import RouterDecisions from "../../../../assets/courses/eng-design-fab/img/router-decisions-diagram.svg";
-import PanelDrawing from "../../../../assets/courses/eng-design-fab/img/panel-drawing.svg";
+import PanelDrawing from "../../../../assets/courses/eng-design-fab/img/router-pocket-panel.svg";
 import BlankLayout from "../../../../assets/courses/eng-design-fab/img/blank-layout-diagram.svg";
-import ZProbe from "../../../../assets/courses/eng-design-fab/img/z-probe-diagram.svg";
-import Download from "../../../../assets/courses/eng-design-fab/img/s10-onshape-download.jpg";
-
-// The first lines of a real posted file (2026-11-05), so students see the line they delete.
+import HomeZero from "../../../../assets/courses/eng-design-fab/img/router-home-work-zero.svg";
+import Probe from "../../../../assets/courses/eng-design-fab/img/router-probe-height.svg";
+import AirCut from "../../../../assets/courses/eng-design-fab/img/router-air-cut-reference.svg";
+import Clamps from "../../../../assets/courses/eng-design-fab/img/router-clamp-clearance.svg";
+import Measure from "../../../../assets/courses/eng-design-fab/img/router-measure-panel.svg";
+import Download from "../../../../assets/courses/eng-design-fab/img/s10-onshape-download-v2.jpg";
+const shot = "img-fluid d-block mx-auto my-3 border rounded";
+//#region CodeSnippets
+// Actual Session 9 QA post, downloaded and inspected 2026-11-07; excerpt only.
 const FileTop = `( PROGRAM NUMBER : 0001 )
 ( POST FILE   : grbl.py )
 ( POST VERSION: 1.223.757 )
 ( CAM SYSTEM  : CamStudio, Version 1.223.3427.5156eafdd )
 ( CAM FILE    : My part )
 ( MACHINE     : 3AxInventablesX-Carve-default )
-( CREATED ON  : 2026-11-05T13:29:52 )
+( CREATED ON  : 2026-11-07T20:56:01 )
 ( CREATED BY  : MW PPFramework v2.18.0 )
 G21
 G17
-( Operation: Label )
+( Operation: Recess )
 T1 M6 (D3.175 mm End mill)
 S6000 M3
 G0 G90 G54 G94 ( Work plane )`;
-
-const shot = "img-fluid d-block mx-auto my-3 border rounded";
-const diagram = "img-fluid d-block mx-auto my-3";
+//#endregion
 ---
-
 <Layout>
-  <div class="container my-4">
-    <div class="row justify-content-center">
-      <div class="col-sm-12 col-md-10">
-        <a
-          href="/courses/eng-design-fab/"
-          class="btn btn-sm btn-outline-light mb-3"
-        >
-          <i class="si-arrow-left"></i> Back
-        </a>
-
-        <h1>Session 10: Make and Inspect a Control Panel</h1>
-
-        <Divider variant="8" classes="mb-5" />
-
-        <!-- Launch / Concept -->
-        <section id="launch">
-          <Presentation>
-            <section>
-              <h2>Session 10</h2>
-              <h3 class="text-sn-theme">Make and Inspect a Control Panel</h3>
-            </section>
-
-            <section>
-              <h2>Third Machine, Same Four Steps</h2>
-              <Image
-                src={FourSteps}
-                alt="The four steps: Design, Prepare, Make, Inspect, with Prepare highlighted as the only step that changes from machine to machine"
-                class="img-fluid"
-              />
-              <p class="fragment">
-                You designed the panel and prepared it in Sessions 8 and 9. Today is{" "}
-                <b>Make</b> and <b>Inspect</b>: the same two steps as the bracket and the
-                nameplate.
-              </p>
-            </section>
-
-            <section data-auto-animate data-auto-animate-restart>
-              <h2>Make: The Card, in Order</h2>
-              <p>
-                Each group cuts one panel on the Genmitsu, following its card from the top.
-                One panel takes about 15 minutes with setup, so <b>about half the groups cut
-                today and the rest at the start of Session 11</b>. Four steps on the card
-                matter more than the rest.
-              </p>
-              <div class="text-start">
-                <ol>
-                  <li class="fragment"><b>Home the machine</b> after it is switched on or reconnected. It does not know where it is until it does.</li>
-                  <li class="fragment"><b>Load the right file</b>, the newest version, and delete the one line the card names.</li>
-                  <li class="fragment"><b>Zero on the corner the file uses</b>: the panel&#39;s front-left corner, 10 mm in from the board&#39;s, on top.</li>
-                  <li class="fragment"><b>Air cut first</b>, with the bit raised, and stay at the E-stop for the whole run.</li>
-                </ol>
-              </div>
-            </section>
-
-            <section data-auto-animate>
-              <h2>Make: The Card, in Order</h2>
-              <p>
-                <b class="text-sn-theme">This is your first real run on the Genmitsu</b>, so
-                your instructor watches it and signs it off, the same as the printer and the
-                laser.
-              </p>
-              <p class="fragment">
-                When the job ends, wait for the spindle to stop, vacuum, and unclamp. Press
-                the panel out of the board: the onion skin breaks along the outline. Sand the
-                edge smooth.
-              </p>
-            </section>
-
-            <section data-auto-animate data-auto-animate-restart>
-              <h2>Zero Is the Panel&#39;s Corner</h2>
-              <p>
-                Your file&#39;s zero is the front-left corner of the <b>panel</b>, and the bit
-                cuts 1.6 mm outside the panel all the way round. <b>Predict:</b> what happens
-                if you zero on the corner of the 170 &times; 120 board instead?
-              </p>
-            </section>
-
-            <section data-auto-animate>
-              <h2>Zero Is the Panel&#39;s Corner</h2>
-              <Image
-                src={BlankLayout}
-                alt="The 170 by 120 blank with the panel 10 mm in from every edge, a clamp at each corner, and zero at the panel's front-left corner, 10 mm in X and 10 mm in Y from the blank's corner"
-                class="img-fluid"
-                width={560}
-              />
-              <p class="fragment">
-                The outline would run off the board&#39;s front and left edges and through the
-                front-left clamp. <b class="text-sn-theme">Jog to the board&#39;s corner, move
-                10 mm in X and 10 mm in Y, then Zero XY.</b>
-              </p>
-            </section>
-
-            <section>
-              <h2>Why the Air Cut, Again</h2>
-              <p>
-                Verify showed that your toolpaths are right. It cannot show that the{" "}
-                <b>machine</b> agrees with them: that zero is on the right corner, that the
-                right file is loaded, that the path clears the clamps.
-              </p>
-              <p class="fragment">
-                <b class="text-sn-theme">The air cut is Verify on the real machine.</b> If
-                the bit, raised above the board, traces a path that would hit a clamp or
-                leave the board, stop. The real cut would do exactly the same.
-              </p>
-            </section>
-
-            <section data-auto-animate data-auto-animate-restart>
-              <h2>Inspect: Which Decision Was Wrong?</h2>
-              <p>
-                You measure the panel against its drawing to &plusmn; 0.5 mm, as you did for
-                the bracket and the nameplate.
-              </p>
-              <p class="fragment">
-                This time a failed dimension points straight back to one of the five router
-                questions. Finding which one is the inspection.
-              </p>
-            </section>
-
-            <section data-auto-animate>
-              <h2>Inspect: Which Decision Was Wrong?</h2>
-              <Image
-                src={RouterDecisions}
-                alt="The five router decisions: which line, which side, how deep, which bit, where is zero"
-                class="img-fluid"
-              />
-              <div class="table-responsive mt-3">
-                <table class="table table-dark table-sm small">
-                  <thead>
-                    <tr><th>You measure</th><th>Look at</th></tr>
-                  </thead>
-                  <tbody>
-                    <tr class="fragment"><td>The panel about 3 mm small each way</td><td>2. Which side: the outline&#39;s arrow</td></tr>
-                    <tr class="fragment"><td>A floor left in the hole, or the panel will not break free</td><td>3. How deep: the thickness you modeled and typed</td></tr>
-                    <tr class="fragment"><td>The label much deeper or shallower than 1.5 mm</td><td>5. Where is zero: Z set on the board&#39;s top?</td></tr>
-                    <tr class="fragment"><td>Everything shifted, or cut into a clamp</td><td>5. Where is zero: X and Y 10 mm in from the board&#39;s front-left corner?</td></tr>
-                  </tbody>
-                </table>
-              </div>
-            </section>
-
-            <section>
-              <h2>Not Every Difference Is a Mistake</h2>
-              <p>
-                The inside corners of the 1 and the P are round, and the edge where the skin
-                broke is a little rough.
-              </p>
-              <p class="fragment">
-                <b class="text-sn-theme">Those are the machine, not an error.</b> A round bit
-                leaves round inside corners, and the skin leaves a ridge you sand off. Part
-                of inspecting is knowing which differences you designed for.
-              </p>
-            </section>
-
-            <section>
-              <h2>Next Time</h2>
-              <p>Session 11: Panels From Outside Dimensions</p>
-              <p class="fragment">
-                The practice build begins: a box made of panels, designed around the
-                board&#39;s real thickness.
-              </p>
-            </section>
-          </Presentation>
+  <div class="container my-4"><div class="row justify-content-center"><div class="col-sm-12 col-md-10">
+    <a href="/courses/eng-design-fab/" class="btn btn-sm btn-outline-light mb-3"><i class="si-arrow-left"></i> Back</a>
+    <h1>Session 10: Make and Inspect a Control Panel</h1>
+    <Divider variant="8" classes="mb-5" />
+    <section id="launch">
+      <Presentation>
+        <section>
+          <h2>Session 10</h2><h3 class="text-sn-theme">Make and Inspect a Control Panel</h3>
+          <p>Make the real setup agree with the cutting plan.</p>
         </section>
-
-        <Divider variant="8" classes="my-5" />
-
-        <!-- Build -->
-        <section id="build">
-          <h2>Build</h2>
-
-          <h3>Make: Cut the Panel</h3>
-          <p>
-            <b>Why:</b> one panel per group, so each group runs the whole card once. Choose
-            one member&#39;s posted file whose Verify your instructor has checked.
-          </p>
-          <p>
-            Groups cut one at a time, in the order on the board. A panel takes about 15
-            minutes, so the groups that do not reach the machine today cut first thing in
-            Session 11. Your operator follows the Genmitsu card from the top, with your
-            instructor watching.
-          </p>
-
-          <h4>1. Get the File Ready</h4>
-          <ol>
-            <li>
-              In your Panel CAM document, open the posted file&#39;s tab and click{" "}
-              <b>Download</b>. Use the newest version: <b>-v2</b> replaces <b>-v1</b>.
-            </li>
-          </ol>
-          <Image src={Download} alt="The posted file's tab, panel-yourname-v1.NC, with its tab and the Download button outlined in red" width={600} class={shot} />
-          <ol start="2">
-            <li>
-              Open the file in <b>Notepad</b> (right-click it &rarr; <b>Open with</b> &rarr;{" "}
-              <b>Notepad</b>). Near the top is a line starting <code>T1 M6</code>. Delete that
-              whole line and save. The Genmitsu refuses it with <code>error:20</code>.
-            </li>
-          </ol>
-          <Code code={FileTop} frame="code" lang="txt" title="panel-yourname-v1.NC, the first 14 lines" del={{ range: "12" }} />
-
-          <h4>2. Set Up the Machine</h4>
-          <ol>
-            <li>Glasses on, vacuum on, the computer set so it will not sleep during the job.</li>
-            <li>
-              Power on and connect in <b>Candle</b>. If it says <b>Alarm</b>, press{" "}
-              <b>Home</b>. Never Unlock.
-            </li>
-            <li>
-              Clamp a 170 &times; 120 mm board at its <b>four corners</b>. The panel sits 10 mm
-              in from every edge, so the corners are the only place a clamp is clear of the
-              bit.
-            </li>
-          </ol>
-          <Image src={BlankLayout} alt="The 170 by 120 blank from above: the 150 by 100 panel 10 mm in from every edge, the bit's dashed path just outside it, a clamp at each corner, and the zero point at the panel's front-left corner, reached by moving 10 mm in X and 10 mm in Y from the blank's corner" width={640} class={diagram} />
-          <ol start="4">
-            <li>
-              Jog the bit to the board&#39;s <b>front-left corner</b>. Then move it{" "}
-              <b>10 mm right</b> (X+) and <b>10 mm back</b> (Y+), and press <b>Zero XY</b>.
-              Your file&#39;s zero is the panel&#39;s corner, not the board&#39;s.
-            </li>
-            <li>
-              Put the probe puck on the board under the bit, clip on, and run{" "}
-              <b>Z-probe</b>. Then type <code>G10 L20 P1 Z20</code> in the console and press
-              Enter. Put the puck and clip away.
-            </li>
-          </ol>
-          <Image src={ZProbe} alt="Side view: the bit touching the top of a 20 mm puck that sits on the board. G10 L20 P1 Z20 makes the puck's top Z 20, so the board's top is Z 0" width={560} class={diagram} />
-
-          <h4>3. Run It</h4>
-          <ol>
-            <li>
-              Load the file in Candle. The preview&#39;s outline must sit where the board is.
-              If it does not, it is the wrong file or the wrong zero.
-            </li>
-            <li>Run the <b>air cut</b> and watch it, then the real job. Stay at the E-stop.</li>
-            <li>When it ends, vacuum, unclamp, press the panel out, and sand the edge.</li>
-          </ol>
-          <p>
-            <b>While other groups cut</b>, measure panels that are already finished, and
-            check your own Verify against what comes off the machine. <b>If your group cuts
-            in Session 11</b>, use today to measure a finished panel for practice, and fill in
-            your own measurements after your cut.
-          </p>
-
-          <hr class="my-4" />
-
-          <h3>Inspect: Measure Against the Drawing</h3>
-          <p>
-            <b>Why:</b> a part that only looks right is not inspected. The numbers tell you
-            which decision to change.
-          </p>
-          <Image
-            src={PanelDrawing}
-            alt="The mini control panel: 150 by 100 mm with 6 mm rounded corners, a 28 mm through hole, and the label 1P, 25 mm tall and 1.5 mm deep"
-            width={600}
-            class="img-fluid d-block mx-auto my-3"
-          />
-          <p>
-            With calipers, measure the panel&#39;s length and width, the button hole&#39;s
-            diameter (two directions), and the label&#39;s depth with the caliper&#39;s depth
-            rod. Mark each pass or fail at &plusmn; 0.5 mm. For every fail, name the decision
-            you would change. Then test it: does an arcade button fit the hole?
-          </p>
+        <section>
+          <h2>The Preview Does Not Know Where Your Board Is</h2>
+          <p>Sessions 8 and 9 produced a model, toolpaths, a Verify preview,
+            and a posted machine file. None of those placed a real board
+            under a real cutter.</p>
+          <p class="fragment">Today you connect that plan to the Genmitsu:
+            match the file and material, hold the board, establish its
+            location, test the motion, then cut and measure.</p>
         </section>
-
-        <Divider variant="8" classes="my-5" />
-
-        <!-- Checkpoint -->
-        <section id="checkpoint">
-          <h2>Checkpoint</h2>
-
-          <div class="text-start">
-            <dl>
-              <dt>Did the air cut stay on the board and away from the clamps?</dt>
-              <dd>If not, the zero and the file did not agree. Stop before the real cut.</dd>
-              <dt>Are the inside corners of the 1 and the P round?</dt>
-              <dd>They should be: a 1.6 mm radius, the bit&#39;s.</dd>
-              <dt>Did every failed dimension get a decision?</dt>
-              <dd>&ldquo;It came out wrong&rdquo; is not an inspection; &ldquo;it was the side&rdquo; is.</dd>
-            </dl>
-          </div>
+        <section>
+          <h2>One Group Makes One Practice Panel</h2>
+          <Image src={PanelDrawing} alt="The practice panel: 150 by 100, R6 outside corners, diameter 28 through-hole, and a 40 by 30 R4 recess 1.5 deep." width={650} class="img-fluid" />
+          <p class="fragment">Use one group member's reviewed job. The instructor
+            supervises the first run; watching a teammate does not certify
+            every group member as an operator.</p>
         </section>
-
-        <Divider variant="8" classes="my-5" />
-
-        <!-- Reflection -->
-        <section id="reflection">
-          <h2>Reflection</h2>
-
-          <p>Answer these on your own. Reflections are individual, even when the rest of the session was team work.</p>
-
-          <ol>
-            <li>Which dimension on your group&#39;s panel was furthest from the drawing? Which of the five decisions would you change, and how?</li>
-            <li>Why does the air cut come before the real cut, even when Verify looked right?</li>
-            <li>The arcade cabinet&#39;s control panel is this panel, bigger, with more holes. What would you do the same way, and what would you check more carefully?</li>
-          </ol>
+        <section>
+          <h2>Keep the Same Job Through Every Step</h2>
+          <p>The CAD version, CAM setup, posted file, cutter, board thickness,
+            and work zero must describe the same job.</p>
+          <p class="fragment">A newer file is useful only if it belongs to the
+            reviewed setup. Record the exact filename and owner; do not
+            choose a file just because its name ends in v2.</p>
         </section>
-
-        <Divider variant="8" classes="my-5" />
-
-        <!-- Submit -->
-        <section id="submit">
-          <h2>Submit</h2>
-
-          <p>
-            Submit your sheet with your group&#39;s panel: your measurements with pass or
-            fail, a decision for every fail, the button test, and your reflection. Groups
-            that cut in Session 11 submit it at the end of that session.
-          </p>
-
-          <h1
-            class="text-center mt-5 text-sn-theme border border-primary slow-flash"
-          >
-            Activity Complete
-          </h1>
+        <section>
+          <h2>Candle Sends the Moves to the Controller</h2>
+          <p>OnShape CAM prepares the moves. Posting saves them as an .NC file.
+            Candle loads that file and streams its instructions over the
+            connection to the router's controller.</p>
+          <p class="fragment">The computer and connection must remain available
+            throughout the run. Prevent computer sleep and loose cables;
+            turning the display off is not the same as putting the computer to sleep.</p>
         </section>
-      </div>
-    </div>
-  </div>
+        <section>
+          <h2>Remove Only the Known Tool-Change Line</h2>
+          <p>This class's GRBL post includes <b>T1 M6</b>, a tool-change
+            instruction the shop's Genmitsu does not accept. The installed
+            cutter is checked physically before the run.</p>
+          <p class="fragment">Delete that complete line in the downloaded copy
+            and save it. An unexpected error message needs investigation;
+            it is not permission to keep deleting unfamiliar instructions.</p>
+        </section>
+        <section data-auto-animate data-auto-animate-restart>
+          <h2>Home Locates the Machine; Zero Locates the Job</h2>
+          <p>Homing uses the machine's sensors to establish its reference.
+            Work zero tells it where this particular job begins.</p>
+          <p>Predict: if you home the router and then put a board in a
+            different place, does the router automatically know that board's corner?</p>
+        </section>
+        <section data-auto-animate>
+          <h2>Home Locates the Machine; Zero Locates the Job</h2>
+          <Image src={HomeZero} alt="Machine homing establishes a sensor reference; work zero locates the blank's front-left top corner." class="img-fluid" />
+          <p class="fragment">No. Homing and setting work zero answer different
+            questions. The setup still has to locate the board and the cutter tip.</p>
+        </section>
+        <section>
+          <h2>The File Already Includes the Ten-Millimeter Border</h2>
+          <Image src={BlankLayout} alt="170 by 120 blank with the 150 by 100 panel inset 10 millimeters and work zero at the blank's front-left top corner." width={560} class="img-fluid" />
+          <p class="fragment">Zero X/Y at the <b>blank's corner</b>, not the
+            panel's inset corner. Keep the board edges parallel to the
+            machine's X and Y directions; a correct corner cannot fix a rotated board.</p>
+        </section>
+        <section data-auto-animate data-auto-animate-restart>
+          <h2>Clamps Hold the Waste While the Panel Takes Shape</h2>
+          <p>The surrounding border gives space for workholding. The board
+            must sit flat on supported sacrificial material and resist
+            sideways movement and lifting.</p>
+          <p>Predict: does putting a clamp outside the drawn panel prove
+            that the moving machine cannot hit it?</p>
+        </section>
+        <section data-auto-animate>
+          <h2>Clamps Hold the Waste While the Panel Takes Shape</h2>
+          <Image src={Clamps} alt="Clamps must clear the whole swept assembly, not only the narrow end mill or panel boundary." class="img-fluid" />
+          <p class="fragment">No. Include the cutter's width, entry and exit
+            moves, travel moves, collet, and dust shoe. The 10 mm margin
+            is a layout choice, not a guarantee of clearance.</p>
+        </section>
+        <section data-auto-animate data-auto-animate-restart>
+          <h2>Z Zero Belongs on the Wood's Top Surface</h2>
+          <p>These toolpaths measure cutting depth from the top of the
+            board. The probe puck sits <i>above</i> that surface.</p>
+          <p>Predict: when the tip touches the top of a 20 mm puck resting
+            on the wood, should its work Z reading be 0 or +20?</p>
+        </section>
+        <section data-auto-animate>
+          <h2>Z Zero Belongs on the Wood's Top Surface</h2>
+          <Image src={Probe} alt="At contact with a 20 millimeter puck, the tip is 20 millimeters above the board's Z-zero surface." class="img-fluid" />
+          <p class="fragment"><b>+20 at contact.</b> The saved probing routine
+            accounts for the puck height. If it retracts afterward, the
+            tip is higher still; its final reading depends on that routine.</p>
+        </section>
+        <section>
+          <h2>Configure the Probe Once; Use It During Setup</h2>
+          <p>The shop's puck is nominally 20 mm tall. The instructor checks
+            its measured height and saves a matching Candle probe routine,
+            including its contact and retract behavior.</p>
+          <p class="fragment">Students use that checked routine for a new
+            board or changed cutter. They do not add a memorized command
+            after each probe: a command that assigns a height at the current
+            position depends on where the tip actually stopped.</p>
+        </section>
+        <section data-auto-animate data-auto-animate-restart>
+          <h2>Jogging Up Does Not Make an Air Cut</h2>
+          <p>An air cut runs the job's motions clear of material so the
+            physical path can be checked before machining.</p>
+          <p>Predict: if you jog upward but leave work zero unchanged,
+            will a file commanding an absolute Z of −11.8 stay above the wood?</p>
+        </section>
+        <section data-auto-animate>
+          <h2>Jogging Up Does Not Make an Air Cut</h2>
+          <Image src={AirCut} alt="Jogging upward leaves work zero unchanged; an approved air cut deliberately relocates the test reference and then restores the real one." class="img-fluid" />
+          <p class="fragment">No. The program can return to its commanded
+            depth. The instructor establishes a checked temporary test
+            reference and checks both obstacle clearance and available Z travel.</p>
+        </section>
+        <section>
+          <h2>The Air Cut Checks Motion, Not Cutting Quality</h2>
+          <p>Watch the complete sequence: location on the blank, every
+            interior feature, the outside path, and the travel between cuts.
+            Stop on unexpected motion or doubtful clearance.</p>
+          <p class="fragment">A raised test does not prove that the cutter
+            will clear every clamp at the real cutting height, that the
+            wood is flat, or that the final dimensions will be accurate.
+            Those need separate checks.</p>
+        </section>
+        <section>
+          <h2>Restore the Real Reference Before Cutting</h2>
+          <p>The temporary air-cut reference is deliberately wrong for
+            machining the wood. After the test, the instructor restores
+            and verifies the board-top Z reference using the checked procedure.</p>
+          <p class="fragment">Recheck the correct work coordinate system,
+            X/Y location, file, and empty work area. Remove the puck and
+            clip before either run. A successful test does not skip this reset.</p>
+        </section>
+        <section>
+          <h2>Pause Is Not Permission to Reach In</h2>
+          <p>A pause may stop feed motion while the spindle remains spinning.
+            Keep clear of the moving assembly and stay within reach of
+            the machine's E-stop.</p>
+          <p class="fragment">For unexpected motion, loose work, or a collision
+            risk, use the E-stop and call the instructor. Wait for all motion
+            and rotation to stop. Restarting after an interruption needs a
+            fresh check of position and setup.</p>
+        </section>
+        <section>
+          <h2>Observe the Cut Without Trying to Repair It Live</h2>
+          <p>Watch from the designated position for movement of the work,
+            a loose clamp, unexpected depth, unusual sound, or chips
+            building up where extraction is not working.</p>
+          <p class="fragment">Stop and get the instructor's help. Do not
+            tighten a clamp, clear chips, touch the work, or change the
+            setup while the cutter is running.</p>
+        </section>
+        <section>
+          <h2>Finish the Cut Before Freeing the Panel</h2>
+          <p>At the end, wait for the spindle to stop and have the
+            instructor make the machine safe for access. Then clean
+            chips, release the clamps, and remove the blank.</p>
+          <p class="fragment">Separate the panel along its thin onion
+            skin away from the machine. If it will not release with
+            reasonable effort, investigate the remaining thickness;
+            do not force it. Sand the skin's ridge and remove burrs before measuring.</p>
+        </section>
+        <section>
+          <h2>Choose the Caliper Contact That Matches the Feature</h2>
+          <Image src={Measure} alt="Outside jaws for panel dimensions, inside jaws for the hole in two directions, and the depth rod referenced to the original top for recess depth." class="img-fluid" />
+          <p class="fragment">Check the caliper's zero and mm units.
+            Seat it squarely with gentle contact; tilting or squeezing
+            can change the reading.</p>
+        </section>
+        <section data-auto-animate data-auto-animate-restart>
+          <h2>Pass or Fail Comes from the Allowed Range</h2>
+          <p>For this practice, each recorded dimension has a tolerance
+            of ±0.5 mm. The 28 mm hole's accepted measurement range is
+            therefore 27.5–28.5 mm.</p>
+          <p>Predict: a hole measures 27.8 mm across one direction and
+            28.1 mm across the other. Does it pass this dimensional check?</p>
+        </section>
+        <section data-auto-animate>
+          <h2>Pass or Fail Comes from the Allowed Range</h2>
+          <p><b>Yes—both readings lie within 27.5–28.5 mm.</b>{" "}
+            Record both values; do not replace them with the target or
+            average away a failing reading.</p>
+          <p class="fragment">Then check the actual button. A part can
+            pass this classroom tolerance and still fail its real fit.
+            The arcade cabinet's tolerance must come from its hardware needs.</p>
+        </section>
+        <section>
+          <h2>A Bad Reading Is a Clue, Not a Unique Diagnosis</h2>
+          <p>If the recess is too deep, first repeat the measurement.
+            Then inspect the Z reference, selected rim, end-height
+            setting, and actual file that ran.</p>
+          <p class="fragment">Several causes can produce a similar result.
+            State your evidence and the next check before changing the
+            cutting plan. A result within tolerance does not require a correction.</p>
+        </section>
+        <section>
+          <h2>The Part Should Keep Its Designed Round Corners</h2>
+          <p>The recess was drawn with R4 inside corners. Those curves
+            are intentional. The outside outline has R6 corners, and
+            the skin may leave a rough ridge before finishing.</p>
+          <p class="fragment">Inspect the intended geometry and surface
+            condition separately. Missing material, a gouged floor,
+            or a cracked panel is not explained away by saying
+            “routers make round corners.”</p>
+        </section>
+        <section>
+          <h2>The Queue Is Part of the Lesson</h2>
+          <p>The instructor assigns the cutting order from a timed trial
+            of the current job. Groups may finish their cuts at the
+            start of Session 11.</p>
+          <p class="fragment">While waiting, review your file/setup evidence
+            and practice measuring a finished sample. Label sample
+            measurements as practice; submit your group's own part
+            measurements after its run.</p>
+        </section>
+        <section>
+          <h2>Key Terms</h2>
+          <div class="text-start"><dl>
+            <dt>Home</dt><dd>The machine-reference procedure that uses its homing sensors.</dd>
+            <dt>Work Zero</dt><dd>The job's reference point on the actual stock.</dd>
+            <dt>Probe</dt><dd>A contact-sensing device used by a configured routine to locate the surface.</dd>
+            <dt>Air Cut</dt><dd>A controlled test of the job's motions clear of the workpiece.</dd>
+          </dl></div>
+        </section>
+        <section>
+          <h2>Key Terms</h2>
+          <div class="text-start"><dl>
+            <dt>Workholding</dt><dd>The arrangement that supports and secures the material during machining.</dd>
+            <dt>Spoilboard</dt><dd>A sacrificial supporting surface beneath the stock.</dd>
+            <dt>Tolerance</dt><dd>The allowed range of variation from a specified dimension.</dd>
+            <dt>Inspection</dt><dd>Comparing measured features and functional fit with their requirements.</dd>
+          </dl></div>
+        </section>
+        <section>
+          <h2>One Panel Is Not Yet a Cabinet</h2>
+          <p>Session 11: Panels From Outside Dimensions.</p>
+          <p class="fragment">The next design problem is making several
+            panels fit together around the real sheet thickness.
+            Keep today's distinction between looking right,
+            measuring within tolerance, and actually fitting.</p>
+        </section>
+      </Presentation>
+    </section>
+    <Divider variant="8" classes="my-5" />
+    <section id="build">
+      <h2>Build</h2>
+      <p>Make and inspect one panel per group under instructor supervision.
+        Use the reviewed Session 9 job and the current Genmitsu machine card.
+        The steps below explain the decisions; the instructor demonstrates
+        the shop's checked Candle controls and probe/air-cut routine before
+        students operate them.</p>
+
+      <h3>Step 1: Match the Job to the Material</h3>
+      <p><b>What and why:</b> select a complete cutting plan that matches
+        the real blank, rather than loading whichever file is easiest to find.</p>
+      <ol>
+        <li>Choose the group member whose CAD/CAM job the instructor has reviewed.
+          Record the owner, CAD version, and exact posted filename on the sheet.</li>
+        <li>Check the panel's measured thickness against the actual blank.
+          For this setup the CAM stock is <b>170 × 120 × t</b>, with all
+          four side offsets 10 mm and top/bottom offsets 0. Use a matching
+          blank; if its size or thickness differs, stop and resolve the mismatch.</li>
+        <li>Confirm <b>Recess → Button hole → Outline</b>, a whole-Setup Verify,
+          and the three intended results: shallow floor, open hole, attached
+          outer panel. Use Session 9's reference table to check the heights.</li>
+      </ol>
+      <p><b>Pause and check:</b> a file from before the 10 mm stock margins
+        were added does not match this zeroing setup. Correct the CAM job,
+        regenerate, Verify, and post again before moving to the machine.</p>
+
+      <h3>Step 2: Prepare the Downloaded Machine File</h3>
+      <p><b>What and why:</b> the downloaded file is the actual set of moves
+        Candle sends. Keep its identity clear and make only the known
+        controller-compatibility edit.</p>
+      <ol>
+        <li>In <b>Panel CAM</b>, open the reviewed posted .NC tab and
+          click <b>Download</b>. The pictured file is the Session 9 example,{" "}
+          <b>panel-yourname-v2.NC</b>; use your group's exact reviewed file.</li>
+      </ol>
+      <Image src={Download} alt="The current panel-yourname-v2.NC tab, exact filename, and Download button outlined in red." width={720} class={shot} />
+      <ol start="2">
+        <li>Open the downloaded .NC file with a plain text editor such as{" "}
+          <b>Notepad</b>. Find the full line beginning <code>T1 M6</code>.
+          Delete that complete line and save the file as plain text,
+          retaining the <b>.NC</b> extension. Confirm it did not become{" "}
+          <b>.NC.txt</b>. The line's location may differ in another post.</li>
+      </ol>
+      <Code code={FileTop} frame="code" lang="txt" title="Actual Session 9 QA post: remove the highlighted tool-change line only" del={{ range: "12" }} />
+      <ol start="3">
+        <li>Keep an identifiable original and edited run copy. Record the
+          run copy's filename and location, and load <b>that saved copy</b>{" "}
+          in Candle. The .NC tab stored in OnShape is not changed by editing
+          your download.</li>
+        <li>With the instructor, check the loaded file identity, millimeter
+          units, intended work coordinate system, operation order, depths,
+          and travel/return moves. Resolve any unexpected instruction or error
+          before running. The CAM machine label alone does not prove compatibility.</li>
+      </ol>
+      <p><b>Example, not a replacement for checking your file:</b> the
+        inspected 11.8 mm QA post uses G21 (mm), G90 (absolute positions),
+        and G54 (its work coordinate system). Its lowest commanded Z is
+        −1.5 for Recess, −11.8 for Button hole, and −11.3 for Outline.
+        Its final retract is Z15. These values explain this example;
+        another thickness changes the through and outline depths.</p>
+
+      <h3>Step 3: Prepare the Physical Setup</h3>
+      <p><b>What and why:</b> the cutter can only follow the planned shape
+        if the board stays flat, aligned, and firmly held throughout the job.</p>
+      <ol>
+        <li>Assign an <b>operator</b>, <b>setup checker</b>, and{" "}
+          <b>recorder</b>. Identify the E-stop and agreed stop signals
+          before starting. Use eye protection, secure hair and loose
+          clothing, and follow the shop's hearing and dust-control rules.</li>
+        <li>The instructor checks the installed <b>3.175 mm end mill</b>,
+          tool mounting, machine condition, spoilboard/support, and extraction.
+          Tool installation or adjustment happens with the machine made
+          safe under the shop procedure.</li>
+        <li>Connect in Candle and have the instructor establish the machine's
+          home reference using the checked procedure. Homing moves the machine:
+          keep people and obstacles clear. Do not use Unlock to bypass an
+          unexplained Alarm; read the message with the instructor.</li>
+        <li>Position the matching blank flat on its support, with its
+          edges parallel to machine X/Y. Arrange clamps in the waste
+          border and check that the board resists movement and lifting
+          while the machine is stationary and safe to approach.</li>
+      </ol>
+      <Image src={BlankLayout} alt="Concept layout: the panel is inset in a surrounding blank, with work zero at the blank's front-left corner." width={640} class={shot} />
+      <ol start="5">
+        <li>Check the <b>whole motion envelope</b> against the actual clamp
+          bodies, screws, cutter, collet, and dust shoe. Include entry,
+          exit, and travel moves, not just the panel boundary. Change
+          the fixture or plan with the instructor if clearance is doubtful.</li>
+        <li>Keep the computer awake, its power and controller connection
+          secure, and the extraction ready for the real cut.</li>
+      </ol>
+      <Image src={Clamps} alt="A margin and a clear cutter tip do not guarantee clearance for the collet or other moving hardware." width={720} class={shot} />
+      <p><b>Pause and check:</b> the 10 mm border does not specify a clamp
+        size or safe clearance. The instructor reviews the actual arrangement
+        before any job motion.</p>
+
+      <h3>Step 4: Locate the Blank and the Cutter Tip</h3>
+      <p><b>What and why:</b> homing locates the machine. The work
+        coordinate system must also locate this board's front-left
+        top corner with this cutter installed.</p>
+      <Image src={HomeZero} alt="Home provides the machine reference; the blank's corner provides the job reference." width={720} class={shot} />
+      <ol>
+        <li>Using the demonstrated small-step jog controls, align the{" "}
+          <b>cutter's centerline</b> with the blank's front-left corner in X/Y,
+          with the tip safely clear. The instructor checks this alignment
+          and sets the X/Y work zero in the coordinate system the file uses.
+          Do not align the cutter's side with the corner or move 10 mm inward.</li>
+        <li>The instructor checks the saved Candle probe routine and puck
+          height. Place the puck flat on the board as demonstrated, connect
+          the clip, and check the probe's contact signal using the shop
+          procedure before allowing a downward probe move. Keep the spindle stopped.</li>
+        <li>Position the tip within the routine's demonstrated starting
+          range above the puck. Run the <b>checked Z-probe routine</b>{" "}
+          under supervision. It must account for the puck's measured height
+          and its own retraction so the <b>wood's top is work Z 0</b>.</li>
+        <li>Inspect the result with the instructor. At contact with a
+          20 mm puck the tip is 20 mm above the wood; after retraction,
+          it is higher. Do not expect the final display to read zero
+          while the tip is visibly above the board.</li>
+        <li>Remove and put away the puck, clip, and lead after the machine
+          is stationary and safe to approach. Nothing from the probe
+          setup remains in the cutting area.</li>
+      </ol>
+      <Image src={Probe} alt="The configured probe routine accounts for the height between puck contact and the actual board surface." width={720} class={shot} />
+      <p><b>No extra command to memorize:</b> use the instructor-checked
+        saved routine. Do not append the old lesson's{" "}
+        <code>G10 L20 P1 Z20</code> command after an unknown probe sequence.
+        Assigning Z20 at the current tip position is not the same as
+        compensating for a puck if the tip has already retracted.</p>
+
+      <h3>Step 5: Test the Motion, Then Restore the Cutting Setup</h3>
+      <p><b>What and why:</b> an air cut tests the real motion against
+        the physical layout. It requires a deliberate, checked setup,
+        followed by restoration of the real cutting reference.</p>
+      <ol>
+        <li>The instructor establishes the shop's approved temporary
+          air-cut reference. Check the file's <b>lowest commanded Z</b>,
+          the highest obstacles, clearance for the whole assembly, and
+          available upper travel. The spindle state is controlled by the
+          demonstrated test procedure; do not assume it will remain off
+          just because this is a test.</li>
+        <li>Run the complete reviewed sequence under supervision, staying
+          clear and within reach of the E-stop. Watch the feature locations,
+          outline, and transitions. Stop if the motion disagrees with
+          the setup or clearance is uncertain.</li>
+        <li>After the test, the instructor <b>restores and verifies the
+          real board-top Z reference</b> using the checked probe/setup
+          procedure. Recheck X/Y, the work coordinate system, file identity,
+          workholding, and removal of the probe equipment.</li>
+      </ol>
+      <Image src={AirCut} alt="A proper air cut changes the test reference deliberately; simply jogging up does not change the program's absolute cutting depths." width={720} class={shot} />
+      <p><b>Stop point before the real cut:</b> the instructor confirms
+        the real cutting reference and clearance at cutting height.
+        A high air cut can pass over a clamp that would collide during
+        machining. Do not run the real cut using the temporary test zero.</p>
+
+      <h3>Step 6: Cut and Finish the Panel</h3>
+      <p><b>What and why:</b> monitor the supervised cut, then separate
+        and finish the panel without disturbing it while the tool is working.</p>
+      <ol>
+        <li>With the instructor's go-ahead, run the reviewed file.
+          Stay at the operating position. For unexpected motion,
+          work movement, or collision risk, use the E-stop and call
+          the instructor. A paused job may still have a spinning spindle.</li>
+        <li>At completion, wait for all movement and spindle rotation to
+          stop. Have the instructor make the machine safe for access.
+          Clean chips with the approved extraction, release clamps,
+          and remove the blank.</li>
+        <li>Separate the panel along its onion skin away from the machine.
+          If the connection is unexpectedly thick or the panel resists
+          release, record that symptom and investigate with the instructor.
+          Do not force a part that may crack.</li>
+        <li>Sand the skin's ridge and remove burrs without deliberately
+          resizing the features. Keep your group's panel for inspection.</li>
+      </ol>
+      <p><b>While waiting for a machine turn:</b> review your job and
+        sheet, identify its three depth references, and practice measuring
+        a finished sample. Label those readings as practice. Groups
+        finishing their cuts in Session 11 submit their own measurements then.</p>
+
+      <h3>Step 7: Measure, Test Fit, and Diagnose</h3>
+      <p><b>What and why:</b> compare the actual part with its drawing
+        and its intended use. Keep measurements, pass/fail decisions,
+        and explanations as separate evidence.</p>
+      <Image src={PanelDrawing} alt="The drawing gives the panel, hole, and recess targets for inspection." width={720} class={shot} />
+      <Image src={Measure} alt="Concept guide to outside, inside, and depth caliper contacts." width={720} class={shot} />
+      <ol>
+        <li>Check mm units and the caliper's zero. Measure <b>length 150</b>{" "}
+          and <b>width 100</b> with the outside jaws on opposite straight
+          edges, away from the rounded corners.</li>
+        <li>Use the inside jaws across the <b>Ø28 hole</b>, square to
+          its walls. Repeat at roughly 90° and record both readings.</li>
+        <li>Rest the caliper's depth-reference end squarely on the{" "}
+          <b>original top surface</b>, with the depth rod reaching the
+          recess floor. Target: <b>1.5 mm down</b>. Remove loose chips
+          first; do not rest the reference end on the recess floor.</li>
+        <li>Record the actual values and classify each using the table.
+          Repeat a doubtful reading before diagnosing the machine.</li>
+      </ol>
+      <div class="table-responsive"><table class="table table-dark table-bordered">
+        <thead><tr><th>Feature</th><th>Target, mm</th><th>Practice acceptance range, mm</th></tr></thead>
+        <tbody>
+          <tr><td>Length</td><td>150</td><td>149.5–150.5</td></tr>
+          <tr><td>Width</td><td>100</td><td>99.5–100.5</td></tr>
+          <tr><td>Hole, each direction</td><td>28</td><td>27.5–28.5</td></tr>
+          <tr><td>Recess depth</td><td>1.5</td><td>1.0–2.0</td></tr>
+        </tbody>
+      </table></div>
+      <ol start="5">
+        <li>Check the recess's intended rounded R4 corners visually
+          against the design. Check the floor and panel for gouges,
+          remaining unwanted material, cracks, or other damage.</li>
+        <li>Test the <b>actual arcade button</b> gently in the hole
+          and record the fit separately. Do not force it. A dimensional
+          pass at this classroom tolerance does not guarantee a functional fit.</li>
+        <li>For each failing measurement, record a plausible cause,{" "}
+          <b>evidence you checked</b>, and a next check or correction.
+          The table below gives starting hypotheses, not automatic diagnoses.</li>
+      </ol>
+      <div class="table-responsive"><table class="table table-dark table-bordered">
+        <thead><tr><th>Symptom</th><th>Check before changing the plan</th></tr></thead>
+        <tbody>
+          <tr><td>Panel roughly 6.35 mm small in both dimensions</td><td>Outline's compensation side and actual 3.175 mm tool. Inside compensation is a specific suspect.</td></tr>
+          <tr><td>Hole retains a floor</td><td>Real versus modeled thickness, selected rim, end height, Z reference, and actual run file.</td></tr>
+          <tr><td>Thick connection beneath the outline</td><td>Measured thickness, bottom-loop selection, +0.5 setting, and Z reference.</td></tr>
+          <tr><td>Recess depth is wrong</td><td>Repeat the depth measurement; check top-rim reference, −1.5 end height, and board-top zero.</td></tr>
+          <tr><td>Features shifted on the board</td><td>File identity, stock margins, X/Y zero, board alignment, and any work movement.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+    <Divider variant="8" classes="my-5" />
+    <section id="checkpoint">
+      <h2>Checkpoint</h2>
+      <dl>
+        <dt>Did the physical setup match the reviewed file?</dt>
+        <dd>Record the exact run file, board thickness, cutter, blank-corner
+          X/Y zero, and checked board-top Z reference.</dd>
+        <dt>Was the real reference restored after the air cut?</dt>
+        <dd>The instructor checks it before machining. A successful raised
+          test does not establish the correct cutting depth.</dd>
+        <dt>Did you record five actual measurements and a separate fit test?</dt>
+        <dd>Length, width, two hole directions, recess depth, and the actual
+          button fit. A sample's practice measurements are not your group's results.</dd>
+        <dt>Did a failure lead to evidence and a next check?</dt>
+        <dd>Repeat the measurement and inspect relevant settings before
+          deciding what to change. Designed R4 corners are not a defect.</dd>
+      </dl>
+    </section>
+    <Divider variant="8" classes="my-5" />
+    <section id="reflection">
+      <h2>Reflection</h2><p>Answer individually, using your group's actual inspection evidence.</p>
+      <ol>
+        <li>Which measured dimension differed most from the drawing?
+          Was it within ±0.5 mm, and what evidence would you check before
+          deciding whether to change the setup or cutting plan?</li>
+        <li>Why does the air cut come before the real cut, even when Verify looked right?</li>
+        <li>The arcade cabinet's control panel is this panel, bigger, with more holes.
+          What would you do the same way, and what would you check more carefully?</li>
+      </ol>
+    </section>
+    <Divider variant="8" classes="my-5" />
+    <section id="submit">
+      <h2>Submit</h2>
+      <p><b>10 points: Build 7 · Reflection 3.</b> Group making and
+        inspection evidence; individual reflection.</p>
+      <p>Submit the group's completed setup/inspection sheet, exact run-file
+        identity, five measurements with pass/fail, observations and button
+        fit, evidence and next checks for failures, and your individual
+        reflection. Keep the panel available for review. Groups cutting
+        in Session 11 submit at the end of that session. The instructor
+        records each actual operator's supervised first run separately.</p>
+      <h1 class="text-center mt-5 text-sn-theme border border-primary slow-flash">Activity Complete</h1>
+    </section>
+  </div></div></div>
 </Layout>

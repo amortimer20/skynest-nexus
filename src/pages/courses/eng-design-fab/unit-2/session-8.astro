@@ -4,14 +4,18 @@ import Presentation from "../../../../components/Presentation.astro";
 import Divider from "../../../../components/ui/Divider.astro";
 import Layout from "../../../../layouts/Layout.astro";
 
+import RouterMachine from "../../../../assets/courses/eng-design-fab/img/router-machine-basics.svg";
+import StockPanel from "../../../../assets/courses/eng-design-fab/img/router-stock-panel-basics.svg";
+import BlankLayout from "../../../../assets/courses/eng-design-fab/img/blank-layout-diagram.svg";
+import BottomReference from "../../../../assets/courses/eng-design-fab/img/router-bottom-reference.svg";
+import TwoOrigins from "../../../../assets/courses/eng-design-fab/img/router-two-origins.svg";
 import SketchToPart from "../../../../assets/courses/eng-design-fab/img/sketch-to-part-diagram.svg";
-import PanelDrawing from "../../../../assets/courses/eng-design-fab/img/panel-drawing.svg";
+import PanelDrawing from "../../../../assets/courses/eng-design-fab/img/router-pocket-panel.svg";
 import PanelOutline from "../../../../assets/courses/eng-design-fab/img/panel-outline-drawing.svg";
 import RouterDecisions from "../../../../assets/courses/eng-design-fab/img/router-decisions-diagram.svg";
 import ProfileSides from "../../../../assets/courses/eng-design-fab/img/profile-sides-diagram.svg";
 import PassDepth from "../../../../assets/courses/eng-design-fab/img/pass-depth-diagram.svg";
 import OnionSkin from "../../../../assets/courses/eng-design-fab/img/onion-skin-side-diagram.svg";
-import SetupC from "../../../../assets/courses/eng-design-fab/img/setup-c.svg";
 import OutlineArrow from "../../../../assets/courses/eng-design-fab/img/cam-studio-outline-arrow.jpg";
 import RedToolpaths from "../../../../assets/courses/eng-design-fab/img/cam-studio-red-toolpaths.jpg";
 import Verify from "../../../../assets/courses/eng-design-fab/img/cam-studio-verify.jpg";
@@ -23,6 +27,9 @@ import TopSketch from "../../../../assets/courses/eng-design-fab/img/s8-onshape-
 import CenterRectangle from "../../../../assets/courses/eng-design-fab/img/s8-onshape-center-rectangle.jpg";
 import RectangleDrawing from "../../../../assets/courses/eng-design-fab/img/s8-onshape-rectangle-drawing.jpg";
 import RectangleDims from "../../../../assets/courses/eng-design-fab/img/s8-onshape-rectangle-dims.jpg";
+import HidePlanes from "../../../../assets/courses/eng-design-fab/img/s8-onshape-hide-planes.jpg";
+import WidthEdit from "../../../../assets/courses/eng-design-fab/img/s8-onshape-width-edit.jpg";
+import OutlineCheck from "../../../../assets/courses/eng-design-fab/img/s8-onshape-outline-check.jpg";
 import FilletTool from "../../../../assets/courses/eng-design-fab/img/s8-onshape-fillet-tool.jpg";
 import Fillet6 from "../../../../assets/courses/eng-design-fab/img/s8-onshape-fillet-6.jpg";
 import ExtrudeThickness from "../../../../assets/courses/eng-design-fab/img/s8-onshape-extrude-thickness.jpg";
@@ -46,6 +53,9 @@ import RedToolpathsNow from "../../../../assets/courses/eng-design-fab/img/s8-ca
 import EditOutline from "../../../../assets/courses/eng-design-fab/img/s8-cam-edit-outline.jpg";
 import DriveEdges from "../../../../assets/courses/eng-design-fab/img/s8-cam-drive-edges.jpg";
 import LoopPicked from "../../../../assets/courses/eng-design-fab/img/s8-cam-loop-picked.jpg";
+import SelectEdgesActive from "../../../../assets/courses/eng-design-fab/img/s8-cam-select-edges-active.jpg";
+import WrongFace from "../../../../assets/courses/eng-design-fab/img/s8-cam-wrong-face.jpg";
+import StockMargin from "../../../../assets/courses/eng-design-fab/img/s8-cam-stock-margin.jpg";
 import Regenerate from "../../../../assets/courses/eng-design-fab/img/s8-cam-regenerate.jpg";
 import Suppress from "../../../../assets/courses/eng-design-fab/img/s8-cam-suppress.jpg";
 import PreviewButton from "../../../../assets/courses/eng-design-fab/img/s8-cam-preview-button.jpg";
@@ -81,24 +91,79 @@ const shot = "img-fluid d-block mx-auto my-3 border rounded";
             </section>
 
             <section>
-              <h2>The Laser Only Needed Lines</h2>
+              <h2>The Laser Made a Nameplate. Now Make a Cabinet Panel.</h2>
               <p>
-                In Session 7 you sent the laser a flat drawing. It burned along each line,
-                and the beam went through the sheet whether it was 3 mm or 6 mm thick.
+                In Sessions 6 and 7, you prepared lines for the laser to cut and areas
+                for it to engrave. Your arcade cabinet will need structural panels, too.
               </p>
               <p class="fragment">
-                <b class="text-sn-theme">The router cuts thick wood in layers, so it has to
-                know how deep the wood goes.</b> A flat drawing cannot tell it that. This
-                block is about the third machine, and today you prepare your first part for
-                it: a plain panel, cut out of a board.
+                A <b>CNC router</b> removes wood with a spinning cutter. Before opening
+                its software, we need to understand what that cutter does to a board.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>The Cutter Moves. The Board Stays Put.</h2>
+              <p>
+                The <b>spindle</b> spins the cutting tool, usually called the <b>bit</b>.
+                Our bit is an <b>end mill</b>: it cuts with its end and sides,
+                removing wood as chips.
+              </p>
+              <p class="fragment">
+                The machine positions the cutter. Clamps hold the board still.
+                Both the cutter's movement and the board's position matter.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>The Cutter Moves. The Board Stays Put.</h2>
+              <Image src={RouterMachine} alt="Simplified front view: the spindle spins an end mill over a board clamped to the bed. X is left and right, Y is front and back, and Z is up and down." class="img-fluid" width={720} />
+              <p class="fragment">
+                <b>X and Y</b> position the cutter across the board. <b>Z</b> raises
+                and lowers it. Moving down into the wood determines the cutting depth.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>The Panel Starts Inside a Bigger Board.</h2>
+              <p>
+                <b>Stock</b> means the starting material. The <b>part</b> is the
+                finished object we want to keep. Wood outside it is <b>waste</b>.
+              </p>
+              <p class="fragment">
+                For this project, the starting board is 170 &times; 120 mm.
+                The panel we want is 150 &times; 100 mm, positioned inside that board.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>The Panel Starts Inside a Bigger Board.</h2>
+              <Image src={StockPanel} alt="Top view: a teal panel is kept inside a larger brown board. An orange channel removes wood outside the panel. A dashed line follows the cutter's center through that channel." class="img-fluid" width={720} />
+              <p class="fragment">
+                The cutter removes a <b>channel</b> around the panel. It does not
+                turn the whole surrounding board into chips.
+              </p>
+            </section>
+
+            <section>
+              <h2>A Shape Does Not Tell the Cutter How to Move.</h2>
+              <p>
+                Your <b>CAD model</b> describes the finished shape. In <b>CAM</b>,
+                you plan how a particular machine and cutter will make it.
+              </p>
+              <p class="fragment">
+                A <b>toolpath</b> is the planned route of the cutter, including
+                its cutting depths. CAM Studio is the program we use to prepare it.
+                A correctly drawn panel still needs a correctly prepared cutting plan.
               </p>
             </section>
 
             <section data-auto-animate data-auto-animate-restart>
               <h2>CAM Studio Cuts a Part, Not a Sketch</h2>
               <p>
-                A <b>sketch</b> is flat lines with no thickness. A <b>part</b> is a solid,
-                and its thickness is what tells the router how far down to cut.
+                A <b>sketch</b> is flat lines with no thickness. In this CAM Studio
+                workflow, we use a <b>solid part</b>. It gives the plan a top and a
+                bottom to refer to when calculating depths.
               </p>
               <p class="fragment">
                 So the first step for every router job is the one you already know from the
@@ -116,8 +181,8 @@ const shot = "img-fluid d-block mx-auto my-3 border rounded";
               <p class="fragment">
                 <b class="text-sn-theme">Extrude it to the thickness you measure, not the
                 one on the label.</b> CAM Studio measures every depth from your part. Model
-                12 mm and clamp an 18 mm board, and every cut stops 6 mm short: the outline
-                never comes through.
+                12 mm and clamp an 18 mm board, and the outline is too shallow:
+                extra wood remains underneath instead of the intended thin skin.
               </p>
             </section>
 
@@ -126,11 +191,11 @@ const shot = "img-fluid d-block mx-auto my-3 border rounded";
               <p>
                 Sessions 8, 9, and 10 build one part: a <b>mini control panel</b>, the
                 arcade cabinet&#39;s panel at small size. It has an outline, a button hole,
-                and a label.
+                and a shallow recess.
               </p>
               <Image
                 src={PanelDrawing}
-                alt="The mini control panel: 150 by 100 mm with 6 mm rounded corners, a 28 mm through hole whose center is 40 mm from the right edge and halfway up, and the label 1P, bold, 25 mm tall and 1.5 mm deep, 20 mm from the left edge. 12 mm Baltic birch"
+                alt="The mini control panel: 150 by 100 mm, R6 outside corners, a diameter 28 through-hole on the right, and a 40 by 30 R4 recess on the left, 1.5 mm deep. Thickness is measured from the board."
                 class="img-fluid"
                 width={560}
               />
@@ -140,7 +205,7 @@ const shot = "img-fluid d-block mx-auto my-3 border rounded";
               <h2>Your First Router Part</h2>
               <p>
                 <b class="text-sn-theme">Today is only the outline.</b> Session 9 adds the
-                hole and the label, and Session 10 cuts the whole panel.
+                hole and the recess, and Session 10 cuts the whole panel.
               </p>
               <Image
                 src={PanelOutline}
@@ -186,28 +251,38 @@ const shot = "img-fluid d-block mx-auto my-3 border rounded";
                   <tbody>
                     <tr class="fragment"><td>3. How deep, and how much per pass</td><td>The template</td></tr>
                     <tr class="fragment"><td>4. Which bit</td><td>The template: the 1/8 in (3.175 mm) end mill</td></tr>
-                    <tr class="fragment"><td>5. Where is zero</td><td>The template: the board&#39;s front-left corner, on top</td></tr>
+                    <tr class="fragment"><td>5. Where is zero</td><td>The template uses the stock's front-left top corner; you make that stock match the blank</td></tr>
                     <tr class="fragment"><td>1. Which line, and 2. Which side</td><td><b class="text-sn-theme">You</b>, for every part</td></tr>
                   </tbody>
                 </table>
               </div>
               <p class="fragment">
-                You still need to understand all five, because a wrong answer to any of them
-                shows up in the wood. The next slides take them one at a time.
+                The template saves setup work. You still check that its plan matches
+                your part and material. The next slides explain those settings.
               </p>
             </section>
 
             <section data-auto-animate data-auto-animate-restart>
               <h2>1. Which Line: the Bottom Edge</h2>
               <p>
-                A toolpath follows edges of your part, called its <b>drive edges</b>. For an
-                outline, you pick the edge that runs all the way around the bottom of the
-                panel.
+                CAM Studio calls the boundaries selected for a toolpath its <b>drive
+                edges</b>. A connected boundary all the way around a shape is a <b>loop</b>.
+                For this outline, select the panel's bottom loop.
               </p>
               <p class="fragment">
                 <b>Why the bottom?</b> The template stops the outline a set distance above
                 the edge you pick. Pick the bottom, and that distance is measured from the
                 bottom of the board, whatever its thickness.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>1. Which Line: the Bottom Edge</h2>
+              <Image src={BottomReference} alt="Side view: the bottom edge is the selected reference. The outline stops half a millimeter above it. The cutter still approaches from above; selecting a bottom edge supplies a height reference." class="img-fluid" width={720} />
+              <p class="fragment">
+                The cutter still approaches from above. Selecting the bottom edge
+                tells CAM Studio <b>where to measure the stopping height from</b>.
+                The 0.5 mm offset leaves the thin skin beneath the cut.
               </p>
             </section>
 
@@ -228,10 +303,22 @@ const shot = "img-fluid d-block mx-auto my-3 border rounded";
                 class="img-fluid"
               />
               <p class="fragment">
-                <b class="text-sn-theme">Outside for a part you keep.</b> A toolpath that
-                follows an edge like this is called a <b>profile</b>. Cut on the wrong side,
-                and the panel comes out one bit&#39;s width small each way: 146.8 &times;
-                96.8 mm instead of 150 &times; 100.
+                <b class="text-sn-theme">Outside for this panel.</b> The cutter's inner
+                edge meets the panel boundary, taking its width from the waste. A toolpath
+                that follows a boundary like this is called a <b>profile</b>.
+              </p>
+            </section>
+
+            <section>
+              <h2>Inside and On Remove Different Amounts.</h2>
+              <p>
+                With the cutter's center <b>on</b> the outline, half its width cuts into
+                each opposing panel edge. The panel's overall width loses one cutter diameter.
+              </p>
+              <p class="fragment">
+                With its center <b>inside</b>, a full cutter width is removed from each
+                opposing edge. The overall width loses two diameters. Both make the panel
+                smaller; our check is that the cutter stays <b>outside</b>.
               </p>
             </section>
 
@@ -260,20 +347,23 @@ const shot = "img-fluid d-block mx-auto my-3 border rounded";
                 width={600}
               />
               <p class="fragment">
-                A small bit cutting too deep in one go snaps, so the router cuts in layers
-                called <b>passes</b>. CAM Studio calls the depth of each one the{" "}
-                <b>step down</b>. The template uses 1.5 mm for the label and the hole, but only
-                1 mm for the outline, where the bit cuts with its whole width at once. So the
-                12 mm outline takes twelve passes around the panel.
+                The router repeats the cut at increasing depths, in <b>passes</b>.{" "}
+                <b>Step down</b> is how much deeper the next pass goes. In this example,
+                the final step is smaller so the cut stops at 4 mm. Our outline uses
+                a <b>1 mm step down</b>, already set in the template.
+              </p>
+              <p class="fragment">
+                <b>Step down and final depth are different.</b> One controls how much
+                material is cut per pass; the other controls where cutting stops.
               </p>
             </section>
 
             <section data-auto-animate data-auto-animate-restart>
               <h2>3. How Deep: Not Quite Through</h2>
               <p>
-                On the last pass of an outline, the bit reaches the bottom of the board, and
-                the panel is cut loose. <b>Predict:</b> what does a loose piece of wood do
-                next to a bit spinning at 6,000 RPM?
+                Clamps hold the surrounding board. If the cut goes completely around
+                and through the panel, those clamps no longer hold the panel itself.{" "}
+                <b>Predict:</b> why is continuing to cut beside a loose panel a problem?
               </p>
             </section>
 
@@ -296,8 +386,9 @@ const shot = "img-fluid d-block mx-auto my-3 border rounded";
             <section>
               <h2>4. Which Bit</h2>
               <p>
-                Bits come in many sizes. A bigger one cuts faster and is harder to break; a
-                smaller one fits into tighter places.
+                A wider bit removes a wider channel. A narrower one can fit into smaller
+                features. The actual cutter and the size recorded in CAM must match,
+                because CAM uses that width to position the toolpath beside your edge.
               </p>
               <p class="fragment">
                 The template uses the shop&#39;s <b>1/8 in (3.175 mm) end mill</b>, a flat-bottomed
@@ -309,28 +400,63 @@ const shot = "img-fluid d-block mx-auto my-3 border rounded";
             <section data-auto-animate data-auto-animate-restart>
               <h2>5. Where Is Zero?</h2>
               <p>
-                Every move in the job is measured from one point, called <b>zero</b>. The
-                template puts it at the board&#39;s <b>front-left corner, on top</b>.
+                Positions in the job are measured from an <b>origin</b>, also called{" "}
+                <b>work zero</b>. The template uses the stock box's front-left corner,
+                at its top surface. You make that stock box match the real blank.
               </p>
               <p class="fragment">
-                At the machine, you set zero at that same corner, using its card. If the file
-                and the machine disagree, the whole job lands somewhere else.
+                The panel sits inside the bigger board, with a margin around it.
+                The file's stock corner and the physical board's corner must identify
+                the same point, or the cutting plan lands in the wrong place.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>5. Where Is Zero?</h2>
+              <Image src={TwoOrigins} alt="The CAD sketch origin is at the panel's center. CAM work zero is at the starting board's front-left top corner, outside the panel." class="img-fluid" width={720} />
+              <p class="fragment">
+                The center origin helps you draw the panel. CAM work zero helps you
+                position the cutting plan on the board. You can use different reference
+                points for those jobs while keeping the same shape.
               </p>
             </section>
 
             <section data-auto-animate>
               <h2>5. Where Is Zero?</h2>
               <Image
-                src={SetupC}
-                alt="Session 3's Router Setup C: the stock clamped correctly, but zero set on the back-right corner of the stock"
+                src={BlankLayout}
+                alt="A 150 by 100 panel sits inside a 170 by 120 blank with a ten millimeter border. Zero is at the blank's front-left corner, on top."
                 class="img-fluid"
-                width={500}
+                width={590}
               />
               <p class="fragment">
-                This is Session 3&#39;s Setup C: zero on the wrong corner sends the bit into
-                the clamps.{" "}
-                <b class="text-sn-theme">The file&#39;s zero and the machine&#39;s zero have
-                to be the same corner.</b>
+                In Session 10, zero is the <b>board's front-left top corner</b>.
+                The cutting plan already includes the 10 mm margin, so the panel is
+                positioned inside the board. The physical setup still has to be checked.
+              </p>
+            </section>
+
+            <section>
+              <h2>The CAM List Organizes the Cutting Plan.</h2>
+              <Image src={CamStudio} alt="CAM Studio: the job My part contains the machine definition and Setup; Setup contains the end mill and Label, Button hole, and Outline operations. Components lists the imported model." class="img-fluid" width={680} />
+              <p class="fragment">
+                <b>Components</b> lists imported models. The <b>job</b> identifies the
+                part and virtual stock. <b>Setup</b> holds the coordinate reference and
+                operations. <b>Outline</b> is the operation you prepare today.
+              </p>
+            </section>
+
+            <section>
+              <h2>Give the Virtual Stock the Real Board's Border.</h2>
+              <p>
+                The copied template starts with no extra stock around the part.
+                In Step 3, set a <b>stock offset</b> of 10 mm on the left, right,
+                front, and back. These offsets add a border around the panel.
+              </p>
+              <p class="fragment">
+                The virtual stock becomes <b>170 &times; 120 mm</b>, matching the real
+                blank. Its corner supplies work zero. The surrounding material also
+                lets Verify show the channel being removed around the panel.
               </p>
             </section>
 
@@ -352,8 +478,8 @@ const shot = "img-fluid d-block mx-auto my-3 border rounded";
                 width={720}
               />
               <p class="fragment">
-                <b class="text-sn-theme">Red is not broken.</b> It means the toolpath is
-                waiting for you to answer &ldquo;which line?&rdquo; Today you answer it for the{" "}
+                <b class="text-sn-theme">Here, red means the old edge selections are missing.</b>{" "}
+                Reconnect the operation to your panel. Today you do that for the{" "}
                 <b>Outline</b> only. The other two wait for Session 9, and you{" "}
                 <b>suppress</b> them (switch them off) so they do not stop Verify.
               </p>
@@ -368,9 +494,10 @@ const shot = "img-fluid d-block mx-auto my-3 border rounded";
                 width={680}
               />
               <p class="fragment">
-                Nothing is cut until Session 10. CAM Studio&#39;s <b>Verify</b> shows the cut
-                before it happens, the way the air cut did in Session 3: a free look at
-                every mistake.
+                Nothing is cut until Session 10. <b>Regenerate</b> calculates the
+                toolpath; <b>Verify</b> previews material removal. Use it to look for
+                an outside channel with a thin floor. The real cutter, origin, board,
+                and clamps are checked separately at the machine.
               </p>
             </section>
 
@@ -399,7 +526,7 @@ const shot = "img-fluid d-block mx-auto my-3 border rounded";
                   <dt>Onion Skin</dt>
                   <dd>A thin layer left at the bottom of a cut-out to hold the part still.</dd>
                   <dt>Zero</dt>
-                  <dd>The point every move is measured from: the board&#39;s front-left corner, on top.</dd>
+                  <dd>The reference point shared by the file and physical setup; for this job, the blank's front-left corner, on top.</dd>
                   <dt>Template</dt>
                   <dd>A CAM Studio job set up once, which you copy and give your own part.</dd>
                 </dl>
@@ -408,8 +535,8 @@ const shot = "img-fluid d-block mx-auto my-3 border rounded";
 
             <section>
               <h2>Next Time</h2>
-              <p>Session 9: Holes, Labels, and Round Corners</p>
-              <p class="fragment">The button hole and the label, and why a round bit cannot cut a square corner.</p>
+              <p>Session 9: Cut Holes and Pockets</p>
+              <p class="fragment">A through-hole, a shallow recess, and the inside corners a round cutter can reach.</p>
             </section>
           </Presentation>
         </section>
@@ -423,12 +550,19 @@ const shot = "img-fluid d-block mx-auto my-3 border rounded";
           <p>
             Today you design the panel&#39;s outline and prepare its first toolpath. You do
             it alone; each student needs their own panel and their own CAM job.
+            Nothing is sent to the router today.
+          </p>
+          <p>
+            <b>Keep two documents straight:</b> <b>Panel</b> is your editable CAD design.{" "}
+            <b>Panel CAM</b> is your copy of the cutting-plan template. Importing the
+            design into CAM connects them; it does not turn them into one document.
           </p>
 
           <h3>Step 1: Measure the Board</h3>
           <p>
-            <b>Why:</b> your part has to be exactly as thick as the wood, or every depth is
-            wrong. With calipers, measure a sample of the panel stock in three places and
+            <b>What this does:</b> establishes where the model's bottom belongs.
+            The outline stops relative to that bottom. With calipers, measure a sample
+            of the panel stock in three places and
             write down the average. Expect something near 12 mm, but use your number.
           </p>
 
@@ -436,7 +570,9 @@ const shot = "img-fluid d-block mx-auto my-3 border rounded";
 
           <h3>Step 2: Design the Outline</h3>
           <p>
-            <b>Why:</b> CAM Studio cuts a solid part, so the outline has to become one.
+            <b>What this does:</b> creates the finished shape we want to keep.
+            In this workflow, CAM Studio uses a solid model, so we sketch the outline
+            and extrude it to the board's measured thickness.
           </p>
 
           <h4>Start a Document in Millimeters</h4>
@@ -481,16 +617,42 @@ const shot = "img-fluid d-block mx-auto my-3 border rounded";
           <Image src={RectangleDrawing} alt="A rectangle drawn out from the origin, with its live size shown" width={400} class={shot} />
           <ol start="4">
             <li>
-              With the <b>Dimension</b> tool, click the bottom edge and type <b>150</b>,
-              then the right edge and type <b>100</b>.
+              Press <b>Esc</b> to leave the rectangle tool. Right-click <b>Top</b> in
+              the feature list and choose <b>Hide all planes</b>. The sketch stays;
+              the reference planes disappear so you can select sketch lines cleanly.
+            </li>
+          </ol>
+          <Image src={HidePlanes} alt="Top plane's context menu with Hide all planes outlined in red. The rectangle sketch remains available for dimensioning." width={680} class={shot} />
+          <ol start="5">
+            <li>
+              Press <b>Esc</b> twice to clear any active tool, then choose <b>Dimension</b>.
+              Click the rectangle's <b>bottom edge</b>, then click an empty spot below
+              the rectangle to place the dimension. Type <b>150</b> and press <b>Enter</b>.
+            </li>
+          </ol>
+          <Image src={WidthEdit} alt="The width dimension placed below the rectangle, with 150 entered in its edit box and the confirmation check outlined in red." width={680} class={shot} />
+          <ol start="6">
+            <li>
+              Press <b>Esc</b> twice, choose <b>Dimension</b> again, and click the{" "}
+              <b>right edge</b>. Click an empty spot to the right to place its
+              dimension. Type <b>100</b> and press <b>Enter</b>.
             </li>
           </ol>
           <Image src={RectangleDims} alt="The rectangle dimensioned 150 wide and 100 tall, its edges black" width={420} class={shot} />
 
+          <p>
+            The origin you just used is the center of the <b>CAD sketch</b>.
+            The template will give the cutting plan a separate <b>CAM work zero</b>{" "}
+            at the starting board's front-left top corner. The panel stays the same shape;
+            the two points serve different jobs.
+          </p>
+          <Image src={TwoOrigins} alt="Top view: the sketch origin is at the panel's center, while CAM work zero is at the surrounding blank's front-left top corner." width={720} class={shot} />
+
           <h4>Round the Corners</h4>
           <p>
-            <b>Why:</b> a round bit cannot cut a sharp inside corner, and rounded outside
-            corners do not splinter. Session 9 explains the first reason.
+            <b>Why:</b> this design uses a 6 mm radius to soften the panel's outside
+            corners. This is a design choice: a router can cut square outside corners.
+            The rounded <i>inside</i> corners in Session 9 are a different issue.
           </p>
           <ol>
             <li>Pick the <b>Sketch fillet</b> tool.</li>
@@ -498,17 +660,27 @@ const shot = "img-fluid d-block mx-auto my-3 border rounded";
           <Image src={FilletTool} alt="The Sketch fillet tool outlined in red, with its tooltip" width={680} class={shot} />
           <ol start="2">
             <li>
-              Click a corner, then click once more just inside it. A box appears: type{" "}
-              <b>6</b> and press <b>Enter</b>.
+              Click a corner, then click once more just inside it to create a fillet.
+              Press <b>Esc</b> to finish the tool. A radius label, such as <b>R5</b>,
+              appears by the corner.
             </li>
           </ol>
-          <Image src={Fillet6} alt="The fillet's radius box outlined in red, with 6 typed into it, at the panel's top-left corner" width={450} class={shot} />
           <ol start="3">
             <li>
-              Do the other three corners the same way. The box remembers 6, so just press{" "}
-              <b>Enter</b>. Then click the green &check; to close the sketch.
+              Double-click the radius label to edit it. Type <b>6</b> and press{" "}
+              <b>Enter</b>. The label should now say <b>R6</b>.
             </li>
           </ol>
+          <Image src={Fillet6} alt="A created fillet's radius edit box with 6 entered and the confirmation check outlined in red." width={300} class={shot} />
+          <ol start="4">
+            <li>
+              Repeat for the other three corners, choosing the fillet tool each time.
+              Check every radius label: <b>all four must say R6</b>. A new corner can
+              start with a different value, so check it rather than assuming it copied 6.
+              Then click the sketch's green &check;.
+            </li>
+          </ol>
+          <Image src={OutlineCheck} alt="The finished sketch shows dimensions of 150 and 100 millimeters and four R6 corner labels, outlined in red." width={680} class={shot} />
 
           <h4>Extrude to Your Measured Thickness</h4>
           <ol>
@@ -532,11 +704,19 @@ const shot = "img-fluid d-block mx-auto my-3 border rounded";
 
           <h3>Step 3: Copy the Template and Bring In Your Panel</h3>
           <p>
-            <b>Why:</b> the template already holds the machine, the bit, zero, and safe
-            depths, so the only questions left are yours: which line and which side.
+            <b>Pause and check:</b> your model is 150 &times; 100 mm in plan, has four
+            R6 corners, and is as thick as your measured average. It represents the
+            panel, not the larger 170 &times; 120 mm board.
+          </p>
+          <p>
+            <b>What this does:</b> gives your model a starting cutting plan.
+            You replace the template's sample geometry while keeping its settings,
+            then check the resulting plan. Its machine definition is labeled{" "}
+            <b>Inventables X-Carve GRBL</b> in CAM Studio; that is the definition
+            used by the existing Genmitsu template.
           </p>
 
-          <h4>Make Your Own Copy</h4>
+          <h4>A. Make Your Own Copy</h4>
           <ol>
             <li>
               Open <b>CAM Template - Genmitsu</b> from the link on the board. Click the{" "}
@@ -557,7 +737,12 @@ const shot = "img-fluid d-block mx-auto my-3 border rounded";
           </ol>
           <Image src={CamStudio} alt="CAM Studio with the job My part, the Inventables X-Carve GRBL machine, a Setup with the 3.175 mm end mill and three toolpaths: Label, Button hole, Outline. The sample panel with 1P and a hole is shown" width={680} class={shot} />
 
-          <h4>Bring In Your Panel</h4>
+          <p class="border-start border-primary ps-3">
+            <b>Pause and check:</b> the document title is <b>Panel CAM</b> plus your
+            name. You are working in your own copy of the template.
+          </p>
+
+          <h4>B. Bring In Your Panel</h4>
           <ol>
             <li>Click the <b>Insert</b> button&#39;s arrow &rarr; <b>Insert part</b>.</li>
           </ol>
@@ -569,8 +754,9 @@ const shot = "img-fluid d-block mx-auto my-3 border rounded";
           <ol start="3">
             <li>
               If it says there are changes since the last version, click{" "}
-              <b>Create a version</b>, then <b>Create</b>. CAM Studio only uses saved
-              versions.
+              <b>Create a version</b>, then <b>Create</b>. This linked-document workflow
+              uses saved versions: fixed snapshots, so later CAD edits do not silently
+              change the cutting plan.
             </li>
           </ol>
           <Image src={CreateVersion} alt="The picker saying 6 changes since the last version, with the Create a version link outlined in red" width={250} class={shot} />
@@ -580,7 +766,7 @@ const shot = "img-fluid d-block mx-auto my-3 border rounded";
           </ol>
           <Image src={PickPanel} alt="The picker listing Part Studio 1 with the part Panel outlined in red" width={250} class={shot} />
 
-          <h4>Swap the Sample for Your Panel</h4>
+          <h4>C. Swap the Sample and Match the Blank</h4>
           <ol>
             <li>
               Your panel and the sample sit in the same place, one inside the other.{" "}
@@ -605,13 +791,34 @@ const shot = "img-fluid d-block mx-auto my-3 border rounded";
           <Image src={JobBefore} alt="The job panel with Bodies holding the sample and Stock height reading 12, both outlined in red" width={215} class={shot} />
           <ol start="5">
             <li>
-              Click your panel&#39;s top face. <b>Stock height</b> should now be{" "}
-              <b>your measured thickness</b>. If it is not, the wrong part is selected.
-              Click &check;.
+              Click the empty <b>Bodies</b> box, then <b>double-click</b> your panel's
+              top face. The box should contain <b>Body</b>, and <b>Stock height</b>{" "}
+              should be <b>your measured thickness</b>.
             </li>
           </ol>
-          <Image src={JobAfter} alt="The job panel with Bodies holding the panel and Stock height reading 11.8, both outlined in red" width={215} class={shot} />
+          <Image src={JobAfter} alt="Bodies contains Body and Stock height reads 11.8, the example panel's thickness. Both are outlined in red." width={330} class={shot} />
+          <p>
+            <b>If the box says Face and the stock dimensions are 0:</b> click the
+            &times; beside Face, activate the empty Bodies box, and double-click
+            the solid again. A face is only one surface; this job needs the whole body.
+          </p>
+          <Image src={WrongFace} alt="Incorrect selection: the Bodies box contains Face and the stock dimensions are zero. These are outlined in red so you can recognize the error." width={330} class={shot} />
           <ol start="6">
+            <li>
+              Under <b>Dimensions</b>, set <b>Left offset</b>, <b>Right offset</b>,{" "}
+              <b>Front offset</b>, and <b>Back offset</b> to <b>10</b> each. Leave
+              Top and Bottom offset at <b>0</b>. Press <b>Tab</b> after the last entry
+              so the stock dimensions update.
+            </li>
+          </ol>
+          <Image src={StockMargin} alt="The job's stock dimensions show a width of 170 and depth of 120, with left, right, front, and back offsets set to 10 millimeters." width={330} class={shot} />
+          <ol start="7">
+            <li>
+              Check <b>Stock width: 170</b>, <b>Stock depth: 120</b>, and{" "}
+              <b>Stock height: your measured thickness</b>. This is the starting blank,
+              with a 10 mm border around the panel. Click &check; and wait for the job
+              to finish saving.
+            </li>
             <li>
               Right-click the hidden <b>Part 1</b> &rarr; <b>Delete Part 1&hellip;</b>{" "}
               &rarr; <b>Delete</b>.
@@ -628,7 +835,21 @@ const shot = "img-fluid d-block mx-auto my-3 border rounded";
 
           <h3>Step 4: Pick the Outline&#39;s Edge and Side</h3>
           <p>
-            <b>Why:</b> this is the one decision the template cannot make for you.
+            <b>Pause and check:</b> Components contains your <b>Panel</b>, the sample is
+            gone, and the stock measures 170 &times; 120 mm with your measured
+            thickness. The virtual stock now matches the physical blank.
+          </p>
+          <p>
+            <b>What this does:</b> reconnects the outline operation to your panel.
+            The <b>bottom loop</b> gives the template its final-depth reference.
+            The <b>outside</b> side keeps the cutter in the waste.
+          </p>
+          <Image src={BottomReference} alt="Side view of the model: select the bottom edge as the height reference, so the outline stops half a millimeter above the board's bottom. The cutter approaches from above." width={720} class={shot} />
+          <p class="border-start border-primary ps-3">
+            <b>Before you click, explain the plan:</b> point to the panel you are keeping
+            and the waste outside it. Tell a partner, or explain aloud to yourself,
+            why the bottom loop supplies the stopping-height reference and why the
+            cutter belongs outside the panel. Use the diagram above if you need it.
           </p>
           <ol>
             <li>Right-click <b>Outline</b> &rarr; <b>Edit Outline&hellip;</b></li>
@@ -643,7 +864,15 @@ const shot = "img-fluid d-block mx-auto my-3 border rounded";
           <Image src={DriveEdges} alt="The toolpath panel's sections, with Drive edges (0), in red, outlined" width={270} class={shot} />
           <ol start="3">
             <li>
-              Turn on <b>Toggle loop</b>, then click the panel&#39;s <b>bottom</b> edge. The
+              Turn on <b>Toggle loop</b>, then click the white <b>Select edges</b> box.
+              That activates geometry selection. On a short screen, scroll within the
+              toolpath panel to reach these controls.
+            </li>
+          </ol>
+          <Image src={SelectEdgesActive} alt="Toggle loop is on and the white Select edges box is outlined in red; activate this box before selecting the model's boundary." width={720} class={shot} />
+          <ol start="4">
+            <li>
+              Click the panel&#39;s <b>bottom</b> edge. The
               whole bottom edge lights up, all the way around, and the count says{" "}
               <b>(1)</b>.
             </li>
@@ -653,9 +882,9 @@ const shot = "img-fluid d-block mx-auto my-3 border rounded";
               icon beside the loop.
             </li>
           </ol>
-          <Image src={LoopPicked} alt="Drive edges (1) and Toggle loop, turned on, outlined in red. The panel's whole bottom edge is highlighted in orange, and the red arrows, outlined, point along the edge and away from the panel" width={720} class={shot} />
-          <ol start="5">
-            <li>Click <b>Ok</b>. The Outline is no longer red. Click its <b>regenerate</b> button.</li>
+          <Image src={LoopPicked} alt="The selected bottom loop is highlighted in orange, Toggle loop is on, and the side arrow points away from the panel. The Reverse control beside the loop and the side arrow are outlined in red." width={720} class={shot} />
+          <ol start="6">
+            <li>Click <b>Ok</b>. The Outline is no longer red. Click its <b>regenerate</b> button to calculate the cutter's route from the selected edge and the template settings.</li>
           </ol>
           <Image src={Regenerate} alt="The Outline toolpath, no longer red, with its Regenerate operation button outlined in red" width={400} class={shot} />
 
@@ -663,8 +892,9 @@ const shot = "img-fluid d-block mx-auto my-3 border rounded";
 
           <h3>Step 5: Look Before You Cut</h3>
           <p>
-            <b>Why:</b> Verify is the free mistake. A wrong side or a missing pass shows up
-            here, not in the wood.
+            <b>What this does:</b> previews the calculated material removal.
+            Inspect the planned result before any physical cutting. A preview does
+            not check the real machine setup.
           </p>
 
           <h4>Switch Off the Two Red Toolpaths</h4>
@@ -695,11 +925,19 @@ const shot = "img-fluid d-block mx-auto my-3 border rounded";
           <Image src={VerifyReady} alt="Label and Button hole crossed out, outlined, and the message Your verification is ready with its Verify link, outlined" width={680} class={shot} />
           <ol start="3">
             <li>
-              Click <b>Go to end</b>. You should see the panel standing in a channel one
-              bit wide, its corners rounded, with a thin floor left at the bottom.
+              Click <b>Go to end</b> and allow the result to finish drawing.
+              If the view becomes too large, click <b>Fit all</b>, the four-corner
+              icon at the top of the right-hand view controls. You should see a
+              channel around the panel, with a thin floor remaining beneath the cut.
             </li>
           </ol>
-          <Image src={VerifyEnd} alt="Verify at the end of the job: the panel with rounded corners standing on a thin floor, the cut channel around it, and the Go to end button outlined in red" width={500} class={shot} />
+          <Image src={VerifyEnd} alt="Verified job with a border around the panel: the channel is visible all the way around, with material remaining at its bottom. Go to end and Fit all are outlined in red." width={720} class={shot} />
+          <p>
+            <b>Save your evidence:</b> capture a screenshot of this completed Verify
+            view with the whole panel and its channel visible. Copy the browser address
+            of your <b>Panel</b> CAD document and of the <b>CAM Studio</b> tab in your{" "}
+            <b>Panel CAM</b> document. Add both links to your submission with the screenshot.
+          </p>
         </section>
 
         <Divider variant="8" classes="my-5" />
@@ -711,11 +949,13 @@ const shot = "img-fluid d-block mx-auto my-3 border rounded";
           <div class="text-start">
             <dl>
               <dt>Is your part extruded to the thickness you measured?</dt>
-              <dd>The stock height in CAM Studio shows it. A label thickness or a guess makes every depth wrong.</dd>
+              <dd>The stock height should match your measurement, so the outline's bottom reference matches the wood.</dd>
               <dt>Did the whole bottom edge light up?</dt>
               <dd>If only one side or the top edge lit up, clear it and pick again with Toggle loop on.</dd>
               <dt>Does the side arrow point away from the panel?</dt>
-              <dd>Pointing in, the panel comes out 146.8 &times; 96.8 mm, one bit&#39;s width small each way.</dd>
+              <dd>The cutter must be outside, removing waste. Pointing in removes material we meant to keep, making the panel smaller.</dd>
+              <dt>Can you identify this job's zero on the larger board?</dt>
+              <dd>It is the blank's front-left corner, on the top surface. The 10 mm stock offsets already position the panel inside the blank.</dd>
             </dl>
           </div>
         </section>
@@ -730,7 +970,7 @@ const shot = "img-fluid d-block mx-auto my-3 border rounded";
 
           <ol>
             <li>Why does CAM Studio need your panel extruded to the board&#39;s real thickness? What would happen if you modeled 12 mm and clamped an 18 mm board?</li>
-            <li>Your side arrow points into the panel instead of away from it. What size does the panel come out, and why?</li>
+            <li>Your side arrow points into the panel instead of away from it. Will the panel be larger, smaller, or the intended size? Explain which wood the cutter removes.</li>
             <li>Why does the outline stop 0.5 mm above the bottom of the board instead of cutting all the way through?</li>
           </ol>
         </section>
@@ -744,6 +984,11 @@ const shot = "img-fluid d-block mx-auto my-3 border rounded";
           <p>
             Submit your sheet: your measured thickness, the name of your CAM copy, the
             outline&#39;s edge and side, what Verify showed, and your reflection.
+          </p>
+          <p>
+            Include links to your <b>Panel</b> CAD document and your <b>Panel CAM</b>{" "}
+            document's CAM Studio tab, plus one screenshot of the <b>completed Verify</b>{" "}
+            view. Your instructor uses the documents and preview to check the work itself.
           </p>
 
           <h1

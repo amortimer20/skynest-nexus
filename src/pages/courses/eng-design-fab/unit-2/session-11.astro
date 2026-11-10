@@ -4,16 +4,17 @@ import Presentation from "../../../../components/Presentation.astro";
 import Divider from "../../../../components/ui/Divider.astro";
 import Layout from "../../../../layouts/Layout.astro";
 
-import BoxJoints from "../../../../assets/courses/eng-design-fab/img/box-joints-diagram.svg";
-import OnshapeVariable from "../../../../assets/courses/eng-design-fab/img/onshape-variable-t.jpg";
-import OnshapePanelsSketch from "../../../../assets/courses/eng-design-fab/img/onshape-panels-sketch.jpg";
+import BoxJoints from "../../../../assets/courses/eng-design-fab/img/box-dimension-chain.svg";
+import BottomSection from "../../../../assets/courses/eng-design-fab/img/box-bottom-section.svg";
+import FlatPanels from "../../../../assets/courses/eng-design-fab/img/box-flat-panels.svg";
+import FirstPanel from "../../../../assets/courses/eng-design-fab/img/box-first-panel.svg";
 import FourSteps from "../../../../assets/courses/eng-design-fab/img/four-steps-diagram.svg";
 
 import CreateDocument from "../../../../assets/courses/eng-design-fab/img/s6-onshape-create-document.jpg";
 import UnitsMenu from "../../../../assets/courses/eng-design-fab/img/s6-onshape-units-menu.jpg";
 import UnitsMm from "../../../../assets/courses/eng-design-fab/img/s6-onshape-units-mm.jpg";
 import SearchVariable from "../../../../assets/courses/eng-design-fab/img/s11-onshape-search-variable.jpg";
-import VariableT from "../../../../assets/courses/eng-design-fab/img/s11-onshape-variable-t.jpg";
+import VariableT from "../../../../assets/courses/eng-design-fab/img/s11-onshape-variable-length.jpg";
 import Rectangles from "../../../../assets/courses/eng-design-fab/img/s11-onshape-rectangles.jpg";
 import DimensionBox from "../../../../assets/courses/eng-design-fab/img/s11-onshape-dimension-box.jpg";
 import Expression from "../../../../assets/courses/eng-design-fab/img/s11-onshape-expression.jpg";
@@ -51,144 +52,182 @@ const shot = "img-fluid d-block mx-auto my-3 border rounded";
             <section>
               <h2>Session 11</h2>
               <h3 class="text-sn-theme">Panels From Outside Dimensions</h3>
+              <p>One control panel can be correct on its own. A cabinet needs several panels that fit each other.</p>
             </section>
 
             <section>
-              <h2>The Cabinet Is a Box of Panels</h2>
-              <p>
-                An arcade cabinet is a handful of flat panels cut from sheets and fastened
-                together. Before you build one for a client, you build a small one for
-                practice.
-              </p>
-              <p class="fragment">
-                <b class="text-sn-theme">The practice build is the cabinet in miniature:</b>{" "}
-                design the panels today, lay them out on one board and prepare them in CAM
-                Studio in Session 12, and cut them on the Genmitsu in Session 13. Your cabinet
-                is the same job, bigger, on the ShopBot.
-              </p>
+              <h2>Five Panels Must Make One Box</h2>
+              <p>Today you design an open-top practice box. Session 12 arranges its panels on a board and prepares CAM; Session 13 cuts and assembles them.</p>
+              <p class="fragment">The arcade cabinet uses the same reasoning: decide how panels meet, measure the sheet, then calculate each panel. Its joints and supports will need their own design.</p>
             </section>
 
             <section data-auto-animate data-auto-animate-restart>
-              <h2>A Client Gives You Outside Dimensions</h2>
-              <p>
-                Nobody asks for &ldquo;a side panel 108.4 mm wide.&rdquo; They ask for a
-                box <b>160 &times; 120 &times; 100 mm on the outside</b>. Every panel size
-                has to be worked out from that.
-              </p>
-              <p class="fragment">
-                <b>Predict:</b> the box is 120 mm wide on the outside. Is its side panel
-                120 mm wide?
-              </p>
+              <h2>The Outside Size Is the Promise</h2>
+              <p>The finished box must be <b>160 mm wide, 120 mm deep, and 100 mm tall</b>. Those are outside dimensions, including the material.</p>
+              <p class="fragment">A cut list gives the size and quantity of each panel. Before calculating it, decide which panels cover the ends of other panels.</p>
+              <p class="fragment"><b>Predict:</b> if a side fits between the front and back, can it be the full 120 mm deep?</p>
             </section>
 
             <section data-auto-animate>
-              <h2>A Client Gives You Outside Dimensions</h2>
-              <Image
-                src={BoxJoints}
-                alt="Looking down into the open-top box: the front and back panels run the full 160 mm width; the side panels and the bottom sit between them; the box measures 160 by 120 mm outside"
-                class="img-fluid"
-                width={560}
-              />
-              <p class="fragment">
-                <b class="text-sn-theme">No.</b> The front and back run the full width. The
-                sides sit <i>between</i> them, so each side loses the thickness of the front
-                and the back: <b>120 &minus; 2t</b>.
-              </p>
-            </section>
-
-            <section>
-              <h2>A Panel Between Two Others Loses 2t</h2>
-              <div class="table-responsive">
-                <table class="table table-dark table-sm small">
-                  <thead>
-                    <tr><th>Panel</th><th>How many</th><th>Size</th></tr>
-                  </thead>
-                  <tbody>
-                    <tr class="fragment"><td>Front, back</td><td>2</td><td>160 &times; 100</td></tr>
-                    <tr class="fragment"><td>Sides</td><td>2</td><td>(120 &minus; 2t) &times; 100</td></tr>
-                    <tr class="fragment"><td>Bottom, between all four</td><td>1</td><td>(160 &minus; 2t) &times; (120 &minus; 2t)</td></tr>
-                  </tbody>
-                </table>
-              </div>
-              <p class="fragment">
-                <b>t</b> is the sheet&#39;s thickness &mdash; and that is the number nobody
-                can guess.
-              </p>
+              <h2>The Outside Size Is the Promise</h2>
+              <Image src={BoxJoints} alt="Top view: front and back span the full width; side panels fit between them; depth equals front thickness plus side length plus back thickness" width={780} class="img-fluid" />
+              <p class="fragment">No. The front and back already occupy some of that 120 mm. The side must fit in the space remaining between them.</p>
             </section>
 
             <section data-auto-animate data-auto-animate-restart>
-              <h2>Measure t, Then Store It Once</h2>
-              <p>
-                A sheet sold as 1/4 in is rarely exactly 6.35 mm. Measure it with calipers
-                in a few places, and use what you measure.
-              </p>
-              <p class="fragment">
-                Then store it in OnShape as a <b>Variable</b> named <code>t</code>, and size
-                every panel with an expression like <code>120 mm - 2*#t</code>. Change the
-                variable and every panel that depends on it changes with it.
-              </p>
+              <h2>Subtract Only the Thicknesses in the Way</h2>
+              <p>Let <b>t</b> mean the measured sheet thickness. Along the box depth:</p>
+              <p><b>t + side length + t = 120 mm</b></p>
+              <p class="fragment">So <b>side length = 120 mm − 2t</b>. At t = 5.8 mm: 120 − 11.6 = <b>108.4 mm</b>.</p>
             </section>
 
             <section data-auto-animate>
-              <h2>Measure t, Then Store It Once</h2>
-              <Image
-                src={OnshapeVariable}
-                alt="OnShape's Variable dialog with the variable t set to 5.8 mm, and the Features list showing #t = 5.8 mm"
-                class="img-fluid"
-                width={440}
-              />
-              <p class="fragment">
-                The unit is part of the expression: <code>120 mm - 2*#t</code>, not{" "}
-                <code>120 - 2*#t</code>.
-              </p>
+              <h2>Subtract Only the Thicknesses in the Way</h2>
+              <p>The front and back span the full <b>160 mm</b> width. Neither fits between the side panels, so their width stays 160 mm.</p>
+              <p class="fragment">“Subtract 2t” is not a rule for every dimension. Trace the direction you are sizing and count the wall thicknesses occupying that space.</p>
             </section>
 
             <section>
-              <h2>Draw the Panels Flat, in One Sketch</h2>
-              <Image
-                src={OnshapePanelsSketch}
-                alt="An OnShape sketch with five rectangles laid out flat: two 160 by 100, two 108.4 by 100, and one 148.4 by 108.4, the derived sizes shown with an fx symbol"
-                class="img-fluid"
-                width={600}
-              />
-              <p class="fragment">
-                Each panel is a rectangle, drawn flat, sized with <code>#t</code>. This
-                sketch is your <b>cut list</b>: it is exactly what the router will cut. In
-                Session 12 you arrange these rectangles on the board, and CAM Studio takes all
-                five at once.
-              </p>
+              <h2>The Bottom Fits Inside All Four Walls</h2>
+              <Image src={BoxJoints} alt="The bottom sits between the sides across the width and between the front and back along the depth" width={680} class="img-fluid" />
+              <p class="fragment">Its width is <b>160 − 2t</b>; its depth is <b>120 − 2t</b>. At t = 5.8 mm, it is <b>148.4 × 108.4 mm</b>.</p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>The Walls Still Stand 100 mm Tall</h2>
+              <p>Our bottom sits <b>inside</b> the walls, with its underside flush with their lower edges. It does not add a layer underneath them.</p>
+              <p class="fragment"><b>Predict:</b> does the bottom thickness make the walls shorter, or make the usable inside height smaller?</p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>The Walls Still Stand 100 mm Tall</h2>
+              <Image src={BottomSection} alt="Side section: 100 mm walls surround an inset bottom; the bottom and wall lower edges are flush, and inside height is 100 minus t" width={780} class="img-fluid" />
+              <p class="fragment">The walls stay <b>100 mm</b> tall. The inside height is <b>100 − t</b>, or 94.2 mm at t = 5.8 mm.</p>
             </section>
 
             <section>
-              <h2>Prove It by Changing t</h2>
-              <p>
-                Extrude the sketch by <code>#t</code> and you have five panels. Now change{" "}
-                <code>t</code> to 12 mm.
-              </p>
-              <p class="fragment">
-                <b>The front and back must not change; the sides and bottom must shrink.</b>{" "}
-                A panel that stays the same when it should not was typed as a number instead
-                of an expression.
-              </p>
+              <h2>Turn the Box Into Five Flat Panels</h2>
+              <Image src={FlatPanels} alt="Flat cut list: front and back 160 by 100, two sides 120 minus 2t by 100, bottom 160 minus 2t by 120 minus 2t" width={780} class="img-fluid" />
+              <p class="fragment">The side's front-to-back length becomes its horizontal sketch size. All five panels are drawn flat on Top, then extruded by t.</p>
             </section>
 
             <section>
-              <h2>Design, the Same as Every Part</h2>
-              <Image
-                src={FourSteps}
-                alt="The four steps: Design, Prepare, Make, Inspect"
-                class="img-fluid"
-              />
-              <p class="fragment">
-                Today is Design. The difference from the bracket, the nameplate, and the
-                control panel is that this part is <b>five parts that have to fit each other</b>.
-              </p>
+              <h2>Measure the Board You Will Actually Cut</h2>
+              <p>A sheet sold as 1/4 in has a nominal thickness of 6.35 mm. The label does not establish the actual thickness of your board.</p>
+              <p class="fragment">Close and zero the calipers. Measure three clean locations without squeezing hard, record the readings in mm, and calculate their average. Use that as t.</p>
+              <p class="fragment">If readings differ noticeably, recheck the tool and board with your instructor. An average cannot make an uneven board uniform.</p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Store the Measurement Once</h2>
+              <p>A <b>variable</b> is a named value. Create a Length variable named <code>t</code> before Sketch 1 so later dimensions and Extrude can use it.</p>
+              <p class="fragment">The screenshots use <b>5.8 mm</b> as an example. Your variable holds your group's measured average.</p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Store the Measurement Once</h2>
+              <Image src={VariableT} alt="OnShape Variable dialog: Length type, name t, value 5.8 mm, and green check highlighted" width={500} class="img-fluid" />
+              <p class="fragment">Search tools → Variable. Keep <b>Assigned</b> and <b>Length</b>, enter name <code>t</code> and a value with <code>mm</code>, then confirm.</p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>An Expression Keeps the Relationship</h2>
+              <p>Typing <code>108.4 mm</code> stores one size. Typing <code>120 mm - 2*#t</code> stores the reason for that size.</p>
+              <p class="fragment"><code>#t</code> reads the variable; <code>*</code> multiplies. Use <code>mm</code> on the fixed length so both terms describe lengths.</p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>An Expression Keeps the Relationship</h2>
+              <Image src={Expression} alt="Side dimension entered as 120 mm - 2*#t" width={550} class="img-fluid" />
+              <p class="fragment">Double-click a dimension to inspect its expression. A correct number today does not prove that it will update for a different board.</p>
             </section>
 
             <section>
-              <h2>Next Time</h2>
-              <p>Session 12: One Sheet, Many Panels</p>
-              <p class="fragment">Your five panels, laid out on one board and prepared in CAM Studio.</p>
+              <h2>Control Size Before Arranging Position</h2>
+              <p>Draw and size one rectangle before adding the next, until you have five separated rectangles in one sketch. This makes it easier to see which panel you are changing and leave enough space around it.</p>
+              <p class="fragment">Some lines can remain blue because a sized rectangle can still move. Here that is intentional: Session 12 arranges the panels on the stock. Blue does not excuse a missing size.</p>
+            </section>
+
+            <section>
+              <h2>Size the Front Before Drawing the Back</h2>
+              <Image src={FirstPanel} alt="Front rectangle with its horizontal edge dimensioned 160 mm and its vertical edge dimensioned 100 mm" width={720} class="img-fluid" />
+              <p>Draw Front, press <b>Escape</b> to leave Rectangle, then <b>D</b> for Dimension. Set a horizontal edge to <b>160 mm</b> and a vertical edge to <b>100 mm</b>, pressing Enter to accept each value.</p>
+              <p class="fragment">Stay in Sketch 1. The sketch's green check finishes the whole sketch; use it after all five panels and the finger hole are ready.</p>
+            </section>
+
+            <section>
+              <h2>Give the Front One Finger Hole</h2>
+              <Image src={FingerHole} alt="Front panel finger hole: diameter 25 mm, center 80 mm from left edge and 20 mm below top edge" width={330} class="img-fluid" />
+              <p class="fragment">The diameter controls the hole's size. The two edge-to-center dimensions locate it on the panel even if the panel moves in the sketch.</p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Five Regions Become Five Parts</h2>
+              <p>Finish Sketch 1. Extrude as <b>Solid → New</b>, selecting each panel's material region. Select the front around its hole; leave the circle's interior unselected.</p>
+              <p class="fragment">Set Depth to <code>#t</code>. Separate regions create separate parts, all with the measured sheet thickness.</p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Five Regions Become Five Parts</h2>
+              <Image src={ExtrudeT} alt="Extrude dialog with the five panel regions selected and #t used for depth" width={700} class="img-fluid" />
+              <p class="fragment">Check <b>Parts (5)</b>. A filled finger hole or an extra disk is a selection mistake; edit Extrude instead of accepting it.</p>
+            </section>
+
+            <section>
+              <h2>Name Parts by What Lights Up</h2>
+              <Image src={PanelsNamed} alt="Five separate solid panels named Front, Back, Left Side, Right Side, and Bottom" width={700} class="img-fluid" />
+              <p class="fragment">Click a part in the list to identify its highlighted panel, then right-click → Rename. Part numbers alone do not tell you which panel you selected.</p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Change t to Test the Design</h2>
+              <p>Before editing t, predict the panel sizes at <b>12 mm</b>. Then change only the variable and inspect Sketch 1 and Extrude.</p>
+              <p class="fragment">Which dimensions should stay fixed? Which should shrink? What should happen to the thickness of every solid?</p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Change t to Test the Design</h2>
+              <table class="table table-dark table-sm small">
+                <thead><tr><th>Check</th><th>At t = 5.8 mm</th><th>At t = 12 mm</th></tr></thead>
+                <tbody>
+                  <tr class="fragment"><td>Front/back flat size</td><td>160 × 100</td><td>160 × 100</td></tr>
+                  <tr class="fragment"><td>Each side flat size</td><td>108.4 × 100</td><td>96 × 100</td></tr>
+                  <tr class="fragment"><td>Bottom flat size</td><td>148.4 × 108.4</td><td>136 × 96</td></tr>
+                  <tr class="fragment"><td>All five thicknesses</td><td>5.8</td><td>12</td></tr>
+                </tbody>
+              </table>
+              <p class="fragment">Front and back keep their outline sizes, but their thickness changes too. Record what CAD actually shows.</p>
+            </section>
+
+            <section>
+              <h2>A Failed Test Tells You Where to Look</h2>
+              <p>If one side stays 108.4 mm at t = 12, edit its dimension: it probably contains a fixed number. If outlines update but thickness does not, inspect Extrude's Depth.</p>
+              <p class="fragment">If <code>#t</code> is not recognized, check its spelling, Length type, and position above Sketch 1 in the feature list. Fix the cause, then repeat the test.</p>
+            </section>
+
+            <section>
+              <h2>Restore the Real Board Before You Finish</h2>
+              <p>Set t back to your measured average. Reopen the sketch and check its sizes; inspect Extrude's depth and confirm five named parts with one open finger hole.</p>
+              <p class="fragment">The 12 mm value is a test, not the material we are cutting. A successful parameter test proves the CAD relationship; the later physical assembly tests the fit.</p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>A Thickness Error Gets Subtracted Twice</h2>
+              <p>Suppose the board measures <b>5.8 mm</b>, but you enter <b>6.3 mm</b>. The value of t is 0.5 mm too large.</p>
+              <p class="fragment"><b>Predict:</b> will a dimension calculated as outside size − 2t be 0.5 mm too short or 1 mm too short?</p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>A Thickness Error Gets Subtracted Twice</h2>
+              <p>The correct side length is <b>120 − 2(5.8) = 108.4 mm</b>. With the wrong t, it becomes <b>120 − 2(6.3) = 107.4 mm</b>.</p>
+              <p class="fragment">It is <b>1 mm too short</b>: two wall thicknesses each contribute a 0.5 mm error. This affects each dimension using −2t; a fixed 100 mm wall height stays unchanged.</p>
+              <p class="fragment">Changing only Extrude depth cannot repair the outline. Correct t so both the sketch expressions and the extrusion use the actual board thickness.</p>
+            </section>
+
+            <section>
+              <h2>Correct Panels Still Need a Cutting Plan</h2>
+              <Image src={FourSteps} alt="Design, Prepare, Make, Inspect" class="img-fluid" />
+              <p>Today produces a cut list and five solid panels. Session 12 must still arrange them on one sheet, allow space for the cutter, and prepare and verify the toolpaths.</p>
             </section>
           </Presentation>
         </section>
@@ -201,26 +240,23 @@ const shot = "img-fluid d-block mx-auto my-3 border rounded";
 
           <p>
             Work in your group. The box is <b>160 &times; 120 &times; 100 mm outside, open
-            on top</b>, with a finger hole in the front. Every OnShape step has a picture, and
-            the red boxes show what to click.
+            on top</b>, with a finger hole in the front. The goal is five separate, named parts driven by one measured thickness. Follow the steps below; the red boxes identify the relevant controls.
           </p>
           <p>
-            <b>Still to cut your control panel from Session 10?</b> Your operator cuts it
-            first, in the order on the board, following the Genmitsu card with your
-            instructor. The rest of the group starts Step 1, and the operator catches up.
+            <b>Still to cut your control panel from Session 10?</b> Only run a catch-up cut when your instructor has approved the machine procedure and is available to supervise it. Follow the posted queue and the Genmitsu card. The rest of the group starts Step 1, and the operator catches up.
             Inspect the panel and hand in your Session 10 sheet before you leave.
           </p>
 
           <h3>Step 1: Measure t</h3>
           <p>
-            Measure the practice sheet&#39;s thickness with calipers in three places and
-            average them. That average is <code>t</code>. The pictures below use{" "}
+            Use the board your group will cut. Close and zero the calipers, then measure three clean locations without squeezing hard. Record all readings in mm and average them: <b>(reading 1 + reading 2 + reading 3) ÷ 3</b>. If they differ noticeably, recheck with your instructor. That average is <code>t</code>. The pictures below use{" "}
             <b>5.8 mm</b>; use your own number.
           </p>
 
           <hr class="my-4" />
 
           <h3>Step 2: A New Document and the Variable</h3>
+          <p>Store the measured thickness before drawing the panels. Every dependent dimension and the extrusion will refer to this one value.</p>
           <ol>
             <li>
               In OnShape, click <b>Create</b> &rarr; <b>Document</b> and name it{" "}
@@ -245,53 +281,59 @@ const shot = "img-fluid d-block mx-auto my-3 border rounded";
           <Image src={SearchVariable} alt="Search tools with Variable typed into it and the Variable tool in the results, both outlined in red" width={470} class={shot} />
           <ol start="4">
             <li>
-              Type <b>t</b> as the <b>Name</b> and your measured thickness as the{" "}
-              <b>Value</b>. Click &check;. The feature list now says{" "}
-              <code>#t = 5.8 mm</code>.
+              Keep <b>Assigned</b> and choose <b>Length</b> (not Number). Type <b>t</b> as the <b>Name</b> and your average with its unit, such as <b>5.8 mm</b>, as the <b>Value</b>. Click &check;. The feature list should show <code>#t</code> and your measured value; our example shows <code>#t = 5.8 mm</code>.
             </li>
           </ol>
           <Image src={VariableT} alt="The Variable panel with Name t and Value 5.8 mm and the green check outlined in red" width={380} class={shot} />
+          <p><b>Pause and check:</b> the Name field contains <code>t</code> without a #. Later dimensions refer to it as <code>#t</code>. Create this variable before Sketch 1; the feature list must put it above the sketch that uses it.</p>
 
           <hr class="my-4" />
 
           <h3>Step 3: The Cut-List Sketch</h3>
+          <p>Make the right panel sizes first; Session 12 will arrange them on stock. This is a flat cut list, not an assembled box or a finished CAM layout.</p>
+          <Image src={BoxJoints} alt="Top view showing which walls span the outside and which fit between them" width={780} class={shot} />
+          <Image src={BottomSection} alt="Bottom fitted inside the 100 mm walls with lower edges flush" width={780} class={shot} />
           <ol>
             <li>
               Click <b>Top</b> in the feature list, then <b>Sketch</b>. Press <b>N</b> to look
               straight down on it.
             </li>
             <li>
-              With the <b>Rectangle</b> tool, draw five rectangles with space between them.
-              Any size will do: the dimensions set the real sizes.
+              With <b>Corner rectangle</b>, click two opposite corners to draw <b>Front only</b>, roughly wider than it is tall. Start with plenty of empty space around it. This rectangle will receive the finger hole later; keep track of it as you add the other panels.
             </li>
           </ol>
-          <Image src={Rectangles} alt="The first rectangle already dimensioned 160 by 100, and three more rectangles drawn below it, not yet sized" width={460} class={shot} />
+          <Image src={Rectangles} alt="Intermediate sketch: the front rectangle at the top is sized 160 by 100, with three later rectangles below it; the fifth panel is not drawn yet" width={460} class={shot} />
+          <p class="small text-secondary">This is an intermediate picture: Front is the top rectangle; three later panels are sketched below it. Bottom has not been added yet. Your finished sketch must have five panels.</p>
           <ol start="3">
             <li>
-              Size each one with the <b>Dimension</b> tool: click an edge, move the mouse off
-              to the side, and click to place the number. Type the size in the box and click
-              &check;.
+              Press <b>Escape</b> to leave Rectangle, then <b>D</b> for Dimension. Click Front's horizontal edge, move away from it, and click to place its dimension. Enter <b>160 mm</b> and press <b>Enter</b>. Repeat on a vertical edge for <b>100 mm</b>. If dimensions already appeared while drawing, edit those instead of adding duplicates. Keep Sketch 1 open.
             </li>
           </ol>
           <Image src={DimensionBox} alt="A dimension's edit box open beside a rectangle, outlined in red" width={460} class={shot} />
+          <p class="small text-secondary">The edit box in this older capture is on a later rectangle and shows a provisional value. For Front, enter 160 mm horizontally and 100 mm vertically as instructed above.</p>
           <p>
-            If no box opens, double-click the number. The sizes come from this table. Every
-            size with a <code>t</code> in it gets typed as an expression, unit included:
+            If no box opens, double-click the number. Press Enter to accept a dimension;
+            the sketch's green check finishes the entire sketch. Now press Escape to leave
+            Dimension, choose Corner rectangle, and draw the next panel away from Front.
+            Size that panel before drawing another. Repeat for Back, Left Side, Right Side,
+            and Bottom, using this table. Every size with t gets the expression, unit included:
           </p>
           <div class="table-responsive">
             <table class="table table-dark table-sm">
               <thead>
-                <tr><th>Panel</th><th>Width</th><th>Height</th></tr>
+                <tr><th>Panel</th><th>Horizontal sketch size</th><th>Vertical sketch size</th></tr>
               </thead>
               <tbody>
-                <tr><td>Front</td><td><code>160</code></td><td><code>100</code></td></tr>
-                <tr><td>Back</td><td><code>160</code></td><td><code>100</code></td></tr>
-                <tr><td>Left Side</td><td><code>120 mm - 2*#t</code></td><td><code>100</code></td></tr>
-                <tr><td>Right Side</td><td><code>120 mm - 2*#t</code></td><td><code>100</code></td></tr>
+                <tr><td>Front</td><td><code>160 mm</code></td><td><code>100 mm</code></td></tr>
+                <tr><td>Back</td><td><code>160 mm</code></td><td><code>100 mm</code></td></tr>
+                <tr><td>Left Side</td><td><code>120 mm - 2*#t</code></td><td><code>100 mm</code></td></tr>
+                <tr><td>Right Side</td><td><code>120 mm - 2*#t</code></td><td><code>100 mm</code></td></tr>
                 <tr><td>Bottom</td><td><code>160 mm - 2*#t</code></td><td><code>120 mm - 2*#t</code></td></tr>
               </tbody>
             </table>
           </div>
+          <p><b>Record now:</b> fill in the cut-list expressions and calculated sizes on your sheet using your own t. Compare those results with the sketch dimensions as you size each panel. You do not need to copy the screenshot's positions exactly.</p>
+          <p>The sides' horizontal sketch size represents the box's front-to-back length; their vertical size represents its 100 mm upright height. The bottom's two sketch sizes represent the inside width and depth. All dimensions in this table are lengths.</p>
           <Image src={Expression} alt="A side panel's width box with 120 mm - 2*#t typed into it, outlined in red" width={460} class={shot} />
           <p>
             When you type <code>#t</code>, a list pops up with your variable in it. That is
@@ -300,33 +342,44 @@ const shot = "img-fluid d-block mx-auto my-3 border rounded";
           <Image src={HashT} alt="The list under the box showing #t = 5.8 mm, outlined in red" width={460} class={shot} />
           <ol start="4">
             <li>
-              Check every size. The ones built from <code>t</code> show a small{" "}
+              Check both dimensions on all five rectangles: ten size dimensions altogether. Double-click each dependent dimension and verify the expression, rather than only its displayed result. The ones built from <code>t</code> show a small{" "}
               <b>&fnof;x</b> beside the number: <b>108.4</b>, <b>148.4</b>, and{" "}
               <b>108.4</b> at t = 5.8.
             </li>
           </ol>
           <Image src={FivePanels} alt="All five rectangles sized: 160 by 100 twice, 108.4 by 100 twice, and 148.4 by 108.4, the derived sizes marked fx" width={460} class={shot} />
+          <p class="small text-secondary">In this walkthrough: Front is at the top; the middle row is Back, Left Side, Right Side; Bottom is below that row. Front and Back are identical until you add Front's hole. The two side names can be assigned either way.</p>
+          <div class="alert alert-info">
+            <p><b>If the sketch does not look like the example:</b> your own t may produce different numbers. The ten size dimensions and four dependent expressions matter; the positions do not need to match.</p>
+            <p>If a resized panel goes off-screen, leave the numeric field and press <b>F</b> in the CAD graphics area for Zoom to fit. The blue Top-plane outline is not a board boundary; your sketch can extend beyond it.</p>
+            <p class="mb-0">If <code>#t</code> is not recognized, check the variable name, Length type, and feature order. If panels touch or overlap, undo the last resize and make more space before continuing. Do not extrude overlapping regions and hope the parts separate later.</p>
+          </div>
           <ol start="5">
             <li>
-              On the <b>Front</b> panel, draw a circle with the <b>Circle</b> tool and
-              dimension it: diameter <b>25</b>, center <b>20</b> below the top edge and{" "}
-              <b>80</b> from the left edge, which is the middle of 160. Click &check; to
-              close the sketch.
+              Press Escape to leave Dimension. On the <b>Front</b> panel, use <b>Circle</b> to draw a circle roughly at the location shown. Press Escape to leave Circle, then press <b>D</b> for Dimension. Add these three dimensions:
+              <ul>
+                <li>Click the circumference, place the diameter dimension, and enter <b>25 mm</b>.</li>
+                <li>Click the circle's center point and the panel's left vertical edge, place the horizontal dimension, and enter <b>80 mm</b>.</li>
+                <li>Click the center point and the top horizontal edge, place the vertical dimension, and enter <b>20 mm</b>.</li>
+              </ul>
+              Use the panel edges, not the sketch origin. If a dimension already exists, edit it rather than adding a duplicate. Finish with &check; after all three values are correct.
             </li>
           </ol>
           <Image src={FingerHole} alt="The front panel with the 25 mm finger hole, outlined in red, dimensioned 20 from the top edge and 80 from the left edge" width={300} class={shot} />
 
           <hr class="my-4" />
 
+          <div class="alert alert-info"><b>Sketch check:</b> every rectangle has two size dimensions, four of those dimensions use expressions, and the front has one located Ø25 circle. Blue geometry can remain movable; do not add Fix constraints merely to turn it black. If OnShape reports an overconstraint, cancel the new dimension and inspect existing dimensions or automatic constraints before adding another. If a resize creates an overlap, undo and spread the rectangles apart before trying again.</div>
+
           <h3>Step 4: Extrude and Name</h3>
+          <p>Give every panel the same thickness as the board, then name it so you can identify it in CAM. Keep all five as separate parts.</p>
           <ol>
             <li>
-              Click <b>Extrude</b> and click inside each of the five panels. Click in the
+              Click <b>Extrude</b>, choose <b>Solid → New</b>, and click inside each of the five panels. Click in the
               panel, not in the finger hole: the hole stays empty.
             </li>
             <li>
-              In <b>Depth</b>, type <b>#t</b> and pick it from the list. Click &check;. The
-              panels are now exactly as thick as your sheet.
+              In <b>Depth</b>, type <b>#t</b> and pick it from the list. Check that the preview shows five panels and an open finger hole, then click &check;. The modeled thickness now matches your measured average.
             </li>
           </ol>
           <Image src={ExtrudeT} alt="The Extrude tool, the five faces picked, and Depth with #t typed and the #t list, all outlined in red" width={640} class={shot} />
@@ -339,17 +392,18 @@ const shot = "img-fluid d-block mx-auto my-3 border rounded";
           <Image src={RenamePart} alt="Part 1's right-click menu with Rename outlined in red, and Part 1 outlined in the Parts list" width={400} class={shot} />
           <Image src={WhichPart} alt="Part 2 selected in the Parts list, outlined in red, and the back panel lit up in orange, outlined" width={720} class={shot} />
           <ol start="4">
-            <li>Do all five: Front, Back, Left Side, Right Side, and Bottom.</li>
+            <li>Check <b>Parts (5)</b>, then name all five exactly: <b>Front</b>, <b>Back</b>, <b>Left Side</b>, <b>Right Side</b>, and <b>Bottom</b>. Identify each by its highlight; do not assume its part number. The two identical side parts can take either side name.</li>
           </ol>
           <Image src={PanelsNamed} alt="The five panels in 3D, with the Parts list reading Front, Back, Left Side, Right Side, Bottom, outlined in red" width={720} class={shot} />
 
           <hr class="my-4" />
 
           <h3>Step 5: Prove It</h3>
+          <p>Changing one variable tests whether your model stores relationships. On your sheet, calculate the predicted flat sizes at t = 12 mm before changing CAD. Then record observed sizes separately; correct predictions alone are not a passed test.</p>
           <ol>
             <li>
               Double-click <code>#t</code> in the feature list, change the value to{" "}
-              <b>12</b>, and click &check;.
+              <b>12 mm</b>, and click &check;. Do not edit the individual dimensions to make them match your predictions.
             </li>
           </ol>
           <Image src={TTwelve} alt="The variable t open with the Value 12 mm outlined in red, and #t = 12 mm in the feature list, outlined" width={380} class={shot} />
@@ -362,13 +416,14 @@ const shot = "img-fluid d-block mx-auto my-3 border rounded";
           </ol>
           <Image src={TwelveSizes} alt="Sketch 1 at t = 12: the front and back still 160 by 100, the sides 96 wide, and the bottom 136 by 96, the changed sizes outlined in red" width={470} class={shot} />
           <p>
-            A size that stayed the same when it should have changed was typed as a number.
-            Fix it with the expression.
+            A size that stayed the same when it should have changed may contain a fixed number. Double-click it and inspect the formula; repair it and repeat the test. Record what happened and what you changed.
           </p>
           <ol start="3">
             <li>
-              Close the sketch with &check;, then set <code>t</code> back to your measured
-              value. Session 12 cuts from this sketch.
+              Close Sketch 1 with its green &check; before inspecting solids or the Parts list. Double-click <b>Extrude 1</b> and check that Depth still contains <code>#t</code> and now evaluates to <b>12 mm</b>. All five solids must be 12 mm thick, including Front and Back. If not, repair Depth and retest. Confirm with &check;.
+            </li>
+            <li>
+              Set <code>t</code> back to your measured average with its mm unit. Reopen Sketch 1 and verify the restored sizes; close it, then check Extrude's depth again. Keep five named parts and the finger hole open. Session 12 uses this document.
             </li>
           </ol>
         </section>
@@ -381,12 +436,12 @@ const shot = "img-fluid d-block mx-auto my-3 border rounded";
 
           <div class="text-start">
             <dl>
-              <dt>Did the sides and bottom change when t did?</dt>
-              <dd>If one stayed the same, its size was typed as a number. Fix it with an expression.</dd>
-              <dt>Is t back to your measured value?</dt>
-              <dd>Session 12 cuts from this sketch. A t of 12 would cut the wrong panels.</dd>
-              <dt>Is the finger hole on the front panel only?</dt>
-              <dd>The back has no hole.</dd>
+              <dt>Can you explain where each subtraction comes from?</dt>
+              <dd>The sides fit between front and back; the bottom fits between all four walls. All walls remain 100 mm tall because the bottom sits inside them.</dd>
+              <dt>Did both the sketch and the solids pass the thickness test?</dt>
+              <dd>At t = 12, sides are 96 × 100 and the bottom is 136 × 96. Front/back outlines remain 160 × 100. Every solid is 12 mm thick.</dd>
+              <dt>Is the document ready for Session 12?</dt>
+              <dd>Restore your measured t, verify the restored dimensions and depth, and confirm five named, separate parts with one hole in Front only. No red feature errors remain.</dd>
             </dl>
           </div>
         </section>
@@ -400,9 +455,9 @@ const shot = "img-fluid d-block mx-auto my-3 border rounded";
           <p>Answer these on your own. Reflections are individual, even when the rest of the session was team work.</p>
 
           <ol>
-            <li>Why is the side panel 120 &minus; 2t wide and not 120?</li>
-            <li>What would happen to the assembled box if you used the label&#39;s 6.35 mm for t, but the sheet was really 5.8 mm?</li>
-            <li>Your arcade cabinet will be built the same way. Name one cabinet panel that would sit between two others.</li>
+            <li>Why is each side panel 120 − 2t long from front to back, while its upright height stays 100 mm?</li>
+            <li>Compare t = 6.35 mm with t = 5.8 mm. How much shorter would each side's front-to-back length and each of the bottom's two dimensions be? Would fixing only Extrude depth repair those panel sizes? Explain.</li>
+            <li>Choose a possible arcade cabinet panel that fits between two others. Name those two panels and explain which dimension must account for their thicknesses.</li>
           </ol>
         </section>
 
@@ -413,8 +468,7 @@ const shot = "img-fluid d-block mx-auto my-3 border rounded";
           <h2>Submit</h2>
 
           <p>
-            Submit your sheet: your three t measurements and the average, the five panel
-            sizes at your t and at 12 mm, and your reflection.
+            Submit your group's <b>Box OnShape document link</b> using your class's normal submission process and access settings, plus your sheet: three thickness readings and their average, expressions and sizes at your t, predicted and observed sizes at 12 mm, the Extrude depth check, any repair, and the final restored-value check. Include a screenshot showing the five named parts and the open front hole. Each student submits their own reflection.
           </p>
 
           <h1
