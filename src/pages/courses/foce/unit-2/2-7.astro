@@ -13,314 +13,80 @@ import BuildButton from "../../../../assets/courses/foce/img/breadboard-build-bu
 //#region CodeSnippets
 const Figure1 = `led.value(1)             # setting: turn this pin on
 state = button.value()   # reading: what is this pin right now?`;
-const Figure2 = `button = Pin(33, Pin.IN, Pin.PULL_DOWN)`;
+const Figure2 = `button = Pin(33, Pin.IN)`;
 const Figure3 = `start = time.ticks_ms()
 # ... something happens ...
 stop = time.ticks_ms()
 
 print(time.ticks_diff(stop, start), "ms")`;
-const Figure4 = `def measure_reaction(leds, button):
-    ...
-    return time.ticks_diff(stop, start)
-
-
-result = measure_reaction(leds, button)`;
 const Task1 = `from machine import Pin
 
-leds = [
-    Pin(28, Pin.OUT),
-    Pin(29, Pin.OUT),
-    Pin(30, Pin.OUT),
-    Pin(31, Pin.OUT),
-    Pin(32, Pin.OUT),
-]
-button = Pin(33, Pin.IN, Pin.PULL_DOWN)
-
-
-def all_on(leds):
-    for led in leds:
-        led.value(1)
-
-
-def all_off(leds):
-    for led in leds:
-        led.value(0)
-
+blue = Pin(28, Pin.OUT)
+button = Pin(33, Pin.IN)
 
 while True:
     if button.value() == 1:
-        all_on(leds)
+        blue.value(1)
     else:
-        all_off(leds)
+        blue.value(0)
 `;
 const Task2 = `from machine import Pin
 import time
+import random
 
-leds = [
-    Pin(28, Pin.OUT),
-    Pin(29, Pin.OUT),
-    Pin(30, Pin.OUT),
-    Pin(31, Pin.OUT),
-    Pin(32, Pin.OUT),
-]
-button = Pin(33, Pin.IN, Pin.PULL_DOWN)
-
-
-def all_on(leds):
-    for led in leds:
-        led.value(1)
-
-
-def all_off(leds):
-    for led in leds:
-        led.value(0)
-
+blue = Pin(28, Pin.OUT)
+button = Pin(33, Pin.IN)
 
 while True:
-    if button.value() == 1:
-        start = time.ticks_ms()
-        all_on(leds)
-        while button.value() == 1:
-            pass
-        stop = time.ticks_ms()
-        all_off(leds)
-        print("You held it for", time.ticks_diff(stop, start), "ms")
+    print("When the blue LED turns on, push the button!")
+    time.sleep_ms(random.randint(2000, 4000))
+    blue.value(1)
+    start = time.ticks_ms()
+
+    while button.value() == 0:
+        pass
+
+    react_time = time.ticks_diff(time.ticks_ms(), start)
+    blue.value(0)
+
+    print("Your reaction time was", react_time, "ms")
+    time.sleep(3)
 `;
 const Task3 = `from machine import Pin
 import time
 import random
 
-leds = [
-    Pin(28, Pin.OUT),
-    Pin(29, Pin.OUT),
-    Pin(30, Pin.OUT),
-    Pin(31, Pin.OUT),
-    Pin(32, Pin.OUT),
-]
-button = Pin(33, Pin.IN, Pin.PULL_DOWN)
+blue = Pin(28, Pin.OUT)
+green = Pin(29, Pin.OUT)
+red = Pin(30, Pin.OUT)
+button = Pin(33, Pin.IN)
 
-
-def all_on(leds):
-    for led in leds:
-        led.value(1)
-
-
-def all_off(leds):
-    for led in leds:
-        led.value(0)
-
-
-all_off(leds)
-print("Get ready...")
-time.sleep(random.uniform(2, 5))
-
-all_on(leds)
-start = time.ticks_ms()
-while button.value() == 0:
-    pass
-stop = time.ticks_ms()
-all_off(leds)
-
-print("Reaction time:", time.ticks_diff(stop, start), "ms")
-`;
-const Task4 = `from machine import Pin
-import time
-import random
-
-leds = [
-    Pin(28, Pin.OUT),
-    Pin(29, Pin.OUT),
-    Pin(30, Pin.OUT),
-    Pin(31, Pin.OUT),
-    Pin(32, Pin.OUT),
-]
-button = Pin(33, Pin.IN, Pin.PULL_DOWN)
-
-
-def all_on(leds):
-    for led in leds:
-        led.value(1)
-
-
-def all_off(leds):
-    for led in leds:
-        led.value(0)
-
-
-def wait_for_release(button):
-    while button.value() == 1:
-        pass
-
-
-def measure_reaction(leds, button):
-    all_off(leds)
-    wait_for_release(button)
-    print("Get ready...")
-    time.sleep(random.uniform(2, 5))
-    all_on(leds)
+while True:
+    print("When the blue LED turns on, push the button!")
+    time.sleep_ms(random.randint(2000, 4000))
+    blue.value(1)
     start = time.ticks_ms()
+
     while button.value() == 0:
         pass
-    stop = time.ticks_ms()
-    all_off(leds)
-    return time.ticks_diff(stop, start)
 
+    react_time = time.ticks_diff(time.ticks_ms(), start)
+    blue.value(0)
 
-print("Reaction time:", measure_reaction(leds, button), "ms")
-`;
-const Task5 = `from machine import Pin
-import time
-import random
-
-leds = [
-    Pin(28, Pin.OUT),
-    Pin(29, Pin.OUT),
-    Pin(30, Pin.OUT),
-    Pin(31, Pin.OUT),
-    Pin(32, Pin.OUT),
-]
-button = Pin(33, Pin.IN, Pin.PULL_DOWN)
-
-
-def all_on(leds):
-    for led in leds:
-        led.value(1)
-
-
-def all_off(leds):
-    for led in leds:
-        led.value(0)
-
-
-def wait_for_release(button):
-    while button.value() == 1:
-        pass
-
-
-def measure_reaction(leds, button):
-    all_off(leds)
-    wait_for_release(button)
-    print("Get ready...")
-    time.sleep(random.uniform(2, 5))
-    all_on(leds)
-    start = time.ticks_ms()
-    while button.value() == 0:
-        pass
-    stop = time.ticks_ms()
-    all_off(leds)
-    return time.ticks_diff(stop, start)
-
-
-times = []
-attempt = 1
-while attempt <= 5:
-    print()
-    print("Attempt", attempt)
-    result = measure_reaction(leds, button)
-    print("Reaction time:", result, "ms")
-    times.append(result)
-    attempt = attempt + 1
-
-print()
-best = times[0]
-total = 0
-for t in times:
-    total = total + t
-    if t < best:
-        best = t
-print("Best:", best, "ms")
-print("Average:", total // len(times), "ms")
-`;
-const Task6 = `from machine import Pin
-import time
-import random
-
-leds = [
-    Pin(28, Pin.OUT),
-    Pin(29, Pin.OUT),
-    Pin(30, Pin.OUT),
-    Pin(31, Pin.OUT),
-    Pin(32, Pin.OUT),
-]
-button = Pin(33, Pin.IN, Pin.PULL_DOWN)
-
-
-def all_on(leds):
-    for led in leds:
-        led.value(1)
-
-
-def all_off(leds):
-    for led in leds:
-        led.value(0)
-
-
-def wait_for_release(button):
-    while button.value() == 1:
-        pass
-
-
-def pressed_early(button, seconds):
-    steps = int(seconds * 100)
-    for i in range(steps):
-        if button.value() == 1:
-            return True
-        time.sleep(0.01)
-    return False
-
-
-def measure_reaction(leds, button):
-    all_off(leds)
-    wait_for_release(button)
-    print("Get ready...")
-    if pressed_early(button, random.uniform(2, 5)):
-        return -1
-    all_on(leds)
-    start = time.ticks_ms()
-    while button.value() == 0:
-        pass
-    stop = time.ticks_ms()
-    all_off(leds)
-    return time.ticks_diff(stop, start)
-
-
-times = []
-attempt = 1
-while attempt <= 5:
-    print()
-    print("Attempt", attempt)
-    result = measure_reaction(leds, button)
-    if result == -1:
-        print("Too early! That one does not count.")
+    if react_time <= 215:
+        green.value(1)
     else:
-        print("Reaction time:", result, "ms")
-        times.append(result)
-        attempt = attempt + 1
+        red.value(1)
 
-print()
-best = times[0]
-total = 0
-for t in times:
-    total = total + t
-    if t < best:
-        best = t
-print("Best:", best, "ms")
-print("Average:", total // len(times), "ms")
+    print("Your reaction time was", react_time, "ms")
+    time.sleep(5)
+    green.value(0)
+    red.value(0)
 `;
-const Output1 = `Attempt 1
-Get ready...
-Reaction time: 210 ms
-
-Attempt 2
-Get ready...
-Too early! That one does not count.
-
-Attempt 2
-Get ready...
-Reaction time: 260 ms
-
-Best: 210 ms
-Average: 235 ms`;
+const Output1 = `When the blue LED turns on, push the button!
+Your reaction time was 243 ms
+When the blue LED turns on, push the button!
+Your reaction time was 198 ms`;
 //#endregion
 ---
 
@@ -348,7 +114,7 @@ Average: 235 ms`;
               <h2>Key Concepts</h2>
               <p>Digital Input</p>
               <p>Measuring Time</p>
-              <p>Returning a Value</p>
+              <p>Fast or Slow</p>
             </section>
 
             <section data-auto-animate data-auto-animate-restart>
@@ -382,9 +148,14 @@ Average: 235 ms`;
               </p>
               <Code code={Figure2} frame="code" lang="python" showLineNumbers={false} />
               <p class="fragment">
-                <code>Pin.PULL_DOWN</code> switches on a resistor{" "}
-                <i>inside the board</i> that quietly holds the pin at{" "}
-                <code>0</code>. Press the button and 3V3 overrules it.
+                A <b class="text-sn-theme">10K pull-down resistor</b> from the
+                pin to GND quietly holds it at <code>0</code>. Press the button
+                and 3V3 overrules it.
+              </p>
+              <p class="fragment">
+                The board also has one built in, switched on with{" "}
+                <code>Pin(33, Pin.IN, Pin.PULL_DOWN)</code>. Today you build
+                your own, so you can see it.
               </p>
             </section>
 
@@ -426,27 +197,13 @@ Average: 235 ms`;
               </p>
             </section>
 
-            <section data-auto-animate data-auto-animate-restart>
-              <h2>Functions That Hand Something Back</h2>
-              <p>
-                Every function you wrote in 2.5 and 2.6 <i>did</i> something.
-                None of them <b class="text-sn-theme">gave you a value</b>.
-              </p>
-              <Code code={Figure4} frame="code" lang="python" showLineNumbers={false} />
-              <p class="fragment">
-                <code>return</code> ends the function and hands its answer
-                back to whoever called it &mdash; so you can store it,
-                print it, or put it in a list.
-              </p>
-            </section>
-
             <section>
               <h2>Today's Objectives</h2>
               <ul>
                 <li>Wiring a button and reading it as a digital input</li>
-                <li>Using an internal pull-down so an unpressed pin reads <code>0</code></li>
+                <li>Wiring a 10K pull-down resistor so an unpressed pin reads <code>0</code></li>
                 <li>Measuring elapsed time with <code>ticks_ms()</code> and <code>ticks_diff()</code></li>
-                <li>Returning a value from a function so the caller can use it</li>
+                <li>Comparing a measured time with <code>if</code>/<code>else</code> to light green or red</li>
               </ul>
             </section>
 
@@ -457,11 +214,9 @@ Average: 235 ms`;
                   <dt>Digital Input</dt>
                   <dd>A pin the board reads instead of drives, giving <code>0</code> or <code>1</code>.</dd>
                   <dt>Pull-Down Resistor</dt>
-                  <dd>A resistor holding an input pin at 0 when nothing else is driving it. The board has one built in, switched on with <code>Pin.PULL_DOWN</code>.</dd>
-                  <dt>Return Value</dt>
-                  <dd>The value a function hands back to whoever called it, using <code>return</code>.</dd>
-                  <dt>False Start</dt>
-                  <dd>Pressing before the signal &mdash; an attempt that must not be counted as a reaction time.</dd>
+                  <dd>A resistor from an input pin to GND, holding it at 0 when nothing else is driving it. Today's is a 10K on the breadboard; the board also has one built in, switched on with <code>Pin.PULL_DOWN</code>.</dd>
+                  <dt>Reaction Time</dt>
+                  <dd>The milliseconds between the GO signal and the press.</dd>
                 </dl>
               </div>
             </section>
@@ -475,8 +230,9 @@ Average: 235 ms`;
           <h2>Build</h2>
 
           <p>
-            Keep Activity 2.6's five-LED array wired exactly as it is. Create
-            a new MicroPython script named{" "}
+            Today's game needs three LEDs, not five. A blue LED is the GO
+            signal, green means your reaction was fast, and red means it was
+            slow. Create a new MicroPython script named{" "}
             <b class="text-sn-theme">2-7-reaction-timer</b>.
           </p>
 
@@ -485,8 +241,9 @@ Average: 235 ms`;
           <h3>Task 1: Wire the Button and Read It</h3>
           <ul>
             <li>Wire one push button between the <code>3V3</code> pin and GPIO 33.</li>
-            <li>Create the button as an input pin with an internal pull-down.</li>
-            <li>Light the whole array while the button is held, and turn it off when released.</li>
+            <li>Add a 10K pull-down resistor from GPIO 33's side of the button to GND.</li>
+            <li>Create the button as an input pin.</li>
+            <li>Light the blue LED while the button is held, and turn it off when released.</li>
           </ul>
 
           <p>
@@ -497,15 +254,19 @@ Average: 235 ms`;
           <Image src={RedBoardPin33} alt="The SparkFun IoT RedBoard RP2350 with the pin labeled 33 outlined on the top header" width={620} class="my-3" />
 
           <p>
-            No extra resistor is needed. The board already contains one, and{" "}
-            <code>Pin.PULL_DOWN</code> is how you switch it on:
+            The button connects GPIO 33 to <code>3V3</code> when it is pressed.
+            The 10K resistor connects the pin to GND the rest of the time:
           </p>
 
-          <Image src={ButtonPulldownCircuitDiagram} alt="Circuit diagram showing a push button between the 3V3 pin and GPIO 33, with a dashed outline indicating the internal pull-down resistor inside the board holding the pin at 0 when the button is open" width={560} class="my-3" />
+          <Image src={ButtonPulldownCircuitDiagram} alt="Vertical circuit diagram: 3V3 at the top, then the push button, then a junction that runs off to GPIO 33, then a 10K resistor (brown-black-orange), then GND at the bottom" width={380} class="my-3" />
 
           <p>
-            With the USB cable unplugged, press the button into the board so
-            it straddles the gap down the middle, just left of the red LED:
+            With the USB cable unplugged, change Activity 2.6's array into the
+            game's three lights, then press the button into the empty left
+            side of the board so it straddles the gap down the middle. The{" "}
+            <code>3V3</code> wire goes to the top + rail rather than straight
+            to the button, so the parts you add in later activities can share
+            it:
           </p>
 
           <table class="table table-dark table-sm my-3">
@@ -513,51 +274,52 @@ Average: 235 ms`;
               <tr><th>Part</th><th>Where it goes</th></tr>
             </thead>
             <tbody>
+              <tr><td>GPIO 31 and 32's wires, LEDs, and resistors</td><td>Take them off</td></tr>
+              <tr><td>LED on GPIO 28 (e16, e17)</td><td>Swap in a blue LED, long leg in e16</td></tr>
+              <tr><td>LED on GPIO 29 (e19, e20)</td><td>Swap in a green LED, long leg in e19</td></tr>
+              <tr><td>LED on GPIO 30 (e22, e23)</td><td>Swap in a red LED, long leg in e22</td></tr>
               <tr><td>Button legs</td><td>e9, e11, f9, f11</td></tr>
-              <tr><td>Wire from the <code>3V3</code> pin</td><td>d9 (above the top-left leg)</td></tr>
-              <tr><td>Wire from GPIO 33</td><td>i11 (below the bottom-right leg)</td></tr>
+              <tr><td>Wire from GPIO 33</td><td>a9 (above the left leg)</td></tr>
+              <tr><td>Wire from the <code>3V3</code> pin</td><td>Top + rail</td></tr>
+              <tr><td>Jumper</td><td>Top + rail to a11 (above the right leg)</td></tr>
+              <tr><td>10K resistor (brown, black, orange)</td><td>c9 to c6</td></tr>
+              <tr><td>Jumper</td><td>a6 to the top &minus; rail</td></tr>
             </tbody>
           </table>
 
           <div class="diagram-layers my-3">
             <Image src={Breadboard} alt="A breadboard" />
-            <Image src={BuildButton} alt="2.6's five-LED array unchanged, plus a push button straddling the center gap with its legs in e9, e11, f9, and f11, just left of the red LED. A red wire from 3V3 lands in d9, above the top-left leg, and a pink wire from GPIO 33 lands in i11, below the bottom-right leg." />
+            <Image src={BuildButton} alt="Three LEDs in a row: blue on GPIO 28 in e16 and e17, green on GPIO 29 in e19 and e20, and red on GPIO 30 in e22 and e23, each with its resistor up into the top minus rail. A push button straddles the center gap with its legs in e9, e11, f9, and f11. A pink wire from GPIO 33 lands in a9. A red wire from 3V3 lands on the top plus rail, and a red jumper runs from the rail down to a11. A 10K resistor runs left from c9 to c6, and a black jumper takes a6 up to the top minus rail." />
           </div>
 
           <p>
-            <b>The two wires go to opposite corners of the button.</b> A
-            button's four legs are two pairs that are always joined, and
-            pressing it joins the pairs to each other. Opposite corners are
-            never in the same pair, so this wiring works whichever way round
-            the button went in. If the array stays lit with nothing pressed,
-            your two wires are on legs of the same pair.
+            <b>Both wires go on the same side of the gap.</b> A button's four
+            legs are two pairs that are always joined, and pressing it joins
+            the pairs to each other. The button only fits across the gap one
+            way, and then each pair straddles the gap: e9 is joined to f9, and
+            e11 to f11. So a9 and a11 are on different pairs, and only a press
+            connects them. If the blue LED stays lit with nothing pressed, one of
+            your wires is in the bottom half, on the same pair as the other.
           </p>
-
-          <Code code={Task1} frame="code" lang="python" title="Reaction Timer" mark={{ range: "11,24" }} />
-
-          <hr class="my-4" />
-
-          <h3>Task 2: Time the Press</h3>
-          <ul>
-            <li>Import <code>time</code>.</li>
-            <li>When the button goes down, record the tick count. When it comes back up, record it again.</li>
-            <li>Print how many milliseconds the button was held.</li>
-          </ul>
 
           <p>
-            The inner <code>while</code> loop does nothing at all on purpose
-            &mdash; <code>pass</code> just means "keep checking." The program
-            sits there until the button comes back up.
+            <b>The 10K resistor goes on GPIO 33's side of the button,</b> in
+            column 9 with the pin's wire, and runs left, away from{" "}
+            <code>3V3</code>. With the button open, it is the only
+            thing connected to the pin, and it leads to GND, so the pin reads{" "}
+            <code>0</code>. Pressing connects the pin straight to{" "}
+            <code>3V3</code>, and the pin reads <code>1</code>. Only a little
+            current flows through 10K, so <code>3V3</code> wins easily.
           </p>
 
-          <Code code={Task2} frame="code" lang="python" title="Reaction Timer" mark={{ range: "26,30,32" }} ins={{ range: "2,26,28-30,32" }} />
+          <Code code={Task1} frame="code" lang="python" title="Reaction Timer" mark={{ range: "4,7" }} />
 
           <hr class="my-4" />
 
-          <h3>Task 3: The Reaction Test</h3>
+          <h3>Task 2: The Reaction Test</h3>
           <ul>
-            <li>Import <code>random</code>.</li>
-            <li>Replace the held-button loop with a single test: wait a random 2&ndash;5 seconds, then light the whole array as the <b>GO</b> signal.</li>
+            <li>Import <code>time</code> and <code>random</code>.</li>
+            <li>Each time round the loop, wait a random 2&ndash;4 seconds, then light the blue LED as the <b>GO</b> signal.</li>
             <li>Start timing at GO, stop when the button is pressed, and print the reaction time.</li>
           </ul>
 
@@ -566,57 +328,31 @@ Average: 235 ms`;
             GO, and then you are measuring your counting, not your reflexes.
           </p>
 
-          <Code code={Task3} frame="code" lang="python" title="Reaction Timer" mark={{ range: "27,29-34" }} ins={{ range: "3,25-27,29-34,36" }} />
-
-          <hr class="my-4" />
-
-          <h3>Task 4: Return the Time</h3>
-          <ul>
-            <li>Move the whole test into a function <code>measure_reaction(leds, button)</code>.</li>
-            <li>Instead of printing inside the function, <code>return</code> the measured time so the caller decides what to do with it.</li>
-            <li>Add <code>wait_for_release(button)</code> at the start, so a still-held button from the last go does not ruin the next one.</li>
-          </ul>
-
-          <Code code={Task4} frame="code" lang="python" title="Reaction Timer" mark={{ range: "41" }} ins={{ range: "25-27,30-41,44" }} />
-
-          <hr class="my-4" />
-
-          <h3>Task 5: Five Attempts</h3>
-          <ul>
-            <li>Run five attempts in a loop, collecting each reaction time in a list.</li>
-            <li>After the fifth, report the <b>best</b> time and the <b>average</b>.</li>
-          </ul>
-
           <p>
-            This is the accumulator pattern from Activity 1.21, with one
-            addition: tracking the smallest value you have seen so far.
+            The inner <code>while</code> loop does nothing at all on purpose
+            &mdash; <code>pass</code> just means "keep checking." The program
+            sits there until the button goes down.
           </p>
 
-          <Code code={Task5} frame="code" lang="python" title="Reaction Timer" mark={{ range: "44-52" }} ins={{ range: "44-52,54-62" }} />
+          <Code code={Task2} frame="code" lang="python" title="Reaction Timer" mark={{ range: "10,12,17" }} ins={{ range: "2-3,9-21" }} />
 
           <hr class="my-4" />
 
-          <h3>Task 6: Catch the False Start</h3>
+          <h3>Task 3: Fast or Slow</h3>
           <ul>
-            <li>Write <code>pressed_early(button, seconds)</code> that waits the given time but reports back immediately if the button is pressed during it.</li>
-            <li>If the player jumps early, return <code>-1</code> instead of a time, print a warning, and make them redo that attempt.</li>
+            <li>Add the red and green LEDs.</li>
+            <li>After each press, light green if the time is 215 ms or less, and red if it is slower.</li>
+            <li>Leave the result showing for 5 seconds, then turn both off before the next round.</li>
           </ul>
 
-          <p>
-            Notice why this has to be a <code>while</code> loop and not a{" "}
-            <code>for</code> loop: a false start must <i>not</i> use up one
-            of the five attempts, so the counter only moves forward on a
-            real result.
-          </p>
-
-          <Code code={Task6} frame="code" lang="python" title="Reaction Timer" mark={{ range: "30-36,43-44,60-65" }} ins={{ range: "30-36,43-44,60-65" }} />
+          <Code code={Task3} frame="code" lang="python" title="Reaction Timer" mark={{ range: "22-25" }} ins={{ range: "6-7,22-26,28-30" }} />
 
           <hr class="my-4" />
 
-          <h3>Challenge (Optional): Two-Player Duel</h3>
+          <h3>Challenge (Optional): Your Best Time</h3>
           <ul>
-            <li>Add a second button on GPIO 34 and light the array as before &mdash; whoever presses first wins the round.</li>
-            <li>Report both reaction times and the margin between them.</li>
+            <li>Keep a variable <code>best</code> that holds your fastest time so far.</li>
+            <li>After each round, replace it if the new time beats it, and print it under the reaction time.</li>
           </ul>
         </section>
 
@@ -631,10 +367,10 @@ Average: 235 ms`;
           <Code code={Output1} frame="terminal" lang="txt" showLineNumbers={false} />
 
           <ul>
-            <li>The array stays dark during "Get ready..." and lights all at once as the GO signal</li>
-            <li>Reaction times land somewhere around 150&ndash;400 ms &mdash; a reading of 2 ms means you were already holding the button</li>
-            <li>Pressing before GO prints the warning and repeats the same attempt number</li>
-            <li>After five real attempts, the best and average are reported</li>
+            <li>The blue LED lights after a random wait of 2&ndash;4 seconds</li>
+            <li>Reaction times land somewhere around 150&ndash;400 ms</li>
+            <li>Green lights for 215 ms or less, red for anything slower, and both go off after 5 seconds</li>
+            <li>The next round starts on its own</li>
           </ul>
         </section>
 
@@ -647,9 +383,9 @@ Average: 235 ms`;
           <p>Answer the following questions before submitting your work.</p>
 
           <ol>
-            <li>What does <code>Pin.PULL_DOWN</code> do, and what would an unpressed input pin read without it?</li>
-            <li>Your functions in Activities 2.5 and 2.6 never used <code>return</code>. Why did <code>measure_reaction()</code> need one?</li>
-            <li>A false start does not use up one of the five attempts. Explain how the <code>while</code> loop makes that possible, and why a <code>for</code> loop would have made it harder.</li>
+            <li>What does the 10K resistor from GPIO 33 to GND do, and what would an unpressed input pin read without it?</li>
+            <li>The wait before the blue LED is random. What would a fixed three-second wait let a player do, and how would that spoil the measurement?</li>
+            <li>Hold the button down before the blue LED comes on, and keep holding it. What reaction time does the program print? Use the inner <code>while</code> loop to explain why.</li>
           </ol>
         </section>
 
