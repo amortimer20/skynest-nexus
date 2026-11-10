@@ -1,0 +1,226 @@
+---
+import Divider from "../../../../components/ui/Divider.astro";
+import Layout from "../../../../layouts/Layout.astro";
+import { Code } from "astro-expressive-code/components";
+
+//#region CodeSnippets
+const Bug1 = `Console.WriteLine(Double(8));
+
+int Double(int n)
+{
+    n * 2;
+}`;
+
+const Bug2 = `CrewLine("Avery", "Pilot");
+CrewLine("Engineer", "Blake");
+
+void CrewLine(string name, string role)
+{
+    Console.WriteLine($"{name} - {role}");
+}`;
+
+const Bug3 = `double price = 20;
+AddTax(price);
+Console.WriteLine($"With tax: {price:F2}");
+
+double AddTax(double price)
+{
+    return price * 1.08;
+}`;
+
+const Bug3Out = `With tax: 20.00`;
+
+const Bug4 = `Console.WriteLine($"Room 101: {Average(340, 4)}");
+Console.WriteLine($"Room 102: {Average(0, 0)}");
+Console.WriteLine("Report finished.");
+
+int Average(int total, int count)
+{
+    return total / count;
+}`;
+//#endregion
+---
+
+<Layout>
+  <div class="container my-4">
+    <div class="row justify-content-center">
+      <div class="col-sm-12 col-md-10">
+        <a
+          href="/courses/ap-csp/unit-2/cc-set-2-3"
+          class="btn btn-sm btn-outline-light mb-3"
+        >
+          <i class="si-arrow-left"></i> Back to Challenge Set 15
+        </a>
+
+        <h1>Debug Challenge: Methods</h1>
+
+        <h4>
+          Difficulty&nbsp;&nbsp;
+          <i class="si-star text-sn-green"></i><i class="si-star text-sn-green"
+          ></i>
+        </h4>
+
+        <Divider variant="8" classes="mb-5" />
+
+        <section id="objective">
+          <h2>Objective</h2>
+
+          <p>
+            Four short programs about writing and calling methods &mdash;
+            Activities 2.1 to 2.3.
+          </p>
+
+          <p>
+            <b class="text-sn-theme">
+              One will not build. Two run and give a wrong answer with no
+              warning at all. And one works for the first call and crashes on
+              the second.
+            </b>
+          </p>
+
+          <p>
+            Part of each answer is saying <b>which kind of failure it is</b>
+            &mdash; because the kind tells you where to look.
+          </p>
+        </section>
+
+        <hr />
+
+        <section id="bugs">
+          <h2>The Four Programs</h2>
+
+          <hr class="my-4" />
+
+          <h3>Bug 1</h3>
+
+          <p>This should print the doubled value, 16. It does not build.</p>
+
+          <Code
+            code={Bug1}
+            frame="code"
+            lang="csharp"
+            title="Bug 1"
+            showLineNumbers={true}
+            class="mb-3"
+          />
+
+          <p>
+            <b>Also:</b> it gives <b>two</b> errors, on two different lines. Say
+            what each one is objecting to.
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>Bug 2</h3>
+
+          <p>
+            This should print a crew line for each person. The first line is
+            right; the second is nonsense.
+          </p>
+
+          <Code
+            code={Bug2}
+            frame="code"
+            lang="csharp"
+            title="Bug 2"
+            showLineNumbers={true}
+            class="mb-3"
+          />
+
+          <p>
+            <b>Also:</b> C# gave no error. Say what would have to be different
+            about <code>CrewLine</code>&#39;s parameters for C# to catch this
+            mistake.
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>Bug 3</h3>
+
+          <p>
+            This should show the price with 8% tax added. Instead, this is what
+            it prints:
+          </p>
+
+          <Code
+            code={Bug3}
+            frame="code"
+            lang="csharp"
+            title="Bug 3"
+            showLineNumbers={true}
+            class="mb-3"
+          />
+
+          <Code
+            code={Bug3Out}
+            frame="terminal"
+            lang="txt"
+            title="Output"
+            showLineNumbers={false}
+            class="mb-3"
+          />
+
+          <p>
+            <b>Also:</b> <code>AddTax</code> itself is correct. Say where the
+            taxed price went.
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>Bug 4</h3>
+
+          <p>
+            This should print an average for each room, then finish the report.
+            Room 101 prints. Then it crashes.
+          </p>
+
+          <Code
+            code={Bug4}
+            frame="code"
+            lang="csharp"
+            title="Bug 4"
+            showLineNumbers={true}
+            class="mb-3"
+          />
+
+          <p>
+            <b>Also:</b> the crash happens on line 7, but the bad value came from
+            somewhere else. Say which line, and change <code>Average</code> so
+            that an empty room returns 0 instead of crashing.
+          </p>
+        </section>
+
+        <hr />
+
+        <section id="submit">
+          <h2>Submit</h2>
+
+          <p>For each program, give:</p>
+
+          <ul>
+            <li>
+              Which kind of failure it is &mdash; <b>will not build</b>,{" "}
+              <b>crashes</b>, or <b>runs and is wrong</b>
+            </li>
+            <li>One sentence on what was wrong</li>
+            <li>The corrected line, or lines, of code</li>
+          </ul>
+
+          <p>Plus the four written answers.</p>
+
+          <p>
+            Work them out by reading first. Running the code tells you{" "}
+            <i>that</i> something is wrong; it rarely tells you <i>why</i>, and
+            on the exam there is no computer.
+          </p>
+        </section>
+
+        <h1
+          class="text-center mt-5 text-sn-theme border border-primary slow-flash"
+        >
+          Commence Debugging
+        </h1>
+      </div>
+    </div>
+  </div>
+</Layout>
