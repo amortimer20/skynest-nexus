@@ -1,0 +1,725 @@
+---
+import Presentation from "../../../../components/Presentation.astro";
+import Divider from "../../../../components/ui/Divider.astro";
+import Layout from "../../../../layouts/Layout.astro";
+import { Image } from "astro:assets";
+import TargetImage from "../../../../assets/courses/ap-csp/img/lab-2-4-target.png";
+import DotsImage from "../../../../assets/courses/ap-csp/img/lab-2-4-dots.png";
+import FixedCanopyImage from "../../../../assets/courses/ap-csp/img/lab-2-4-fixed-canopy.png";
+import SwappedImage from "../../../../assets/courses/ap-csp/img/lab-2-4-swapped.png";
+import { Code } from "astro-expressive-code/components";
+
+//#region CodeSnippets
+const FigureSlow = `Raylib.DrawCircle(200, 225, 20, Color.SkyBlue);
+Raylib.DrawCircle(400, 225, 45, Color.SkyBlue);
+Raylib.DrawCircle(600, 225, 75, Color.SkyBlue);`;
+
+const FigureDot = `DrawDot(200, 225, 40);
+DrawDot(400, 225, 90);
+DrawDot(600, 225, 150);
+
+void DrawDot(int x, int y, int size)
+{
+    Raylib.DrawCircle(x, y, size / 2, Color.SkyBlue);
+}`;
+
+const FigureTree = `void DrawTree(int x, int y, int size)
+{
+    Raylib.DrawRectangle(x - size / 10, y, size / 5, size, Color.Brown);
+    Raylib.DrawCircle(x, y, size / 2, Color.Lime);
+}`;
+
+const FigureTrace = `DrawTree(160, 260, 80)
+
+  trunk left edge   x - size / 10   160 - 8    152
+  trunk top         y                          260
+  trunk width       size / 5        80 / 5     16
+  trunk height      size                       80
+  canopy center     (x, y)                     (160, 260)
+  canopy radius     size / 2        80 / 2     40`;
+
+const FigureCalls = `DrawTree(160, 260, 80);
+DrawTree(400, 200, 140);
+DrawTree(640, 280, 60);`;
+
+const FigureIgnored = `void DrawTree(int x, int y, int size)
+{
+    Raylib.DrawRectangle(x - size / 10, y, size / 5, size, Color.Brown);
+    Raylib.DrawCircle(x, y, 50, Color.Lime);
+}`;
+
+const Task1 = `#:package Raylib-cs@8.0.0
+
+using Raylib_cs;
+
+Raylib.InitWindow(800, 450, "Forest");
+Raylib.SetTargetFPS(60);
+
+while (!Raylib.WindowShouldClose())
+{
+    Raylib.BeginDrawing();
+    Raylib.ClearBackground(Color.Black);
+
+    DrawDot(200, 225, 40);
+    DrawDot(400, 225, 90);
+    DrawDot(600, 225, 150);
+
+    Raylib.EndDrawing();
+}
+
+Raylib.CloseWindow();
+
+void DrawDot(int x, int y, int size)
+{
+    Raylib.DrawCircle(x, y, size / 2, Color.SkyBlue);
+}`;
+
+const Task2 = `#:package Raylib-cs@8.0.0
+
+using Raylib_cs;
+
+Raylib.InitWindow(800, 450, "Forest");
+Raylib.SetTargetFPS(60);
+
+while (!Raylib.WindowShouldClose())
+{
+    Raylib.BeginDrawing();
+    Raylib.ClearBackground(Color.Black);
+    Raylib.DrawRectangle(0, 340, 800, 110, Color.DarkGreen);
+
+    DrawTree(160, 260, 80);
+    DrawTree(400, 200, 140);
+    DrawTree(640, 280, 60);
+
+    Raylib.EndDrawing();
+}
+
+Raylib.CloseWindow();
+
+void DrawTree(int x, int y, int size)
+{
+    Raylib.DrawRectangle(x - size / 10, y, size / 5, size, Color.Brown);
+    Raylib.DrawCircle(x, y, size / 2, Color.Lime);
+}`;
+
+const Task3 = `#:package Raylib-cs@8.0.0
+
+using Raylib_cs;
+
+Raylib.InitWindow(800, 450, "Forest");
+Raylib.SetTargetFPS(60);
+
+while (!Raylib.WindowShouldClose())
+{
+    Raylib.BeginDrawing();
+    Raylib.ClearBackground(Color.Black);
+    Raylib.DrawRectangle(0, 340, 800, 110, Color.DarkGreen);
+
+    DrawTree(160, 260, 80);
+    DrawTree(400, 200, 140);
+    DrawTree(640, 280, 60);
+
+    // Task 3: give DrawTree a fourth parameter, Color leaves,
+    //   and draw a row of five trees, each a different color.
+    //   Make at least one of them a different size from the rest.
+
+    Raylib.EndDrawing();
+}
+
+Raylib.CloseWindow();
+
+void DrawTree(int x, int y, int size)
+{
+    Raylib.DrawRectangle(x - size / 10, y, size / 5, size, Color.Brown);
+    Raylib.DrawCircle(x, y, size / 2, Color.Lime);
+}`;
+
+const ColorCall = `DrawTree(250, 280, 60, Color.Orange);`;
+//#endregion
+---
+
+<Layout>
+  <div class="container my-4">
+    <div class="row justify-content-center">
+      <div class="col-sm-12 col-md-10">
+        <a href="/courses/ap-csp/" class="btn btn-sm btn-outline-light mb-3">
+          <i class="si-arrow-left"></i> Back
+        </a>
+
+        <h1>Activity 2.4: Raylib Lab 7 &mdash; Parameters You Can See</h1>
+        <Divider variant="8" classes="mb-5" />
+
+        <!-- What You're Building -->
+        <section id="target">
+          <h2>What You&#39;re Building</h2>
+
+          <div class="text-center my-4">
+            <Image
+              src={TargetImage}
+              alt="A black sky over a strip of dark green ground, with three trees of different sizes standing on it, each a brown trunk under a round green canopy"
+              width={600}
+              class="img-fluid rounded"
+            />
+          </div>
+
+          <p>
+            By the end of <b>Task 2</b>, one method draws all three trees. The
+            trunk&#39;s width and height and the canopy&#39;s size are all worked
+            out <i>from</i> one number, so a bigger tree is bigger all over.
+          </p>
+
+          <p class="text-body-secondary">
+            <b>Task 3 is not shown.</b> That one is yours to work out.
+          </p>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Launch / Concept -->
+        <section id="launch">
+          <Presentation>
+            <section>
+              <h2>Activity 2.4</h2>
+              <h3 class="text-sn-theme">Raylib Lab 7 &mdash; Parameters You Can See</h3>
+            </section>
+
+            <section>
+              <h2>Key Concepts</h2>
+              <p>One Method, Many Pictures</p>
+              <p>Parameters as Dials</p>
+              <p>Shapes Worked Out From One Number</p>
+              <p>The Create Task&#39;s Core Requirement</p>
+            </section>
+
+            <section>
+              <h2>Activity 2.2&#39;s Parameter Had to Be Taken on Trust</h2>
+              <p>
+                <code>Countdown(3)</code> printed four lines and{" "}
+                <code>Countdown(5)</code> printed six. You counted the lines and
+                believed that the parameter changed what the method did.
+              </p>
+              <p class="fragment">
+                <b>Today the change is a picture.</b> Turn a parameter and a tree
+                moves, grows, or changes color while you watch. There is nothing
+                to count and nothing to take on trust.
+              </p>
+            </section>
+
+            <section>
+              <h2>This Is the Most Important Lab in the Course</h2>
+              <p>
+                The Create Performance Task asks for a procedure you wrote that
+                uses one or more parameters that{" "}
+                <b>&ldquo;have an effect on the functionality of the
+                procedure.&rdquo;</b>
+              </p>
+              <p class="fragment">
+                Every student in the course will need one. In a terminal, whether
+                a parameter really matters can be hard to see. <b>On a screen it
+                is impossible to fake</b>: either the picture changes when the
+                argument does, or it does not.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Three Circles, Three Sets of Numbers</h2>
+              <p>
+                Raylib Lab 1 drew circles by typing every number into{" "}
+                <code>Raylib.DrawCircle</code>. Here are three, each with its own
+                position and radius. <b>Nothing connects them</b> except that
+                they look alike.
+              </p>
+              <Code
+                code={FigureSlow}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                showLineNumbers={false}
+              />
+            </section>
+
+            <section data-auto-animate>
+              <h2>Three Circles, Three Sets of Numbers</h2>
+              <p>
+                Give them one method, <code>DrawDot</code>, with a parameter for
+                each number that changes. <b>Predict what the three calls
+                draw.</b>
+              </p>
+              <Code
+                code={FigureDot}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                showLineNumbers={false}
+                class="mb-2"
+              />
+            </section>
+
+            <section data-auto-animate>
+              <h2>Three Circles, Three Sets of Numbers</h2>
+              <Image
+                src={DotsImage}
+                alt="Three light blue circles in a row on black, small, medium, and large"
+                width={560}
+                class="img-fluid rounded fragment"
+              />
+              <p class="fragment">
+                <b>The same picture as before.</b> <code>DrawDot</code> was
+                written once, and each call turned its three dials &mdash;{" "}
+                <code>x</code>, <code>y</code>, and <code>size</code> &mdash; to
+                different settings. <code>size / 2</code> turns a width into the
+                radius <code>DrawCircle</code> wants.
+              </p>
+            </section>
+
+            <section>
+              <h2>You Have Been Turning Raylib&#39;s Dials Since Lab 1</h2>
+              <p>
+                <code>Raylib.DrawCircle(x, y, radius, color)</code> is a method
+                with four parameters, and the labs have called it with
+                arguments since Lab 1. Somebody at Raylib wrote it once; you have used it
+                hundreds of times.
+              </p>
+              <p class="fragment">
+                <b><code>DrawDot</code> is the same idea, written by you.</b> Its
+                body calls Raylib&#39;s method and passes its own parameters
+                along &mdash; a method calling a method, the way Activity
+                2.1&#39;s <code>Outer</code> called <code>Inner</code>.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>A Tree Is Two Shapes Worked Out From One Number</h2>
+              <p>
+                A tree is a brown rectangle for the trunk and a green circle for
+                the canopy. <b>Neither shape gets its own numbers.</b> Every
+                measurement is worked out from <code>x</code>, <code>y</code>,
+                and <code>size</code>.
+              </p>
+              <Code
+                code={FigureTree}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                class="mb-2"
+              />
+            </section>
+
+            <section data-auto-animate>
+              <h2>A Tree Is Two Shapes Worked Out From One Number</h2>
+              <p>
+                Follow one call through the body. <b>Work out each number before
+                it appears.</b>
+              </p>
+              <Code
+                code={FigureTrace}
+                frame="code"
+                title="Value Trace"
+                lang="txt"
+                showLineNumbers={false}
+                class="fragment"
+              />
+              <p class="fragment">
+                The trunk is a fifth as wide as the tree is big, and exactly as
+                tall. <b>Change <code>size</code> and all four measurements change
+                together</b>, so the tree keeps its shape at any size.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Three Calls, Three Trees</h2>
+              <p>
+                The trunk runs from <code>y</code> down to{" "}
+                <code>y + size</code>. In each of these calls that adds up to{" "}
+                <b>340</b> &mdash; where the ground starts.{" "}
+                <b>Predict what the forest looks like.</b>
+              </p>
+              <Code
+                code={FigureCalls}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                showLineNumbers={false}
+                class="mb-2"
+              />
+            </section>
+
+            <section data-auto-animate>
+              <h2>Three Calls, Three Trees</h2>
+              <Image
+                src={TargetImage}
+                alt="Three trees of different sizes standing on the same strip of ground"
+                width={560}
+                class="img-fluid rounded fragment"
+              />
+              <p class="fragment">
+                <b>Every trunk stands on the ground</b>, because the arguments
+                were chosen so that <code>y + size</code> is 340 every time. The
+                method does not know about the ground; the calls do.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>A Parameter You Ignore Does Not Count</h2>
+              <p>
+                Here is <code>DrawTree</code> with one change: the canopy&#39;s
+                radius is the number 50 instead of <code>size / 2</code>. It
+                still takes <code>size</code>, and the trunk still uses it.{" "}
+                <b>Predict the forest.</b>
+              </p>
+              <Code
+                code={FigureIgnored}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                class="mb-2"
+              />
+            </section>
+
+            <section data-auto-animate>
+              <h2>A Parameter You Ignore Does Not Count</h2>
+              <Image
+                src={FixedCanopyImage}
+                alt="Three trees whose trunks are different sizes but whose round canopies are all exactly the same size"
+                width={560}
+                class="img-fluid rounded fragment"
+              />
+              <p class="fragment">
+                <b>Three canopies, all the same size.</b> The method accepts{" "}
+                <code>size</code> and the canopy ignores it. A parameter only
+                counts for the Create task if changing it changes the result
+                &mdash; and on a screen you can check that in one glance.
+              </p>
+            </section>
+
+            <section>
+              <h2>Raylib&#39;s Methods and Your Main Program Are Not Yours</h2>
+              <p>
+                The College Board says that built-in procedures, and language
+                structures such as event handlers and <b>main methods</b>, are{" "}
+                <b>not student-developed</b>. They do not count for the Create
+                task, however much code you put in them.
+              </p>
+              <p class="fragment">
+                So <code>Raylib.DrawCircle</code> does not count: you call it, but
+                Raylib wrote it. Your main program &mdash; the window and the{" "}
+                <code>while</code> loop &mdash; does not count either; it is the
+                main method C# builds from your top-level lines.
+              </p>
+              <p class="fragment text-sn-theme">
+                <b><code>DrawTree</code> counts.</b> You wrote it, it takes
+                parameters, and they change what it draws.
+              </p>
+            </section>
+
+            <section>
+              <h2>Today&#39;s Objectives</h2>
+              <ul>
+                <li>Writing a Raylib method that takes position and size parameters</li>
+                <li>Working out every measurement of a drawing from its parameters</li>
+                <li>Predicting what a call will draw before running it</li>
+                <li>Explaining what makes a parameter affect functionality</li>
+              </ul>
+            </section>
+
+            <section>
+              <h2>Key Terms</h2>
+              <div class="text-start">
+                <dl>
+                  <dt>Student-developed procedure</dt>
+                  <dd>
+                    A procedure you wrote yourself. Built-in methods like{" "}
+                    <code>Raylib.DrawCircle</code>, and the main program, do not
+                    count.
+                  </dd>
+                  <dt>Affects functionality</dt>
+                  <dd>
+                    A parameter does this when changing its argument changes what
+                    the procedure does or produces.
+                  </dd>
+                  <dt>Derived measurement</dt>
+                  <dd>
+                    A number worked out from a parameter, like{" "}
+                    <code>size / 5</code> for the trunk width, rather than typed
+                    in.
+                  </dd>
+                </dl>
+              </div>
+            </section>
+          </Presentation>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Build -->
+        <section id="build">
+          <h2>Build</h2>
+
+          <p>
+            Today you plant a forest in a new program named{" "}
+            <b class="text-sn-theme">2-4-forest</b>. Every tree in it comes from
+            one method, and every difference between them is an argument.
+          </p>
+
+          <div class="alert alert-secondary" role="note">
+            <p class="mb-2">
+              <b class="text-sn-theme">How to read the code blocks.</b> Each
+              task&#39;s code block shows your{" "}
+              <b>whole program, from line 1</b>, as it should look when that
+              task is finished.
+            </p>
+            <p class="mb-0">
+              The green lines marked with a <b>+</b> are the ones you add or
+              change for that task &mdash; everything else is already in your
+              file. Do not type the <b>+</b> sign.
+            </p>
+          </div>
+
+          <hr class="my-4" />
+
+          <h3>Task 1: Three Dials</h3>
+          <ul>
+            <li>
+              Write the program below and run it. You should see the three
+              circles from the deck. <b>The method goes below{" "}
+              <code>Raylib.CloseWindow();</code></b>, at the very bottom, the same
+              as every method in this course.
+            </li>
+            <li>
+              <b class="text-sn-theme">
+                Change the last argument of the middle call to <code>200</code>
+              </b>{" "}
+              and run it. Write down what changed, and how many numbers you
+              edited. Then put it back to <code>90</code>.
+            </li>
+          </ul>
+
+          <Code code={Task1} frame="code" lang="csharp" title="2-4-forest" />
+
+          <hr class="my-4" />
+
+          <h3>Task 2: Something Worth Drawing</h3>
+          <ul>
+            <li>
+              Replace <code>DrawDot</code> and its calls with{" "}
+              <code>DrawTree</code> and the ground, as shown. Run it and compare
+              it with the picture at the top of this page.
+            </li>
+            <li>
+              <b>Nothing in the body is typed in except the colors.</b> The
+              trunk&#39;s left edge, width, and height and the canopy&#39;s
+              radius are all worked out from the three parameters.
+            </li>
+            <li>
+              <b class="text-sn-theme">
+                Change the middle tree&#39;s size from 140 to 100
+              </b>{" "}
+              and run it. Check that the trunk got thinner as well as shorter.
+              Then write down what you would also have to change so that its
+              trunk still meets the ground, and put it back to 140.
+            </li>
+          </ul>
+
+          <Code
+            code={Task2}
+            frame="code"
+            lang="csharp"
+            title="2-4-forest"
+            ins={{ range: "12, 14-16, 23, 25-26" }}
+          />
+
+          <hr class="my-4" />
+
+          <h3>Task 3: Your Own Dial</h3>
+          <ul>
+            <li>
+              Give <code>DrawTree</code> a fourth parameter,{" "}
+              <code>Color leaves</code>, and use it for the canopy instead of{" "}
+              <code>Color.Lime</code>. A call then looks like this:{" "}
+              <code>{ColorCall}</code>
+            </li>
+            <li>
+              Replace the comment with a row of <b>five</b> trees, each a
+              different color. Raylib has many named colors:{" "}
+              <code>Color.Orange</code>, <code>Color.Gold</code>,{" "}
+              <code>Color.Pink</code>, <code>Color.Purple</code>, and more.
+            </li>
+            <li>
+              <b>Make at least one tree a different size</b>, and keep every trunk
+              on the ground. Delete the three original calls when your row is
+              working.
+            </li>
+          </ul>
+
+          <Code
+            code={Task3}
+            frame="code"
+            lang="csharp"
+            title="2-4-forest"
+            ins={{ range: "18-20" }}
+          />
+
+          <hr class="my-4" />
+
+          <h3>Task 4: Break It on Purpose</h3>
+
+          <p>
+            Two changes, made to a copy of your <b>Task 2</b> program, one at a
+            time. <b>Screenshot or describe what you see each time</b>, and put
+            it back before the next.
+          </p>
+
+          <ol>
+            <li>
+              In <code>DrawTree</code>, change <code>size / 2</code> to the number{" "}
+              <code>50</code>.
+            </li>
+            <li>
+              Put it back. In the first call, swap the first two arguments, so it
+              reads <code>DrawTree(260, 160, 80);</code>.
+            </li>
+          </ol>
+
+          <p>
+            <b class="text-sn-theme">Neither change gives an error.</b> For each
+            one, say what is wrong with the picture, and which number the method
+            used that it should not have.
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>Challenge (Optional): A Dial That Changes the Shape</h3>
+          <ul>
+            <li>
+              Add a <code>bool pine</code> parameter. When it is{" "}
+              <code>true</code>, draw the canopy as a triangle instead of a
+              circle, with <code>Raylib.DrawTriangle</code>, which takes three
+              corner points.
+            </li>
+            <li>
+              Each corner is a <code>Vector2</code>:{" "}
+              <code>new Vector2(x, y - size / 2)</code> is the top. You will need{" "}
+              <code>using System.Numerics;</code> at the top of the file.
+            </li>
+            <li>
+              <b>Raylib draws a triangle only if its corners are listed
+              counterclockwise</b>: top, then bottom-left, then bottom-right. In
+              the other order it draws nothing at all, with no error. Try both.
+            </li>
+            <li>
+              This parameter changes <i>which</i> shape is drawn, not just its
+              size or place. That is the strongest kind of &ldquo;effect on the
+              functionality&rdquo; there is.
+            </li>
+          </ul>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Checkpoint -->
+        <section id="checkpoint">
+          <h2>Checkpoint</h2>
+
+          <p>
+            Your two broken versions from Task 4 should look like this. If yours
+            looked different, you changed something else as well.
+          </p>
+
+          <div class="row g-4 my-4 justify-content-center">
+            <div class="col-md-6 text-center">
+              <Image
+                src={FixedCanopyImage}
+                alt="Three trees with trunks of different sizes and canopies that are all exactly the same size"
+                width={400}
+                class="img-fluid rounded"
+              />
+              <p class="text-body-secondary mt-2 mb-0">
+                Task 4, change 1 &mdash; the canopy ignores <code>size</code>
+              </p>
+            </div>
+            <div class="col-md-6 text-center">
+              <Image
+                src={SwappedImage}
+                alt="The same forest, except the left tree has moved right and up so that it floats in the sky with its trunk well above the ground"
+                width={400}
+                class="img-fluid rounded"
+              />
+              <p class="text-body-secondary mt-2 mb-0">
+                Task 4, change 2 &mdash; <code>x</code> and <code>y</code>{" "}
+                swapped
+              </p>
+            </div>
+          </div>
+
+          <ul class="mt-4">
+            <li>One <code>DrawTree</code> method draws every tree, and it is below the main program</li>
+            <li>Every measurement in its body comes from a parameter; only the colors are typed in</li>
+            <li>Your Task 3 row has five trees in five colors, at least one a different size, all standing on the ground</li>
+            <li>
+              You recorded the Task 1 change, what keeps the Task 2 trunk on the
+              ground, and both Task 4 pictures with the number that went wrong
+            </li>
+          </ul>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Reflection -->
+        <section id="reflection">
+          <h2>Reflection</h2>
+
+          <p>Answer the following questions before submitting your work.</p>
+
+          <ol>
+            <li>
+              Which of your <code>DrawTree</code> parameters affects
+              functionality, and how would you prove it to someone in ten
+              seconds?
+            </li>
+            <li>
+              <code>Raylib.DrawCircle</code> takes parameters too, and you have
+              called it since Lab 1. Explain why the Create task would not count it as
+              a student-developed procedure, when it would count{" "}
+              <code>DrawTree</code>.
+            </li>
+            <li>
+              Task 4&#39;s swapped call drew a tree in the wrong place with no
+              error. Use what Activity 2.2 showed about arguments to explain why
+              C# could not catch it.
+            </li>
+          </ol>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Submit -->
+        <section id="submit">
+          <h2>Submit</h2>
+
+          <p>Submit four things to the dropbox:</p>
+
+          <ol>
+            <li>
+              Your <b class="text-sn-theme">2-4-forest</b> program file, with
+              your Task 3 row of five trees.
+            </li>
+            <li>
+              A screenshot of your Task 3 forest.
+            </li>
+            <li>
+              Your Task 1 and Task 2 notes, and both Task 4 results with the
+              number that went wrong in each.
+            </li>
+            <li>Your three reflection answers.</li>
+          </ol>
+
+          <h1
+            class="text-center mt-5 text-sn-theme border border-primary slow-flash"
+          >
+            Activity Complete
+          </h1>
+        </section>
+      </div>
+    </div>
+  </div>
+</Layout>
