@@ -246,106 +246,160 @@ G0 G90 G54 G94 ( Work plane )`;
         <!-- Build -->
         <section id="build">
           <h2>Build</h2>
-          <p>Work in your group. Bring the actual blank, your Session 11 cut list, the signed Session 12 checklist, CAD/CAM links, and the exact reviewed posted revision. Use your instructor-issued Genmitsu machine card throughout the supervised run.</p>
-          <div class="alert alert-info"><b>Machine readiness:</b> your instructor must first demonstrate the checked homing, saved probe, air-cut, and real-zero restoration routines. If the machine checks or your turn are pending, complete targets and file preparation, then pause. Do not invent physical measurements or operate from this page alone.</div>
+          <p>Today your group cuts the five box panels, measures them, test-fits them
+            without glue, and then glues the box. Bring the blank, your Session 11 cut
+            list, and your Session 12 checklist with the posted file's name on it.</p>
 
-          <h3>Step 1: Prepare Targets and the Reviewed Run Copy</h3>
-          <p><b>What and why:</b> establish what you are making and which reviewed program makes it. A newer filename alone does not establish approval.</p>
+          <div class="alert alert-warning" role="note">
+            <b>Same rules as Session 10.</b> Eye protection on, hair tied back, the
+            operator next to the E-stop, and hands out of the machine while anything
+            can move. If anything goes wrong, press the E-stop and get the instructor.
+          </div>
+
+          <h3>Step 1: Work Out Your Targets and Prepare the File</h3>
+          <p><b>What and why:</b> write down what every panel should measure before
+            you cut, so you have something to check the real panels against.</p>
           <ol>
-            <li>Record the operator and recorder, actual blank width/depth/t, CAD/CAM links and version, and the posted filename on your sheet. Match them to the Session 12 sign-off. Calculate all loose-panel targets using your measured t before cutting.</li>
-            <li>In Box CAM, open that posted NC tab and click <b>Download</b>. The image below illustrates the control on an older example; use your own reviewed file name.</li>
+            <li>Remeasure the blank: width, depth, and thickness t. Check they match
+              your Session 12 job, normally 400 × 250 mm.</li>
+            <li>Calculate each panel's size with your t and write them on your sheet:</li>
           </ol>
-          <Image src={Download} alt="Example posted NC tab and Download button highlighted; this older box-test-v1 filename illustrates the control, not which revision to run" width={500} class={shot} />
+          <div class="table-responsive"><table class="table table-dark table-sm">
+            <thead><tr><th>Panel</th><th>Size, mm</th><th>At t = 5.8</th></tr></thead>
+            <tbody>
+              <tr><td>Front, Back</td><td>160 × 100</td><td>160 × 100</td></tr>
+              <tr><td>Left Side, Right Side</td><td>(120 − 2t) × 100</td><td>108.4 × 100</td></tr>
+              <tr><td>Bottom</td><td>(160 − 2t) × (120 − 2t)</td><td>148.4 × 108.4</td></tr>
+            </tbody>
+          </table></div>
+          <p>The sides were turned in the Session 12 layout, but that only changed
+            where they sit on the board, not their size.</p>
           <ol start="3">
-            <li>Preserve the downloaded original. Make a clearly named run copy, such as <b>box-group-v2-run.NC</b>. Open the copy in a plain-text editor such as Notepad, remove the complete line containing <code>T1 M6</code> as specified on the machine card, and save the copy. Keep the .NC extension; check that the editor did not append .txt. Do not change other commands to guess around an error.</li>
-            <li>Have the instructor check that the run copy matches the reviewed original except for the required machine-card edit. Load that saved run copy in Candle when directed. Do not paste the following excerpt as a complete job.</li>
+            <li>In <b>Box CAM</b>, open the posted .NC tab named on your Session 12
+              checklist and click <b>Download</b>. The picture shows an older example
+              file; use yours.</li>
           </ol>
-          <Code code={FileTop} frame="code" lang="txt" title="Excerpt: first 14 lines of the verified box example; remove line 12 in the run copy" del={{ range: "12" }} />
-          <p>While waiting for your machine slot, check targets, file identity, and your inspection plan. If using instructor sample panels to rehearse a dry fit, label those observations as sample practice, not measurements of your group's cut.</p>
-
-          <hr class="my-4" />
-          <h3>Step 2: Complete the Supervised Machine Run</h3>
-          <p><b>What and why:</b> make the physical stock, holding, work references, and run file agree with the reviewed CAM job. These are checkpoints alongside the machine card, not a replacement for its demonstrated procedures.</p>
-          <ol>
-            <li>Identify the operator, instructor, and stop controls. Follow shop eye, hair/clothing, dust, and hearing rules. The instructor checks tool mounting and extraction; prevent computer sleep while streaming.</li>
-            <li>Connect in Candle and establish home with the instructor using the checked procedure. Read any Alarm together; do not use Unlock to bypass an unexplained condition.</li>
-            <li>Align the blank's edges with machine X/Y. Use the instructor-approved holding arrangement in the planned surrounding waste. Check resistance to lift/movement while safe to approach, then check the entire cutter/collet/spindle/dust-shoe clearance along cuts, entries, exits, and travel. Four corner locations or a 15 mm border alone do not prove adequate holding or clearance.</li>
-          </ol>
-          <Image src={BoardLayout} alt="Actual and modeled 400 by 250 stock with inset panels and work zero at the blank's front-left top corner" width={720} class={diagram} />
+          <Image src={Download} alt="A posted NC tab and its Download button, highlighted. The filename is an older example." width={500} class={shot} />
           <ol start="4">
-            <li>Use the instructor-checked method to align the cutter <b>centerline</b> with the actual blank's front-left corner and set X/Y work zero in the work system used by the file. Do not use an inset panel corner or the outside edge of the bit as that reference.</li>
-            <li>With the spindle stopped, use the instructor-checked saved Z-probe routine. It must account for the measured puck height and retraction so the wood's top is work Z 0. Remove puck, clip, and lead only after motion stops and access is safe.</li>
+            <li>As in Session 10, open it in Notepad, delete only the <code>T1 M6</code>{" "}
+              tool-change line, and save it, checking the name still ends in .NC.</li>
           </ol>
-          <Image src={ZProbe} alt="A saved, checked probe routine establishes the wood's top as zero while accounting for puck height and retraction" width={720} class={diagram} />
-          <ol start="6">
-            <li>With the instructor, compare Candle's preview with the reviewed panel arrangement, stock, zero, and expected travel. The outlines are inset from the blank corner; the preview's cutting bounds are not the physical board boundary. Resolve unexpected geometry, size, shifts, or errors before motion.</li>
-            <li>The instructor establishes the approved temporary air-cut reference, spindle state, clearance, and travel checks. Watch the complete hole/outline sequence and transitions. Jogging upward alone does not establish an air cut.</li>
-            <li>Before the real cut, the instructor restores and verifies board-top Z, X/Y, active work system, file identity, holding, and removal of probe gear. Check clearance at actual cutting height separately. Record this confirmation on your sheet.</li>
-            <li>Run only after instructor confirmation. Remain at the operating position with stop controls accessible. For unexpected motion, loose work, or collision risk, use the demonstrated stop procedure and call the instructor. Do not adjust clamps, clear chips, reach in, or restart without the instructor's recovery check.</li>
-            <li>At completion, wait for all motion and spindle rotation to stop. The instructor makes the machine safe for access before cleaning, unclamping, and removing the blank. Record the actual run/setup timing; use the measured trial to plan later turns rather than an assumed 12-minute cut.</li>
-          </ol>
-          <p>If the run is interrupted, record what happened and leave the restart decision to the instructor. A partly cut job may no longer have the same holding or work reference.</p>
+          <Code code={FileTop} frame="code" lang="txt" title="The start of the box file: delete line 12 only" del={{ range: "12" }} />
 
           <hr class="my-4" />
-          <h3>Step 3: Separate, Clean, and Measure the Panels</h3>
-          <p><b>What and why:</b> preserve the as-cut evidence before glue hides edges or an attempted repair changes the dimensions.</p>
+          <h3>Step 2: Cut the Panels</h3>
+          <p><b>What and why:</b> these are the same machine steps as Session 10,
+            Steps 3 to 6. Look back there for what each one does. Only the board and
+            the job are different.</p>
           <ol>
-            <li>At the bench, support each panel near its cut and use the instructor-demonstrated separation method. If it resists, stop and inspect rather than forcing or levering against the finished edge. A thick connection may need a different correction from the planned thin skin.</li>
-            <li>Label Front, Back, Left Side, Right Side, and Bottom. Remove loose skin fringe, burrs, and splinters with the demonstrated finishing method. Do not sand down the intended outline to hide a mismatch. Record any repair separately and remeasure afterward.</li>
-            <li>Check the measuring tool's units, zero, and range. Use caliper outside jaws squarely on opposite straight edges when the part fits. For a 160 mm width that exceeds the caliper's range, use the instructor-approved metric rule or a larger caliper. Record the tool and its resolution; do not invent decimal places a rule cannot support. Record target, actual reading, signed error <b>(measured − target)</b>, and pass/fail. For each flat size, pass means <b>|error| ≤ 0.5 mm</b>, including endpoints. Recheck doubtful or near-boundary readings with the instructor and a suitable tool rather than forcing a judgment from insufficient precision.</li>
-            <li>Measure the Front's Ø25 hole across its walls with the inside jaws in two directions, as demonstrated in Session 10. Record both readings; each uses 25 ±0.5 mm. Check that it is open through, on Front only, near the intended top-center location, and free of loose splinters.</li>
+            <li><b>Set up and home.</b> Assign an operator, checker, and recorder.
+              Connect Candle and home the router with the instructor.</li>
+            <li><b>Clamp.</b> Line the blank up with the machine's X and Y, and clamp it
+              in the border around the panels. Check the collet and dust shoe will
+              clear every clamp, not just the bit.</li>
           </ol>
-          <div class="table-responsive"><table class="table table-dark table-sm">
-            <thead><tr><th>Panel</th><th>Target dimensions in its assembled role, mm</th></tr></thead>
-            <tbody>
-              <tr><td>Front, Back</td><td>Width 160; upright height 100</td></tr>
-              <tr><td>Left Side, Right Side</td><td>Front-to-back length 120 − 2t; upright height 100</td></tr>
-              <tr><td>Bottom</td><td>Width 160 − 2t; depth 120 − 2t</td></tr>
-            </tbody>
-          </table></div>
-          <p>At t = 5.8, the sides are 108.4 × 100 and Bottom is 148.4 × 108.4. Use your own t. Turning a side in the flat sketch did not change these finished sizes.</p>
-          <Image src={ToleranceCheck} alt="Worked tolerance check: a 160.6 reading fails a 160 target with tolerance plus or minus half a millimeter; 159.5 and 160.5 pass" width={760} class={diagram} />
-
-          <hr class="my-4" />
-          <h3>Step 4: Dry-Fit and Inspect Before Glue</h3>
-          <p><b>What and why:</b> test the joint arrangement, alignment, and dimensions while the pieces can still be separated for diagnosis.</p>
-          <ol>
-            <li>Place Bottom flat on a clean, flat bench. With a partner supporting the parts, stand Front and Back at opposite edges, hole near the top of Front. Put the two sides between Front and Back. Use masking tape outside the corners to hold the trial assembly without glue.</li>
-            <li>Keep Bottom <b>inside all four walls</b>. Its underside and the walls' lower edges sit on the same bench plane. Do not stand the walls on top of Bottom. Check each mating edge for a gap, interference, or twist without forcing it.</li>
-          </ol>
-          <Image src={BoxJoints} alt="Top view of the intended full-width front/back, sides between them, and bottom inside all four walls" width={720} class={diagram} />
-          <Image src={BottomSection} alt="Side section with bottom underside and wall lower edges flush, keeping the outside wall height at 100 mm" width={720} class={diagram} />
+          <Image src={BoardLayout} alt="The 400 by 250 blank with the five panels inset from its edges, and work zero at its front-left top corner" width={720} class={diagram} />
           <ol start="3">
-            <li>Check corners for near-90° alignment. Measure the opening's two diagonals between matching inside corners and record them as an alignment check. Similar diagonals support the check but do not replace inspecting the joints and panel arrangement.</li>
-            <li>Use a metric rule or caliper with adequate range to measure the dry-fitted outside width, depth, and height. Targets are <b>160 × 120 × 100 mm</b>, each at <b>±1 mm</b>. Record the tool, signed error, and pass/fail separately from the loose-panel checks; recheck borderline readings.</li>
-            <li>If a joint or dimension fails, record the observation, check panel sizes and arrangement, and agree a next check/repair with the instructor. Do not glue or force a failed fit to conceal it. Keep any replacement or later repair marked pending until completed and rechecked.</li>
+            <li><b>Zero X and Y</b> at the blank's front-left corner, with the bit's
+              center over the corner, not over a panel's corner. The border between
+              the blank's edge and the panels (17.8 and 16.8 mm at t = 5.8) is
+              already in the file.</li>
+            <li><b>Zero Z</b> on the wood's top with the probe puck, exactly as in
+              Session 10, then take the puck off the machine.</li>
           </ol>
-          <Image src={SquareCheck} alt="Outside width/depth and opening diagonals are checked before glue; square means near-right-angle corners" width={760} class={diagram} />
+          <Image src={ZProbe} alt="The probe routine sets the wood's top as Z zero, allowing for the puck's height" width={720} class={diagram} />
+          <ol start="5">
+            <li><b>Check Candle's preview.</b> The drawing of the cuts should start
+              inside the board's corner, not at it.</li>
+            <li><b>Air cut.</b> The instructor sets the temporary zero above the board.
+              Watch the finger hole run first, then all five outlines, and check
+              nothing comes near a clamp.</li>
+            <li><b>Put zero back.</b> The instructor re-probes Z and checks X and Y.
+              Then check the clamps again at cutting height.</li>
+            <li><b>Cut.</b> When the instructor says go, run the file. Stay at the
+              controls. When it ends, wait for the spindle to stop before anyone
+              reaches in.</li>
+          </ol>
+          <p>If the cut is stopped partway, do not just run the file again. The
+            board may have moved. Record what happened and let the instructor decide
+            how to restart.</p>
 
           <hr class="my-4" />
-          <h3>Step 5: Glue the Approved Fit, Then Reinspect</h3>
-          <p><b>What and why:</b> secure the checked arrangement while preserving the alignment you just measured.</p>
+          <h3>Step 3: Free, Label, and Measure the Panels</h3>
+          <p><b>What and why:</b> measure each panel on its own before glue hides
+            its edges. If something is the wrong size, you want to know which panel
+            and by how much.</p>
           <ol>
-            <li>After instructor approval of the dry fit, apply the specified wood glue to the mating edges using the demonstrated method. Reassemble in the same arrangement with flush lower edges. Secure it with the approved tape/clamp/support method, checking corners and joints again.</li>
-            <li>Follow the actual glue product's holding and cure directions and the instructor's timing. Label the group and leave it supported if class ends. Do not assume a few minutes makes the box ready to handle.</li>
-            <li>At the instructor-approved handling stage, measure outside width, depth, and height again. Record these as <b>final</b> readings. For width the pass range is 159–161; depth 119–121; height 99–101 mm. Both endpoints count as a pass.</li>
+            <li>At the bench, snap each panel out along its 0.5 mm skin. If one will
+              not come out with gentle pressure, stop and show the instructor; its
+              skin is thicker than planned.</li>
+            <li>Write each panel's name on it in pencil: Front, Back, Left Side, Right
+              Side, Bottom. Sand off only the skin's ridge and any splinters.</li>
+            <li>Measure every panel's two sizes. If your calipers are too short for the
+              160 mm sizes, use a steel metric ruler, and note which tool you used: a
+              ruler reads to 0.5 mm, so do not write more decimals than it shows.</li>
+            <li>For each size, work out the <b>error</b>: what you measured minus the
+              target. A panel passes if the error is within ±0.5 mm, so 159.5 to
+              160.5 passes for a 160 mm target.</li>
+            <li>Measure Front's Ø25 finger hole in two directions with the inside jaws,
+              as in Session 10. Each reading passes from 24.5 to 25.5.</li>
           </ol>
-          <p>If glue-up or final inspection must continue in a later session, record that status and keep the dry-fit readings labeled as dry-fit. Do not present them as final measurements.</p>
+          <Image src={ToleranceCheck} alt="Worked tolerance check: for a 160 mm target at plus or minus 0.5 mm, 159.5 and 160.5 pass and 160.6 fails" width={760} class={diagram} />
 
           <hr class="my-4" />
-          <h3>Step 6: Explain the Evidence and Plan a Better Cabinet</h3>
-          <p><b>What and why:</b> use the result to decide what needs checking or changing. A plausible hypothesis is useful; an unsupported certain answer is not.</p>
+          <h3>Step 4: Dry-Fit the Box</h3>
+          <p><b>What and why:</b> a <b>dry fit</b> is putting the box together without
+            glue, held with tape. Each panel can measure right and the box can still
+            fit badly, so you find out now, while the pieces can still come apart.</p>
+          <ol>
+            <li>Lay Bottom flat on the bench. Stand Front and Back against two opposite
+              edges, with Front's finger hole at the top. Fit the two sides between
+              them. Tape the outside of each corner.</li>
+            <li>Bottom goes <b>inside</b> the four walls, not under them. Its underside
+              and the walls' bottom edges all sit on the bench.</li>
+          </ol>
+          <Image src={BoxJoints} alt="Top view: Front and Back run the full width, the sides fit between them, and Bottom fits inside all four walls" width={720} class={diagram} />
+          <Image src={BottomSection} alt="Side section: Bottom's underside is flush with the walls' lower edges, so the box stays 100 mm tall" width={720} class={diagram} />
+          <ol start="3">
+            <li>Look at each joint for gaps or edges that do not line up.</li>
+            <li>Check the box is <b>square</b>, meaning its corners are right angles:
+              measure the two diagonals of the opening, corner to corner. If they are
+              equal, within about 1 mm, the corners are square.</li>
+            <li>Measure the outside width, depth, and height. Targets: 160 × 120 × 100
+              mm, each within ±1 mm. Record these as <b>dry-fit</b> readings.</li>
+            <li>If something does not fit, write down what you see and which panels
+              are involved, and show the instructor before sanding or forcing
+              anything.</li>
+          </ol>
+          <Image src={SquareCheck} alt="Measure the outside width and depth, and compare the opening's two diagonals; equal diagonals mean square corners" width={760} class={diagram} />
+
+          <hr class="my-4" />
+          <h3>Step 5: Glue It and Measure Again</h3>
+          <ol>
+            <li>Once the instructor has seen the dry fit, take it apart, spread wood
+              glue on the edges that touch, and put it back together the same way.
+              Tape or clamp it, then check the diagonals again before the glue sets.</li>
+            <li>Leave it as long as the glue bottle says before handling it. If class
+              ends first, label it with your group and leave it supported.</li>
+            <li>When it is dry, measure the outside again and record these as{" "}
+              <b>final</b> readings: 159–161 wide, 119–121 deep, 99–101 tall.</li>
+          </ol>
+
+          <hr class="my-4" />
+          <h3>Step 6: Explain What You Found</h3>
+          <p><b>What and why:</b> a measurement says <i>what</i> is wrong. Engineering
+            is working out <i>why</i>, and checking before you decide. For anything
+            that failed, write four things: what you measured, what you think caused
+            it, what you checked, and what you would do next time.</p>
           <div class="table-responsive"><table class="table table-dark table-sm">
-            <thead><tr><th>Observation</th><th>Possible checks before choosing a cause</th></tr></thead>
+            <thead><tr><th>What you see</th><th>Where to look first</th></tr></thead>
             <tbody>
-              <tr><td>All dimensions using −2t are short or long</td><td>Remeasure thickness; compare stored t, sketch expressions, CAD sizes, and actual panel sizes.</td></tr>
-              <tr><td>A panel is about 6.35 mm small both ways</td><td>Check actual cutter diameter, CAD dimensions, loop, and compensation side; inside compensation is a suspect.</td></tr>
-              <tr><td>Hole has a floor or the outline leaves a thick connection</td><td>Check actual/model thickness, run revision, rim/bottom-loop selection, End reference/value, and board-top Z.</td></tr>
-              <tr><td>Panels match CAD, but the box gaps, twists, or has wrong outside size</td><td>Check joint arrangement, flush lower edges, corner alignment, actual thickness, and combined small errors.</td></tr>
-              <tr><td>Features shifted, work moved, or clearance was doubtful</td><td>Stop machining; instructor reviews file/stock/zero/holding and the complete moving-assembly path before recovery.</td></tr>
+              <tr><td>Every size with −2t is off by the same amount</td><td>Remeasure the board. A wrong t is subtracted twice, so each of those sizes is off by double the thickness error.</td></tr>
+              <tr><td>One panel about 6.35 mm too small both ways</td><td>That outline's side arrow. Pointing inside, the bit cut into the panel on every edge.</td></tr>
+              <tr><td>The hole has a floor, or a panel will not snap out</td><td>The board's real thickness against t, the end heights, and Z zero.</td></tr>
+              <tr><td>Every panel is right, but the box gaps or twists</td><td>How the panels were arranged, whether the bottom edges are flush, and the diagonals.</td></tr>
             </tbody>
           </table></div>
-          <p>For each failure, record <b>observation → possible explanation → evidence checked → next action and retest</b>. If uncertain, say what check would distinguish the possibilities. For passing work, record what supports the pass. Keep measured results honest even when the box is imperfect.</p>
         </section>
 
         <Divider variant="8" classes="my-5" />
