@@ -1,0 +1,908 @@
+---
+import Presentation from "../../../../components/Presentation.astro";
+import Divider from "../../../../components/ui/Divider.astro";
+import Layout from "../../../../layouts/Layout.astro";
+import { Code } from "astro-expressive-code/components";
+
+//#region CodeSnippets
+const FigurePrint = `AddTax(20);
+AddTax(35);
+
+void AddTax(double price)
+{
+    Console.WriteLine(price * 1.08);
+}`;
+
+const FigurePrintOut = `21.6
+37.800000000000004`;
+
+const FigureReturn = `double total = AddTax(20);
+Console.WriteLine($"Total: {total}");
+
+double AddTax(double price)
+{
+    return price * 1.08;
+}`;
+
+const FigureReturnOut = `Total: 21.6`;
+
+const FigureCart = `double cart = AddTax(20) + AddTax(35);
+Console.WriteLine(cart);
+Console.WriteLine($"{cart:F2}");
+
+double AddTax(double price)
+{
+    return price * 1.08;
+}`;
+
+const FigureCartOut = `59.400000000000006
+59.40`;
+
+const FigureStoreVoid = `double total = AddTax(20);
+
+void AddTax(double price)
+{
+    Console.WriteLine(price * 1.08);
+}`;
+
+const FigureStoreVoidOut = `2-3-gift-shop.cs(1,16): error CS0029: Cannot implicitly convert type 'void' to 'double'
+
+The build failed. Fix the build errors and run again.`;
+
+const FigureDiscard = `AddTax(20);
+Console.WriteLine("Done.");
+
+double AddTax(double price)
+{
+    return price * 1.08;
+}`;
+
+const FigureDiscardOut = `Done.`;
+
+const FigureEnds = `Console.WriteLine(AddTax(20));
+
+double AddTax(double price)
+{
+    return price * 1.08;
+    Console.WriteLine("Tax added.");
+}`;
+
+const FigureEndsOut = `2-3-gift-shop.cs(6,5): warning CS0162: Unreachable code detected
+21.6`;
+
+const FigureGrade = `Console.WriteLine(Grade(95));
+Console.WriteLine(Grade(85));
+Console.WriteLine(Grade(40));
+
+string Grade(int score)
+{
+    if (score >= 90)
+    {
+        return "A";
+    }
+
+    if (score >= 80)
+    {
+        return "B";
+    }
+
+    return "C";
+}`;
+
+const FigureGradeOut = `A
+B
+C`;
+
+const Task1 = `double total = AddTax(20);
+Console.WriteLine($"Total: {total}");
+
+double AddTax(double price)
+{
+    return price * 1.08;
+}`;
+
+const Task2 = `double discounted = ApplyDiscount(50, 20);
+double final = AddTax(discounted);
+Console.WriteLine($"Discounted: {discounted:F2}");
+Console.WriteLine($"Final: {final:F2}");
+
+double AddTax(double price)
+{
+    return price * 1.08;
+}
+
+double ApplyDiscount(double price, int percent)
+{
+    return price - price * percent / 100;
+}`;
+
+const Task3 = `double discounted = ApplyDiscount(50, 20);
+double final = AddTax(discounted);
+Console.WriteLine($"Discounted: {discounted:F2}");
+Console.WriteLine($"Final: {final:F2}");
+
+double sameFinal = AddTax(ApplyDiscount(50, 20));
+Console.WriteLine($"Same final, one line: {sameFinal:F2}");
+
+double cart = AddTax(20) + AddTax(35);
+Console.WriteLine($"Two items, taxed: {cart:F2}");
+
+double AddTax(double price)
+{
+    return price * 1.08;
+}
+
+double ApplyDiscount(double price, int percent)
+{
+    return price - price * percent / 100;
+}`;
+
+const Task4 = `double discounted = ApplyDiscount(50, 20);
+double final = AddTax(discounted);
+Console.WriteLine($"Discounted: {discounted:F2}");
+Console.WriteLine($"Final: {final:F2}");
+
+double sameFinal = AddTax(ApplyDiscount(50, 20));
+Console.WriteLine($"Same final, one line: {sameFinal:F2}");
+
+double cart = AddTax(20) + AddTax(35);
+Console.WriteLine($"Two items, taxed: {cart:F2}");
+
+Console.WriteLine($"Shipping for 0.5 kg: {ShippingFor(0.5)}");
+Console.WriteLine($"Shipping for 4 kg: {ShippingFor(4)}");
+Console.WriteLine($"Shipping for 20 kg: {ShippingFor(20)}");
+
+double AddTax(double price)
+{
+    return price * 1.08;
+}
+
+double ApplyDiscount(double price, int percent)
+{
+    return price - price * percent / 100;
+}
+
+// Write a method named ShippingFor here. It takes a double, weight,
+//   and returns an int: 0 if the weight is under 1,
+//   5 if it is under 10, and 12 otherwise.`;
+
+const NotationCs = `double total = AddTax(20);
+
+double AddTax(double price)
+{
+    return price * 1.08;
+}`;
+
+const NotationExam = `PROCEDURE addTax(price)
+{
+    RETURN(price * 1.08)
+}
+
+total ← addTax(20)`;
+
+const ExampleOutput = `Discounted: 40.00
+Final: 43.20
+Same final, one line: 43.20
+Two items, taxed: 59.40
+Shipping for 0.5 kg: 0
+Shipping for 4 kg: 5
+Shipping for 20 kg: 12`;
+//#endregion
+---
+
+<Layout>
+  <div class="container my-4">
+    <div class="row justify-content-center">
+      <div class="col-sm-12 col-md-10">
+        <a href="/courses/ap-csp/" class="btn btn-sm btn-outline-light mb-3">
+          <i class="si-arrow-left"></i> Back
+        </a>
+
+        <h1>Activity 2.3: Return Values</h1>
+        <Divider variant="8" classes="mb-5" />
+
+        <!-- Launch / Concept -->
+        <section id="launch">
+          <Presentation>
+            <section>
+              <h2>Activity 2.3</h2>
+              <h3 class="text-sn-theme">Return Values</h3>
+            </section>
+
+            <section>
+              <h2>Key Concepts</h2>
+              <p>Printing Is Not Handing Back</p>
+              <p>The Return Type Is a Promise</p>
+              <p>A Call Becomes Its Value</p>
+              <p><code>return</code> Leaves Immediately</p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Every Method So Far Talked Only to the Screen</h2>
+              <p>
+                Activities 2.1 and 2.2 wrote <code>void</code> methods. Each one
+                did its job by printing, and the main program never got anything
+                back. <b>That is fine for a banner. It is useless for a
+                price.</b>
+              </p>
+              <p class="fragment">
+                Here is a method that works out the price with 8% tax, two
+                times. Then try to add the two taxed prices together.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Every Method So Far Talked Only to the Screen</h2>
+              <Code
+                code={FigurePrint}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                class="mb-2"
+              />
+              <Code
+                code={FigurePrintOut}
+                frame="terminal"
+                lang="txt"
+                title="Demo"
+                showLineNumbers={false}
+                class="fragment"
+              />
+              <p class="fragment">
+                <b>The two numbers are on the screen, and nowhere else.</b> The
+                main program cannot add them, store them, or even format that
+                long second one, because <code>AddTax</code> never gave them to
+                it. Once a value is printed, the program is finished with it.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Hand the Value Back Instead</h2>
+              <p>
+                Two changes turn it into a method that answers a question.
+                The word <code>return</code> in the body sends a value back to
+                the line that made the call. And the header&#39;s{" "}
+                <code>void</code> becomes <code>double</code>, the type of value
+                it sends back.
+              </p>
+              <p class="fragment">
+                The call can then sit on the right of an <code>=</code>, exactly
+                like a number would. <b>Predict what this prints.</b>
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Hand the Value Back Instead</h2>
+              <Code
+                code={FigureReturn}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                class="mb-2"
+              />
+              <Code
+                code={FigureReturnOut}
+                frame="terminal"
+                lang="txt"
+                title="Demo"
+                showLineNumbers={false}
+                class="fragment"
+              />
+              <p class="fragment">
+                <b><code>AddTax</code> printed nothing.</b> It worked out 21.6
+                and handed it back, line 1 stored it in <code>total</code>, and
+                line 2 &mdash; the main program, which now owns the value
+                &mdash; decided to show it.
+              </p>
+            </section>
+
+            <section>
+              <h2>The Type Before the Name Is a Promise</h2>
+              <p>
+                <code>void AddTax</code> promises <b>nothing</b> back.{" "}
+                <code>double AddTax</code> promises a <code>double</code> back,
+                every single time it is called. Any type you know can go there:{" "}
+                <code>int</code>, <code>string</code>, <code>bool</code>.
+              </p>
+              <p class="fragment">
+                <b>C# holds you to the promise.</b> A <code>double</code> method
+                with no <code>return</code> will not build, and neither will
+                storing the result of a <code>void</code> one. You will make both
+                errors on purpose in Task 1.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Nothing Comes Back From void</h2>
+              <p>
+                Here is the printing method from the first demo, with its result
+                stored as if it handed something back.{" "}
+                <b>Predict what C# does with line 1.</b>
+              </p>
+              <Code
+                code={FigureStoreVoid}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                class="mb-2"
+              />
+            </section>
+
+            <section data-auto-animate>
+              <h2>Nothing Comes Back From void</h2>
+              <Code
+                code={FigureStoreVoid}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                class="mb-2"
+              />
+              <Code
+                code={FigureStoreVoidOut}
+                frame="terminal"
+                lang="txt"
+                title="Demo"
+                showLineNumbers={false}
+                class="fragment"
+              />
+              <p class="fragment">
+                <b>It refuses to build.</b> The message has the same number,
+                CS0029, as Activity 1.5&#39;s <code>int level = "24";</code>: a
+                value of the wrong type going into a variable. Here the
+                &ldquo;value&rdquo; is <code>void</code> &mdash; nothing at all
+                &mdash; and nothing cannot go into a <code>double</code>.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>A Call Becomes Its Value</h2>
+              <p>
+                Wherever you write a call to a method that returns, C# runs the
+                method and puts the returned value in the call&#39;s place.{" "}
+                <b>So a call can go anywhere a number can</b> &mdash; including
+                in the middle of arithmetic.
+              </p>
+              <p class="fragment">
+                <b>Predict both lines</b>, and remember Activity 1.9&#39;s{" "}
+                <code>:F2</code>.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>A Call Becomes Its Value</h2>
+              <Code
+                code={FigureCart}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                class="mb-2"
+              />
+              <Code
+                code={FigureCartOut}
+                frame="terminal"
+                lang="txt"
+                title="Demo"
+                showLineNumbers={false}
+                class="fragment"
+              />
+              <p class="fragment">
+                <code>AddTax(20)</code> became 21.6, <code>AddTax(35)</code>{" "}
+                became 37.8-and-a-bit, and line 1 added them. <b>The long first
+                line is Activity 1.9&#39;s round-off again</b>, and because the
+                main program now owns the number, <code>:F2</code> can tidy it
+                &mdash; something the first demo could never do.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>A Returned Value Nobody Catches Disappears</h2>
+              <p>
+                A call to a returning method can also stand alone on its line,
+                like a <code>void</code> call. <b>Predict what this prints</b>{" "}
+                &mdash; and whether C# complains.
+              </p>
+              <Code
+                code={FigureDiscard}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                class="mb-2"
+              />
+            </section>
+
+            <section data-auto-animate>
+              <h2>A Returned Value Nobody Catches Disappears</h2>
+              <Code
+                code={FigureDiscard}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                class="mb-2"
+              />
+              <Code
+                code={FigureDiscardOut}
+                frame="terminal"
+                lang="txt"
+                title="Demo"
+                showLineNumbers={false}
+                class="fragment"
+              />
+              <p class="fragment">
+                <b>No error, no warning, and no 21.6.</b> The method ran and
+                handed the value back, and line 1 did nothing with it, so it was
+                thrown away. Returning is not printing: if you want to see a
+                returned value, the line that catches it has to show it.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>return Leaves the Method Immediately</h2>
+              <p>
+                <code>return</code> does two things at once: it sends the value
+                back, and it <b>ends the method on the spot</b>. Nothing after it
+                in that body runs.
+              </p>
+              <p class="fragment">
+                <b>Predict whether <code>Tax added.</code> ever prints.</b>
+              </p>
+              <Code
+                code={FigureEnds}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                class="mb-2"
+              />
+            </section>
+
+            <section data-auto-animate>
+              <h2>return Leaves the Method Immediately</h2>
+              <Code
+                code={FigureEnds}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                class="mb-2"
+              />
+              <Code
+                code={FigureEndsOut}
+                frame="terminal"
+                lang="txt"
+                title="Demo"
+                showLineNumbers={false}
+                class="fragment"
+              />
+              <p class="fragment">
+                <b>It never prints, and C# warns you before the program even
+                starts</b>: line 6 is <i>unreachable</i>, because every way into
+                the body leaves at line 5. A warning still lets the program run
+                &mdash; it is C# saying &ldquo;this line is pointless.&rdquo;
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Leaving Early Can Make the Decision</h2>
+              <p>
+                Because <code>return</code> leaves at once, a method can check one
+                thing, return if it matches, and only reach the next check if it
+                did not. <b>No <code>else</code> is needed</b>: getting past the
+                first <code>if</code> already means it was false.
+              </p>
+              <p class="fragment">
+                This method hands back a <code>string</code>. <b>Predict the
+                three letters.</b>
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Leaving Early Can Make the Decision</h2>
+              <Code
+                code={FigureGrade}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                class="mb-2"
+              />
+              <Code
+                code={FigureGradeOut}
+                frame="terminal"
+                lang="txt"
+                title="Demo"
+                showLineNumbers={false}
+                class="fragment"
+              />
+              <p class="fragment">
+                For 85, the test on line 7 is false, so the program skips to line
+                12, which is true, and line 14 returns <code>"B"</code>. For 40
+                both tests fail and the last line catches it. <b>The order of the
+                checks matters</b> &mdash; Task 5 shows what happens when it is
+                wrong.
+              </p>
+            </section>
+
+            <section>
+              <h2>Printing or Returning: Pick One Job</h2>
+              <p>
+                <b class="text-sn-theme">Printing</b> puts a value on the screen.
+                People can read it; the program cannot use it.
+              </p>
+              <p class="fragment">
+                <b class="text-sn-theme">Returning</b> hands a value back to the
+                program. The program can store it, do arithmetic with it, or pass
+                it on; the screen sees nothing until some line decides to show
+                it.
+              </p>
+              <p class="fragment">
+                A method that works something out should usually return it and
+                let the main program decide what to show. <b>That is what makes
+                it reusable</b> &mdash; a taxed price that only prints can only
+                ever be printed.
+              </p>
+            </section>
+
+            <section>
+              <h2>Today&#39;s Objectives</h2>
+              <ul>
+                <li>Writing a method with a return type and a <code>return</code> statement</li>
+                <li>Explaining the difference between printing and returning</li>
+                <li>Using a returned value in a variable, in arithmetic, and in another call</li>
+                <li>Using early <code>return</code> to make a decision</li>
+              </ul>
+            </section>
+
+            <section>
+              <h2>Key Terms</h2>
+              <div class="text-start">
+                <dl>
+                  <dt>Return value</dt>
+                  <dd>
+                    The value a method hands back to the line that called it.
+                  </dd>
+                  <dt>Return type</dt>
+                  <dd>
+                    The type in front of a method&#39;s name &mdash;{" "}
+                    <code>double</code>, <code>int</code>, <code>string</code>
+                    &mdash; or <code>void</code> when nothing comes back.
+                  </dd>
+                  <dt><code>return</code></dt>
+                  <dd>
+                    Sends a value back and ends the method immediately.
+                  </dd>
+                  <dt>Unreachable code</dt>
+                  <dd>
+                    A line that can never run, such as one right after a{" "}
+                    <code>return</code>.
+                  </dd>
+                </dl>
+              </div>
+            </section>
+          </Presentation>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Build -->
+        <section id="build">
+          <h2>Build</h2>
+
+          <p>
+            Today you run the till at the space center gift shop in a new
+            program named <b class="text-sn-theme">2-3-gift-shop</b>. Tax,
+            discounts, and shipping are each worked out by a method that hands
+            its answer back, and the main program decides what to show.
+          </p>
+
+          <div class="alert alert-secondary" role="note">
+            <p class="mb-2">
+              <b class="text-sn-theme">How to read the code blocks.</b> Each
+              task&#39;s code block shows your{" "}
+              <b>whole program, from line 1</b>, as it should look when that
+              task is finished.
+            </p>
+            <p class="mb-0">
+              The green lines marked with a <b>+</b> are the ones you add or
+              change for that task &mdash; everything else is already in your
+              file. Do not type the <b>+</b> sign.
+            </p>
+          </div>
+
+          <hr class="my-4" />
+
+          <h3>Task 1: Keep the Promise</h3>
+          <ul>
+            <li>Write the code below and run it.</li>
+            <li>
+              <b class="text-sn-theme">
+                Change line 6 to <code>Console.WriteLine(price * 1.08);</code>
+              </b>{" "}
+              &mdash; print instead of return &mdash; and run it. Write down the
+              error code and what it said.
+            </li>
+            <li>
+              Now also change <code>double</code> to <code>void</code> on line 4,
+              and run it again. <b>Write down the new error, and its line.</b>{" "}
+              Then put both lines back the way they were.
+            </li>
+          </ul>
+
+          <Code code={Task1} frame="code" lang="csharp" title="2-3-gift-shop" />
+
+          <hr class="my-4" />
+
+          <h3>Task 2: One Method&#39;s Answer Into Another</h3>
+          <ul>
+            <li>
+              Replace the main program with the four lines shown, and add{" "}
+              <code>ApplyDiscount</code> below <code>AddTax</code>. It takes a
+              price and a percentage off, and returns the new price.
+            </li>
+            <li>
+              <b>Before you run it, work out both answers by hand</b>: 20% off
+              50, then 8% tax on that. Write your two numbers down, then run it
+              and compare.
+            </li>
+          </ul>
+
+          <Code
+            code={Task2}
+            frame="code"
+            lang="csharp"
+            title="2-3-gift-shop"
+            ins={{ range: "1-4, 11-14" }}
+          />
+
+          <hr class="my-4" />
+
+          <h3>Task 3: Calls Inside Calls</h3>
+          <ul>
+            <li>
+              Add the four new lines. Line 6 puts one call <b>inside</b> another:{" "}
+              <code>ApplyDiscount(50, 20)</code> runs first and becomes 40, and
+              that 40 is the argument to <code>AddTax</code>.
+            </li>
+            <li>
+              Run it and check that line 6 gives the same final price as Task 2
+              did in two steps.
+            </li>
+            <li>
+              Line 9 adds two returned values together. <b>Write down what the
+              total would print as without <code>:F2</code></b> &mdash; take the{" "}
+              <code>:F2</code> out of line 10 to find out, then put it back.
+            </li>
+          </ul>
+
+          <Code
+            code={Task3}
+            frame="code"
+            lang="csharp"
+            title="2-3-gift-shop"
+            ins={{ range: "6-7, 9-10" }}
+          />
+
+          <hr class="my-4" />
+
+          <h3>Task 4: A Method That Decides</h3>
+          <ul>
+            <li>
+              Add the three shipping lines to the main program. It will not
+              build until <code>ShippingFor</code> exists.
+            </li>
+            <li>
+              Replace the comments with <code>ShippingFor</code>. Its return type
+              is <code>int</code> and its parameter is a <code>double</code>.
+              Use early returns, like the deck&#39;s <code>Grade</code> method:
+              check the lightest band first.
+            </li>
+            <li>
+              Run it and check all three weights against the Checkpoint.{" "}
+              <b>0.5 is there on purpose</b> &mdash; it is the weight that
+              catches a method with its checks in the wrong order.
+            </li>
+          </ul>
+
+          <Code
+            code={Task4}
+            frame="code"
+            lang="csharp"
+            title="2-3-gift-shop"
+            ins={{ range: "12-14, 26-28" }}
+          />
+
+          <hr class="my-4" />
+
+          <h3>Task 5: Break It on Purpose</h3>
+
+          <p>
+            Three changes, one at a time. <b>Write down exactly what happens</b>,
+            and put each one back before the next.
+          </p>
+
+          <ol>
+            <li>
+              In <code>ShippingFor</code>, delete the last line,{" "}
+              <code>return 12;</code>.
+            </li>
+            <li>
+              In <code>AddTax</code>, add{" "}
+              <code>Console.WriteLine("Tax added.");</code> on a new line right
+              after the <code>return</code>, still inside the braces.
+            </li>
+            <li>
+              In <code>ShippingFor</code>, swap the two <code>if</code> blocks,
+              so <code>weight &lt; 10</code> is checked first.
+            </li>
+          </ol>
+
+          <p>
+            <b class="text-sn-theme">
+              One will not build, one builds with a warning, and one builds
+              cleanly and gives a wrong answer.
+            </b>{" "}
+            Say which is which. For the error, say which path through{" "}
+            <code>ShippingFor</code> had no <code>return</code>. For the wrong
+            answer, say which weight is wrong and why the other two are still
+            right.
+          </p>
+
+          <p>
+            <b>There is no code block for this task.</b> When it is over, your
+            program is exactly what it was at the end of Task 4.
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>Challenge (Optional): The Whole Order</h3>
+          <ul>
+            <li>
+              Write a method <code>OrderTotal</code> that takes a price, a
+              percentage off, and a weight, and returns the discounted, taxed
+              price <b>plus</b> the shipping.
+            </li>
+            <li>
+              Its body should be one <code>return</code> line that calls the
+              other three methods. No new arithmetic is needed.
+            </li>
+            <li>
+              Print <code>OrderTotal(50, 20, 4)</code> with <code>:F2</code>, and
+              check it by hand.
+            </li>
+          </ul>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Exam Notation -->
+        <section id="exam-notation">
+          <h2>Same Idea, Exam Notation</h2>
+
+          <p>
+            The reference sheet writes a returning procedure with{" "}
+            <code>RETURN(expression)</code> in its body, and captures the result
+            with <code>result ← procName(arg1, arg2, ...)</code>.
+          </p>
+
+          <div class="row g-3 my-4">
+            <div class="col-md-6">
+              <Code code={NotationCs} frame="code" lang="csharp" title="C#" showLineNumbers={false} />
+            </div>
+            <div class="col-md-6">
+              <Code code={NotationExam} frame="code" lang="txt" title="Exam Notation" showLineNumbers={false} />
+            </div>
+          </div>
+
+          <h4>1. RETURN Takes Parentheses</h4>
+
+          <p>
+            <b><code>RETURN(price * 1.08)</code>, never{" "}
+            <code>RETURN price * 1.08</code>.</b> C#&#39;s <code>return</code>{" "}
+            has no parentheses, so this is the easiest notation detail in the
+            quarter to get backward. It is capitalized, like every exam keyword.
+          </p>
+
+          <h4 class="mt-4">2. No Return Type, No void</h4>
+
+          <p>
+            A returning procedure starts with <code>PROCEDURE</code>, exactly like
+            one that only displays. <b>The only way to tell them apart on the exam
+            is to look inside for a <code>RETURN</code>.</b> C# tells you in the
+            header, with <code>double</code> or <code>void</code>.
+          </p>
+
+          <h4 class="mt-4">3. RETURN Still Leaves Immediately</h4>
+
+          <p>
+            The reference sheet says <code>RETURN</code> may appear at any point
+            in a procedure and causes an immediate return. <b>Early returns work
+            the same way on the exam as in your <code>ShippingFor</code></b>, and
+            a line after a <code>RETURN</code> never runs there either &mdash;
+            but no warning will point it out.
+          </p>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Checkpoint -->
+        <section id="checkpoint">
+          <h2>Checkpoint</h2>
+
+          <p>The finished program&#39;s output.</p>
+
+          <Code
+            code={ExampleOutput}
+            frame="terminal"
+            lang="txt"
+            showLineNumbers={false}
+            title="Example Output"
+            mark={[
+              { label: "Returned, then formatted by the main program", range: "1-4" },
+              { label: "ShippingFor", range: "5-7" },
+            ]}
+          />
+
+          <ul class="mt-4">
+            <li>No method prints; every line of output comes from the main program</li>
+            <li>The final price matches the one you worked out by hand: 43.20</li>
+            <li><code>ShippingFor</code> gives 0, 5, and 12 for the three weights</li>
+            <li>
+              You recorded both Task 1 errors, the Task 3 total without{" "}
+              <code>:F2</code>, and all three Task 5 results
+            </li>
+          </ul>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Reflection -->
+        <section id="reflection">
+          <h2>Reflection</h2>
+
+          <p>Answer the following questions before submitting your work.</p>
+
+          <ol>
+            <li>
+              The first demo&#39;s <code>AddTax</code> printed its answer, and
+              Task 1&#39;s returned it. Name two things the main program can do
+              with a returned value that it cannot do with a printed one.
+            </li>
+            <li>
+              Deleting <code>return 12;</code> gave &ldquo;not all code paths
+              return a value.&rdquo; Explain what a code path is, and which
+              weights would have taken the path with no <code>return</code>.
+            </li>
+            <li>
+              Swapping the two checks was wrong for 0.5 and right for 4 and 20.
+              Explain why, and what that says about choosing values to test a
+              method with.
+            </li>
+          </ol>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Submit -->
+        <section id="submit">
+          <h2>Submit</h2>
+
+          <p>Submit four things to the dropbox:</p>
+
+          <ol>
+            <li>
+              Your <b class="text-sn-theme">2-3-gift-shop</b> program file.
+            </li>
+            <li>
+              Both Task 1 errors, your Task 2 hand calculation, and the Task 3
+              total without <code>:F2</code>.
+            </li>
+            <li>All three Task 5 results, with which is which.</li>
+            <li>Your three reflection answers.</li>
+          </ol>
+
+          <h1
+            class="text-center mt-5 text-sn-theme border border-primary slow-flash"
+          >
+            Activity Complete
+          </h1>
+        </section>
+      </div>
+    </div>
+  </div>
+</Layout>
