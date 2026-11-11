@@ -320,7 +320,9 @@ function pot() {
 function arrayBuild({ from = 0, n = 5, gnd = true, btn = false, knob = false, channels = ARRAY_CHANNELS } = {}) {
   const parts = [];
   if (gnd) parts.push(gndWire());
-  if (btn) parts.push(v3Wire(), button());
+  // 3V3 goes on the top + rail for whichever part needs it.
+  if (btn || knob) parts.push(v3Wire());
+  if (btn) parts.push(button());
   if (knob) parts.push(pot());
   for (const ch of channels.slice(from, n)) parts.push(arrayChannel(ch));
   return svg(BB_W, BB_H, parts.join("\n  "));
@@ -788,6 +790,7 @@ emit("breadboard-build-button", arrayBuild({ btn: true, n: 3, channels: REACTION
 // ---------------------------------------------------------------- 2.8 knob
 
 // 2.8 keeps 2.7's three lights and adds the knob; the bar is three tall.
-emit("breadboard-build-pot", arrayBuild({ btn: true, knob: true, n: 3, channels: REACTION_CHANNELS }));
+// The button stays on the board but is not drawn: 2.8's circuit doesn't use it.
+emit("breadboard-build-pot", arrayBuild({ knob: true, n: 3, channels: REACTION_CHANNELS }));
 // Task 4's bar: the first height LEDs in list order lit, the rest dark.
 for (let n = 0; n <= 3; n++) emit(`led-array-bar-${n}`, arrayFrame([0, 1, 2].slice(0, n), `height ${n}`, { channels: REACTION_CHANNELS }));
