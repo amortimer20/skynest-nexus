@@ -45,7 +45,7 @@ void AddTax(double price)
     Console.WriteLine(price * 1.08);
 }`;
 
-const FigureStoreVoidOut = `2-3-gift-shop.cs(1,16): error CS0029: Cannot implicitly convert type 'void' to 'double'
+const FigureStoreVoidOut = `2-3-dragon-duel.cs(1,16): error CS0029: Cannot implicitly convert type 'void' to 'double'
 
 The build failed. Fix the build errors and run again.`;
 
@@ -67,7 +67,7 @@ double AddTax(double price)
     Console.WriteLine("Tax added.");
 }`;
 
-const FigureEndsOut = `2-3-gift-shop.cs(6,5): warning CS0162: Unreachable code detected
+const FigureEndsOut = `2-3-dragon-duel.cs(6,5): warning CS0162: Unreachable code detected
 21.6`;
 
 const FigureGrade = `Console.WriteLine(Grade(95));
@@ -93,78 +93,221 @@ const FigureGradeOut = `A
 B
 C`;
 
-const Task1 = `double total = AddTax(20);
-Console.WriteLine($"Total: {total}");
+const Task1 = `int knightAttack = 8;
+int dragonDefense = 3;
 
-double AddTax(double price)
+int hit = Damage(knightAttack, dragonDefense);
+Console.WriteLine($"The knight hits the dragon for {hit}.");
+
+int scratch = Damage(2, dragonDefense);
+Console.WriteLine($"A pebble hits the dragon for {scratch}.");
+
+int Damage(int attack, int defense)
 {
-    return price * 1.08;
+    if (attack <= defense)
+    {
+        return 1;
+    }
+
+    return attack - defense;
 }`;
 
-const Task2 = `double discounted = ApplyDiscount(50, 20);
-double final = AddTax(discounted);
-Console.WriteLine($"Discounted: {discounted:F2}");
-Console.WriteLine($"Final: {final:F2}");
+const Task2 = `int knightAttack = 8;
+int dragonDefense = 3;
 
-double AddTax(double price)
+int hit = Damage(knightAttack, dragonDefense);
+Console.WriteLine($"The knight hits the dragon for {hit}.");
+
+int scratch = Damage(2, dragonDefense);
+Console.WriteLine($"A pebble hits the dragon for {scratch}.");
+
+Console.WriteLine($"At 60 HP: {Status(60)}");
+Console.WriteLine($"At 30 HP: {Status(30)}");
+Console.WriteLine($"At 10 HP: {Status(10)}");
+Console.WriteLine($"At 0 HP: {Status(0)}");
+
+int Damage(int attack, int defense)
 {
-    return price * 1.08;
+    if (attack <= defense)
+    {
+        return 1;
+    }
+
+    return attack - defense;
 }
 
-double ApplyDiscount(double price, int percent)
+string Status(int hp)
 {
-    return price - price * percent / 100;
+    if (hp <= 0)
+    {
+        return "defeated";
+    }
+
+    if (hp < 15)
+    {
+        return "barely standing";
+    }
+
+    if (hp < 40)
+    {
+        return "wounded";
+    }
+
+    return "steady";
 }`;
 
-const Task3 = `double discounted = ApplyDiscount(50, 20);
-double final = AddTax(discounted);
-Console.WriteLine($"Discounted: {discounted:F2}");
-Console.WriteLine($"Final: {final:F2}");
+const Task3 = `int knightHp = 50;
+int dragonHp = 80;
+int knightAttack = 8;
+int knightDefense = 5;
+int dragonAttack = 9;
+int dragonDefense = 3;
 
-double sameFinal = AddTax(ApplyDiscount(50, 20));
-Console.WriteLine($"Same final, one line: {sameFinal:F2}");
+Console.WriteLine("A dragon blocks the mountain pass. Press Enter to swing your sword.");
 
-double cart = AddTax(20) + AddTax(35);
-Console.WriteLine($"Two items, taxed: {cart:F2}");
-
-double AddTax(double price)
+while (knightHp > 0 && dragonHp > 0)
 {
-    return price * 1.08;
+    Console.ReadLine();
+
+    int hit = Damage(knightAttack + Roll(6), dragonDefense);
+    dragonHp = dragonHp - hit;
+    Console.WriteLine($"You hit the dragon for {hit}. Dragon: {dragonHp} HP, {Status(dragonHp)}.");
+
+    if (dragonHp > 0)
+    {
+        int bite = Damage(dragonAttack + Roll(6), knightDefense);
+        knightHp = knightHp - bite;
+        Console.WriteLine($"The dragon bites you for {bite}. Knight: {knightHp} HP, {Status(knightHp)}.");
+    }
 }
 
-double ApplyDiscount(double price, int percent)
+if (knightHp > 0)
 {
-    return price - price * percent / 100;
+    Console.WriteLine("The dragon is defeated. The pass is open!");
+}
+else
+{
+    Console.WriteLine("The knight falls. The dragon keeps the pass.");
+}
+
+int Damage(int attack, int defense)
+{
+    if (attack <= defense)
+    {
+        return 1;
+    }
+
+    return attack - defense;
+}
+
+string Status(int hp)
+{
+    if (hp <= 0)
+    {
+        return "defeated";
+    }
+
+    if (hp < 15)
+    {
+        return "barely standing";
+    }
+
+    if (hp < 40)
+    {
+        return "wounded";
+    }
+
+    return "steady";
+}
+
+int Roll(int sides)
+{
+    return Random.Shared.Next(1, sides + 1);
 }`;
 
-const Task4 = `double discounted = ApplyDiscount(50, 20);
-double final = AddTax(discounted);
-Console.WriteLine($"Discounted: {discounted:F2}");
-Console.WriteLine($"Final: {final:F2}");
+const Task4 = `int knightHp = 50;
+int dragonHp = 80;
+int knightAttack = 8;
+int knightDefense = 5;
+int dragonAttack = 9;
+int dragonDefense = 3;
+int potions = 3;
 
-double sameFinal = AddTax(ApplyDiscount(50, 20));
-Console.WriteLine($"Same final, one line: {sameFinal:F2}");
+Console.WriteLine("A dragon blocks the mountain pass.");
 
-double cart = AddTax(20) + AddTax(35);
-Console.WriteLine($"Two items, taxed: {cart:F2}");
-
-Console.WriteLine($"Shipping for 0.5 kg: {ShippingFor(0.5)}");
-Console.WriteLine($"Shipping for 4 kg: {ShippingFor(4)}");
-Console.WriteLine($"Shipping for 20 kg: {ShippingFor(20)}");
-
-double AddTax(double price)
+while (knightHp > 0 && dragonHp > 0)
 {
-    return price * 1.08;
+    Console.Write($"Attack (1) or drink a potion (2)? Potions left: {potions}. ");
+    int choice = int.Parse(Console.ReadLine());
+
+    if (choice == 2 && potions > 0)
+    {
+        knightHp = Heal(knightHp, 15, 50);
+        potions = potions - 1;
+        Console.WriteLine($"You drink a potion. Knight: {knightHp} HP, {Status(knightHp)}.");
+    }
+    else
+    {
+        int hit = Damage(knightAttack + Roll(6), dragonDefense);
+        dragonHp = dragonHp - hit;
+        Console.WriteLine($"You hit the dragon for {hit}. Dragon: {dragonHp} HP, {Status(dragonHp)}.");
+    }
+
+    if (dragonHp > 0)
+    {
+        int bite = Damage(dragonAttack + Roll(6), knightDefense);
+        knightHp = knightHp - bite;
+        Console.WriteLine($"The dragon bites you for {bite}. Knight: {knightHp} HP, {Status(knightHp)}.");
+    }
 }
 
-double ApplyDiscount(double price, int percent)
+if (knightHp > 0)
 {
-    return price - price * percent / 100;
+    Console.WriteLine("The dragon is defeated. The pass is open!");
+}
+else
+{
+    Console.WriteLine("The knight falls. The dragon keeps the pass.");
 }
 
-// Write a method named ShippingFor here. It takes a double, weight,
-//   and returns an int: 0 if the weight is under 1,
-//   5 if it is under 10, and 12 otherwise.`;
+int Damage(int attack, int defense)
+{
+    if (attack <= defense)
+    {
+        return 1;
+    }
+
+    return attack - defense;
+}
+
+string Status(int hp)
+{
+    if (hp <= 0)
+    {
+        return "defeated";
+    }
+
+    if (hp < 15)
+    {
+        return "barely standing";
+    }
+
+    if (hp < 40)
+    {
+        return "wounded";
+    }
+
+    return "steady";
+}
+
+int Roll(int sides)
+{
+    return Random.Shared.Next(1, sides + 1);
+}
+
+// Write a method named Heal here. It takes the knight's hp, the amount
+//   a potion heals, and the knight's maxHp, and returns the new hp --
+//   hp plus the amount, but never more than maxHp.`;
 
 const NotationCs = `double total = AddTax(20);
 
@@ -180,13 +323,40 @@ const NotationExam = `PROCEDURE addTax(price)
 
 total ← addTax(20)`;
 
-const ExampleOutput = `Discounted: 40.00
-Final: 43.20
-Same final, one line: 43.20
-Two items, taxed: 59.40
-Shipping for 0.5 kg: 0
-Shipping for 4 kg: 5
-Shipping for 20 kg: 12`;
+const ExampleOutput = `A dragon blocks the mountain pass.
+Attack (1) or drink a potion (2)? Potions left: 3. 1 [Enter]
+You hit the dragon for 8. Dragon: 72 HP, steady.
+The dragon bites you for 8. Knight: 42 HP, steady.
+Attack (1) or drink a potion (2)? Potions left: 3. 1 [Enter]
+You hit the dragon for 11. Dragon: 61 HP, steady.
+The dragon bites you for 5. Knight: 37 HP, wounded.
+Attack (1) or drink a potion (2)? Potions left: 3. 1 [Enter]
+You hit the dragon for 9. Dragon: 52 HP, steady.
+The dragon bites you for 6. Knight: 31 HP, wounded.
+Attack (1) or drink a potion (2)? Potions left: 3. 1 [Enter]
+You hit the dragon for 6. Dragon: 46 HP, steady.
+The dragon bites you for 9. Knight: 22 HP, wounded.
+Attack (1) or drink a potion (2)? Potions left: 3. 1 [Enter]
+You hit the dragon for 9. Dragon: 37 HP, wounded.
+The dragon bites you for 5. Knight: 17 HP, wounded.
+Attack (1) or drink a potion (2)? Potions left: 3. 2 [Enter]
+You drink a potion. Knight: 32 HP, wounded.
+The dragon bites you for 9. Knight: 23 HP, wounded.
+Attack (1) or drink a potion (2)? Potions left: 2. 1 [Enter]
+You hit the dragon for 11. Dragon: 26 HP, wounded.
+The dragon bites you for 10. Knight: 13 HP, barely standing.
+Attack (1) or drink a potion (2)? Potions left: 2. 1 [Enter]
+You hit the dragon for 7. Dragon: 19 HP, wounded.
+The dragon bites you for 7. Knight: 6 HP, barely standing.
+Attack (1) or drink a potion (2)? Potions left: 2. 2 [Enter]
+You drink a potion. Knight: 21 HP, wounded.
+The dragon bites you for 7. Knight: 14 HP, barely standing.
+Attack (1) or drink a potion (2)? Potions left: 1. 1 [Enter]
+You hit the dragon for 9. Dragon: 10 HP, barely standing.
+The dragon bites you for 8. Knight: 6 HP, barely standing.
+Attack (1) or drink a potion (2)? Potions left: 1. 1 [Enter]
+You hit the dragon for 10. Dragon: 0 HP, defeated.
+The dragon is defeated. The pass is open!`;
 //#endregion
 ---
 
@@ -585,10 +755,12 @@ Shipping for 20 kg: 12`;
           <h2>Build</h2>
 
           <p>
-            Today you run the till at the space center gift shop in a new
-            program named <b class="text-sn-theme">2-3-gift-shop</b>. Tax,
-            discounts, and shipping are each worked out by a method that hands
-            its answer back, and the main program decides what to show.
+            Today you fight a dragon in a new program named{" "}
+            <b class="text-sn-theme">2-3-dragon-duel</b>. A knight and a dragon
+            trade blows until one of them falls, and every number in the fight
+            &mdash; each hit, each roll of the dice, each potion &mdash; is worked
+            out by a method that hands its answer back. <b>The dragon is stronger
+            than you.</b> By the end, you will need a plan to beat it.
           </p>
 
           <div class="alert alert-secondary" role="note">
@@ -607,38 +779,55 @@ Shipping for 20 kg: 12`;
 
           <hr class="my-4" />
 
-          <h3>Task 1: Keep the Promise</h3>
+          <h3>Task 1: How Hard Does It Hit?</h3>
           <ul>
-            <li>Write the code below and run it.</li>
             <li>
-              <b class="text-sn-theme">
-                Change line 6 to <code>Console.WriteLine(price * 1.08);</code>
-              </b>{" "}
-              &mdash; print instead of return &mdash; and run it. Write down the
-              error code and what it said.
+              <code>Damage</code> takes an attack and a defense and returns how
+              much damage gets through: the attack minus the defense. A blow too
+              weak to get through still does <b>1</b>, so the first{" "}
+              <code>if</code> returns early.
             </li>
             <li>
-              Now also change <code>double</code> to <code>void</code> on line 4,
-              and run it again. <b>Write down the new error, and its line.</b>{" "}
-              Then put both lines back the way they were.
+              Write the code below and run it. <b>Before you run it</b>, work out
+              both numbers by hand and write them down.
+            </li>
+            <li>
+              <b class="text-sn-theme">
+                Delete the line <code>return attack - defense;</code>
+              </b>{" "}
+              and run it. Write down the error code and what it said. Put the
+              line back.
+            </li>
+            <li>
+              Now change <code>int</code> to <code>void</code> in the header of{" "}
+              <code>Damage</code> and run it. <b>Write down the error on line
+              4</b>, and what the error on line 14 says about{" "}
+              <code>return</code>. Then change it back to <code>int</code>.
             </li>
           </ul>
 
-          <Code code={Task1} frame="code" lang="csharp" title="2-3-gift-shop" />
+          <Code code={Task1} frame="code" lang="csharp" title="2-3-dragon-duel" />
 
           <hr class="my-4" />
 
-          <h3>Task 2: One Method&#39;s Answer Into Another</h3>
+          <h3>Task 2: How Is It Doing?</h3>
           <ul>
             <li>
-              Replace the main program with the four lines shown, and add{" "}
-              <code>ApplyDiscount</code> below <code>AddTax</code>. It takes a
-              price and a percentage off, and returns the new price.
+              <code>Status</code> turns a number of hit points into a word the
+              player can read at a glance. It returns a <code>string</code>, and
+              it checks from the bottom up with early returns.
             </li>
             <li>
-              <b>Before you run it, work out both answers by hand</b>: 20% off
-              50, then 8% tax on that. Write your two numbers down, then run it
-              and compare.
+              Add <code>Status</code> below <code>Damage</code>, and the four test
+              lines to the main program.{" "}
+              <b>Before you run it, write down the word you expect for each of the
+              four</b>. Then run it and compare.
+            </li>
+            <li>
+              The four test values are one from each band &mdash; that is on
+              purpose. Then try <code>Status(40)</code> and{" "}
+              <code>Status(15)</code>, the two boundaries, and write down which
+              band each one landed in.
             </li>
           </ul>
 
@@ -646,27 +835,29 @@ Shipping for 20 kg: 12`;
             code={Task2}
             frame="code"
             lang="csharp"
-            title="2-3-gift-shop"
-            ins={{ range: "1-4, 11-14" }}
+            title="2-3-dragon-duel"
+            ins={{ range: "9-13, 24-43" }}
           />
 
           <hr class="my-4" />
 
-          <h3>Task 3: Calls Inside Calls</h3>
+          <h3>Task 3: The Fight</h3>
           <ul>
             <li>
-              Add the four new lines. Line 6 puts one call <b>inside</b> another:{" "}
-              <code>ApplyDiscount(50, 20)</code> runs first and becomes 40, and
-              that 40 is the argument to <code>AddTax</code>.
+              <b>Replace the main program</b> with the fight shown below, and add{" "}
+              <code>Roll</code> at the bottom. <code>Roll(6)</code> returns a
+              random number from 1 to 6, like a die &mdash; Activity 1.15&#39;s{" "}
+              <code>Next</code> with its <code>+ 1</code>.
             </li>
             <li>
-              Run it and check that line 6 gives the same final price as Task 2
-              did in two steps.
+              Look at line 14: <code>knightAttack + Roll(6)</code> is worked out
+              first, and <b>that sum is the argument to <code>Damage</code></b>. A
+              call inside a call, inside arithmetic.
             </li>
             <li>
-              Line 9 adds two returned values together. <b>Write down what the
-              total would print as without <code>:F2</code></b> &mdash; take the{" "}
-              <code>:F2</code> out of line 10 to find out, then put it back.
+              <b>Run it and press Enter to swing</b> until the fight ends. Play
+              twice, and write down how each fight ended and how much HP the
+              dragon had left.
             </li>
           </ul>
 
@@ -674,28 +865,30 @@ Shipping for 20 kg: 12`;
             code={Task3}
             frame="code"
             lang="csharp"
-            title="2-3-gift-shop"
-            ins={{ range: "6-7, 9-10" }}
+            title="2-3-dragon-duel"
+            ins={{ range: "1-2, 4-5, 8, 10-12, 14-33, 64-68" }}
           />
 
           <hr class="my-4" />
 
-          <h3>Task 4: A Method That Decides</h3>
+          <h3>Task 4: Potions</h3>
           <ul>
             <li>
-              Add the three shipping lines to the main program. It will not
-              build until <code>ShippingFor</code> exists.
+              The knight now carries three potions. Each turn, choose to attack or
+              to drink one. Make the changes to the main program shown below.
             </li>
             <li>
-              Replace the comments with <code>ShippingFor</code>. Its return type
-              is <code>int</code> and its parameter is a <code>double</code>.
-              Use early returns, like the deck&#39;s <code>Grade</code> method:
-              check the lightest band first.
+              <b>Replace the comments at the bottom with <code>Heal</code></b>. It
+              takes the knight&#39;s HP, the amount a potion heals, and the
+              knight&#39;s maximum HP, and returns the new HP: the HP plus the
+              amount, <b>but never more than the maximum</b>. A potion at 45 HP
+              gives 50, not 60.
             </li>
             <li>
-              Run it and check all three weights against the Checkpoint.{" "}
-              <b>0.5 is there on purpose</b> &mdash; it is the weight that
-              catches a method with its checks in the wrong order.
+              <b class="text-sn-theme">Play until you beat the dragon</b>, and
+              write down the knight&#39;s HP at the end. Then write one sentence
+              on <i>when</i> it is worth drinking a potion. Drinking all three at
+              the start almost never wins.
             </li>
           </ul>
 
@@ -703,8 +896,8 @@ Shipping for 20 kg: 12`;
             code={Task4}
             frame="code"
             lang="csharp"
-            title="2-3-gift-shop"
-            ins={{ range: "12-14, 26-28" }}
+            title="2-3-dragon-duel"
+            ins={{ range: "7, 9, 13-14, 16-27, 81-83" }}
           />
 
           <hr class="my-4" />
@@ -718,17 +911,18 @@ Shipping for 20 kg: 12`;
 
           <ol>
             <li>
-              In <code>ShippingFor</code>, delete the last line,{" "}
-              <code>return 12;</code>.
+              In <code>Status</code>, delete the last line,{" "}
+              <code>return "steady";</code>.
             </li>
             <li>
-              In <code>AddTax</code>, add{" "}
-              <code>Console.WriteLine("Tax added.");</code> on a new line right
-              after the <code>return</code>, still inside the braces.
+              In <code>Damage</code>, add <code>Console.WriteLine("Ouch.");</code>{" "}
+              on a new line right after <code>return attack - defense;</code>,
+              still inside the braces. Then play a few turns.
             </li>
             <li>
-              In <code>ShippingFor</code>, swap the two <code>if</code> blocks,
-              so <code>weight &lt; 10</code> is checked first.
+              In <code>Status</code>, swap the <code>hp &lt; 15</code> block and
+              the <code>hp &lt; 40</code> block, so 40 is checked first. Play
+              until the knight drops below 15 HP, and read the word.
             </li>
           </ol>
 
@@ -737,10 +931,10 @@ Shipping for 20 kg: 12`;
               One will not build, one builds with a warning, and one builds
               cleanly and gives a wrong answer.
             </b>{" "}
-            Say which is which. For the error, say which path through{" "}
-            <code>ShippingFor</code> had no <code>return</code>. For the wrong
-            answer, say which weight is wrong and why the other two are still
-            right.
+            Say which is which. For the error, say which HP values would take the
+            path through <code>Status</code> that has no <code>return</code>. For
+            the wrong answer, say which HP values get the wrong word and why the
+            rest are still right.
           </p>
 
           <p>
@@ -750,20 +944,23 @@ Shipping for 20 kg: 12`;
 
           <hr class="my-4" />
 
-          <h3>Challenge (Optional): The Whole Order</h3>
+          <h3>Challenge (Optional): Critical Hits</h3>
           <ul>
             <li>
-              Write a method <code>OrderTotal</code> that takes a price, a
-              percentage off, and a weight, and returns the discounted, taxed
-              price <b>plus</b> the shipping.
+              Write a method <code>IsCritical</code> that takes no parameters and
+              returns a <code>bool</code>: <code>true</code> one time in ten. Its
+              body is one <code>return</code> line that uses <code>Roll</code>.
             </li>
             <li>
-              Its body should be one <code>return</code> line that calls the
-              other three methods. No new arithmetic is needed.
+              When the knight attacks and <code>IsCritical()</code> is{" "}
+              <code>true</code>, double the hit and print{" "}
+              <code>Critical hit!</code> before the hit line.
             </li>
             <li>
-              Print <code>OrderTotal(50, 20, 4)</code> with <code>:F2</code>, and
-              check it by hand.
+              A method that returns a <code>bool</code> can go straight into an{" "}
+              <code>if</code>, the same way a returned number went into
+              arithmetic. Play a few fights and check that crits happen, but not
+              often.
             </li>
           </ul>
         </section>
@@ -812,7 +1009,7 @@ Shipping for 20 kg: 12`;
           <p>
             The reference sheet says <code>RETURN</code> may appear at any point
             in a procedure and causes an immediate return. <b>Early returns work
-            the same way on the exam as in your <code>ShippingFor</code></b>, and
+            the same way on the exam as in your <code>Status</code></b>, and
             a line after a <code>RETURN</code> never runs there either &mdash;
             but no warning will point it out.
           </p>
@@ -824,7 +1021,10 @@ Shipping for 20 kg: 12`;
         <section id="checkpoint">
           <h2>Checkpoint</h2>
 
-          <p>The finished program&#39;s output.</p>
+          <p>
+            One real fight from the finished program, won with one potion
+            left. Your rolls will be different.
+          </p>
 
           <Code
             code={ExampleOutput}
@@ -833,18 +1033,21 @@ Shipping for 20 kg: 12`;
             showLineNumbers={false}
             title="Example Output"
             mark={[
-              { label: "Returned, then formatted by the main program", range: "1-4" },
-              { label: "ShippingFor", range: "5-7" },
+              { label: "Heal", range: "18" },
+              { label: "Heal", range: "27" },
             ]}
           />
 
           <ul class="mt-4">
             <li>No method prints; every line of output comes from the main program</li>
-            <li>The final price matches the one you worked out by hand: 43.20</li>
-            <li><code>ShippingFor</code> gives 0, 5, and 12 for the three weights</li>
             <li>
-              You recorded both Task 1 errors, the Task 3 total without{" "}
-              <code>:F2</code>, and all three Task 5 results
+              <code>Status</code> gives the right word in all four bands, and you
+              recorded where 40 and 15 land
+            </li>
+            <li><code>Heal</code> never takes the knight above 50 HP</li>
+            <li>
+              You recorded both Task 1 errors, a win with the knight&#39;s final
+              HP, your potion plan, and all three Task 5 results
             </li>
           </ul>
         </section>
@@ -859,19 +1062,19 @@ Shipping for 20 kg: 12`;
 
           <ol>
             <li>
-              The first demo&#39;s <code>AddTax</code> printed its answer, and
-              Task 1&#39;s returned it. Name two things the main program can do
-              with a returned value that it cannot do with a printed one.
+              <code>Damage</code> hands back a number instead of printing it.
+              Name two things your duel does with that number that it could not
+              do if <code>Damage</code> printed it instead.
             </li>
             <li>
-              Deleting <code>return 12;</code> gave &ldquo;not all code paths
-              return a value.&rdquo; Explain what a code path is, and which
-              weights would have taken the path with no <code>return</code>.
+              Deleting <code>return "steady";</code> gave &ldquo;not all code
+              paths return a value.&rdquo; Explain what a code path is, and which
+              HP values would have taken the path with no <code>return</code>.
             </li>
             <li>
-              Swapping the two checks was wrong for 0.5 and right for 4 and 20.
-              Explain why, and what that says about choosing values to test a
-              method with.
+              Swapping two checks in <code>Status</code> gave the wrong word below
+              15 HP and the right word everywhere else. Explain why, and what
+              that says about choosing values to test a method with.
             </li>
           </ol>
         </section>
@@ -886,11 +1089,12 @@ Shipping for 20 kg: 12`;
 
           <ol>
             <li>
-              Your <b class="text-sn-theme">2-3-gift-shop</b> program file.
+              Your <b class="text-sn-theme">2-3-dragon-duel</b> program file.
             </li>
             <li>
-              Both Task 1 errors, your Task 2 hand calculation, and the Task 3
-              total without <code>:F2</code>.
+              Both Task 1 errors and your hand calculation, your Task 2
+              predictions, your two Task 3 fights, and your Task 4 win with your
+              potion plan.
             </li>
             <li>All three Task 5 results, with which is which.</li>
             <li>Your three reflection answers.</li>
