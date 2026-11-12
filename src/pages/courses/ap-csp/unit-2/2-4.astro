@@ -6,7 +6,9 @@ import { Image } from "astro:assets";
 import TargetImage from "../../../../assets/courses/ap-csp/img/lab-2-4-target.png";
 import DotsImage from "../../../../assets/courses/ap-csp/img/lab-2-4-dots.png";
 import FixedCanopyImage from "../../../../assets/courses/ap-csp/img/lab-2-4-fixed-canopy.png";
-import SwappedImage from "../../../../assets/courses/ap-csp/img/lab-2-4-swapped.png";
+import SkylineImage from "../../../../assets/courses/ap-csp/img/lab-2-4-skyline.png";
+import FiveFloorsImage from "../../../../assets/courses/ap-csp/img/lab-2-4-five-floors.png";
+import TallThinImage from "../../../../assets/courses/ap-csp/img/lab-2-4-tall-thin.png";
 import { Code } from "astro-expressive-code/components";
 
 //#region CodeSnippets
@@ -52,89 +54,113 @@ const Task1 = `#:package Raylib-cs@8.0.0
 
 using Raylib_cs;
 
-Raylib.InitWindow(800, 450, "Forest");
+Raylib.InitWindow(800, 450, "Skyline");
 Raylib.SetTargetFPS(60);
 
 while (!Raylib.WindowShouldClose())
 {
     Raylib.BeginDrawing();
-    Raylib.ClearBackground(Color.Black);
+    Raylib.ClearBackground(Color.DarkBlue);
+    Raylib.DrawRectangle(0, 400, 800, 50, Color.Black);
 
-    DrawDot(200, 225, 40);
-    DrawDot(400, 225, 90);
-    DrawDot(600, 225, 150);
+    DrawBuilding(80, 100, 6);
+    DrawBuilding(250, 70, 11);
+    DrawBuilding(400, 130, 4);
 
     Raylib.EndDrawing();
 }
 
 Raylib.CloseWindow();
 
-void DrawDot(int x, int y, int size)
+void DrawBuilding(int x, int width, int floors)
 {
-    Raylib.DrawCircle(x, y, size / 2, Color.SkyBlue);
+    int height = floors * 30;
+    int top = 400 - height;
+
+    Raylib.DrawRectangle(x, top, width, height, Color.Gray);
 }`;
 
 const Task2 = `#:package Raylib-cs@8.0.0
 
 using Raylib_cs;
 
-Raylib.InitWindow(800, 450, "Forest");
+Raylib.InitWindow(800, 450, "Skyline");
 Raylib.SetTargetFPS(60);
 
 while (!Raylib.WindowShouldClose())
 {
     Raylib.BeginDrawing();
-    Raylib.ClearBackground(Color.Black);
-    Raylib.DrawRectangle(0, 340, 800, 110, Color.DarkGreen);
+    Raylib.ClearBackground(Color.DarkBlue);
+    Raylib.DrawRectangle(0, 400, 800, 50, Color.Black);
 
-    DrawTree(160, 260, 80);
-    DrawTree(400, 200, 140);
-    DrawTree(640, 280, 60);
+    DrawBuilding(80, 100, 6);
+    DrawBuilding(250, 70, 11);
+    DrawBuilding(400, 130, 4);
 
     Raylib.EndDrawing();
 }
 
 Raylib.CloseWindow();
 
-void DrawTree(int x, int y, int size)
+void DrawBuilding(int x, int width, int floors)
 {
-    Raylib.DrawRectangle(x - size / 10, y, size / 5, size, Color.Brown);
-    Raylib.DrawCircle(x, y, size / 2, Color.Lime);
+    int height = floors * 30;
+    int top = 400 - height;
+
+    Raylib.DrawRectangle(x, top, width, height, Color.Gray);
+
+    for (int floor = 0; floor < floors; floor++)
+    {
+        for (int col = 0; col < width / 30; col++)
+        {
+            Raylib.DrawRectangle(x + 10 + col * 30, top + 8 + floor * 30, 15, 15, Color.Yellow);
+        }
+    }
 }`;
 
 const Task3 = `#:package Raylib-cs@8.0.0
 
 using Raylib_cs;
 
-Raylib.InitWindow(800, 450, "Forest");
+Raylib.InitWindow(800, 450, "Skyline");
 Raylib.SetTargetFPS(60);
 
 while (!Raylib.WindowShouldClose())
 {
     Raylib.BeginDrawing();
-    Raylib.ClearBackground(Color.Black);
-    Raylib.DrawRectangle(0, 340, 800, 110, Color.DarkGreen);
+    Raylib.ClearBackground(Color.DarkBlue);
+    Raylib.DrawRectangle(0, 400, 800, 50, Color.Black);
 
-    DrawTree(160, 260, 80);
-    DrawTree(400, 200, 140);
-    DrawTree(640, 280, 60);
+    DrawBuilding(80, 100, 6);
+    DrawBuilding(250, 70, 11);
+    DrawBuilding(400, 130, 4);
 
-    // Task 3: give DrawTree a fourth parameter, Color leaves,
-    //   and draw a row of five trees, each a different color.
-    //   Make at least one of them a different size from the rest.
+    // Task 3: give DrawBuilding a fourth parameter, Color lights, for the
+    //   windows. Then replace these three buildings with a skyline of at
+    //   least six, at least two different heights and two different colors.
 
     Raylib.EndDrawing();
 }
 
 Raylib.CloseWindow();
 
-void DrawTree(int x, int y, int size)
+void DrawBuilding(int x, int width, int floors)
 {
-    Raylib.DrawRectangle(x - size / 10, y, size / 5, size, Color.Brown);
-    Raylib.DrawCircle(x, y, size / 2, Color.Lime);
+    int height = floors * 30;
+    int top = 400 - height;
+
+    Raylib.DrawRectangle(x, top, width, height, Color.Gray);
+
+    for (int floor = 0; floor < floors; floor++)
+    {
+        for (int col = 0; col < width / 30; col++)
+        {
+            Raylib.DrawRectangle(x + 10 + col * 30, top + 8 + floor * 30, 15, 15, Color.Yellow);
+        }
+    }
 }`;
 
-const ColorCall = `DrawTree(250, 280, 60, Color.Orange);`;
+const ColorCall = `DrawBuilding(420, 90, 8, Color.Orange);`;
 //#endregion
 ---
 
@@ -155,21 +181,23 @@ const ColorCall = `DrawTree(250, 280, 60, Color.Orange);`;
 
           <div class="text-center my-4">
             <Image
-              src={TargetImage}
-              alt="A black sky over a strip of dark green ground, with three trees of different sizes standing on it, each a brown trunk under a round green canopy"
+              src={SkylineImage}
+              alt="A dark blue night sky over a black street, with three gray buildings of different widths and heights, every floor lit with rows of yellow windows"
               width={600}
               class="img-fluid rounded"
             />
           </div>
 
           <p>
-            By the end of <b>Task 2</b>, one method draws all three trees. The
-            trunk&#39;s width and height and the canopy&#39;s size are all worked
-            out <i>from</i> one number, so a bigger tree is bigger all over.
+            By the end of <b>Task 2</b>, one method draws all three buildings.
+            You give it where the building stands, how wide it is, and how many
+            floors it has. <b>The method works out the rest</b> &mdash; how tall
+            it is, where its roof goes, and how many windows to light on every
+            floor.
           </p>
 
           <p class="text-body-secondary">
-            <b>Task 3 is not shown.</b> That one is yours to work out.
+            <b>Task 3 is not shown.</b> That city is yours to design.
           </p>
         </section>
 
@@ -456,9 +484,12 @@ const ColorCall = `DrawTree(250, 280, 60, Color.Orange);`;
           <h2>Build</h2>
 
           <p>
-            Today you plant a forest in a new program named{" "}
-            <b class="text-sn-theme">2-4-forest</b>. Every tree in it comes from
-            one method, and every difference between them is an argument.
+            Today you build a city at night in a new program named{" "}
+            <b class="text-sn-theme">2-4-skyline</b>. Every building comes from
+            one method. The deck&#39;s trees used their parameters for sizes;{" "}
+            <b>your buildings use them to decide how many times a loop
+            runs</b>, so a bigger argument means more windows, not just a bigger
+            shape.
           </p>
 
           <div class="alert alert-secondary" role="note">
@@ -477,46 +508,52 @@ const ColorCall = `DrawTree(250, 280, 60, Color.Orange);`;
 
           <hr class="my-4" />
 
-          <h3>Task 1: Three Dials</h3>
+          <h3>Task 1: Buildings That Stand on the Street</h3>
           <ul>
             <li>
-              Write the program below and run it. You should see the three
-              circles from the deck. <b>The method goes below{" "}
-              <code>Raylib.CloseWindow();</code></b>, at the very bottom, the same
-              as every method in this course.
+              Write the program below and run it. <code>DrawBuilding</code> takes
+              a position, a width, and a number of floors. Each floor is 30
+              pixels tall, so the method works out the <code>height</code>, and
+              from that the <code>top</code> of the building:{" "}
+              <b>400, the street, minus the height</b>.
+            </li>
+            <li>
+              The method goes below <code>Raylib.CloseWindow();</code>, at the
+              very bottom, the same as every method in this course.
             </li>
             <li>
               <b class="text-sn-theme">
-                Change the last argument of the middle call to <code>200</code>
+                Change the last building from 4 floors to 8
               </b>{" "}
-              and run it. Write down what changed, and how many numbers you
-              edited. Then put it back to <code>90</code>.
+              and run it. Write down which way it grew &mdash; up or down &mdash;
+              and which line of the method made that happen. Put it back to 4.
             </li>
           </ul>
 
-          <Code code={Task1} frame="code" lang="csharp" title="2-4-forest" />
+          <Code code={Task1} frame="code" lang="csharp" title="2-4-skyline" />
 
           <hr class="my-4" />
 
-          <h3>Task 2: Something Worth Drawing</h3>
+          <h3>Task 2: Turn the Lights On</h3>
           <ul>
             <li>
-              Replace <code>DrawDot</code> and its calls with{" "}
-              <code>DrawTree</code> and the ground, as shown. Run it and compare
-              it with the picture at the top of this page.
+              Add the two loops to the bottom of <code>DrawBuilding</code>. The
+              outer loop runs <b>once per floor</b>; the inner loop draws{" "}
+              <b>one window every 30 pixels across</b>, so{" "}
+              <code>width / 30</code> windows per floor. Activity 1.21&#39;s
+              nested loops, inside a method.
             </li>
             <li>
-              <b>Nothing in the body is typed in except the colors.</b> The
-              trunk&#39;s left edge, width, and height and the canopy&#39;s
-              radius are all worked out from the three parameters.
+              Run it and compare it with the picture at the top of this page.{" "}
+              <b>Count the windows on the widest building</b> and check the count
+              against <code>width / 30</code>.
             </li>
             <li>
               <b class="text-sn-theme">
-                Change the middle tree&#39;s size from 140 to 100
+                Change the middle building&#39;s width from 70 to 100
               </b>{" "}
-              and run it. Check that the trunk got thinner as well as shorter.
-              Then write down what you would also have to change so that its
-              trunk still meets the ground, and put it back to 140.
+              and run it. Write down how many windows each floor has now, and
+              why. Then put it back to 70.
             </li>
           </ul>
 
@@ -524,30 +561,31 @@ const ColorCall = `DrawTree(250, 280, 60, Color.Orange);`;
             code={Task2}
             frame="code"
             lang="csharp"
-            title="2-4-forest"
-            ins={{ range: "12, 14-16, 23, 25-26" }}
+            title="2-4-skyline"
+            ins={{ range: "29-36" }}
           />
 
           <hr class="my-4" />
 
-          <h3>Task 3: Your Own Dial</h3>
+          <h3>Task 3: Your City</h3>
           <ul>
             <li>
-              Give <code>DrawTree</code> a fourth parameter,{" "}
-              <code>Color leaves</code>, and use it for the canopy instead of{" "}
-              <code>Color.Lime</code>. A call then looks like this:{" "}
+              Give <code>DrawBuilding</code> a fourth parameter,{" "}
+              <code>Color lights</code>, and use it for the windows instead of{" "}
+              <code>Color.Yellow</code>. A call then looks like this:{" "}
               <code>{ColorCall}</code>
             </li>
             <li>
-              Replace the comment with a row of <b>five</b> trees, each a
-              different color. Raylib has many named colors:{" "}
-              <code>Color.Orange</code>, <code>Color.Gold</code>,{" "}
-              <code>Color.Pink</code>, <code>Color.Purple</code>, and more.
+              Replace the three buildings with <b>a skyline of at least six</b>,
+              using at least two different heights and two different window
+              colors. Raylib has many named colors: <code>Color.Gold</code>,{" "}
+              <code>Color.SkyBlue</code>, <code>Color.Orange</code>,{" "}
+              <code>Color.Pink</code>, and more.
             </li>
             <li>
-              <b>Make at least one tree a different size</b>, and keep every trunk
-              on the ground. Delete the three original calls when your row is
-              working.
+              <b>Nothing may overlap or run off the right edge</b>, which is at
+              x = 800. Each building&#39;s <code>x</code> plus its width tells
+              you where the next one can start.
             </li>
           </ul>
 
@@ -555,8 +593,8 @@ const ColorCall = `DrawTree(250, 280, 60, Color.Orange);`;
             code={Task3}
             frame="code"
             lang="csharp"
-            title="2-4-forest"
-            ins={{ range: "18-20" }}
+            title="2-4-skyline"
+            ins={{ range: "17-20" }}
           />
 
           <hr class="my-4" />
@@ -571,45 +609,41 @@ const ColorCall = `DrawTree(250, 280, 60, Color.Orange);`;
 
           <ol>
             <li>
-              In <code>DrawTree</code>, change <code>size / 2</code> to the number{" "}
-              <code>50</code>.
+              In <code>DrawBuilding</code>&#39;s outer loop, change{" "}
+              <code>floor &lt; floors</code> to <code>floor &lt; 5</code>.
             </li>
             <li>
-              Put it back. In the first call, swap the first two arguments, so it
-              reads <code>DrawTree(260, 160, 80);</code>.
+              Put it back. In the first call, swap the last two arguments, so it
+              reads <code>DrawBuilding(80, 6, 100);</code>.
             </li>
           </ol>
 
           <p>
             <b class="text-sn-theme">Neither change gives an error.</b> For each
-            one, say what is wrong with the picture, and which number the method
-            used that it should not have.
+            one, say what is wrong with the picture, building by building, and
+            which number the method used that it should not have. Number 1 has
+            something in the street that should not be there.
           </p>
 
           <hr class="my-4" />
 
-          <h3>Challenge (Optional): A Dial That Changes the Shape</h3>
+          <h3>Challenge (Optional): A Dial That Adds Something</h3>
           <ul>
             <li>
-              Add a <code>bool pine</code> parameter. When it is{" "}
-              <code>true</code>, draw the canopy as a triangle instead of a
-              circle, with <code>Raylib.DrawTriangle</code>, which takes three
-              corner points.
+              Add a <code>bool antenna</code> parameter. When it is{" "}
+              <code>true</code>, draw an antenna on the roof: a line straight up
+              from the middle of the roof, 40 pixels tall, with a small red
+              light on top.
             </li>
             <li>
-              Each corner is a <code>Vector2</code>:{" "}
-              <code>new Vector2(x, y - size / 2)</code> is the top. You will need{" "}
-              <code>using System.Numerics;</code> at the top of the file.
+              <code>Raylib.DrawLine(x1, y1, x2, y2, color)</code> draws a line
+              between two points. The middle of the roof is{" "}
+              <code>x + width / 2</code>, and the roof is at <code>top</code>.
             </li>
             <li>
-              <b>Raylib draws a triangle only if its corners are listed
-              counterclockwise</b>: top, then bottom-left, then bottom-right. In
-              the other order it draws nothing at all, with no error. Try both.
-            </li>
-            <li>
-              This parameter changes <i>which</i> shape is drawn, not just its
-              size or place. That is the strongest kind of &ldquo;effect on the
-              functionality&rdquo; there is.
+              Give only your tallest building an antenna. This parameter decides
+              whether something is drawn at all &mdash; the strongest kind of
+              &ldquo;effect on the functionality&rdquo; there is.
             </li>
           </ul>
         </section>
@@ -628,36 +662,39 @@ const ColorCall = `DrawTree(250, 280, 60, Color.Orange);`;
           <div class="row g-4 my-4 justify-content-center">
             <div class="col-md-6 text-center">
               <Image
-                src={FixedCanopyImage}
-                alt="Three trees with trunks of different sizes and canopies that are all exactly the same size"
+                src={FiveFloorsImage}
+                alt="The skyline with every building lit for exactly five rows: the tall tower is dark below its top five floors, and the short building has a row of yellow windows floating in the black street below it"
                 width={400}
                 class="img-fluid rounded"
               />
               <p class="text-body-secondary mt-2 mb-0">
-                Task 4, change 1 &mdash; the canopy ignores <code>size</code>
+                Task 4, change 1 &mdash; the loop ignores <code>floors</code>
               </p>
             </div>
             <div class="col-md-6 text-center">
               <Image
-                src={SwappedImage}
-                alt="The same forest, except the left tree has moved right and up so that it floats in the sky with its trunk well above the ground"
+                src={TallThinImage}
+                alt="The skyline with the first building replaced by a thin gray line running from the street off the top of the window, with no windows at all"
                 width={400}
                 class="img-fluid rounded"
               />
               <p class="text-body-secondary mt-2 mb-0">
-                Task 4, change 2 &mdash; <code>x</code> and <code>y</code>{" "}
-                swapped
+                Task 4, change 2 &mdash; <code>width</code> and{" "}
+                <code>floors</code> swapped
               </p>
             </div>
           </div>
 
           <ul class="mt-4">
-            <li>One <code>DrawTree</code> method draws every tree, and it is below the main program</li>
-            <li>Every measurement in its body comes from a parameter; only the colors are typed in</li>
-            <li>Your Task 3 row has five trees in five colors, at least one a different size, all standing on the ground</li>
+            <li>One <code>DrawBuilding</code> method draws every building, and it is below the main program</li>
+            <li>Every building stands on the street, and its windows come from the two loops</li>
             <li>
-              You recorded the Task 1 change, what keeps the Task 2 trunk on the
-              ground, and both Task 4 pictures with the number that went wrong
+              Your Task 3 skyline has at least six buildings, two heights, and two
+              window colors, with nothing overlapping
+            </li>
+            <li>
+              You recorded the Task 1 and Task 2 changes, and both Task 4
+              pictures with the number that went wrong
             </li>
           </ul>
         </section>
@@ -672,20 +709,20 @@ const ColorCall = `DrawTree(250, 280, 60, Color.Orange);`;
 
           <ol>
             <li>
-              Which of your <code>DrawTree</code> parameters affects
+              Which of your <code>DrawBuilding</code> parameters affects
               functionality, and how would you prove it to someone in ten
               seconds?
             </li>
             <li>
-              <code>Raylib.DrawCircle</code> takes parameters too, and you have
-              called it since Lab 1. Explain why the Create task would not count it as
-              a student-developed procedure, when it would count{" "}
-              <code>DrawTree</code>.
+              <code>Raylib.DrawRectangle</code> takes parameters too, and you have
+              called it since Lab 1. Explain why the Create task would not count
+              it as a student-developed procedure, when it would count{" "}
+              <code>DrawBuilding</code>.
             </li>
             <li>
-              Task 4&#39;s swapped call drew a tree in the wrong place with no
-              error. Use what Activity 2.2 showed about arguments to explain why
-              C# could not catch it.
+              Task 4&#39;s swapped call drew a building six pixels wide and a
+              hundred floors tall, with no error. Use what Activity 2.2 showed
+              about arguments to explain why C# could not catch it.
             </li>
           </ol>
         </section>
@@ -700,12 +737,10 @@ const ColorCall = `DrawTree(250, 280, 60, Color.Orange);`;
 
           <ol>
             <li>
-              Your <b class="text-sn-theme">2-4-forest</b> program file, with
-              your Task 3 row of five trees.
+              Your <b class="text-sn-theme">2-4-skyline</b> program file, with
+              your Task 3 city.
             </li>
-            <li>
-              A screenshot of your Task 3 forest.
-            </li>
+            <li>A screenshot of your Task 3 skyline.</li>
             <li>
               Your Task 1 and Task 2 notes, and both Task 4 results with the
               number that went wrong in each.
