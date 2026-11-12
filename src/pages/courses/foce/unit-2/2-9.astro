@@ -7,6 +7,14 @@ import { Code } from "astro-expressive-code/components";
 
 import Tmp36CircuitDiagram from "../../../../assets/courses/foce/img/tmp36-circuit-diagram.svg";
 import RedBoardPinA1 from "../../../../assets/courses/foce/img/redboard-rp2350-pin-a1.svg";
+import Breadboard from "../../../../assets/courses/foce/img/breadboard-base.svg";
+import BuildTmp36 from "../../../../assets/courses/foce/img/breadboard-build-tmp36.svg";
+import Bar0 from "../../../../assets/courses/foce/img/led-array-bar-0.svg";
+import Bar1 from "../../../../assets/courses/foce/img/led-array-bar-1.svg";
+import Bar2 from "../../../../assets/courses/foce/img/led-array-bar-2.svg";
+import Bar3 from "../../../../assets/courses/foce/img/led-array-bar-3.svg";
+
+const barFrames = [Bar0, Bar1, Bar2, Bar3];
 
 //#region CodeSnippets
 const Figure1 = `14299`;
@@ -302,8 +310,10 @@ raw: 14522   volts: 0.731   C: 23.1`;
           <h2>Build</h2>
 
           <p>
-            Leave the three LEDs and the potentiometer wired. Create a new
-            MicroPython program named{" "}
+            Keep the blue, green, and red LEDs wired: Task 5 turns them into a
+            temperature bar. You can leave the knob, the button, and its 10K
+            resistor on the board, but today's circuit doesn't use them, so the
+            pictures leave them out. Create a new MicroPython program named{" "}
             <b class="text-sn-theme">2-9-temperature</b>.
           </p>
 
@@ -311,28 +321,58 @@ raw: 14522   volts: 0.731   C: 23.1`;
 
           <h3>Task 1: Read the Raw Sensor</h3>
           <ul>
-            <li>Wire the TMP36 to <code>A1</code>, with its outer legs on <code>3V3</code> and <code>GND</code>.</li>
-            <li>Print the raw reading in a loop.</li>
+            <li>Wire the TMP36: its outer legs to <code>3V3</code> and <code>GND</code>, its middle leg to <code>A1</code>.</li>
+            <li>Create it as an <code>ADC</code> and print the raw reading in a loop.</li>
             <li>Do not touch anything. Watch the number change anyway.</li>
           </ul>
 
           <p>
-            <b>Check the orientation twice before you plug in the power.</b> A
-            TMP36 wired backwards gets hot enough to burn your fingers. The
-            flat face tells you which way round it goes.
+            <code>A1</code> is on the bottom header, right next to yesterday's{" "}
+            <code>A0</code>:
           </p>
 
           <Image src={RedBoardPinA1} alt="The SparkFun IoT RedBoard RP2350 with the pin labeled A1 outlined on the bottom header" width={620} class="my-3" />
 
+          <p>
+            The TMP36 looks like a small black transistor: a half-round body
+            with one <b>flat face</b> and three legs. Unlike the knob,{" "}
+            <b>its legs are not interchangeable.</b> Hold it with the flat face
+            toward you and the legs pointing down: the left leg is power, the
+            middle leg is the signal, and the right leg is ground.
+          </p>
+
           <Image src={Tmp36CircuitDiagram} alt="Circuit diagram of a TMP36 temperature sensor with its outer legs on 3V3 and GND and its middle leg connected to analog pin A1, with a warning about checking orientation before powering up" width={560} class="my-3" />
 
-          <!-- PHOTO: TMP36 wired, flat face visible -->
-          <div
-            class="border border-secondary rounded p-4 my-3 text-center text-secondary"
-            style="border-style: dashed !important;"
-          >
-            [PHOTO PLACEHOLDER &mdash; Task 1: TMP36 Wired, Flat Face Visible]
+          <p>
+            With the USB cable unplugged, push the sensor into c12, c13, and
+            c14, with its flat face toward you (toward row e). Those columns are
+            free even if the knob and button are still on the board:
+          </p>
+
+          <table class="table table-dark table-sm my-3">
+            <thead>
+              <tr><th>Part</th><th>Where it goes</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Wire from the <code>3V3</code> pin</td><td>Top + rail (already there from 2.7 and 2.8)</td></tr>
+              <tr><td>TMP36 legs, flat face toward row e</td><td>c12, c13, c14 (the signal leg in c13)</td></tr>
+              <tr><td>Jumper for the left (power) leg</td><td>a12 to the top + rail</td></tr>
+              <tr><td>Jumper for the right (ground) leg</td><td>a14 to the top &minus; rail</td></tr>
+              <tr><td>Wire from <code>A1</code></td><td>e13 (below the signal leg)</td></tr>
+            </tbody>
+          </table>
+
+          <div class="diagram-layers my-3">
+            <Image src={Breadboard} alt="A breadboard" />
+            <Image src={BuildTmp36} alt="The three LEDs unchanged, plus a TMP36 in c12, c13, and c14 with its flat face toward row e. A red jumper runs from a12 to the top plus rail, a black jumper from a14 to the top minus rail, and a purple wire from A1 comes up from below into e13." />
           </div>
+
+          <p>
+            <b>Check the orientation twice before you plug in the USB cable.</b>{" "}
+            A TMP36 wired backwards gets hot enough to burn your fingers. If it
+            ever feels hot, unplug the cable at once, let it cool, and turn it
+            around.
+          </p>
 
           <Code code={Task1} frame="code" lang="python" title="Sensors Lie" mark={{ range: "4,7" }} />
 
@@ -386,14 +426,19 @@ raw: 14522   volts: 0.731   C: 23.1`;
             <li>Warm the sensor with your fingers and watch the bar climb.</li>
           </ul>
 
-          <Code code={Task5} frame="code" lang="python" title="Sensors Lie" mark={{ range: "11-13,32-37" }} ins={{ range: "4-8,12-13,32-37,40-45,51-52" }} />
+          <Code code={Task5} frame="code" lang="python" title="Sensors Lie" mark={{ range: "12-13,32-37" }} ins={{ range: "4-8,12-13,32-37,40-45,51-52" }} />
 
-          <!-- PHOTO: bar climbing as the sensor is warmed by hand -->
-          <div
-            class="border border-secondary rounded p-4 my-3 text-center text-secondary"
-            style="border-style: dashed !important;"
-          >
-            [PHOTO PLACEHOLDER &mdash; Task 5: Bar Climbing as the Sensor Is Warmed by Hand]
+          <p>
+            The bar works exactly as it did with the knob, only now heat drives
+            it: at <code>COOL</code> or below every LED is dark, and each step
+            warmer lights one more, in list order, until all three are lit at{" "}
+            <code>WARM</code>:
+          </p>
+
+          <div class="row row-cols-2 row-cols-md-4 g-2 my-3">
+            {barFrames.map((frame, n) => (
+              <div class="col"><Image src={frame} alt={n === 0 ? "Bar height 0: every LED dark, at COOL or below" : `Bar height ${n}: leds[0] to leds[${n - 1}] lit, the rest dark`} class="img-fluid border border-secondary rounded p-2" /></div>
+            ))}
           </div>
 
           <hr class="my-4" />

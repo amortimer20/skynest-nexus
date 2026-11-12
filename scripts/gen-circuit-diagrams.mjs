@@ -315,15 +315,48 @@ function pot() {
   ].join("\n  ");
 }
 
-// The array build: channels from..n-1, plus whatever 2.7 and 2.8 add. gnd:
-// false draws the channels alone, for a layer added over another.
-function arrayBuild({ from = 0, n = 5, gnd = true, btn = false, knob = false, channels = ARRAY_CHANNELS } = {}) {
+// 2.9's TMP36 temperature sensor, in c12, c13 and c14: columns the button
+// and knob never use, so it fits beside them if they stay on the board. Its
+// flat face points down the picture, toward the student, which puts +Vs on
+// the left (a12 up to the + rail) and GND on the right (a14 up to the − rail).
+// The signal leaves the middle leg from e13 and runs straight down to the
+// RedBoard's bottom header, where A1 is: column 13 is a gap in the bottom
+// rails, so the wire crosses no rail hole.
+export const TMP36 = { legs: [12, 13, 14], row: "c", v3: "a12", gnd: "a14", signal: "e13" };
+const A1_WIRE = "rgb(150,85,215)";
+
+function tmp36() {
+  const y = rowY(TMP36.row);
+  const [l, m, r] = TMP36.legs.map(colX);
+  const flatY = y + 14;
+  const rx = (r - l) / 2 + 14;
+  const sx = colX(13);
+  return [
+    wire(hx(TMP36.v3), hy(TMP36.v3), hx(TMP36.v3), RAIL.topPlus, RED),
+    wire(hx(TMP36.gnd), hy(TMP36.gnd), hx(TMP36.gnd), RAIL.topMinus, "rgb(30,30,30)"),
+    wire(sx, 528, sx, hy(TMP36.signal), A1_WIRE),
+    `<text x="${sx + 12}" y="526" fill="${A1_WIRE}" font-size="15" font-weight="bold" ${FONT}>to A1</text>`,
+    // Seen from above: a half-round black body, flat face down.
+    `<path d="M ${m - rx} ${flatY} A ${rx} 46 0 0 1 ${m + rx} ${flatY} Z" fill="rgb(35,35,38)" stroke="rgb(10,10,10)" stroke-width="2" />`,
+    ...TMP36.legs.map((c) => `<circle cx="${colX(c)}" cy="${y}" r="4" fill="rgb(160,160,160)" />`),
+    `<text x="${m}" y="${y - 16}" text-anchor="middle" fill="rgb(225,225,225)" font-size="14" font-weight="bold" ${FONT}>TMP36</text>`,
+    // Callout to the flat face, in the empty center channel.
+    `<line x1="${l - 6}" y1="${flatY + 2}" x2="${l - 40}" y2="${rowY("e") + 24}" stroke="rgb(90,90,90)" stroke-width="1.5" />`,
+    `<rect x="${l - 150}" y="${rowY("e") + 14}" width="112" height="24" rx="4" fill="rgb(236,236,230)" />`,
+    `<text x="${l - 146}" y="${rowY("e") + 31}" fill="rgb(60,60,60)" font-size="15" font-weight="bold" ${FONT}>flat face here</text>`,
+  ].join("\n  ");
+}
+
+// The array build: channels from..n-1, plus whatever 2.7, 2.8 and 2.9 add.
+// gnd: false draws the channels alone, for a layer added over another.
+function arrayBuild({ from = 0, n = 5, gnd = true, btn = false, knob = false, temp = false, channels = ARRAY_CHANNELS } = {}) {
   const parts = [];
   if (gnd) parts.push(gndWire());
   // 3V3 goes on the top + rail for whichever part needs it.
-  if (btn || knob) parts.push(v3Wire());
+  if (btn || knob || temp) parts.push(v3Wire());
   if (btn) parts.push(button());
   if (knob) parts.push(pot());
+  if (temp) parts.push(tmp36());
   for (const ch of channels.slice(from, n)) parts.push(arrayChannel(ch));
   return svg(BB_W, BB_H, parts.join("\n  "));
 }
@@ -794,3 +827,10 @@ emit("breadboard-build-button", arrayBuild({ btn: true, n: 3, channels: REACTION
 emit("breadboard-build-pot", arrayBuild({ knob: true, n: 3, channels: REACTION_CHANNELS }));
 // Task 4's bar: the first height LEDs in list order lit, the rest dark.
 for (let n = 0; n <= 3; n++) emit(`led-array-bar-${n}`, arrayFrame([0, 1, 2].slice(0, n), `height ${n}`, { channels: REACTION_CHANNELS }));
+
+// ---------------------------------------------------------------- 2.9 TMP36
+
+// 2.9 keeps the three LEDs for Task 5's bar and adds the temperature sensor.
+// The knob and button can stay on the board but are not drawn: 2.9's circuit
+// doesn't use them.
+emit("breadboard-build-tmp36", arrayBuild({ temp: true, n: 3, channels: REACTION_CHANNELS }));
