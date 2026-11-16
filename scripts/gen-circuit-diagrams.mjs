@@ -182,6 +182,7 @@ const hy = (h) => rowY(h[0]);
 
 // Signal wire colors, one per GPIO pin, so a wire can be followed by eye.
 const PIN_WIRE = {
+  23: "rgb(90,170,255)",
   28: "rgb(245,140,20)",
   29: "rgb(230,200,30)",
   30: "rgb(50,180,90)",
@@ -236,10 +237,10 @@ export const ARRAY_CHANNELS = [
 ];
 
 // A resistor standing upright between two points in one column.
-function resistorV(c, y1, y2) {
+function resistorV(c, y1, y2, ohms = 330) {
   const x = colX(c);
   const by = (y1 + y2) / 2 - 26;
-  const bands = ["rgb(240,130,0)", "rgb(240,130,0)", "rgb(120,60,20)", "rgb(200,160,40)"];
+  const bands = BANDS[ohms];
   return [
     `<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" stroke="rgb(150,150,150)" stroke-width="3" />`,
     `<rect x="${x - 10}" y="${by}" width="20" height="52" rx="9" fill="rgb(225,195,140)" stroke="rgb(150,120,70)" stroke-width="1.5" />`,
@@ -347,13 +348,67 @@ function tmp36() {
   ].join("\n  ");
 }
 
-// The array build: channels from..n-1, plus whatever 2.7, 2.8 and 2.9 add.
+// 2.10's light sensor: a photocell and a 10K resistor in series from the +
+// rail to the − rail, read where they meet. Column 24 is the meeting point:
+// the 10K stands from the − rail into a24, the photocell runs from c24 to
+// c26, a26 jumps up to the + rail, and the A2 wire comes up from the bottom
+// header into e24, like 2.9's A1. Photocell on the 3V3 side means covering
+// it makes A2 read lower.
+export const PHOTOCELL = { node: 24, far: 26, row: "c", signal: "e24" };
+const A2_WIRE = "rgb(0,160,150)";
+
+function photocell() {
+  const { node, far } = PHOTOCELL;
+  const y = rowY(PHOTOCELL.row);
+  const cx = (colX(node) + colX(far)) / 2;
+  const zig = [-14, -9, -4, 1, 6, 11].map((dx, i) => `${cx + dx} ${y + (i % 2 ? 5 : -5)}`).join(" L ");
+  return [
+    resistorV(node, RAIL.topMinus, rowY("a"), 10000),
+    wire(colX(far), rowY("a"), colX(far), RAIL.topPlus, RED),
+    wire(colX(node), 528, colX(node), hy(PHOTOCELL.signal), A2_WIRE),
+    `<text x="${colX(node) - 12}" y="526" text-anchor="end" fill="${A2_WIRE}" font-size="15" font-weight="bold" ${FONT}>to A2</text>`,
+    `<line x1="${colX(node)}" y1="${y}" x2="${colX(far)}" y2="${y}" stroke="rgb(150,150,150)" stroke-width="3" />`,
+    // A photocell from above: a small orange disc with its wavy sensing track.
+    `<circle cx="${cx}" cy="${y}" r="17" fill="rgb(235,150,60)" stroke="rgb(150,80,20)" stroke-width="2" />`,
+    `<path d="M ${zig}" fill="none" stroke="rgb(120,50,10)" stroke-width="2.5" stroke-linejoin="round" />`,
+    `<circle cx="${colX(node)}" cy="${y}" r="4" fill="rgb(160,160,160)" />`,
+    `<circle cx="${colX(far)}" cy="${y}" r="4" fill="rgb(160,160,160)" />`,
+  ].join("\n  ");
+}
+
+// 2.10's speaker, in the empty bottom half. GPIO 23's wire drops into a29,
+// and the 330 Ω resistor bridges the center channel from e29 to f29, so the
+// pin reaches the speaker only through it. The speaker's legs sit in h29 and
+// h26; j26 jumps to the bottom − rail, which a long jumper from the top −
+// rail at column 30 connects to GND. Nothing else uses the bottom rails.
+export const SPEAKER = { pin: 29, gnd: 26, row: "h" };
+
+function speaker() {
+  const { pin, gnd } = SPEAKER;
+  const y = rowY(SPEAKER.row);
+  const cx = (colX(pin) + colX(gnd)) / 2;
+  return [
+    pinWire(pin, 23),
+    resistorV(pin, rowY("e"), rowY("f")),
+    wire(colX(30), RAIL.topMinus, colX(30), RAIL.botMinus, "rgb(30,30,30)"),
+    wire(colX(gnd), rowY("j"), colX(gnd), RAIL.botMinus, "rgb(30,30,30)"),
+    `<circle cx="${cx}" cy="${y}" r="40" fill="rgb(30,30,32)" stroke="rgb(10,10,10)" stroke-width="2" />`,
+    `<circle cx="${cx}" cy="${y}" r="9" fill="rgb(70,70,75)" />`,
+    `<text x="${cx}" y="${y - 20}" text-anchor="middle" fill="rgb(225,225,225)" font-size="13" font-weight="bold" ${FONT}>speaker</text>`,
+    `<circle cx="${colX(pin)}" cy="${y}" r="4" fill="rgb(160,160,160)" />`,
+    `<circle cx="${colX(gnd)}" cy="${y}" r="4" fill="rgb(160,160,160)" />`,
+  ].join("\n  ");
+}
+
+// The array build: channels from..n-1, plus whatever 2.7 to 2.10 add.
 // gnd: false draws the channels alone, for a layer added over another.
-function arrayBuild({ from = 0, n = 5, gnd = true, btn = false, knob = false, temp = false, channels = ARRAY_CHANNELS } = {}) {
+function arrayBuild({ from = 0, n = 5, gnd = true, btn = false, knob = false, temp = false, light = false, sound = false, channels = ARRAY_CHANNELS } = {}) {
   const parts = [];
   if (gnd) parts.push(gndWire());
   // 3V3 goes on the top + rail for whichever part needs it.
-  if (btn || knob || temp) parts.push(v3Wire());
+  if (btn || knob || temp || light) parts.push(v3Wire());
+  if (light) parts.push(photocell());
+  if (sound) parts.push(speaker());
   if (btn) parts.push(button());
   if (knob) parts.push(pot());
   if (temp) parts.push(tmp36());
@@ -834,3 +889,14 @@ for (let n = 0; n <= 3; n++) emit(`led-array-bar-${n}`, arrayFrame([0, 1, 2].sli
 // The knob and button can stay on the board but are not drawn: 2.9's circuit
 // doesn't use them.
 emit("breadboard-build-tmp36", arrayBuild({ temp: true, n: 3, channels: REACTION_CHANNELS }));
+
+// ---------------------------------------------------------------- 2.10 alarm
+
+// 2.10 uses the three LEDs and the button (Task 5's flash and re-arm), plus
+// the photocell and the speaker. The knob and the TMP36 can stay on the board
+// but are not drawn: 2.10's circuit doesn't use them.
+emit("breadboard-build-photocell", arrayBuild({ btn: true, light: true, n: 3, channels: REACTION_CHANNELS }));
+emit("breadboard-build-alarm", arrayBuild({ btn: true, light: true, sound: true, n: 3, channels: REACTION_CHANNELS }));
+// Task 5: while the alarm sounds, all three flash together.
+emit("led-array-alarm-on", arrayFrame([0, 1, 2], "alarm: all on", { channels: REACTION_CHANNELS }));
+emit("led-array-alarm-off", arrayFrame([], "between beeps: all off", { channels: REACTION_CHANNELS }));

@@ -7,6 +7,11 @@ import { Code } from "astro-expressive-code/components";
 
 import PhotocellSpeakerCircuitDiagram from "../../../../assets/courses/foce/img/photocell-speaker-circuit-diagram.svg";
 import RedBoardPinA2 from "../../../../assets/courses/foce/img/redboard-rp2350-pin-a2.svg";
+import Breadboard from "../../../../assets/courses/foce/img/breadboard-base.svg";
+import BuildPhotocell from "../../../../assets/courses/foce/img/breadboard-build-photocell.svg";
+import BuildAlarm from "../../../../assets/courses/foce/img/breadboard-build-alarm.svg";
+import AlarmOn from "../../../../assets/courses/foce/img/led-array-alarm-on.svg";
+import AlarmOff from "../../../../assets/courses/foce/img/led-array-alarm-off.svg";
 
 //#region CodeSnippets
 const Figure1 = `if light < DARK:
@@ -296,8 +301,11 @@ Beam broken!`;
           <h2>Build</h2>
 
           <p>
-            Leave everything from 2.8 and 2.9 wired. Create a new MicroPython
-            program named <b class="text-sn-theme">2-10-alarm</b>.
+            Keep the three LEDs and the button with its 10K pull-down: Task 5
+            uses them both. You can leave the knob and the TMP36 on the board,
+            but today's circuit doesn't use them, so the pictures leave them
+            out. Create a new MicroPython program named{" "}
+            <b class="text-sn-theme">2-10-alarm</b>.
           </p>
 
           <hr class="my-4" />
@@ -312,13 +320,36 @@ Beam broken!`;
 
           <Image src={PhotocellSpeakerCircuitDiagram} alt="Circuit diagram showing a photocell and 10K resistor forming a voltage divider read by analog pin A2, alongside a speaker driven through a 330 ohm resistor from GPIO 23" width={580} class="my-3" />
 
-          <!-- PHOTO: photocell and speaker added to the breadboard -->
-          <div
-            class="border border-secondary rounded p-4 my-3 text-center text-secondary"
-            style="border-style: dashed !important;"
-          >
-            [PHOTO PLACEHOLDER &mdash; Task 1: Photocell and Speaker Added to the Breadboard]
+          <p>
+            The photocell has two legs and no flat side: either way round
+            works. What matters is that it sits on the <code>3V3</code> side
+            and the 10K sits on the <code>GND</code> side, so covering it makes
+            the reading go <i>down</i>. With the USB cable unplugged, wire it
+            in the free columns to the right of the red LED:
+          </p>
+
+          <table class="table table-dark table-sm my-3">
+            <thead>
+              <tr><th>Part</th><th>Where it goes</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Wire from the <code>3V3</code> pin</td><td>Top + rail (already there)</td></tr>
+              <tr><td>10K resistor (brown, black, orange)</td><td>Top &minus; rail to a24, standing upright like the LED resistors</td></tr>
+              <tr><td>Photocell legs</td><td>c24 and c26</td></tr>
+              <tr><td>Jumper</td><td>a26 to the top + rail</td></tr>
+              <tr><td>Wire from <code>A2</code></td><td>e24 (it comes up from the bottom header, like 2.9's <code>A1</code>)</td></tr>
+            </tbody>
+          </table>
+
+          <div class="diagram-layers my-3">
+            <Image src={Breadboard} alt="A breadboard" />
+            <Image src={BuildPhotocell} alt="The three LEDs and the button with its 10K pull-down, plus a photocell in c24 and c26. A 10K resistor stands from the top minus rail into a24, a red jumper runs from a26 to the top plus rail, and a teal wire from A2 comes up from below into e24." />
           </div>
+
+          <p>
+            Column 24 is the point between the two resistances: the 10K, the
+            photocell, and the <code>A2</code> wire all meet in that one strip.
+          </p>
 
           <Code code={Task1} frame="code" lang="python" title="Thresholds and Alarms" mark={{ range: "4" }} />
 
@@ -353,6 +384,31 @@ Beam broken!`;
             try to draw far more current than the pin can give.
           </p>
 
+          <p>
+            The top half is now full, so the speaker goes in the empty bottom
+            half. The bottom rails are not connected to anything yet: one long
+            jumper joins the two &minus; rails, so the speaker can reach{" "}
+            <code>GND</code>.
+          </p>
+
+          <table class="table table-dark table-sm my-3">
+            <thead>
+              <tr><th>Part</th><th>Where it goes</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Wire from <code>GPIO 23</code></td><td>a29</td></tr>
+              <tr><td>330&#8486; resistor (orange, orange, brown)</td><td>e29 to f29, across the center gap</td></tr>
+              <tr><td>Speaker legs</td><td>h29 and h26 (if one leg is marked +, it goes in h29)</td></tr>
+              <tr><td>Jumper</td><td>j26 to the bottom &minus; rail</td></tr>
+              <tr><td>Long jumper</td><td>Top &minus; rail to bottom &minus; rail, down column 30</td></tr>
+            </tbody>
+          </table>
+
+          <div class="diagram-layers my-3">
+            <Image src={Breadboard} alt="A breadboard" />
+            <Image src={BuildAlarm} alt="The full alarm circuit: the three LEDs, the button with its pull-down, and the photocell, plus a speaker in the bottom half with its legs in h29 and h26. GPIO 23's wire lands in a29, a 330 ohm resistor crosses the center gap from e29 to f29, a black jumper runs from j26 to the bottom minus rail, and a long black jumper joins the top and bottom minus rails down column 30." />
+          </div>
+
           <Code code={Task3} frame="code" lang="python" title="Thresholds and Alarms" mark={{ range: "16-20" }} ins={{ range: "1,5,16-20,23-25" }} />
 
           <hr class="my-4" />
@@ -383,12 +439,15 @@ Beam broken!`;
 
           <Code code={Task5} frame="code" lang="python" title="Thresholds and Alarms" mark={{ range: "42,48-59" }} ins={{ range: "4-8,11,32-34,37-39,42-44,48-59" }} />
 
-          <!-- PHOTO: alarm triggered, array lit -->
-          <div
-            class="border border-secondary rounded p-4 my-3 text-center text-secondary"
-            style="border-style: dashed !important;"
-          >
-            [PHOTO PLACEHOLDER &mdash; Task 5: Alarm Triggered, Array Lit]
+          <p>
+            Once the beam breaks, the array flashes with every beep and keeps
+            flashing, even after you uncover the sensor, until you press the
+            button:
+          </p>
+
+          <div class="row row-cols-1 row-cols-md-2 g-2 my-3">
+            <div class="col"><Image src={AlarmOn} alt="Alarm sounding: all three LEDs lit together" class="img-fluid border border-secondary rounded p-2" /></div>
+            <div class="col"><Image src={AlarmOff} alt="Between beeps: all three LEDs dark" class="img-fluid border border-secondary rounded p-2" /></div>
           </div>
 
           <hr class="my-4" />
