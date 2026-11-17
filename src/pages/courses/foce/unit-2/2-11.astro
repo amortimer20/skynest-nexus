@@ -15,9 +15,15 @@ oled.print("Hello")        # write into the buffer
 oled.display()             # push the buffer to the glass`;
 const Figure2 = `if oled.is_connected() == False:
     print("No display found. Check the Qwiic cable.")`;
+const FigureCursor = `oled.set_cursor(0, 0)     # top-left corner
+oled.print("ARMED")
+oled.set_cursor(0, 16)    # 16 pixels further down
+oled.print("23.4C")`;
 const Figure3 = `def show(oled, line1, line2):
     oled.clear(oled.PAGE)
+    oled.set_cursor(0, 0)
     oled.print(line1)
+    oled.set_cursor(0, 16)
     oled.print(line2)
     oled.display()`;
 const Task1 = `from qwiic_oled import QwiicLargeOled
@@ -61,7 +67,7 @@ def to_celsius(reading):
 while True:
     celsius = to_celsius(read_average(temp_sensor, 10))
     oled.clear(oled.PAGE)
-    oled.print(str(round(celsius, 1)) + "C")
+    oled.print(f"{round(celsius, 1)}C")
     oled.display()
     time.sleep(0.5)
 `;
@@ -94,14 +100,16 @@ def to_celsius(reading):
 
 def show(oled, line1, line2):
     oled.clear(oled.PAGE)
+    oled.set_cursor(0, 0)
     oled.print(line1)
+    oled.set_cursor(0, 16)
     oled.print(line2)
     oled.display()
 
 
 while True:
     celsius = to_celsius(read_average(temp_sensor, 10))
-    show(oled, "Temperature", str(round(celsius, 1)) + "C")
+    show(oled, "Temperature", f"{round(celsius, 1)}C")
     time.sleep(0.5)
 `;
 const Task4 = `from machine import Pin, ADC
@@ -134,7 +142,9 @@ def to_celsius(reading):
 
 def show(oled, line1, line2):
     oled.clear(oled.PAGE)
+    oled.set_cursor(0, 0)
     oled.print(line1)
+    oled.set_cursor(0, 16)
     oled.print(line2)
     oled.display()
 
@@ -142,7 +152,7 @@ def show(oled, line1, line2):
 while True:
     celsius = to_celsius(read_average(temp_sensor, 10))
     light = read_average(light_sensor, 10)
-    show(oled, str(round(celsius, 1)) + "C", "light " + str(light))
+    show(oled, f"{round(celsius, 1)}C", f"light {light}")
     time.sleep(0.5)
 `;
 const Task5 = `from machine import Pin, ADC
@@ -176,7 +186,9 @@ def to_celsius(reading):
 
 def show(oled, line1, line2):
     oled.clear(oled.PAGE)
+    oled.set_cursor(0, 0)
     oled.print(line1)
+    oled.set_cursor(0, 16)
     oled.print(line2)
     oled.display()
 
@@ -192,7 +204,7 @@ while True:
         status = "ARMED"
     else:
         status = "TRIGGERED"
-    show(oled, status, str(round(celsius, 1)) + "C")
+    show(oled, status, f"{round(celsius, 1)}C")
     time.sleep(0.5)
 `;
 //#endregion
@@ -289,10 +301,25 @@ while True:
             </section>
 
             <section data-auto-animate data-auto-animate-restart>
+              <h2>print() Does Not Start a New Line</h2>
+              <p>
+                The screen is a grid of 128 &times; 64 pixels. A second{" "}
+                <code>print()</code> carries on along the same line, so two
+                readings run together.
+              </p>
+              <Code code={FigureCursor} frame="code" lang="python" showLineNumbers={false} />
+              <p class="fragment">
+                <code>set_cursor(x, y)</code> says where the next text starts:{" "}
+                <code>x</code> pixels from the left, <code>y</code> pixels down
+                from the top. A line of text is 8 pixels tall, so 16 leaves a gap.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
               <h2>Wrap It Once</h2>
               <Code code={Figure3} frame="code" lang="python" showLineNumbers={false} />
               <p class="fragment">
-                Four calls, every single frame. Write them once inside a
+                Six calls, every single frame. Write them once inside a
                 function and the rest of your program just says{" "}
                 <code>show(oled, a, b)</code>.
               </p>
@@ -372,21 +399,22 @@ while True:
 
           <p>
             <code>oled.print()</code> wants text, and your temperature is a
-            number, so <code>str()</code> has to convert it first &mdash; the
-            same casting you met back in Activity 1.8.
+            number. An f-string from Activity 1.6 builds the text for you:{" "}
+            <code>f"&#123;round(celsius, 1)&#125;C"</code> drops the rounded
+            number in and puts a C after it.
           </p>
 
           <Code code={Task2} frame="code" lang="python" title="The OLED Display" mark={{ range: "28-33" }} ins={{ range: "1,3,5,7,15-20,23-25,28-33" }} />
 
           <hr class="my-4" />
 
-          <h3>Task 3: Wrap the Four Calls</h3>
+          <h3>Task 3: Wrap the Screen Calls</h3>
           <ul>
-            <li>Write <code>show(oled, line1, line2)</code> that does clear, print, print, display.</li>
+            <li>Write <code>show(oled, line1, line2)</code> that clears the screen, prints <code>line1</code> at the top, moves the cursor 16 pixels down, prints <code>line2</code>, and displays.</li>
             <li>Use it to label the reading, so the screen says what the number means.</li>
           </ul>
 
-          <Code code={Task3} frame="code" lang="python" title="The OLED Display" mark={{ range: "28-32" }} ins={{ range: "28-32,37" }} />
+          <Code code={Task3} frame="code" lang="python" title="The OLED Display" mark={{ range: "28-34" }} ins={{ range: "28-34,39" }} />
 
           <hr class="my-4" />
 
@@ -396,7 +424,7 @@ while True:
             <li>Show temperature on one line and the light reading on the other.</li>
           </ul>
 
-          <Code code={Task4} frame="code" lang="python" title="The OLED Display" mark={{ range: "38-39" }} ins={{ range: "6,38-39" }} />
+          <Code code={Task4} frame="code" lang="python" title="The OLED Display" mark={{ range: "40-41" }} ins={{ range: "6,40-41" }} />
 
           <hr class="my-4" />
 
@@ -412,7 +440,7 @@ while True:
             have built so far has needed a laptop to be useful. This does not.
           </p>
 
-          <Code code={Task5} frame="code" lang="python" title="The OLED Display" mark={{ range: "42-48" }} ins={{ range: "9,37,42-48" }} />
+          <Code code={Task5} frame="code" lang="python" title="The OLED Display" mark={{ range: "44-50" }} ins={{ range: "9,39,44-50" }} />
 
           <p>
             Your screen should look like the left picture until you cover the
@@ -430,7 +458,7 @@ while True:
           <h3>Challenge (Optional): Three Lines</h3>
           <ul>
             <li>Fit a third value on the screen &mdash; the potentiometer from 2.8, or a running highest-temperature.</li>
-            <li>You may need to look up how to position the cursor rather than relying on each <code>print()</code> to fall on the next line.</li>
+            <li>Give the third value its own <code>set_cursor()</code>, another 16 pixels down at <code>(0, 32)</code>.</li>
           </ul>
         </section>
 
@@ -460,7 +488,7 @@ while True:
           <ol>
             <li>Every other component in this unit needed its own pin and its own wiring. The OLED needed one cable. Explain what I&sup2;C does that makes that possible.</li>
             <li>Leaving out <code>display()</code> gives you a blank screen and no error message at all. Explain what a buffer is and why that mistake is silent rather than noisy.</li>
-            <li>You wrote <code>show()</code> to wrap four library calls. Compare that to <code>blink_all()</code> in Activity 2.6, which wrapped two functions you wrote yourself. What is the same about why both were worth writing?</li>
+            <li>You wrote <code>show()</code> to wrap six library calls. Compare that to <code>blink_all()</code> in Activity 2.6, which wrapped two functions you wrote yourself. What is the same about why both were worth writing?</li>
           </ol>
         </section>
 
