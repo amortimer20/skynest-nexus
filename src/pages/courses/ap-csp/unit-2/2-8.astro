@@ -1,0 +1,1051 @@
+---
+import Presentation from "../../../../components/Presentation.astro";
+import Divider from "../../../../components/ui/Divider.astro";
+import Layout from "../../../../layouts/Layout.astro";
+import { Code } from "astro-expressive-code/components";
+
+//#region CodeSnippets
+const FigureSetup = `string[] breaks = { "Stretch", "Walk outside", "Power nap" };
+int[] minutes = { 5, 15, 25 };
+
+Console.Write("How many minutes do you have? ");
+int free = int.Parse(Console.ReadLine());`;
+
+const FigureFail = `for (int i = 0; i < breaks.Length; i++)
+{
+    if (minutes[i] <= free)
+    {
+        Suggest(breaks[i]);
+    }
+}
+
+void Suggest(string name)
+{
+    Console.WriteLine($"You could: {name}");
+}`;
+
+const FigureFixedCall = `Suggest(free);`;
+
+const FigureFixed = `void Suggest(int limit)
+{
+    Console.WriteLine($"With {limit} minutes:");
+
+    for (int i = 0; i < breaks.Length; i++)
+    {
+        if (minutes[i] <= limit)
+        {
+            Console.WriteLine($"  You could: {breaks[i]}");
+        }
+    }
+}`;
+
+const FigureFixedOut = `How many minutes do you have? 5
+With 5 minutes:
+  You could: Stretch`;
+
+const ReqFourFail =`string[] breaks = { "Stretch", "Walk outside", "Power nap" };
+int[] minutes = { 5, 15, 25 };
+
+Console.Write("How many minutes do you have? ");
+int free = int.Parse(Console.ReadLine());
+
+for (int i = 0; i < breaks.Length; i++)
+{
+    if (minutes[i] <= free)
+    {
+        Suggest(breaks[i]);
+    }
+}
+
+void Suggest(string name)
+{
+    Console.WriteLine($"You could: {name}");
+}`;
+
+const ReqFourFailOut = `How many minutes do you have? 20
+You could: Stretch
+You could: Walk outside`;
+
+const ReqFourFixed = `string[] breaks = { "Stretch", "Walk outside", "Power nap" };
+int[] minutes = { 5, 15, 25 };
+
+Console.Write("How many minutes do you have? ");
+int free = int.Parse(Console.ReadLine());
+
+Suggest(free);
+
+void Suggest(int limit)
+{
+    Console.WriteLine($"With {limit} minutes:");
+    int found = 0;
+
+    for (int i = 0; i < breaks.Length; i++)
+    {
+        if (minutes[i] <= limit)
+        {
+            Console.WriteLine($"  You could: {breaks[i]}");
+            found = found + 1;
+        }
+    }
+
+    if (found == 0)
+    {
+        Console.WriteLine("  Nothing fits.");
+    }
+}`;
+
+const ReqFourFixedOut20 = `How many minutes do you have? 20
+With 20 minutes:
+  You could: Stretch
+  You could: Walk outside`;
+
+const ReqFourFixedOut3 = `How many minutes do you have? 3
+With 3 minutes:
+  Nothing fits.`;
+
+const RaylibShape = `while (!Raylib.WindowShouldClose())
+{
+    // Up and Down change shining. That is the input,
+    // and it belongs to the main program.
+
+    Raylib.BeginDrawing();
+    Raylib.ClearBackground(Color.Black);
+    DrawSky(shining);
+    Raylib.EndDrawing();
+}
+
+Raylib.CloseWindow();
+
+void DrawSky(int count)
+{
+    Raylib.DrawText($"{count} stars shining", 20, 410, 20, Color.Gray);
+
+    for (int i = 0; i < starX.Length; i++)
+    {
+        if (i < count)
+        {
+            // ... a bright star at starX[i], starY[i]
+        }
+        else
+        {
+            // ... a dim one
+        }
+    }
+}`;
+
+const ModelPlan = `Program: Study Break Picker
+What it does: you say how many minutes you have,
+and it prints the breaks that fit.
+
+1. Make an array called breaks holding break names.
+2. Make an array called minutes holding how long each
+   one takes, in the same order.
+3. Write a method FitsIn(limit):
+   a. Print a heading that includes limit.
+   b. Set a counter called found to 0.
+   c. Loop over every position in the two arrays.
+      i. If the minutes at that position are less than
+         or equal to limit, print the name and the
+         minutes, and add 1 to found.
+   d. If found is still 0, print "Nothing fits."
+4. Ask the user how many minutes they have.
+5. Call FitsIn with that number.`;
+
+const OverScopedPlan = `Program: Study Planner
+What it does: keeps track of all my classes and
+assignments and tells me what to work on.
+
+1. Let the user add a class.
+2. Let the user add an assignment with a due date.
+3. Save everything so it is still there tomorrow.
+4. Show a calendar for the week.
+5. Sort the assignments by how urgent they are.
+6. Let the user check things off.`;
+
+const GateForm = `Program: <name>
+What it does: <one sentence>
+
+Input:      <what you ask for, or which keys>
+Array:      <its name, and what is in it>
+Method:     <its name, and its parameter>
+Inside it:  <the loop, and the decision>
+
+Steps:
+1. ...
+2. ...`;
+//#endregion
+---
+
+<Layout>
+  <div class="container my-4">
+    <div class="row justify-content-center">
+      <div class="col-sm-12 col-md-10">
+        <a href="/courses/ap-csp/" class="btn btn-sm btn-outline-light mb-3">
+          <i class="si-arrow-left"></i> Back
+        </a>
+
+        <h1>Build 1: Your First Project</h1>
+        <Divider variant="8" classes="mb-5" />
+
+        <!-- The Brief -->
+        <section id="brief">
+          <h2>The Brief</h2>
+
+          <p>
+            Two sessions. <b>You choose what to make.</b> A console program or a
+            Raylib program &mdash; your call.
+          </p>
+
+          <p>
+            Every activity so far has told you what to build. This one does not.
+            Quarter 1 gave you input, arrays, decisions, and loops, and
+            Activities 2.1 through 2.4 added methods with parameters.{" "}
+            <b>That is the complete set of ingredients</b> the Create task asks
+            for, so this is the first point in the course where a real project of
+            your own is possible.
+          </p>
+
+          <p>
+            <b>The scope rule: a person could use the finished thing in under
+            two minutes.</b> This is a rule, not a suggestion. A plan that breaks
+            it does not get approved.
+          </p>
+
+          <p>
+            <b>The worked examples on this page are taken.</b> The Study Break
+            Picker and the Night Sky exist to show you the shape and the size of
+            a good project. Build something else.
+          </p>
+
+          <p class="text-body-secondary">
+            <b>No video. No written reference.</b> Those belong to Build 2 and to
+            the Create task. This one is just the program.
+          </p>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Launch -->
+        <section id="launch">
+          <Presentation>
+            <section>
+              <h2>Build 1</h2>
+              <h3 class="text-sn-theme">Your First Project</h3>
+            </section>
+
+            <section>
+              <h2>Key Concepts</h2>
+              <p>Scoping a Project</p>
+              <p>The Four Requirements</p>
+              <p>The One That Fails Silently</p>
+              <p>The Scoping Gate</p>
+            </section>
+
+            <section>
+              <h2>Every Program So Far Was Somebody Else&#39;s Idea</h2>
+              <p>
+                Dragon Duel in Activity 2.3 and the skyline in Activity 2.4 came
+                with their tasks written out. You filled in the parts, but the
+                decision about <i>what</i> to build had already been made for
+                you.
+              </p>
+              <p class="fragment">
+                <b>The Create task in Quarter 3 has no task list.</b> You decide
+                what the program is, and you decide how much of it you can
+                finish in the time you have. That second decision is the one
+                students get wrong, and it is what the next two sessions are for.
+              </p>
+            </section>
+
+            <section>
+              <h2>You Already Have Every Ingredient</h2>
+              <p>
+                Quarter 1 gave you input with <code>Console.ReadLine</code> and
+                Raylib&#39;s key checks, arrays, <code>if</code>, and loops.
+                Activities 2.1 through 2.4 added methods, parameters, and return
+                values.
+              </p>
+              <p class="fragment">
+                <b>That is every ingredient the Create task asks for.</b> Nothing
+                new is taught today. The skill being practiced is choosing a
+                program small enough to finish and putting the right parts in
+                the right places.
+              </p>
+            </section>
+
+            <section>
+              <h2>Four Requirements, in the Create Task&#39;s Own Words</h2>
+              <ol>
+                <li class="fragment">
+                  <b>Input</b> &mdash; your program asks for something and uses
+                  the answer
+                </li>
+                <li class="fragment">
+                  <b>A list</b> your program actually needs &mdash; in C#, an
+                  array
+                </li>
+                <li class="fragment">
+                  <b>A procedure you wrote</b> &mdash; in C#, a method &mdash;
+                  with a parameter that changes what it does
+                </li>
+                <li class="fragment">
+                  <b>Sequencing, selection, and iteration inside that method</b>
+                </li>
+              </ol>
+              <p class="fragment">
+                The Create task&#39;s requirements are worded around the exam,
+                which says <i>list</i> and <i>procedure</i>. In C# those are your
+                array and your method.
+              </p>
+            </section>
+
+            <section>
+              <h2>Read Number Four Again</h2>
+              <p>
+                It does not say your program needs a loop and an{" "}
+                <code>if</code> somewhere.
+              </p>
+              <p class="fragment">
+                <b>It says they have to be inside the body of the method you
+                wrote</b>, between its own two braces, alongside statements that
+                run in order.
+              </p>
+              <p class="fragment">
+                This is the requirement people lose points on without ever
+                noticing, because a program can run perfectly and still miss it.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>All the Parts, in the Wrong Place</h2>
+              <p>
+                Here is the top of a small break picker: two arrays that line up
+                by position, and a number typed in by the user.
+              </p>
+              <Code
+                code={FigureSetup}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                class="mb-2"
+              />
+              <p>
+                The rest of it, on the next slide, has a loop, an{" "}
+                <code>if</code>, and a method whose parameter changes what it
+                prints. <b>Decide before its output appears: does it meet
+                requirement 4?</b>
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>All the Parts, in the Wrong Place</h2>
+              <Code
+                code={FigureFail}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                class="mb-2"
+              />
+              <Code
+                code={ReqFourFailOut}
+                frame="terminal" lang="txt" showLineNumbers={false}
+                title="Output"
+                class="fragment"
+              />
+            </section>
+
+            <section data-auto-animate>
+              <h2>All the Parts, in the Wrong Place</h2>
+              <p>
+                It runs, and the output is right. <b>It still fails requirement
+                4.</b>
+              </p>
+              <p class="fragment">
+                The loop and the <code>if</code> are in the main program. Between{" "}
+                <code>Suggest</code>&#39;s braces there is exactly one line, and
+                it is neither a loop nor a decision. The main program does not
+                count as yours, so its loop and its <code>if</code> earn nothing.
+              </p>
+              <p class="fragment">
+                Try it with 3, too: <b>it prints nothing at all</b>, not even a
+                message saying nothing fits. Nobody told the program what to do
+                when no break fits.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Move the Loop In, and It Passes</h2>
+              <p>
+                The fix does not add a feature. It <b>moves the loop and the{" "}
+                <code>if</code> inside the method</b>, and passes the number the
+                user typed in as the parameter. The two arrays and the input line
+                at the top stay exactly as they were, and the main program now
+                ends with one call:
+              </p>
+              <Code
+                code={FigureFixedCall}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                showLineNumbers={false}
+                class="mb-2"
+              />
+              <p>
+                <b>On the next slide is the new method. Predict what the program
+                prints when the user types 5.</b>
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Move the Loop In, and It Passes</h2>
+              <Code
+                code={FigureFixed}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                class="mb-2"
+              />
+              <Code
+                code={FigureFixedOut}
+                frame="terminal" lang="txt" showLineNumbers={false}
+                title="Output"
+                class="fragment"
+              />
+            </section>
+
+            <section data-auto-animate>
+              <h2>Move the Loop In, and It Passes</h2>
+              <p>
+                Only Stretch takes 5 minutes or less. Now find{" "}
+                <code>Suggest</code>&#39;s opening brace and its closing brace. Between them: a heading that
+                just runs <b>(sequencing)</b>, a <code>for</code> loop over the
+                arrays <b>(iteration)</b>, and an <code>if</code>{" "}
+                <b>(selection)</b>.
+              </p>
+              <p class="fragment">
+                And <code>limit</code> drives all of it. Call{" "}
+                <code>Suggest(5)</code> and one break prints; call{" "}
+                <code>Suggest(20)</code> and two do. <b>That is a parameter
+                that changes what the method does.</b>
+              </p>
+              <p class="fragment">
+                Type 3, though, and you get the heading and nothing under it. The
+                version further down this page adds a counter so it can say{" "}
+                &ldquo;Nothing fits.&rdquo;
+              </p>
+            </section>
+
+            <section>
+              <h2>In Raylib, the Main Loop Is Not Yours Either</h2>
+              <p>
+                Activity 2.4 said it: <code>Raylib.DrawCircle</code> is a
+                built-in method, and your main program is a <i>main method</i>.
+                The College Board counts neither as student-developed.
+              </p>
+              <p class="fragment">
+                That includes the <code>while</code> loop that keeps the window
+                open and the <code>IsKeyPressed</code> checks inside it. A
+                Raylib program is full of loops and decisions that{" "}
+                <b>do not count</b>, because they live in the main program.
+              </p>
+              <p class="fragment text-sn-theme">
+                <b>You need a method of your own, called from the main loop, with
+                its own loop and its own <code>if</code> inside it.</b>
+              </p>
+            </section>
+
+            <section>
+              <h2>The Scope Rule</h2>
+              <h3 class="text-sn-theme">
+                Someone could use the finished thing in under two minutes.
+              </h3>
+              <p class="fragment">
+                Not &ldquo;it takes two minutes to write.&rdquo; Two minutes to{" "}
+                <i>use</i>: sit down, run it, try it, and get the point of it.
+              </p>
+              <p class="fragment">
+                A program that small still holds all four requirements. The ideas
+                further down this page are all that size, on purpose.
+              </p>
+            </section>
+
+            <section>
+              <h2>Bad Scoping Is Learned by Doing It Wrong</h2>
+              <p>
+                Planning more than you can finish is the most common way the
+                Create task goes wrong. Nobody gets better at it by being told;
+                you get better by planning something, building it, and seeing how
+                far you actually got.
+              </p>
+              <p class="fragment">
+                <b>So we are going to get it wrong here</b>, where it costs two
+                sessions, instead of in Quarter 3, where it costs eight and the
+                score counts toward the exam.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>A Good Idea Can Still Be a Bad Plan</h2>
+              <p>
+                Here is a plan a student might hand in. The idea is genuinely
+                useful. <b>Read it and find the steps you could not build with
+                what you know.</b>
+              </p>
+              <Code
+                code={OverScopedPlan}
+                frame="code"
+                title="Study Planner"
+                lang="txt"
+                showLineNumbers={false}
+              />
+            </section>
+
+            <section data-auto-animate>
+              <h2>A Good Idea Can Still Be a Bad Plan</h2>
+              <p class="fragment">
+                <b>Step 3 is impossible with anything taught so far</b> &mdash;
+                saving data so it is there tomorrow means writing to a file.
+              </p>
+              <p class="fragment">
+                Steps 1, 2, and 6 each need their own loop of questions, and step
+                5 is a sorting algorithm. An array also cannot grow when the user
+                adds a class.
+              </p>
+              <p class="fragment">
+                And nobody uses it in under two minutes: typing in your classes
+                alone takes longer than that.
+              </p>
+              <p class="fragment text-sn-theme">
+                <b>The giveaway: it never names an array, a method, or a
+                parameter.</b> A plan that cannot name those is not finished, however
+                good the idea is.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>An Approved Plan Names Its Parts</h2>
+              <p>
+                This is the Study Break Picker, planned in{" "}
+                <b>prose pseudocode</b>: numbered plain-English steps, detailed
+                enough that someone else could write the program from them.
+              </p>
+              <p>
+                <b>As you read it, look for the four requirements.</b> Every one
+                of them is named somewhere in the steps.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>An Approved Plan Names Its Parts</h2>
+              <Code
+                code={ModelPlan}
+                frame="code"
+                title="Study Break Picker"
+                lang="txt"
+                showLineNumbers={false}
+              />
+            </section>
+
+            <section data-auto-animate>
+              <h2>An Approved Plan Names Its Parts</h2>
+              <p>
+                Step 3 names the method and its parameter. Inside it, steps a and
+                b just run, step c is the loop, and the two &ldquo;if&rdquo;s are
+                the decisions.
+              </p>
+              <p class="fragment">
+                <b>All four requirements are visible before a single line of C#
+                exists.</b> That is exactly what the gate checks for. It is also
+                practice for the exam&#39;s written response, which asks you to
+                explain your own program&#39;s algorithm in steps like these.
+              </p>
+            </section>
+
+            <section>
+              <h2>Today: Plan First, Then Build</h2>
+              <p>
+                <b>Twenty minutes:</b> write your plan on the sheet, in prose
+                pseudocode, naming your input, your array, your method, and its
+                parameter.
+              </p>
+              <p class="fragment">
+                <b>No code until it is approved.</b> If your plan comes back as
+                too big, that is the gate doing its job, and it is far cheaper
+                now than halfway through the build.
+              </p>
+              <p class="fragment">Once it is approved, build.</p>
+            </section>
+
+            <section>
+              <h2>Next Session, Your Plan Gets Read Out Loud</h2>
+              <p>
+                You build for most of the period. In the last fifteen minutes,
+                everyone reads today&#39;s plan aloud, exactly as written, and
+                says what actually happened to it.
+              </p>
+              <p class="fragment">
+                <b>Most plans will turn out to have been too big.</b> That is the
+                result this build is designed to produce. Build 2 asks you to plan
+                a six-session project, and what you find out tomorrow is what you
+                will be held to when you do.
+              </p>
+            </section>
+
+            <section>
+              <h2>Key Terms</h2>
+              <div class="text-start">
+                <dl>
+                  <dt>Scope</dt>
+                  <dd>How much a project is trying to do.</dd>
+                  <dt>Prose pseudocode</dt>
+                  <dd>
+                    Numbered plain-English steps, detailed enough that someone
+                    else could write the code from them.
+                  </dd>
+                  <dt>Scoping gate</dt>
+                  <dd>
+                    The check a plan has to pass before any code is written.
+                  </dd>
+                  <dt>Student-developed procedure</dt>
+                  <dd>
+                    A procedure you wrote yourself; built-in methods and the main
+                    program do not count.
+                  </dd>
+                </dl>
+              </div>
+            </section>
+          </Presentation>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Requirements -->
+        <section id="requirements">
+          <h2>The Four Requirements</h2>
+
+          <p>
+            These are four of the six requirements the Create task will ask for
+            in Quarter 3, in the same words. The Create task is written for every
+            language, so it says <i>list</i> where C# has an array and{" "}
+            <i>procedure</i> where C# has a method.
+          </p>
+
+          <ol>
+            <li class="mb-2">
+              <b>Input.</b> Your program asks for something and uses the answer.
+              In the console that is <code>Console.ReadLine()</code>, usually
+              inside <code>int.Parse</code>. In Raylib it is a key check such as{" "}
+              <code>Raylib.IsKeyPressed(KeyboardKey.Space)</code>, the way Raylib
+              Labs 3 through 6 used them.
+            </li>
+            <li class="mb-2">
+              <b>An array your program actually needs.</b> Not an array you added
+              so there would be one. The test: if you deleted it, would the
+              program break? If not, it does not count.
+            </li>
+            <li class="mb-2">
+              <b>A method you wrote, with a parameter that changes what it
+              does.</b> The test: pass a different argument, and something
+              different should happen. If you have to edit the method&#39;s body
+              to get a different result, the parameter is decorative.
+            </li>
+            <li class="mb-2">
+              <b>Sequencing, selection, and iteration inside that method&#39;s
+              body.</b> Statements that run in order, an <code>if</code>, and a
+              loop &mdash; all three between that method&#39;s own braces.
+            </li>
+          </ol>
+
+          <p>
+            Two more come almost free once you have those four. Your method gets{" "}
+            <b>called</b> &mdash; and if it does not, C# warns you with{" "}
+            <code>CS8321: The local function &#39;Suggest&#39; is declared but
+            never used</code>, the warning from Activity 2.1. And your program
+            produces <b>output based on the input</b>. Check both anyway.
+          </p>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Requirement 4 -->
+        <section id="requirement-four">
+          <h2>The One That Fails Silently</h2>
+
+          <p>
+            Requirement 4 is the only one you can appear to satisfy and still
+            lose the point. Here is the deck&#39;s break picker again. It has
+            input, two arrays, a loop, an <code>if</code>, and a method with a
+            parameter, and it runs:
+          </p>
+
+          <Code
+            code={ReqFourFail}
+            frame="code"
+            lang="csharp"
+            title="Everything in the program, in the wrong place"
+            class="mt-3 mb-2"
+          />
+          <Code code={ReqFourFailOut} frame="terminal" lang="txt" showLineNumbers={false} title="Output" />
+
+          <p class="mt-4">
+            <b>It still fails requirement 4</b>, because the loop and the{" "}
+            <code>if</code> are in the main program, outside{" "}
+            <code>Suggest</code>. Between that method&#39;s braces there is one
+            line, and it is neither. The main program is a <i>main method</i>,
+            which the College Board does not count as yours, so the loop and
+            the <code>if</code> there earn nothing.
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>And here is the version that passes</h3>
+
+          <p>
+            The fix is not to add anything. It is to <b>move the loop and the{" "}
+            <code>if</code> inside the method</b> and pass the user&#39;s number
+            in as the parameter.
+          </p>
+
+          <Code
+            code={ReqFourFixed}
+            frame="code"
+            lang="csharp"
+            title="All three, inside one method"
+            class="mt-3 mb-2"
+          />
+          <Code code={ReqFourFixedOut20} frame="terminal" lang="txt" showLineNumbers={false} title="Output" class="mb-2" />
+          <Code code={ReqFourFixedOut3} frame="terminal" lang="txt" showLineNumbers={false} title="Output" />
+
+          <p class="mt-4">
+            Inside <code>Suggest</code> now: a heading and a counter that just run
+            (sequencing), a <code>for</code> loop (iteration), and two{" "}
+            <code>if</code>s (selection). The counter is doing real work, too. It
+            is what lets the second <code>if</code> say &ldquo;Nothing fits&rdquo;
+            when the user types 3, where the first version printed nothing at
+            all.
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>If you build in Raylib</h3>
+
+          <p>
+            Raylib makes requirement 4 easier to miss, because a Raylib program is
+            already full of loops and decisions. The <code>while</code> loop that
+            keeps the window open and the key checks inside it are all part of
+            the main program, and <b>none of them count</b>. Your own method needs
+            its own loop and its own <code>if</code>.
+          </p>
+
+          <p>
+            Here is the shape, from a small program that draws a sky of stars
+            and lets the Up and Down keys decide how many shine. The bodies are
+            left out on purpose.
+          </p>
+
+          <Code
+            code={RaylibShape}
+            frame="code"
+            lang="csharp"
+            title="The main loop calls DrawSky; DrawSky holds the loop and the if"
+            class="mt-3"
+          />
+
+          <p class="mt-4">
+            <code>count</code> decides how many stars are bright, so it changes
+            what the method draws. Between <code>DrawSky</code>&#39;s braces there
+            is a line that just runs, a loop over the star arrays, and a
+            decision. That is requirement 4 in Raylib.
+          </p>
+
+          <hr class="my-4" />
+
+          <p>
+            <b>Before you submit, do this one check.</b> Find your method. Put
+            your finger on its opening brace and its closing brace. Between those
+            two marks, can you point at a statement that just runs, a loop, and
+            an <code>if</code>? If not, restructure now &mdash; it is much cheaper
+            today than it will be in Quarter 3.
+          </p>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Ideas -->
+        <section id="ideas">
+          <h2>Ideas</h2>
+
+          <p>
+            You do not have to use one of these. They exist to show the size we
+            are aiming for, and every one can be built with arrays and the tools
+            you already have.
+          </p>
+
+          <h3 class="mt-4">Console</h3>
+          <ul>
+            <li>
+              <b>Movie picker.</b> You say how many minutes you have; it prints
+              the films from an array that fit.
+            </li>
+            <li>
+              <b>Packing list.</b> You say how many days the trip is; it prints
+              what to bring and how many of each.
+            </li>
+            <li>
+              <b>Five-question quiz.</b> Questions and answers in two arrays,
+              asked one at a time, scored at the end. The parameter could be how
+              many questions to ask.
+            </li>
+            <li>
+              <b>Playlist filter.</b> Songs in one array and a mood for each in
+              another; you pick a mood, it prints the matches.
+            </li>
+            <li>
+              <b>Team splitter.</b> An array of names and a number of teams; it
+              deals the names out. <code>%</code> from Activity 1.6 does the
+              dealing.
+            </li>
+            <li>
+              <b>Locker assigner.</b> An array of names and an array of which
+              lockers are broken; it prints who gets which locker, skipping the
+              broken ones.
+            </li>
+          </ul>
+
+          <h3 class="mt-4">Raylib</h3>
+          <ul>
+            <li>
+              <b>Paint swatches.</b> A row of colors from an array; Left and
+              Right move a highlight from one to the next, and the method draws
+              every swatch, outlining the chosen one.
+            </li>
+            <li>
+              <b>Equalizer.</b> An array of bar heights; Up and Down change how
+              loud it is, and the method draws every bar, coloring the ones over
+              a limit red.
+            </li>
+            <li>
+              <b>Traffic grid.</b> Arrays of car positions on a road; Space
+              advances time, and the method draws the cars, stopping any that
+              reach the red light.
+            </li>
+            <li>
+              <b>Target gallery.</b> Arrays of target positions and a{" "}
+              <code>bool</code> array of which are hit, like Raylib Lab 6&#39;s
+              invaders; the method draws only the targets still standing.
+            </li>
+          </ul>
+
+          <p class="text-body-secondary mt-3">
+            Every one of these passes the two-minute rule, and every one of them
+            has an obvious array and an obvious method. That is not an accident
+            &mdash; it is what a well-scoped project looks like.
+          </p>
+
+          <p class="text-body-secondary">
+            <b>Choosing Raylib means finishing in class.</b> Juicemind runs
+            console programs only, so a Raylib project cannot be worked on at
+            home. One more reason to keep it small.
+          </p>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Session 35 -->
+        <section id="gate">
+          <h2>Session 35: The Scoping Gate</h2>
+
+          <p>
+            <b>Twenty minutes, and no code until your plan is approved.</b>
+          </p>
+
+          <p>
+            Write your plan on the sheet in <b>prose pseudocode</b> &mdash;
+            numbered plain-English steps, detailed enough that someone else could
+            write the program from them. Not C#, and not exam notation either.
+            Plain sentences, in order.
+          </p>
+
+          <Code
+            code={GateForm}
+            frame="code"
+            lang="txt"
+            title="What to hand me"
+            showLineNumbers={false}
+            class="mt-3"
+          />
+
+          <h3 class="mt-5">A plan that gets approved</h3>
+
+          <Code
+            code={ModelPlan}
+            frame="code"
+            lang="txt"
+            title="Study Break Picker"
+            showLineNumbers={false}
+            class="mt-3"
+          />
+
+          <p class="mt-4">
+            Read step 3 again. The method has a parameter, and inside its body
+            there is a heading and a counter (sequencing), a loop over the arrays
+            (iteration), and two decisions (selection). <b>All four requirements
+            are visible in the plan</b>, before a single line is written. That is
+            what the gate is checking for.
+          </p>
+
+          <h3 class="mt-5">A plan that does not</h3>
+
+          <Code
+            code={OverScopedPlan}
+            frame="code"
+            lang="txt"
+            title="Study Planner"
+            showLineNumbers={false}
+            class="mt-3"
+          />
+
+          <p class="mt-4">
+            This is a good idea and a bad plan. Step 3 needs files, which nothing
+            in the course has taught. Steps 1, 2, and 6 each need their own loop
+            of questions, and an array cannot grow each time the user adds
+            something. And nobody uses it in under two minutes &mdash; typing in
+            your classes alone takes longer than that.
+          </p>
+
+          <p>
+            <b>The giveaway is that it never names an array, a method, or a
+            parameter.</b> A plan that cannot name those is not finished, however
+            good the idea is.
+          </p>
+
+          <p class="text-body-secondary">
+            If your plan gets sent back, that is the system working. The whole
+            reason Build 1 is two sessions long is so that finding this out is
+            cheap.
+          </p>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Session 36 -->
+        <section id="share-out">
+          <h2>Session 36: Build, Then Share Out</h2>
+
+          <p>
+            Build for most of the session. Before the share-out, fill in the
+            second half of your sheet. Then, in the last fifteen minutes:
+          </p>
+
+          <ol>
+            <li>
+              <b>Read your session 35 plan out loud.</b> The one you wrote, not a
+              tidied version.
+            </li>
+            <li>
+              <b>Say what actually happened.</b> What did you cut? What took
+              longer than you thought? What turned out to be easy?
+            </li>
+          </ol>
+
+          <p>
+            <b>This is the point of Build 1.</b> Most plans will have been too
+            ambitious. Finding that out now, out loud, in a room where everyone
+            else is finding out the same thing, is worth more than the program
+            is. Session 47 asks you to scope a six-session project for Build 2,
+            and this is the experience you will be held to when you do.
+          </p>
+
+          <p class="text-body-secondary">
+            Unfinished at the end of the session? A console project can be
+            finished at home in Juicemind. The rubric below does not care when it
+            was finished &mdash; only that the requirements are there.
+          </p>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Rubric -->
+        <section id="rubric">
+          <h2>Rubric</h2>
+
+          <div class="table-responsive">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>What</th>
+                  <th class="text-end">Points</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Scoping plan written in prose pseudocode and approved at the gate</td>
+                  <td class="text-end">8</td>
+                </tr>
+                <tr>
+                  <td>Input &mdash; the program asks for something and uses the answer</td>
+                  <td class="text-end">4</td>
+                </tr>
+                <tr>
+                  <td>An array the program actually needs</td>
+                  <td class="text-end">6</td>
+                </tr>
+                <tr>
+                  <td>A method you wrote, with a parameter that changes what it does</td>
+                  <td class="text-end">8</td>
+                </tr>
+                <tr>
+                  <td>
+                    <b>Sequencing, selection, and iteration inside that method&#39;s body</b>
+                  </td>
+                  <td class="text-end">8</td>
+                </tr>
+                <tr>
+                  <td>Share-out &mdash; read your plan, said what actually happened</td>
+                  <td class="text-end">6</td>
+                </tr>
+                <tr>
+                  <td class="fw-bold">Total</td>
+                  <td class="text-end fw-bold">40</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p class="text-body-secondary">
+            Notice what is not on this list: how ambitious the idea was, and
+            whether everything you planned got finished. A project that got cut
+            in half and works loses nothing here.
+          </p>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Submit -->
+        <section id="submit">
+          <h2>Submit</h2>
+
+          <p>Three things go to the dropbox:</p>
+
+          <ol>
+            <li>
+              Your <b>sheet</b>, including the session 35 plan exactly as you
+              wrote it on the day.
+            </li>
+            <li>Your <b>program file</b>.</li>
+            <li>
+              One line naming <b>your method and its parameter</b>, so I know
+              which one to check requirement 4 against.
+            </li>
+          </ol>
+
+          <h1
+            class="text-center mt-5 text-sn-theme border border-primary slow-flash"
+          >
+            Build Complete
+          </h1>
+        </section>
+      </div>
+    </div>
+  </div>
+</Layout>
