@@ -1,0 +1,959 @@
+---
+import Presentation from "../../../../components/Presentation.astro";
+import Divider from "../../../../components/ui/Divider.astro";
+import Layout from "../../../../layouts/Layout.astro";
+import { Image } from "astro:assets";
+import ParkImage from "../../../../assets/courses/ap-csp/img/lab-2-7-park.png";
+import TankImage from "../../../../assets/courses/ap-csp/img/lab-2-7-tank.png";
+import BehindImage from "../../../../assets/courses/ap-csp/img/lab-2-7-behind.png";
+import FlashOnImage from "../../../../assets/courses/ap-csp/img/lab-2-7-flash-on.png";
+import FlashOffImage from "../../../../assets/courses/ap-csp/img/lab-2-7-flash-off.png";
+import RememberedImage from "../../../../assets/courses/ap-csp/img/lab-2-7-remembered.png";
+import TargetImage from "../../../../assets/courses/ap-csp/img/lab-2-7-target.png";
+import { Code } from "astro-expressive-code/components";
+
+//#region CodeSnippets
+const FigurePark = `DrawCloud(180, 90, 50);
+DrawCloud(560, 60, 35);
+DrawTree(160, 260, 80);
+DrawTree(400, 200, 140);
+DrawTree(640, 280, 60);`;
+
+const FigureCloud = `void DrawCloud(int x, int y, int size)
+{
+    Raylib.DrawCircle(x - size, y, size * 2 / 3, Color.LightGray);
+    Raylib.DrawCircle(x, y - size / 3, size, Color.LightGray);
+    Raylib.DrawCircle(x + size, y, size * 2 / 3, Color.LightGray);
+}`;
+
+const FigureMouse = `if (Raylib.IsMouseButtonPressed(MouseButton.Left))
+{
+    int x = Raylib.GetMouseX();
+    int y = Raylib.GetMouseY();
+    // ... do something at (x, y)
+}`;
+
+const FigureKey = `if (Raylib.IsKeyPressed(KeyboardKey.Space))
+{
+    // ... runs on the one frame Space goes down
+}`;
+
+const Task1 = `#:package Raylib-cs@8.0.0
+
+using Raylib_cs;
+
+Raylib.InitWindow(800, 450, "Aquarium");
+Raylib.SetTargetFPS(60);
+
+while (!Raylib.WindowShouldClose())
+{
+    Raylib.BeginDrawing();
+    Raylib.ClearBackground(Color.DarkBlue);
+    Raylib.DrawRectangle(0, 400, 800, 50, Color.Beige);
+
+    DrawSeaweed(120, 160);
+    DrawSeaweed(560, 240);
+    DrawSeaweed(700, 100);
+
+    DrawFish(250, 150, 60, Color.Orange);
+    DrawFish(575, 300, 50, Color.Yellow);
+    DrawFish(620, 120, 90, Color.Pink);
+
+    Raylib.EndDrawing();
+}
+
+Raylib.CloseWindow();
+
+void DrawFish(int x, int y, int size, Color color)
+{
+    Raylib.DrawEllipse(x - size / 2, y, size / 8, size / 3, color);
+    Raylib.DrawEllipse(x, y, size / 2, size / 3, color);
+    Raylib.DrawCircle(x + size / 4, y - size / 10, size / 12, Color.Black);
+}
+
+void DrawSeaweed(int x, int height)
+{
+    int pieces = height / 20;
+
+    for (int i = 0; i < pieces; i++)
+    {
+        int sway = 0;
+
+        if (i % 2 == 1)
+        {
+            sway = 8;
+        }
+
+        Raylib.DrawRectangle(x + sway, 400 - (i + 1) * 20, 12, 20, Color.Green);
+    }
+}`;
+
+const Task2 = `#:package Raylib-cs@8.0.0
+
+using Raylib_cs;
+
+Raylib.InitWindow(800, 450, "Aquarium");
+Raylib.SetTargetFPS(60);
+
+while (!Raylib.WindowShouldClose())
+{
+    Raylib.BeginDrawing();
+    Raylib.ClearBackground(Color.DarkBlue);
+    Raylib.DrawRectangle(0, 400, 800, 50, Color.Beige);
+
+    DrawSeaweed(120, 160);
+    DrawSeaweed(560, 240);
+    DrawSeaweed(700, 100);
+
+    if (Raylib.IsMouseButtonPressed(MouseButton.Left))
+    {
+        DrawFish(Raylib.GetMouseX(), Raylib.GetMouseY(), 40, Color.Orange);
+    }
+
+    Raylib.EndDrawing();
+}
+
+Raylib.CloseWindow();
+
+void DrawFish(int x, int y, int size, Color color)
+{
+    Raylib.DrawEllipse(x - size / 2, y, size / 8, size / 3, color);
+    Raylib.DrawEllipse(x, y, size / 2, size / 3, color);
+    Raylib.DrawCircle(x + size / 4, y - size / 10, size / 12, Color.Black);
+}
+
+void DrawSeaweed(int x, int height)
+{
+    int pieces = height / 20;
+
+    for (int i = 0; i < pieces; i++)
+    {
+        int sway = 0;
+
+        if (i % 2 == 1)
+        {
+            sway = 8;
+        }
+
+        Raylib.DrawRectangle(x + sway, 400 - (i + 1) * 20, 12, 20, Color.Green);
+    }
+}`;
+
+const Task3 = `#:package Raylib-cs@8.0.0
+
+using Raylib_cs;
+
+int[] xs = new int[20];
+int[] ys = new int[20];
+int count = 0;
+
+Raylib.InitWindow(800, 450, "Aquarium");
+Raylib.SetTargetFPS(60);
+
+while (!Raylib.WindowShouldClose())
+{
+    if (Raylib.IsMouseButtonPressed(MouseButton.Left) && count < xs.Length)
+    {
+        xs[count] = Raylib.GetMouseX();
+        ys[count] = Raylib.GetMouseY();
+        count = count + 1;
+    }
+
+    Raylib.BeginDrawing();
+    Raylib.ClearBackground(Color.DarkBlue);
+    Raylib.DrawRectangle(0, 400, 800, 50, Color.Beige);
+
+    DrawSeaweed(120, 160);
+    DrawSeaweed(560, 240);
+    DrawSeaweed(700, 100);
+
+    for (int i = 0; i < count; i++)
+    {
+        DrawFish(xs[i], ys[i], 40, Color.Orange);
+    }
+
+    Raylib.DrawText($"Fish: {count} of {xs.Length}", 20, 20, 20, Color.White);
+    Raylib.EndDrawing();
+}
+
+Raylib.CloseWindow();
+
+void DrawFish(int x, int y, int size, Color color)
+{
+    Raylib.DrawEllipse(x - size / 2, y, size / 8, size / 3, color);
+    Raylib.DrawEllipse(x, y, size / 2, size / 3, color);
+    Raylib.DrawCircle(x + size / 4, y - size / 10, size / 12, Color.Black);
+}
+
+void DrawSeaweed(int x, int height)
+{
+    int pieces = height / 20;
+
+    for (int i = 0; i < pieces; i++)
+    {
+        int sway = 0;
+
+        if (i % 2 == 1)
+        {
+            sway = 8;
+        }
+
+        Raylib.DrawRectangle(x + sway, 400 - (i + 1) * 20, 12, 20, Color.Green);
+    }
+}`;
+
+const Task4 = `#:package Raylib-cs@8.0.0
+
+using Raylib_cs;
+
+int[] xs = new int[20];
+int[] ys = new int[20];
+int[] sizes = new int[20];
+bool[] isCrab = new bool[20];
+int count = 0;
+
+Raylib.InitWindow(800, 450, "Aquarium");
+Raylib.SetTargetFPS(60);
+
+while (!Raylib.WindowShouldClose())
+{
+    if (Raylib.IsMouseButtonPressed(MouseButton.Left) && count < xs.Length)
+    {
+        xs[count] = Raylib.GetMouseX();
+        ys[count] = Raylib.GetMouseY();
+        sizes[count] = 20 + ys[count] / 8;
+        isCrab[count] = xs[count] >= 400;
+        count = count + 1;
+    }
+
+    Raylib.BeginDrawing();
+    Raylib.ClearBackground(Color.DarkBlue);
+    Raylib.DrawRectangle(0, 400, 800, 50, Color.Beige);
+
+    DrawSeaweed(120, 160);
+    DrawSeaweed(560, 240);
+    DrawSeaweed(700, 100);
+
+    for (int i = 0; i < count; i++)
+    {
+        if (isCrab[i])
+        {
+            DrawCrab(xs[i], ys[i], sizes[i]);
+        }
+        else
+        {
+            DrawFish(xs[i], ys[i], sizes[i], Color.Orange);
+        }
+    }
+
+    Raylib.DrawText($"Creatures: {count} of {xs.Length}", 20, 20, 20, Color.White);
+    Raylib.EndDrawing();
+}
+
+Raylib.CloseWindow();
+
+void DrawFish(int x, int y, int size, Color color)
+{
+    Raylib.DrawEllipse(x - size / 2, y, size / 8, size / 3, color);
+    Raylib.DrawEllipse(x, y, size / 2, size / 3, color);
+    Raylib.DrawCircle(x + size / 4, y - size / 10, size / 12, Color.Black);
+}
+
+void DrawSeaweed(int x, int height)
+{
+    int pieces = height / 20;
+
+    for (int i = 0; i < pieces; i++)
+    {
+        int sway = 0;
+
+        if (i % 2 == 1)
+        {
+            sway = 8;
+        }
+
+        Raylib.DrawRectangle(x + sway, 400 - (i + 1) * 20, 12, 20, Color.Green);
+    }
+}
+
+// DrawCrab(x, y, size) draws a red crab centered on (x, y):
+//   a red oval body, size wide and half as tall
+//   (Raylib.DrawEllipse takes the half-width and half-height, like DrawFish's body),
+//   a red circle claw at each top corner of the body,
+//   and two small black eyes on top.
+// Write it here, below DrawSeaweed.`;
+
+const CrashOut = `Unhandled exception. System.IndexOutOfRangeException: Index was outside the bounds of the array.
+   at Program.<Main>$(String[] args) in 2-7-aquarium.cs:line 18`;
+//#endregion
+---
+
+<Layout>
+  <div class="container my-4">
+    <div class="row justify-content-center">
+      <div class="col-sm-12 col-md-10">
+        <a href="/courses/ap-csp/" class="btn btn-sm btn-outline-light mb-3">
+          <i class="si-arrow-left"></i> Back
+        </a>
+
+        <h1>Activity 2.7: Raylib Lab 8 &mdash; Composing a Scene</h1>
+        <Divider variant="8" classes="mb-5" />
+
+        <!-- Target -->
+        <section id="target">
+          <h2>What You&#39;re Building</h2>
+
+          <p>
+            An aquarium you fill by clicking. Click on the left half of the tank
+            and a fish appears where you clicked; click on the right half and you
+            get a crab. <b>The deeper you click, the bigger the creature.</b>{" "}
+            Every fish, crab, and strand of seaweed is drawn by a method you call
+            with parameters.
+          </p>
+
+          <div class="text-center my-4">
+            <Image
+              src={TargetImage}
+              alt="A blue aquarium with sand along the bottom and three strands of green seaweed. Four orange fish of different sizes are on the left half and four red crabs on the right; the ones lower in the tank are bigger. White text in the corner reads Creatures: 8 of 20."
+              width={560}
+              class="img-fluid rounded"
+            />
+            <p class="text-body-secondary mt-2 mb-0">
+              The finished aquarium after eight clicks
+            </p>
+          </div>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Launch / Concept -->
+        <section id="launch">
+          <Presentation>
+            <section>
+              <h2>Activity 2.7</h2>
+              <h3 class="text-sn-theme">Raylib Lab 8 &mdash; Composing a Scene</h3>
+            </section>
+
+            <section>
+              <h2>Key Concepts</h2>
+              <p>Methods as Building Blocks</p>
+              <p>Call Order Is Paint Order</p>
+              <p>The Mouse, One Frame at a Time</p>
+              <p>What Does Not Count as Yours</p>
+            </section>
+
+            <section>
+              <h2>Activity 2.4&#39;s Skyline Never Listened</h2>
+              <p>
+                <code>DrawBuilding</code> drew a different building for every set
+                of arguments, but the arguments were typed into the program. Run
+                it twice and you get the same city twice. Nothing you did while
+                it ran made any difference.
+              </p>
+              <p class="fragment">
+                <b>Today the person using the program chooses the arguments</b>,
+                by clicking. And instead of one method drawing one kind of thing,
+                several methods each draw their own part of a scene, and the main
+                program arranges them.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>One Method Per Thing</h2>
+              <p>
+                Here is a park. <code>DrawTree</code> is Activity 2.4&#39;s tree,
+                unchanged. <code>DrawCloud</code> is new: three overlapping gray
+                circles, all worked out from one <code>size</code>.
+              </p>
+              <Code
+                code={FigureCloud}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+              />
+            </section>
+
+            <section data-auto-animate>
+              <h2>One Method Per Thing</h2>
+              <p>
+                The main program&#39;s whole job is these five calls.{" "}
+                <b>Picture the scene before it appears.</b>
+              </p>
+              <Code
+                code={FigurePark}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                showLineNumbers={false}
+                class="mb-2"
+              />
+              <Image
+                src={ParkImage}
+                alt="Two gray clouds in a black sky above three trees of different sizes standing on green ground"
+                width={400}
+                class="img-fluid rounded fragment"
+              />
+            </section>
+
+            <section data-auto-animate>
+              <h2>One Method Per Thing</h2>
+              <p>
+                Each method knows how to draw <b>one thing</b>, and nothing about
+                where it goes. The main program decides <b>where</b>, and knows
+                nothing about how a cloud is built.
+              </p>
+              <p class="fragment">
+                That split is abstraction from Activity 2.5 doing real work. To
+                add a cloud, you write one call and never open{" "}
+                <code>DrawCloud</code>. To make every cloud fluffier, you change{" "}
+                <code>DrawCloud</code> once and never touch the calls.
+              </p>
+            </section>
+
+            <section>
+              <h2>Call Order Is Paint Order</h2>
+              <p>
+                Raylib paints each shape on top of whatever is already there. The
+                clouds were called first, so anything called after them could
+                cover them. The ground was drawn before the trees, so the trunks
+                stand <i>on</i> it rather than behind it.
+              </p>
+              <p class="fragment">
+                <b>Nothing is in front or behind on purpose.</b> It is layered
+                by the order of the calls, and moving one call up or down the
+                list moves that shape forward or back. You will try it in Task 1.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>The Mouse Works Like a Key</h2>
+              <p>
+                Raylib Lab 3 checked a key once per frame:{" "}
+                <code>IsKeyPressed</code> was <code>true</code> on the one frame
+                the key went down.
+              </p>
+              <Code
+                code={FigureKey}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                showLineNumbers={false}
+              />
+            </section>
+
+            <section data-auto-animate>
+              <h2>The Mouse Works Like a Key</h2>
+              <p>
+                The mouse button works exactly the same way, and two more methods
+                say where the pointer is, in the same pixels as every{" "}
+                <code>Draw</code> call.
+              </p>
+              <Code
+                code={FigureMouse}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                <code>IsMouseButtonPressed(MouseButton.Left)</code> is{" "}
+                <code>true</code> on the <b>one frame</b> the button goes down.
+                Hold it down, and every later frame is <code>false</code> until
+                you let go and click again.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>A Click Lasts One Frame</h2>
+              <p>
+                Every frame starts with <code>ClearBackground</code>, wiping the
+                window, and then redraws everything &mdash; sixty times a second.
+              </p>
+              <p>
+                <b>Predict:</b> if a program draws a cloud at the pointer inside
+                that <code>if</code>, and nowhere else, what do you see when you
+                click?
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>A Click Lasts One Frame</h2>
+              <p>
+                <b>Almost nothing.</b> The cloud is drawn on the click&#39;s frame,
+                and the very next frame wipes the window and does not draw it
+                again, because the <code>if</code> is now <code>false</code>. It
+                is on screen for a sixtieth of a second.
+              </p>
+              <p class="fragment">
+                So a program that should keep what you click has to{" "}
+                <b>remember</b> each click: store its x and y in arrays, count how
+                many are stored, and redraw all of them every frame. The window
+                remembers nothing; your arrays remember everything.
+              </p>
+            </section>
+
+            <section>
+              <h2>Some Libraries Call Your Code for You</h2>
+              <p>
+                In many other tools you would not check the mouse yourself. You
+                would write a method with a special name, such as p5&#39;s{" "}
+                <code>mousePressed()</code> or Scratch&#39;s &ldquo;when this
+                sprite clicked&rdquo; block, and the system calls it whenever the
+                click happens. That is an <b>event handler</b>.
+              </p>
+              <p class="fragment">
+                The College Board says: <b>&ldquo;Event handlers are built-in
+                abstractions in some languages and will therefore not be
+                considered student-developed.&rdquo;</b> You fill in its body, but
+                its name, its parameters, and when it runs were all decided by
+                the library.
+              </p>
+            </section>
+
+            <section>
+              <h2>Raylib Makes You Ask, and That Does Not Count Either</h2>
+              <p>
+                Raylib has no event handlers. Your main program asks about the
+                mouse every frame, inside the <code>while</code> loop.
+              </p>
+              <p class="fragment">
+                But Activity 2.4 already said the main program is a{" "}
+                <b>main method</b>, and the College Board excludes those too. So
+                the code that notices the click <b>does not count</b>, whether a
+                library calls it or your main loop runs it.
+              </p>
+              <p class="fragment text-sn-theme">
+                <b><code>DrawFish</code> counts.</b> You wrote it, you named it,
+                you chose its parameters, and you call it.
+              </p>
+            </section>
+
+            <section>
+              <h2>Input and a Method of Your Own Are Two Different Boxes</h2>
+              <p>
+                The Create task needs <b>input</b> and it needs a{" "}
+                <b>student-developed procedure</b>. A mouse click covers the first
+                box. It does nothing for the second.
+              </p>
+              <p class="fragment">
+                Adding more click checks, a right-click, or a key that clears the
+                screen adds more input handling, all of it in the main program.{" "}
+                <b>None of it is a method of your own.</b> The click is how the
+                user talks to the program; your method is what the program does
+                with it.
+              </p>
+            </section>
+
+            <section>
+              <h2>Your Own Projects Need Both Boxes</h2>
+              <p>
+                In Build 1, and later in the Create task, you choose what to make.
+                If you build in Raylib, a click or a key is how your program will
+                take input.
+              </p>
+              <p class="fragment">
+                And this is the requirement people fail by accident: a Raylib
+                project where every loop and every decision sits in the main
+                program, beside a method that only draws one shape.{" "}
+                <b>Know which part is yours before you start planning.</b>
+              </p>
+            </section>
+
+            <section>
+              <h2>Today&#39;s Objectives</h2>
+              <ul>
+                <li>Composing a scene from several methods with parameters</li>
+                <li>Taking input from the mouse with <code>IsMouseButtonPressed</code></li>
+                <li>Remembering clicks in arrays so they stay on screen</li>
+                <li>Explaining why input handling is not a student-developed procedure</li>
+              </ul>
+            </section>
+
+            <section>
+              <h2>Key Terms</h2>
+              <div class="text-start">
+                <dl>
+                  <dt>Event handler</dt>
+                  <dd>
+                    A method a library or system calls for you when something
+                    happens, such as a click.
+                  </dd>
+                  <dt>Main method</dt>
+                  <dd>
+                    The program&#39;s starting point; in your files, the
+                    top-level lines C# builds it from.
+                  </dd>
+                  <dt>Frame</dt>
+                  <dd>
+                    One pass through the drawing loop, clearing the window and
+                    drawing everything again.
+                  </dd>
+                  <dt>Student-developed procedure</dt>
+                  <dd>
+                    A procedure you wrote yourself; built-in methods, event
+                    handlers, and the main program do not count.
+                  </dd>
+                </dl>
+              </div>
+            </section>
+          </Presentation>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Build -->
+        <section id="build">
+          <h2>Build</h2>
+
+          <p>
+            Create a new Raylib program named{" "}
+            <b class="text-sn-theme">2-7-aquarium</b>. You start with a fixed
+            tank, then let the mouse fill it, and finally make where you click
+            decide <i>what</i> appears and how big.
+          </p>
+
+          <div class="alert alert-secondary" role="note">
+            <p class="mb-2">
+              <b class="text-sn-theme">How to read the code blocks.</b> Each
+              task&#39;s code block shows your{" "}
+              <b>whole program, from line 1</b>, as it should look when that
+              task is finished.
+            </p>
+            <p class="mb-0">
+              The green lines marked with a <b>+</b> are the ones you add or
+              change for that task &mdash; everything else is already in your
+              file. Do not type the <b>+</b> sign.
+            </p>
+          </div>
+
+          <hr class="my-4" />
+
+          <h3>Task 1: Compose the Tank</h3>
+          <ul>
+            <li>
+              Two methods draw everything. <code>DrawFish</code> takes a
+              position, a size, and a color: a tail and a body drawn with{" "}
+              <code>Raylib.DrawEllipse</code>, which takes a center, a half-width
+              and a half-height, and a black eye. <code>DrawSeaweed</code>{" "}
+              stacks short green pieces up from the sand, nudging every second
+              piece to the right.
+            </li>
+            <li>
+              Write the code below and run it. Then{" "}
+              <b>add one more fish and one more strand of seaweed by adding two
+              lines</b> to the main program. Do not touch either method.
+            </li>
+            <li>
+              The yellow fish is drawn in front of the tall seaweed.{" "}
+              <b>Move its call (line 19) up, above the three seaweed calls</b>,
+              and run it. Write down what changed and why. Put it back.
+            </li>
+          </ul>
+
+          <Code code={Task1} frame="code" lang="csharp" title="2-7-aquarium" />
+
+          <hr class="my-4" />
+
+          <h3>Task 2: A Click Lasts One Frame</h3>
+          <ul>
+            <li>
+              <b>Delete all the <code>DrawFish</code> calls</b> from the main
+              program, including the one you added. The tank starts empty now.
+            </li>
+            <li>
+              Add the <code>if</code> on lines 18&ndash;21. It draws a fish at the
+              pointer on the frame you click.
+            </li>
+            <li>
+              Run it and click around the tank. <b>Write down what you see</b>,
+              and explain it using what the deck said about frames.
+            </li>
+          </ul>
+
+          <Code
+            code={Task2}
+            frame="code"
+            lang="csharp"
+            title="2-7-aquarium"
+            ins={{ range: "18-21" }}
+          />
+
+          <hr class="my-4" />
+
+          <h3>Task 3: Remember Every Click</h3>
+          <ul>
+            <li>
+              Two arrays hold up to 20 positions, and <code>count</code> says how
+              many are in use. A click stores its x and y at position{" "}
+              <code>count</code>, then adds 1 to <code>count</code>.
+            </li>
+            <li>
+              Make the changes shown: the arrays at the top, the click check
+              moved <b>above</b> <code>BeginDrawing</code>, and a{" "}
+              <code>for</code> loop that draws every stored fish, every frame.
+              Delete Task 2&#39;s <code>if</code>.
+            </li>
+            <li>
+              Run it and click six times. Then keep clicking past twenty.{" "}
+              <b>Write down what happens after the twentieth fish</b>, and which
+              part of line 14 makes it happen.
+            </li>
+          </ul>
+
+          <Code
+            code={Task3}
+            frame="code"
+            lang="csharp"
+            title="2-7-aquarium"
+            ins={{ range: "5-7, 14-19, 29-32, 34" }}
+          />
+
+          <hr class="my-4" />
+
+          <h3>Task 4: Make the Click Decide</h3>
+          <ul>
+            <li>
+              Two more arrays: <code>sizes</code> and <code>isCrab</code>. A
+              click now works out a size from how deep it is &mdash;{" "}
+              <code>20 + y / 8</code>, so clicks near the sand make bigger
+              creatures &mdash; and stores whether it was on the right half of
+              the tank.
+            </li>
+            <li>
+              The drawing loop now <b>decides</b> between two methods for each
+              creature. Make the changes shown.
+            </li>
+            <li>
+              <b>Replace the comments at the bottom with <code>DrawCrab</code></b>,
+              written yourself from the description. It takes{" "}
+              <code>x</code>, <code>y</code>, and <code>size</code>, and every
+              measurement should be worked out from <code>size</code>, the way{" "}
+              <code>DrawFish</code>&#39;s are.
+            </li>
+            <li>
+              Fill the tank with at least four fish and four crabs at different
+              depths, and <b>take a screenshot</b>.
+            </li>
+          </ul>
+
+          <Code
+            code={Task4}
+            frame="code"
+            lang="csharp"
+            title="2-7-aquarium"
+            ins={{ range: "7-8, 20-21, 35-42, 45, 75-80" }}
+          />
+
+          <hr class="my-4" />
+
+          <h3>Task 5: Which Part Is Yours?</h3>
+
+          <p>
+            Three things, one at a time. <b>Write down exactly what happens</b>.
+          </p>
+
+          <ol>
+            <li>
+              On line 16, delete <code>&amp;&amp; count &lt; xs.Length</code>, so
+              the check is only <code>if (Raylib.IsMouseButtonPressed(MouseButton.Left))</code>.
+              Run it and click <b>21 times</b>. Copy the error and its line
+              number, and explain which line ran out of room and why. Put the
+              check back.
+            </li>
+            <li>
+              Add a right-click that empties the tank: after the left-click{" "}
+              <code>if</code>, add an <code>if</code> on{" "}
+              <code>Raylib.IsMouseButtonPressed(MouseButton.Right)</code> whose
+              body is <code>count = 0;</code>. Fill the tank, right-click, and
+              fill it again. Explain why the old creatures do not come back,
+              even though their numbers are still in the arrays.
+            </li>
+            <li>
+              In a comment at the top of your program, <b>list every method you
+              wrote</b> and say whether it would count as a student-developed
+              procedure. Then name the code that handles the clicks, and say why{" "}
+              <i>it</i> does not count &mdash; and why adding the right-click did
+              not get you any closer.
+            </li>
+          </ol>
+
+          <p>
+            <b>Keep the right-click.</b> Your finished program is Task 4 with the
+            right-click added and the comment at the top.
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>Challenge (Optional): Fish That Face Both Ways</h3>
+          <ul>
+            <li>
+              Give <code>DrawFish</code> a fifth parameter,{" "}
+              <code>bool faceLeft</code>. When it is <code>true</code>, the tail
+              goes on the right and the eye on the left.
+            </li>
+            <li>
+              One way: a variable <code>facing</code> that is <code>1</code>{" "}
+              normally and <code>-1</code> when <code>faceLeft</code> is true,
+              multiplied into the two offsets that put the tail behind and the
+              eye in front.
+            </li>
+            <li>
+              Make fish placed in the right part of the fish half face left,
+              toward the crabs. A <code>bool</code> parameter that decides which
+              way something is drawn is a parameter that changes what the method
+              does.
+            </li>
+          </ul>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Checkpoint -->
+        <section id="checkpoint">
+          <h2>Checkpoint</h2>
+
+          <p>
+            Every picture below is a screenshot of this page&#39;s own programs,
+            with the clicks played back automatically.
+          </p>
+
+          <div class="row g-4 my-4 justify-content-center">
+            <div class="col-md-6 text-center">
+              <Image
+                src={TankImage}
+                alt="The Task 1 tank: three strands of seaweed and three fish, orange, yellow, and pink, with the yellow fish in front of the tall seaweed"
+                width={400}
+                class="img-fluid rounded"
+              />
+              <p class="text-body-secondary mt-2 mb-0">Task 1, as written</p>
+            </div>
+            <div class="col-md-6 text-center">
+              <Image
+                src={BehindImage}
+                alt="The same tank with the yellow fish now behind the tall seaweed, its body striped by the green pieces in front of it"
+                width={400}
+                class="img-fluid rounded"
+              />
+              <p class="text-body-secondary mt-2 mb-0">
+                Task 1, yellow fish called before the seaweed
+              </p>
+            </div>
+            <div class="col-md-6 text-center">
+              <Image
+                src={FlashOnImage}
+                alt="The empty tank with one orange fish where the click happened"
+                width={400}
+                class="img-fluid rounded"
+              />
+              <p class="text-body-secondary mt-2 mb-0">
+                Task 2, the frame of the click
+              </p>
+            </div>
+            <div class="col-md-6 text-center">
+              <Image
+                src={FlashOffImage}
+                alt="The empty tank, with no fish at all"
+                width={400}
+                class="img-fluid rounded"
+              />
+              <p class="text-body-secondary mt-2 mb-0">
+                Task 2, one frame later
+              </p>
+            </div>
+            <div class="col-md-6 text-center">
+              <Image
+                src={RememberedImage}
+                alt="The tank with six orange fish of the same size scattered around it, and white text reading Fish: 6 of 20"
+                width={400}
+                class="img-fluid rounded"
+              />
+              <p class="text-body-secondary mt-2 mb-0">Task 3, after six clicks</p>
+            </div>
+          </div>
+
+          <p>Task 5&#39;s first change, on the 21st click:</p>
+
+          <Code
+            code={CrashOut}
+            frame="terminal"
+            lang="txt"
+            showLineNumbers={false}
+            title="Example Output"
+          />
+
+          <ul class="mt-4">
+            <li>
+              <code>DrawFish</code>, <code>DrawSeaweed</code>, and your{" "}
+              <code>DrawCrab</code> are all below the main program, and every
+              measurement in <code>DrawCrab</code> comes from <code>size</code>
+            </li>
+            <li>
+              Clicks on the left make fish and on the right make crabs, deeper
+              ones bigger, and the tank stops at 20
+            </li>
+            <li>Right-click empties the tank and it fills again</li>
+            <li>
+              You recorded the Task 1 layering change, what Task 2 showed, the
+              Task 3 twenty-first click, the crash, and your comment naming which
+              methods are yours
+            </li>
+          </ul>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Reflection -->
+        <section id="reflection">
+          <h2>Reflection</h2>
+
+          <p>Answer the following questions before submitting your work.</p>
+
+          <ol>
+            <li>
+              In Task 2 the fish vanished, and in Task 3 it stayed. Explain the
+              difference using the word <i>frame</i>.
+            </li>
+            <li>
+              Why does the College Board exclude event handlers and main methods
+              from counting as student-developed? Give a reason, not just the
+              rule.
+            </li>
+            <li>
+              Suppose you build your Build 1 project in Raylib. What would your
+              input be, and which method would be yours?
+            </li>
+          </ol>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Submit -->
+        <section id="submit">
+          <h2>Submit</h2>
+
+          <p>Submit four things to the dropbox:</p>
+
+          <ol>
+            <li>
+              Your <b class="text-sn-theme">2-7-aquarium</b> program file, with
+              your <code>DrawCrab</code>, the right-click, and the comment at the
+              top.
+            </li>
+            <li>A screenshot of your Task 4 tank.</li>
+            <li>
+              Your Task 1 layering note, what Task 2 showed, what happened after
+              the twentieth click, and the Task 5 crash with its line.
+            </li>
+            <li>Your three reflection answers.</li>
+          </ol>
+
+          <h1
+            class="text-center mt-5 text-sn-theme border border-primary slow-flash"
+          >
+            Activity Complete
+          </h1>
+        </section>
+      </div>
+    </div>
+  </div>
+</Layout>

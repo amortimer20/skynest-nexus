@@ -1,0 +1,787 @@
+---
+import Presentation from "../../../../components/Presentation.astro";
+import Divider from "../../../../components/ui/Divider.astro";
+import Layout from "../../../../layouts/Layout.astro";
+import { Code } from "astro-expressive-code/components";
+
+//#region CodeSnippets
+const FigureRepeat = `string aName = "Avery";
+int aScore = 88;
+string aVerdict = "fail";
+if (aScore >= 60)
+{
+    aVerdict = "pass";
+}
+Console.WriteLine($"{aName}: {aScore} ({aVerdict})");
+
+string bName = "Blake";
+int bScore = 42;
+string bVerdict = "fail";
+if (bScore >= 60)
+{
+    bVerdict = "pass";
+}
+Console.WriteLine($"{bName}: {bScore} ({bVerdict})");`;
+
+const FigureRepeatOut = `Avery: 88 (pass)
+Blake: 42 (fail)`;
+
+const FigureExtracted = `ReportLine("Avery", 88);
+ReportLine("Blake", 42);
+
+void ReportLine(string name, int score)
+{
+    string verdict = "fail";
+    if (score >= 60)
+    {
+        verdict = "pass";
+    }
+
+    Console.WriteLine($"{name}: {score} ({verdict})");
+}`;
+
+const FigureExtractedOut = `Avery: 88 (pass)
+Blake: 42 (fail)`;
+
+const FigureRecord = `ReportLine("Avery", 88);
+ReportLine("Blake", 42);
+
+/* Output before refactoring:
+Avery: 88 (pass)
+Blake: 42 (fail)
+*/`;
+
+const FigureFifty = `    if (score >= 50)
+    {
+        verdict = "pass";
+    }`;
+
+const FigureFiftyCalls = `ReportLine("Avery", 88);
+ReportLine("Blake", 42);
+ReportLine("Casey", 55);`;
+
+const FigureFiftyBefore = `Avery: 88 (pass)
+Blake: 42 (fail)
+Casey: 55 (fail)`;
+
+const FigureFiftyAfter = `Avery: 88 (pass)
+Blake: 42 (fail)
+Casey: 55 (pass)`;
+
+const FigureGauges = `Console.WriteLine($"Fuel: {fuel}%");
+Console.WriteLine($"Oxygen: {oxygen}%");
+Console.WriteLine($"Power: {power}%");`;
+
+const FigureGaugeMethod = `void Gauge(string label, int value)
+{
+    Console.WriteLine($"{label}: {value}%");
+}`;
+
+const Task1 = `string name1 = "Glimmerfang";
+int attack1 = 7;
+int defense1 = 3;
+int power1 = attack1 + defense1;
+Console.WriteLine($"=== {name1} ===");
+Console.WriteLine($"  ATK {attack1}  DEF {defense1}  POWER {power1}");
+if (power1 >= 10)
+{
+    Console.WriteLine("  Rarity: RARE");
+}
+else
+{
+    Console.WriteLine("  Rarity: common");
+}
+
+string name2 = "Mossback";
+int attack2 = 2;
+int defense2 = 6;
+int power2 = attack2 + defense2;
+Console.WriteLine($"=== {name2} ===");
+Console.WriteLine($"  ATK {attack2}  DEF {defense2}  POWER {power2}");
+if (power2 >= 10)
+{
+    Console.WriteLine("  Rarity: RARE");
+}
+else
+{
+    Console.WriteLine("  Rarity: common");
+}
+
+string name3 = "Emberwyrm";
+int attack3 = 9;
+int defense3 = 4;
+int power3 = attack3 + defense2;
+Console.WriteLine($"=== {name3} ===");
+Console.WriteLine($"  ATK {attack3}  DEF {defense3}  POWER {power3}");
+if (power3 >= 10)
+{
+    Console.WriteLine("  Rarity: RARE");
+}
+else
+{
+    Console.WriteLine("  Rarity: common");
+}`;
+
+const Task2 = `PrintCard("Glimmerfang", 7, 3);
+PrintCard("Mossback", 2, 6);
+PrintCard("Emberwyrm", 9, 4);
+
+void PrintCard(string name, int attack, int defense)
+{
+    int power = attack + defense;
+    Console.WriteLine($"=== {name} ===");
+    Console.WriteLine($"  ATK {attack}  DEF {defense}  POWER {power}");
+
+    if (power >= 10)
+    {
+        Console.WriteLine("  Rarity: RARE");
+    }
+    else
+    {
+        Console.WriteLine("  Rarity: common");
+    }
+}`;
+
+const Task3 = `PrintCard("Glimmerfang", 7, 3);
+PrintCard("Mossback", 2, 6);
+PrintCard("Emberwyrm", 9, 4);
+PrintCard("Voltlynx", 8, 8);
+PrintCard("Pebblet", 1, 1);
+
+void PrintCard(string name, int attack, int defense)
+{
+    int power = attack + defense;
+    Console.WriteLine($"=== {name} ===");
+    Console.WriteLine($"  ATK {attack}  DEF {defense}  POWER {power}");
+
+    if (power >= 15)
+    {
+        Console.WriteLine("  Rarity: LEGENDARY");
+    }
+    else if (power >= 10)
+    {
+        Console.WriteLine("  Rarity: RARE");
+    }
+    else
+    {
+        Console.WriteLine("  Rarity: common");
+    }
+}`;
+
+const ExampleOutput = `=== Glimmerfang ===
+  ATK 7  DEF 3  POWER 10
+  Rarity: RARE
+=== Mossback ===
+  ATK 2  DEF 6  POWER 8
+  Rarity: common
+=== Emberwyrm ===
+  ATK 9  DEF 4  POWER 13
+  Rarity: RARE
+=== Voltlynx ===
+  ATK 8  DEF 8  POWER 16
+  Rarity: LEGENDARY
+=== Pebblet ===
+  ATK 1  DEF 1  POWER 2
+  Rarity: common
+=== Tidecrown ===
+  ATK 10  DEF 5  POWER 15
+  Rarity: LEGENDARY`;
+//#endregion
+---
+
+<Layout>
+  <div class="container my-4">
+    <div class="row justify-content-center">
+      <div class="col-sm-12 col-md-10">
+        <a href="/courses/ap-csp/" class="btn btn-sm btn-outline-light mb-3">
+          <i class="si-arrow-left"></i> Back
+        </a>
+
+        <h1>Activity 2.6: Refactoring</h1>
+        <Divider variant="8" classes="mb-5" />
+
+        <!-- Launch / Concept -->
+        <section id="launch">
+          <Presentation>
+            <section>
+              <h2>Activity 2.6</h2>
+              <h3 class="text-sn-theme">Refactoring</h3>
+            </section>
+
+            <section>
+              <h2>Key Concepts</h2>
+              <p>Changing Shape, Not Behavior</p>
+              <p>Spotting the Repeat</p>
+              <p>Extracting a Method</p>
+              <p>Proving Nothing Changed</p>
+            </section>
+
+            <section>
+              <h2>Every Method So Far Was Planned Before the Code Existed</h2>
+              <p>
+                In Activities 2.1 through 2.5, the method came first: a task told
+                you what <code>Haul</code> or <code>DrawBuilding</code> should do,
+                and you wrote it.
+              </p>
+              <p class="fragment">
+                <b>Real programs do not usually grow that way.</b> Somebody copies
+                a block that works, pastes it, and changes two numbers. Then does
+                it again. By the time anyone notices, the program is a wall of
+                near-identical blocks. Today is about turning that wall into
+                methods <i>after</i> the fact, without breaking anything.
+              </p>
+            </section>
+
+            <section>
+              <h2>Refactoring Changes Shape, Not Behavior</h2>
+              <p>
+                <b>Refactoring</b> is changing how code is written without
+                changing what it does. Same inputs, same outputs, different
+                shape.
+              </p>
+              <p class="fragment">
+                <b>If the behavior changed, you did not refactor. You edited.</b>{" "}
+                That is not a ban on editing &mdash; it is a reason to do the two
+                separately, so you always know which kind of change you are
+                making.
+              </p>
+            </section>
+
+            <section>
+              <h2>The College Board Names This Exact Freedom</h2>
+              <p>
+                The course framework says procedural abstraction lets programmers{" "}
+                <b>&ldquo;change the internals of the procedure (to make it
+                faster, more efficient, use less storage, etc.) without needing
+                to notify users of the change as long as what the procedure does
+                is preserved.&rdquo;</b>
+              </p>
+              <p class="fragment">
+                &ldquo;As long as what the procedure does is preserved&rdquo; is
+                the definition of refactoring in one line. It is also the part
+                people skip checking.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Two Blocks, Different Values</h2>
+              <p>
+                Here is a program that reports two students&#39; scores. Someone
+                wrote the first block, copied it, and edited the copy.{" "}
+                <b>As you read it, find every place the two blocks differ.</b>
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Two Blocks, Different Values</h2>
+              <Code
+                code={FigureRepeat}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+              />
+            </section>
+
+            <section data-auto-animate>
+              <h2>Two Blocks, Different Values</h2>
+              <p>
+                The structure is identical: a name, a score, a verdict that
+                starts as <code>"fail"</code>, an <code>if</code> that may change
+                it, and a line of output.
+              </p>
+              <p class="fragment">
+                <b>The only real differences are two values</b>: the name and the
+                score. The variable names differ too, but only because each copy
+                needed names that did not clash.
+              </p>
+              <p class="fragment text-sn-theme">
+                <b>That is the smell.</b> Length is not the giveaway; blocks that
+                differ only in values are.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Differences Become Parameters</h2>
+              <p>
+                <b>The move:</b> whatever differed between the copies becomes a
+                parameter, and whatever stayed the same becomes the method&#39;s
+                body. The name and the score become{" "}
+                <code>ReportLine(string name, int score)</code>, and each block
+                becomes one call.
+              </p>
+              <p>
+                <b>Predict the output.</b> It should be the same as before. Is it?
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Differences Become Parameters</h2>
+              <Code
+                code={FigureExtracted}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                class="mb-2"
+              />
+              <Code
+                code={FigureExtractedOut}
+                frame="terminal"
+                lang="txt"
+                title="Demo"
+                showLineNumbers={false}
+                class="fragment"
+              />
+            </section>
+
+            <section data-auto-animate>
+              <h2>Differences Become Parameters</h2>
+              <p>
+                <b>Character for character, the same two lines.</b> Seventeen
+                lines became thirteen, and a third student is now one line instead
+                of eight more.
+              </p>
+              <p class="fragment">
+                The bigger win is the next change. If the pass mark moves from 60
+                to 65, there is now <b>one</b> place to change it. In the copied
+                version there were two, and with thirty students there would be
+                thirty &mdash; and missing one would be easy.
+              </p>
+            </section>
+
+            <section>
+              <h2>A Recipe You Can Follow</h2>
+              <ol>
+                <li class="fragment">Run the program and record its exact output.</li>
+                <li class="fragment">Find blocks that differ only in values.</li>
+                <li class="fragment">
+                  Write down what differs. Those are your parameters.
+                </li>
+                <li class="fragment">Move the shared code into a method.</li>
+                <li class="fragment">Replace each block with a call.</li>
+                <li class="fragment">
+                  <b>Run it again and compare to the recording.</b>
+                </li>
+              </ol>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Record the Output Before You Touch Anything</h2>
+              <p>
+                Refactoring is defined by the output not changing, so{" "}
+                <b>the only way to know you refactored is to compare</b>. And you
+                can only compare against something you saved before you started.
+              </p>
+              <p class="fragment">
+                Activity 1.4&#39;s block comment is perfect for this. Paste the
+                old output between <code>/*</code> and <code>*/</code> at the
+                bottom of the file, where it does nothing to the program but
+                stays in view.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Record the Output Before You Touch Anything</h2>
+              <Code
+                code={FigureRecord}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+              />
+              <p class="fragment">
+                <b>Do not rebuild the recording from the new code.</b> Working
+                out &ldquo;what it should print&rdquo; from the refactored version
+                checks the new code against itself, which proves nothing.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Matching Today Is Not the Same Behavior</h2>
+              <p>
+                Suppose someone &ldquo;tidies&rdquo; <code>ReportLine</code> and
+                the pass mark ends up at 50 instead of 60. They run it with
+                Avery and Blake, and the output matches the recording exactly.
+              </p>
+              <Code
+                code={FigureFifty}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                showLineNumbers={false}
+              />
+              <p>
+                <b>Is that a refactor?</b> Think of a student who would expose
+                it.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Matching Today Is Not the Same Behavior</h2>
+              <p>Add a third student who scored 55, and run both versions.</p>
+              <Code
+                code={FigureFiftyCalls}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                showLineNumbers={false}
+                class="mb-2"
+              />
+              <div class="row g-2">
+                <div class="col-6">
+                  <Code
+                    code={FigureFiftyBefore}
+                    frame="terminal"
+                    lang="txt"
+                    title="Pass mark 60"
+                    showLineNumbers={false}
+                    class="fragment"
+                  />
+                </div>
+                <div class="col-6">
+                  <Code
+                    code={FigureFiftyAfter}
+                    frame="terminal"
+                    lang="txt"
+                    title="Pass mark 50"
+                    showLineNumbers={false}
+                    class="fragment"
+                  />
+                </div>
+              </div>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Matching Today Is Not the Same Behavior</h2>
+              <p>
+                <b>Casey passes in one and fails in the other.</b> Avery and
+                Blake could never tell the two apart, because 88 and 42 land on
+                the same side of both 50 and 60.
+              </p>
+              <p class="fragment">
+                &ldquo;Behavior did not change&rdquo; means{" "}
+                <b>for every input, not just the ones you tried</b>. The inputs
+                that catch a changed rule are the ones near the rule&#39;s
+                boundary &mdash; the same lesson Activity 2.3&#39;s{" "}
+                <code>Status</code> taught about testing one value per band.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Not Every Repeat Is Worth a Method</h2>
+              <p>
+                Three gauges, one line each. They differ only in values, so they{" "}
+                <i>could</i> become a method:
+              </p>
+              <Code
+                code={FigureGauges}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                showLineNumbers={false}
+                class="mb-2"
+              />
+              <Code
+                code={FigureGaugeMethod}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                showLineNumbers={false}
+                class="fragment"
+              />
+            </section>
+
+            <section data-auto-animate>
+              <h2>Not Every Repeat Is Worth a Method</h2>
+              <p>
+                Three one-line prints became a one-line method plus three calls.
+                The program got <b>longer</b>, and anyone reading it now has to
+                jump to <code>Gauge</code> to see what a line prints.
+              </p>
+              <p class="fragment">
+                Worth it if there will be twenty gauges, or if every gauge is
+                about to get a warning when it runs low. Not worth it for three
+                that will never change. <b>This is judgment, not a rule</b>, and
+                you will be asked to defend yours.
+              </p>
+            </section>
+
+            <section>
+              <h2>Today&#39;s Objectives</h2>
+              <ul>
+                <li>Defining refactoring as changing structure without changing behavior</li>
+                <li>Finding repeated blocks that differ only in values</li>
+                <li>Extracting a method and replacing the repeats with calls</li>
+                <li>Proving the output is unchanged, including at the boundaries</li>
+              </ul>
+            </section>
+
+            <section>
+              <h2>Key Terms</h2>
+              <div class="text-start">
+                <dl>
+                  <dt>Refactoring</dt>
+                  <dd>Changing how code is written without changing what it does.</dd>
+                  <dt>Extract a method</dt>
+                  <dd>
+                    Move repeated code into a named method and replace each copy
+                    with a call.
+                  </dd>
+                  <dt>Regression</dt>
+                  <dd>A change that was supposed to be safe and broke something.</dd>
+                </dl>
+              </div>
+            </section>
+          </Presentation>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Build -->
+        <section id="build">
+          <h2>Build</h2>
+
+          <p>
+            Today you inherit someone else&#39;s program, named{" "}
+            <b class="text-sn-theme">2-6-monster-cards</b>. It prints trading
+            cards for a monster game, and whoever wrote it built every card by
+            copying the one above. <b>Your job is to turn it into a method
+            without changing a single character of what it prints</b> &mdash;
+            and then to find out whether the program was right in the first
+            place.
+          </p>
+
+          <div class="alert alert-secondary" role="note">
+            <p class="mb-2">
+              <b class="text-sn-theme">How to read the code blocks.</b> Each
+              task&#39;s code block shows your{" "}
+              <b>whole program, from line 1</b>, as it should look when that
+              task is finished.
+            </p>
+            <p class="mb-0">
+              The green lines marked with a <b>+</b> are the ones you add or
+              change for that task &mdash; everything else is already in your
+              file. Do not type the <b>+</b> sign. Your Task 1 comment sits below
+              the last line shown and is not repeated.
+            </p>
+          </div>
+
+          <hr class="my-4" />
+
+          <h3>Task 1: Record the Before</h3>
+          <ul>
+            <li>
+              Write the code below exactly as shown, copy-paste style and all.
+              Each card is a name, an attack, a defense, a <code>power</code>{" "}
+              that adds them, and a rarity: <b>RARE</b> at 10 or more.
+            </li>
+            <li>
+              Run it. <b>Copy the exact output into a block comment at the
+              bottom of the file</b>, between <code>/*</code> and{" "}
+              <code>*/</code>, the way the deck showed. You will compare against
+              it in Task 2.
+            </li>
+            <li>
+              Look at the three blocks and <b>write down what differs between
+              them</b>: those will be your parameters.
+            </li>
+          </ul>
+
+          <Code code={Task1} frame="code" lang="csharp" title="2-6-monster-cards" />
+
+          <hr class="my-4" />
+
+          <h3>Task 2: Extract the Method</h3>
+          <ul>
+            <li>
+              <b>Replace all three blocks</b> with the version below: one{" "}
+              <code>PrintCard</code> method and three calls. Keep your comment.
+            </li>
+            <li>
+              Run it and compare to your comment, <b>line by line</b>.{" "}
+              <b class="text-sn-theme">One line will not match.</b>
+            </li>
+            <li>
+              Work out which program is right &mdash; the old one or the new one
+              &mdash; by doing the card&#39;s arithmetic by hand. Then{" "}
+              <b>find the exact line in the Task 1 code that caused the
+              difference</b>, and write down its line number and what was wrong
+              with it.
+            </li>
+          </ul>
+
+          <Code code={Task2} frame="code" lang="csharp" title="2-6-monster-cards" />
+
+          <hr class="my-4" />
+
+          <h3>Task 3: The Payoff</h3>
+          <ul>
+            <li>
+              Two new monsters join the game. In the copy-paste version, each
+              would have been fourteen more lines. Now each is one: add lines 4
+              and 5.
+            </li>
+            <li>
+              The game designers add a new rarity, <b>LEGENDARY</b>, for a power
+              of 15 or more. Add it as shown, checking the highest band first,
+              the way Activity 2.3&#39;s <code>Status</code> did.{" "}
+              <b>Count how many places you had to change.</b>
+            </li>
+            <li>
+              Run it and check every card&#39;s rarity by hand.
+            </li>
+          </ul>
+
+          <Code
+            code={Task3}
+            frame="code"
+            lang="csharp"
+            title="2-6-monster-cards"
+            ins={{ range: "4-5, 13-17" }}
+          />
+
+          <hr class="my-4" />
+
+          <h3>Task 4: Two Tidy-Ups, One Refactor</h3>
+
+          <p>
+            Two classmates each &ldquo;tidied&rdquo; the LEGENDARY check and
+            swear nothing changed. <b>Try each one in your program, one at a
+            time, and record the output.</b>
+          </p>
+
+          <ol>
+            <li>
+              <b>Riley</b> changed <code>power &gt;= 15</code> to{" "}
+              <code>power &gt; 14</code>.
+            </li>
+            <li>
+              <b>Sam</b> changed <code>power &gt;= 15</code> to{" "}
+              <code>power &gt; 15</code>.
+            </li>
+          </ol>
+
+          <p>
+            With the five cards you have, both match your Task 3 output exactly.
+            Now add one more monster, <code>PrintCard("Tidecrown", 10, 5);</code>,
+            and run all three versions again: yours, Riley&#39;s, and Sam&#39;s.
+          </p>
+
+          <p>
+            <b class="text-sn-theme">Say which tidy-up is a true refactor and which is not</b>,
+            and explain why the five original cards could not tell them apart.
+            Is there <i>any</i> whole number of power where Riley&#39;s version
+            would give a different rarity from yours?
+          </p>
+
+          <p>
+            <b>There is no code block for this task.</b> When it is over, put{" "}
+            <code>power &gt;= 15</code> back and keep Tidecrown: your program is
+            Task 3 with a sixth card.
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>Challenge (Optional): Refactor Something Older</h3>
+          <ul>
+            <li>
+              Pick a Quarter 1 program of yours that repeats itself. Record its
+              exact output in a comment, extract a method, and confirm the
+              output matches <b>character for character</b>.
+            </li>
+            <li>
+              If the program asks for input, you must type exactly the same
+              answers both times, or the comparison means nothing. Write down
+              the answers you used.
+            </li>
+          </ul>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Checkpoint -->
+        <section id="checkpoint">
+          <h2>Checkpoint</h2>
+
+          <p>Your finished program, with Tidecrown added, prints exactly this.</p>
+
+          <Code
+            code={ExampleOutput}
+            frame="terminal"
+            lang="txt"
+            showLineNumbers={false}
+            title="Example Output"
+          />
+
+          <ul class="mt-4">
+            <li>One <code>PrintCard</code> method prints every card, and it is below the main program</li>
+            <li>Adding a monster is one line, and LEGENDARY was one change in one place</li>
+            <li>
+              Your Task 1 output is saved in a comment, and you recorded which
+              line of the Task 1 program was wrong
+            </li>
+            <li>
+              You recorded all three Task 4 runs with Tidecrown and which tidy-up
+              is a refactor
+            </li>
+          </ul>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Reflection -->
+        <section id="reflection">
+          <h2>Reflection</h2>
+
+          <p>Answer the following questions before submitting your work.</p>
+
+          <ol>
+            <li>
+              Refactoring means behavior does not change. How did you check that
+              in Task 2, rather than assume it?
+            </li>
+            <li>
+              Emberwyrm&#39;s card changed in Task 2. Was the Task 2 change a
+              refactor? Explain what the Task 1 program got wrong, and why{" "}
+              <code>PrintCard</code> cannot make that mistake.
+            </li>
+            <li>
+              Sam&#39;s version matched all five cards and was still not a
+              refactor. Why could those five cards not catch it, and what kind of
+              test value did?
+            </li>
+          </ol>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Submit -->
+        <section id="submit">
+          <h2>Submit</h2>
+
+          <p>Submit four things to the dropbox:</p>
+
+          <ol>
+            <li>
+              Your <b class="text-sn-theme">2-6-monster-cards</b> program file,
+              with your Task 1 output comment still at the bottom.
+            </li>
+            <li>
+              What differed between the three Task 1 blocks, and the wrong line
+              you found in Task 2 with what was wrong with it.
+            </li>
+            <li>
+              How many places LEGENDARY took, and your Task 4 results with which
+              tidy-up is a refactor.
+            </li>
+            <li>Your three reflection answers.</li>
+          </ol>
+
+          <h1
+            class="text-center mt-5 text-sn-theme border border-primary slow-flash"
+          >
+            Activity Complete
+          </h1>
+        </section>
+      </div>
+    </div>
+  </div>
+</Layout>

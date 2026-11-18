@@ -1,0 +1,992 @@
+---
+import Presentation from "../../../../components/Presentation.astro";
+import Divider from "../../../../components/ui/Divider.astro";
+import Layout from "../../../../layouts/Layout.astro";
+import { Code } from "astro-expressive-code/components";
+
+//#region CodeSnippets
+const FigureBoxCalls = `Console.WriteLine($"Box A: {BoxCost(10, 250, true):F2}");
+Console.WriteLine($"Box B: {BoxCost(10, 250, false):F2}");`;
+
+const FigureBox = `double BoxCost(double weight, int distance, bool insured)
+{
+    double baseCost = weight * 0.5;
+    double miles = distance * 0.02;
+    double extra = 0;
+
+    if (insured)
+    {
+        extra = 3;
+    }
+
+    return baseCost + miles + extra;
+}`;
+
+const FigureBoxOut = `Box A: 13.00
+Box B: 10.00`;
+
+const FigureBoxTrace = `BoxCost(10, 250, true)
+
+  baseCost   weight * 0.5      10 * 0.5     5.00
+  miles      distance * 0.02   250 * 0.02   5.00
+  extra      insured is true                3.00
+  returns    5.00 + 5.00 + 3.00            13.00`;
+
+const FigureSwapType = `Console.WriteLine($"Box A: {BoxCost(true, 250, 10):F2}");`;
+
+const FigureSwapTypeOut = `2-5-treasure-dive.cs(1,37): error CS1503: Argument 1: cannot convert from 'bool' to 'double'
+2-5-treasure-dive.cs(1,48): error CS1503: Argument 3: cannot convert from 'int' to 'bool'`;
+
+const FigureSwapSame = `Console.WriteLine($"Box A: {BoxCost(250, 10, true):F2}");`;
+
+const FigureSwapSameOut = `Box A: 128.20`;
+
+const FigureInside = `Console.WriteLine($"Box A: {BoxCost(10):F2}");
+Console.WriteLine(baseCost);
+
+double BoxCost(double weight)
+{
+    double baseCost = weight * 0.5;
+    return baseCost;
+}`;
+
+const FigureInsideOut = `2-5-treasure-dive.cs(2,19): error CS0103: The name 'baseCost' does not exist in the current context`;
+
+const FigureOutward = `double shipRate = 0.5;
+
+Console.WriteLine(BoxCost(10));
+
+double BoxCost(double weight)
+{
+    return weight * shipRate;
+}`;
+
+const FigureOutwardOut = `5`;
+
+const FigureReachOut = `int total = 100;
+
+AddFee();
+Console.WriteLine(total);
+
+void AddFee()
+{
+    total = total + 5;
+}`;
+
+const FigureReachOutOut = `105`;
+
+const FigureShadow = `int total = 100;
+
+Console.WriteLine(AddFee(total));
+Console.WriteLine(total);
+
+int AddFee(int total)
+{
+    total = total + 5;
+    return total;
+}`;
+
+const FigureShadowOut = `105
+100`;
+
+const Task1 = `Console.WriteLine("Treasure Dive: practice dives");
+Console.WriteLine($"10 m for 10 minutes, no lamp: {Haul(10, 10, false)} gold");
+Console.WriteLine($"30 m for 5 minutes, no lamp: {Haul(30, 5, false)} gold");
+Console.WriteLine($"30 m for 5 minutes, lamp: {Haul(30, 5, true)} gold");
+
+int Haul(int depth, int minutes, bool lamp)
+{
+    int perMinute = depth / 10;
+    int coins = perMinute * minutes;
+
+    if (lamp)
+    {
+        coins = coins * 2;
+    }
+
+    return coins;
+}`;
+
+const Task2 = `Console.WriteLine("Treasure Dive: practice dives");
+Console.WriteLine($"10 m for 10 minutes, no lamp: {Haul(10, 10, false)} gold");
+Console.WriteLine($"30 m for 5 minutes, no lamp: {Haul(30, 5, false)} gold");
+Console.WriteLine($"30 m for 5 minutes, lamp: {Haul(30, 5, true)} gold");
+Console.WriteLine(coins);
+
+int Haul(int depth, int minutes, bool lamp)
+{
+    int perMinute = depth / 10;
+    int coins = perMinute * minutes;
+
+    if (lamp)
+    {
+        coins = coins * 2;
+    }
+
+    return coins;
+}`;
+
+const Task3 = `Console.WriteLine("Treasure Dive: practice dives");
+Console.WriteLine($"10 m for 10 minutes, no lamp: {Haul(10, 10, false)} gold");
+Console.WriteLine($"30 m for 5 minutes, no lamp: {Haul(30, 5, false)} gold");
+Console.WriteLine($"30 m for 5 minutes, lamp: {Haul(30, 5, true)} gold");
+
+int air = 100;
+
+Console.WriteLine($"Practice check: {AirAfter(air, 30)} air would be left");
+Console.WriteLine($"Air in the tank: {air}");
+
+Breathe(30);
+Console.WriteLine($"After a real dive: {air}");
+
+int Haul(int depth, int minutes, bool lamp)
+{
+    int perMinute = depth / 10;
+    int coins = perMinute * minutes;
+
+    if (lamp)
+    {
+        coins = coins * 2;
+    }
+
+    return coins;
+}
+
+int AirAfter(int air, int used)
+{
+    air = air - used;
+    return air;
+}
+
+void Breathe(int used)
+{
+    air = air - used;
+}`;
+
+const Task4 = `int air = 100;
+int gold = 0;
+int dive = 1;
+
+Console.WriteLine("Treasure Dive. Your tank holds 100 air.");
+
+while (air > 0)
+{
+    Console.Write($"Dive {dive}. How deep, 10 to 50 m? ");
+    int depth = int.Parse(Console.ReadLine());
+    Console.Write("How many minutes? ");
+    int minutes = int.Parse(Console.ReadLine());
+    Console.Write("Take the lamp? (true/false) ");
+    bool lamp = bool.Parse(Console.ReadLine());
+
+    int used = AirUsed(depth, minutes, lamp);
+
+    if (used > air)
+    {
+        Console.WriteLine($"That dive needs {used} air. You run out and drop the treasure.");
+        air = 0;
+    }
+    else
+    {
+        int found = Haul(depth, minutes, lamp);
+        air = air - used;
+        gold = gold + found;
+        Console.WriteLine($"Found {found} gold. Air left: {air}.");
+    }
+
+    dive = dive + 1;
+}
+
+Console.WriteLine($"You surface with {gold} gold.");
+
+int Haul(int depth, int minutes, bool lamp)
+{
+    int perMinute = depth / 10;
+    int coins = perMinute * minutes;
+
+    if (lamp)
+    {
+        coins = coins * 2;
+    }
+
+    return coins;
+}
+
+// AirUsed(depth, minutes, lamp) returns how much air a dive uses:
+//   every minute costs 1 air, plus 1 more for each 10 m of depth,
+//   so a minute at 30 m costs 4 air;
+//   and taking the lamp adds 10 air to the whole dive.
+// Write it here, below Haul, in the same shape as Haul.`;
+
+const ExampleOutput = `Treasure Dive. Your tank holds 100 air.
+Dive 1. How deep, 10 to 50 m? 50 [Enter]
+How many minutes? 10 [Enter]
+Take the lamp? (true/false) true [Enter]
+Found 100 gold. Air left: 30.
+Dive 2. How deep, 10 to 50 m? 20 [Enter]
+How many minutes? 5 [Enter]
+Take the lamp? (true/false) true [Enter]
+Found 20 gold. Air left: 5.
+Dive 3. How deep, 10 to 50 m? 10 [Enter]
+How many minutes? 3 [Enter]
+Take the lamp? (true/false) false [Enter]
+That dive needs 6 air. You run out and drop the treasure.
+You surface with 120 gold.`;
+
+const NotationCs = `double BoxCost(double weight, int distance)
+{
+    return weight * 0.5 + distance * 0.02;
+}`;
+
+const NotationExam = `PROCEDURE boxCost(weight, distance)
+{
+    RETURN(weight * 0.5 + distance * 0.02)
+}`;
+//#endregion
+---
+
+<Layout>
+  <div class="container my-4">
+    <div class="row justify-content-center">
+      <div class="col-sm-12 col-md-10">
+        <a href="/courses/ap-csp/" class="btn btn-sm btn-outline-light mb-3">
+          <i class="si-arrow-left"></i> Back
+        </a>
+
+        <h1>Activity 2.5: Multiple Parameters, Scope, and Abstraction</h1>
+        <Divider variant="8" classes="mb-5" />
+
+        <!-- Launch / Concept -->
+        <section id="launch">
+          <Presentation>
+            <section>
+              <h2>Activity 2.5</h2>
+              <h3 class="text-sn-theme">Multiple Parameters, Scope, and Abstraction</h3>
+            </section>
+
+            <section>
+              <h2>Key Concepts</h2>
+              <p>Several Parameters of Different Types</p>
+              <p>Where a Variable Lives</p>
+              <p>Reaching Outward, and Why Parameters Are Safer</p>
+              <p>Abstraction as Being Allowed to Forget</p>
+            </section>
+
+            <section>
+              <h2>Every Variable So Far Lived Everywhere</h2>
+              <p>
+                In Quarter 1, a variable declared near the top of your program
+                could be used on any line below it. There was one program and
+                one big space that every name lived in.
+              </p>
+              <p class="fragment">
+                <b>Methods change that.</b> A variable declared inside a method
+                belongs to that method, and the rest of the program cannot see
+                it at all. Today is about where each name lives, which way names
+                can be seen, and why that is a feature rather than an annoyance.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Three Parameters, Three Types</h2>
+              <p>
+                Activity 2.4&#39;s <code>DrawBuilding</code> took three{" "}
+                <code>int</code>s. A method can take any mix of types, and each
+                parameter is declared with its own type, separated by commas.
+              </p>
+              <p>
+                <code>BoxCost</code> prices a shipping box from its weight, how
+                far it travels, and whether it is insured. Insurance is a yes or
+                no, so it is a <code>bool</code>.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Three Parameters, Three Types</h2>
+              <Code
+                code={FigureBox}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+              />
+            </section>
+
+            <section data-auto-animate>
+              <h2>Three Parameters, Three Types</h2>
+              <p>
+                The main program calls it twice, above the method.{" "}
+                <b>Predict both prices.</b> The two calls differ only in the last
+                argument.
+              </p>
+              <Code
+                code={FigureBoxCalls}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                showLineNumbers={false}
+                class="mb-2"
+              />
+              <Code
+                code={FigureBoxOut}
+                frame="terminal"
+                lang="txt"
+                title="Demo"
+                showLineNumbers={false}
+                class="fragment"
+              />
+            </section>
+
+            <section data-auto-animate>
+              <h2>Three Parameters, Three Types</h2>
+              <p>
+                Follow Box A through the body. <b>Work out each number before it
+                appears.</b>
+              </p>
+              <Code
+                code={FigureBoxTrace}
+                frame="code"
+                title="Value Trace"
+                lang="txt"
+                showLineNumbers={false}
+                class="fragment"
+              />
+              <p class="fragment">
+                The two boxes differ by exactly <b>3.00</b>, because{" "}
+                <code>insured</code> is the only argument that changed and{" "}
+                <code>extra</code> is the only thing it controls.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Position Still Decides Everything</h2>
+              <p>
+                Activity 2.2 showed that arguments are matched to parameters by
+                position: first to first, second to second. That has not changed.
+                Here is line 1 with the first and third arguments swapped.{" "}
+                <b>Will it build?</b>
+              </p>
+              <Code
+                code={FigureSwapType}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                showLineNumbers={false}
+                class="mb-2"
+              />
+              <Code
+                code={FigureSwapTypeOut}
+                frame="terminal"
+                lang="txt"
+                title="Demo"
+                showLineNumbers={false}
+                class="fragment"
+              />
+            </section>
+
+            <section data-auto-animate>
+              <h2>Position Still Decides Everything</h2>
+              <p>
+                <code>true</code> cannot go where a <code>double</code> belongs,
+                so C# refuses. <b>Different types protect you.</b> Now swap the
+                first two instead &mdash; a <code>double</code> and an{" "}
+                <code>int</code>, both numbers. <b>Will this one build?</b>
+              </p>
+              <Code
+                code={FigureSwapSame}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                showLineNumbers={false}
+                class="mb-2"
+              />
+              <Code
+                code={FigureSwapSameOut}
+                frame="terminal"
+                lang="txt"
+                title="Demo"
+                showLineNumbers={false}
+                class="fragment"
+              />
+              <p class="fragment">
+                It builds and charges <b>128.20</b> for a 13.00 box: a 250-pound
+                box going 10 miles. Any number fits where a number goes, so C#
+                has nothing to object to. <b>Past three or four parameters,
+                nobody remembers the order</b>, and that is a real limit on how
+                many a method should take.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>A Variable Made Inside Stays Inside</h2>
+              <p>
+                <code>BoxCost</code> creates <code>baseCost</code> on its first
+                line. Here the main program tries to print it after the call has
+                finished. <b>Predict what happens.</b>
+              </p>
+              <Code
+                code={FigureInside}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                class="mb-2"
+              />
+              <Code
+                code={FigureInsideOut}
+                frame="terminal"
+                lang="txt"
+                title="Demo"
+                showLineNumbers={false}
+                class="fragment"
+              />
+            </section>
+
+            <section data-auto-animate>
+              <h2>A Variable Made Inside Stays Inside</h2>
+              <p>
+                <b>CS0103: the name does not exist in the current context.</b>{" "}
+                Not &ldquo;empty,&rdquo; not &ldquo;not set yet&rdquo; &mdash;
+                from line 2, there is no such name at all.
+              </p>
+              <p class="fragment">
+                <code>baseCost</code> exists only inside <code>BoxCost</code>{" "}
+                and only while it is running. It is created fresh on every call
+                and thrown away when the call returns. If you need a value out of
+                a method, that is what <code>return</code> is for.
+              </p>
+              <p class="fragment">
+                It is the same error Activity 2.1 gave you for calling a method
+                with the wrong capital letter. To the compiler, a name that lives
+                somewhere else and a name that does not exist look exactly alike.
+              </p>
+            </section>
+
+            <section>
+              <h2>Scope Is Where a Name Means Something</h2>
+              <p>
+                The <b>scope</b> of a variable is the part of the program where
+                its name can be used. A variable declared inside a method is{" "}
+                <b>local</b> to that method: its scope is the method&#39;s braces
+                and nothing more.
+              </p>
+              <p class="fragment">
+                Parameters are local too. <code>weight</code> exists inside{" "}
+                <code>BoxCost</code> and nowhere else, which is why Activity
+                2.2&#39;s methods could all use a parameter called{" "}
+                <code>name</code> without colliding.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Looking Outward Works</h2>
+              <p>
+                Now the other direction. <code>shipRate</code> is declared in the
+                main program, and <code>BoxCost</code> uses it without being
+                given it as a parameter. <b>Will it build?</b>
+              </p>
+              <Code
+                code={FigureOutward}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                class="mb-2"
+              />
+              <Code
+                code={FigureOutwardOut}
+                frame="terminal"
+                lang="txt"
+                title="Demo"
+                showLineNumbers={false}
+                class="fragment"
+              />
+            </section>
+
+            <section data-auto-animate>
+              <h2>Looking Outward Works</h2>
+              <p>
+                It prints <b>5</b>. A method written inside your program can see
+                the main program&#39;s variables, because the method sits inside
+                the main program&#39;s space.
+              </p>
+              <p class="fragment text-sn-theme">
+                <b>Inward: no. Outward: yes.</b> The main program cannot see into
+                a method, but a method can see out into the main program.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Outward Works for Changing, Too</h2>
+              <p>
+                A method that can see an outside variable can also change it.{" "}
+                <code>AddFee</code> takes no parameters at all; it reaches out
+                and adds 5 to the main program&#39;s <code>total</code>.{" "}
+                <b>Predict the number.</b>
+              </p>
+              <Code
+                code={FigureReachOut}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                class="mb-2"
+              />
+              <Code
+                code={FigureReachOutOut}
+                frame="terminal"
+                lang="txt"
+                title="Demo"
+                showLineNumbers={false}
+                class="fragment"
+              />
+            </section>
+
+            <section data-auto-animate>
+              <h2>Outward Works for Changing, Too</h2>
+              <p>
+                <b>105.</b> The main program&#39;s <code>total</code> really did
+                change, from inside a method, with nothing in the call to warn
+                you. <code>AddFee();</code> on its own line gives no hint that it
+                touches <code>total</code>.
+              </p>
+              <p class="fragment">
+                That is the danger of reaching outward to change things. In a
+                long program, a value can change and the line that changed it can
+                be anywhere. Keep that in mind for the next demo.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Same Name, Different Variable</h2>
+              <p>
+                Now <code>AddFee</code> takes a <b>parameter</b>, also called{" "}
+                <code>total</code>. <b>Predict both numbers.</b>
+              </p>
+              <Code
+                code={FigureShadow}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                class="mb-2"
+              />
+              <Code
+                code={FigureShadowOut}
+                frame="terminal"
+                lang="txt"
+                title="Demo"
+                showLineNumbers={false}
+                class="fragment"
+              />
+            </section>
+
+            <section data-auto-animate>
+              <h2>Same Name, Different Variable</h2>
+              <p>
+                <b>105, then 100.</b> The parameter <code>total</code> is a new
+                variable that was handed a copy of the main program&#39;s{" "}
+                <code>total</code>. Adding 5 to the copy does nothing to the
+                original.
+              </p>
+              <p class="fragment">
+                Inside the method, the name <code>total</code> means the
+                parameter, and the outer <code>total</code> is hidden for as long
+                as the call runs. This is called <b>shadowing</b>: the inner name
+                stands in front of the outer one.
+              </p>
+            </section>
+
+            <section>
+              <h2>A Parameter Is the Safer Door</h2>
+              <p>
+                Two ways for a method to work with the main program&#39;s data:
+                reach out and change it, or take a copy as a parameter and return
+                an answer.
+              </p>
+              <p class="fragment">
+                <b>The parameter version cannot damage its caller.</b> You can
+                pass a variable to any method without reading the method first,
+                and your variable is still what it was afterward. The caller
+                decides what to do with the returned value.
+              </p>
+              <p class="fragment">
+                Reaching outward is not banned, and the Build uses it once so you
+                can see it happen. But when you have the choice, pass it in and
+                hand it back.
+              </p>
+            </section>
+
+            <section>
+              <h2>Abstraction Is Being Allowed to Forget</h2>
+              <p>
+                Once <code>BoxCost</code> works, you stop thinking about
+                multiplying by 0.5 and 0.02. You think <i>what does this box
+                cost?</i> and call it.
+              </p>
+              <p class="fragment">
+                The College Board puts it this way: procedural abstraction{" "}
+                <b>&ldquo;provides a name for a process and allows a procedure to
+                be used only knowing what it does, not how it does it.&rdquo;</b>
+              </p>
+              <p class="fragment">
+                Scope is what makes that safe. Because nothing inside{" "}
+                <code>BoxCost</code> leaks out, you really can forget its
+                insides: none of its variables can collide with yours.
+              </p>
+            </section>
+
+            <section>
+              <h2>A Program You Can Hold in Your Head Is One You Can Fix</h2>
+              <p>
+                Abstraction is one of the five Big Ideas on the AP exam, and{" "}
+                <i>managing complexity</i> is the reason it matters.
+              </p>
+              <p class="fragment">
+                A sixty-line program where every variable can be touched from
+                everywhere has to be understood all at once. Split into methods
+                with their own local variables, it can be understood one method
+                at a time &mdash; and debugged one method at a time.
+              </p>
+            </section>
+
+            <section>
+              <h2>Today&#39;s Objectives</h2>
+              <ul>
+                <li>Writing a method with three parameters of different types</li>
+                <li>Explaining why a local variable cannot be seen from outside its method</li>
+                <li>Predicting what happens when a parameter shadows an outer variable</li>
+                <li>Describing abstraction as managing complexity</li>
+              </ul>
+            </section>
+
+            <section>
+              <h2>Key Terms</h2>
+              <div class="text-start">
+                <dl>
+                  <dt>Scope</dt>
+                  <dd>The part of a program where a name can be used.</dd>
+                  <dt>Local variable</dt>
+                  <dd>
+                    A variable declared inside a method, created on each call and
+                    gone when the call ends.
+                  </dd>
+                  <dt>Shadowing</dt>
+                  <dd>
+                    An inner name hiding an outer variable with the same
+                    spelling.
+                  </dd>
+                  <dt>Abstraction</dt>
+                  <dd>
+                    Hiding detail behind a name so you can use it without
+                    thinking about how it works.
+                  </dd>
+                </dl>
+              </div>
+            </section>
+          </Presentation>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Build -->
+        <section id="build">
+          <h2>Build</h2>
+
+          <p>
+            Today you go diving for sunken gold in a new program named{" "}
+            <b class="text-sn-theme">2-5-treasure-dive</b>. Deeper water holds
+            more gold but burns more air, and a lamp doubles what you find but
+            costs air of its own. <b>Your tank holds 100 air.</b> By the end you
+            will be planning dives to get the most gold out of one tank.
+          </p>
+
+          <div class="alert alert-secondary" role="note">
+            <p class="mb-2">
+              <b class="text-sn-theme">How to read the code blocks.</b> Each
+              task&#39;s code block shows your{" "}
+              <b>whole program, from line 1</b>, as it should look when that
+              task is finished.
+            </p>
+            <p class="mb-0">
+              The green lines marked with a <b>+</b> are the ones you add or
+              change for that task &mdash; everything else is already in your
+              file. Do not type the <b>+</b> sign.
+            </p>
+          </div>
+
+          <hr class="my-4" />
+
+          <h3>Task 1: How Much Gold?</h3>
+          <ul>
+            <li>
+              <code>Haul</code> works out how much gold one dive brings back. It
+              takes three parameters of three different jobs: how deep, how long,
+              and whether you took the lamp. Every 10 m of depth is worth 1 gold
+              a minute, and the lamp doubles the total.
+            </li>
+            <li>
+              Write the code below. <b>Before you run it</b>, work out all three
+              amounts by hand and write them down. Then run it and compare.
+            </li>
+            <li>
+              <b class="text-sn-theme">
+                Swap the first and third arguments on line 4
+              </b>{" "}
+              so it reads <code>Haul(true, 5, 30)</code>, and run it. Write down
+              the error code and what each error says. Put it back.
+            </li>
+            <li>
+              Now swap the first two arguments on line 3, so it reads{" "}
+              <code>Haul(5, 30, false)</code>. <b>Write down what it prints</b>,
+              and explain where the number came from. Put it back.
+            </li>
+          </ul>
+
+          <Code code={Task1} frame="code" lang="csharp" title="2-5-treasure-dive" />
+
+          <hr class="my-4" />
+
+          <h3>Task 2: Reach Inside and Fail</h3>
+          <ul>
+            <li>
+              <code>Haul</code> worked out a variable called <code>coins</code>.
+              Add line 5, which tries to print it from the main program.
+            </li>
+            <li>
+              Run it. <b>Copy the error code, its line number, and its message
+              exactly.</b>
+            </li>
+            <li>
+              Then say in one sentence where <code>coins</code> actually lives,
+              and when it exists. <b>Delete line 5</b> before you move on.
+            </li>
+          </ul>
+
+          <Code
+            code={Task2}
+            frame="code"
+            lang="csharp"
+            title="2-5-treasure-dive"
+            ins={{ range: "5" }}
+          />
+
+          <hr class="my-4" />
+
+          <h3>Task 3: Two Ways to Touch the Tank</h3>
+          <ul>
+            <li>
+              Line 5 adds the tank: <code>air</code>, in the main program. Two
+              new methods work with it in different ways.
+            </li>
+            <li>
+              <code>AirAfter</code> takes the air as a <b>parameter</b> named{" "}
+              <code>air</code>, subtracts, and returns. <code>Breathe</code>{" "}
+              takes only the amount used, and <b>reaches outward</b> to change
+              the main program&#39;s <code>air</code> directly.
+            </li>
+            <li>
+              Add the new lines.{" "}
+              <b>Before you run it, write down the three numbers you expect.</b>{" "}
+              Then run it and compare. For each number you got wrong, say which
+              variable you were thinking of.
+            </li>
+          </ul>
+
+          <Code
+            code={Task3}
+            frame="code"
+            lang="csharp"
+            title="2-5-treasure-dive"
+            ins={{ range: "6, 8-9, 11-12, 27-36" }}
+          />
+
+          <hr class="my-4" />
+
+          <h3>Task 4: The Dive</h3>
+          <ul>
+            <li>
+              <b>Replace the main program</b> with the game shown below, and{" "}
+              <b>delete <code>AirAfter</code> and <code>Breathe</code></b>. They
+              are no longer called, and C# would warn that they are never used.
+            </li>
+            <li>
+              <b>Replace the comments at the bottom with <code>AirUsed</code></b>,
+              written yourself. It takes the same three parameters as{" "}
+              <code>Haul</code> and returns the air a dive uses: each minute
+              costs 1 air plus 1 more for every 10 m of depth, and the lamp adds
+              10 to the whole dive. A 10-minute dive at 30 m with the lamp uses{" "}
+              <b>50</b>; check yours gives that before playing.
+            </li>
+            <li>
+              The main program and <code>AirUsed</code> both have a variable
+              called <code>used</code>. <b>Write one sentence explaining why the
+              two do not collide.</b>
+            </li>
+            <li>
+              <b class="text-sn-theme">Play three games</b> and write down your
+              dives and your final gold for each. Then write one sentence on
+              whether the lamp was worth it.
+            </li>
+          </ul>
+
+          <Code
+            code={Task4}
+            frame="code"
+            lang="csharp"
+            title="2-5-treasure-dive"
+            ins={{ range: "1-34, 49-53" }}
+          />
+
+          <hr class="my-4" />
+
+          <h3>Challenge (Optional): The Perfect Tank</h3>
+          <ul>
+            <li>
+              Staying between 10 and 50 m, <b>find a plan that surfaces with 150
+              gold</b>. Write down every dive in it and explain why it beats
+              splitting the tank into smaller dives.
+            </li>
+            <li>
+              Nothing stops a player typing a depth of 90. Add a{" "}
+              <code>while</code> loop after the depth question that asks again
+              until the depth is between 10 and 50, the way Activity 1.17
+              re-asked for input.
+            </li>
+          </ul>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Exam Notation -->
+        <section id="exam-notation">
+          <h2>Same Idea, Exam Notation</h2>
+
+          <p>
+            The reference sheet writes a procedure with several parameters as{" "}
+            <code>PROCEDURE procName(parameter1, parameter2, ...)</code>, and
+            says <code>arg1</code> is assigned to <code>parameter1</code>, and so
+            on &mdash; matched by position, exactly as in C#.
+          </p>
+
+          <div class="row g-3 my-4">
+            <div class="col-md-6">
+              <Code code={NotationCs} frame="code" lang="csharp" title="C#" showLineNumbers={false} />
+            </div>
+            <div class="col-md-6">
+              <Code code={NotationExam} frame="code" lang="txt" title="Exam Notation" showLineNumbers={false} />
+            </div>
+          </div>
+
+          <h4>1. Commas, and No Types</h4>
+
+          <p>
+            Parameters are separated by commas in both. <b>The exam version has
+            no types</b>: no <code>double</code>, no <code>int</code>, no{" "}
+            <code>bool</code>, and no return type in front of the name. So the
+            exam can never catch a swapped argument the way CS1503 did today
+            &mdash; every swap is the silent kind.
+          </p>
+
+          <h4 class="mt-4">2. The Sheet Says Nothing About Scope</h4>
+
+          <p>
+            The reference sheet has no rule written down for where a name can be
+            used, and no way to declare a variable other than assigning to it.{" "}
+            <b>That silence is worth knowing.</b> An exam question about scope
+            will describe it in words or show it in ordinary program code. Do not
+            invent a notation for it.
+          </p>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Checkpoint -->
+        <section id="checkpoint">
+          <h2>Checkpoint</h2>
+
+          <p>
+            One real game from the finished program, ending with 120 gold. Your
+            dives will be different.
+          </p>
+
+          <Code
+            code={ExampleOutput}
+            frame="terminal"
+            lang="txt"
+            showLineNumbers={false}
+            title="Example Output"
+          />
+
+          <ul class="mt-4">
+            <li>
+              <code>Haul</code> and <code>AirUsed</code> each take three
+              parameters, and <code>AirUsed(30, 10, true)</code> gives 50
+            </li>
+            <li>
+              <code>AirAfter</code> and <code>Breathe</code> are gone, and the
+              program builds with no warnings
+            </li>
+            <li>
+              You recorded the Task 1 hand calculations, both swap results, the
+              Task 2 error exactly, and your three Task 3 predictions
+            </li>
+            <li>You recorded three games and your sentence about the lamp</li>
+          </ul>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Reflection -->
+        <section id="reflection">
+          <h2>Reflection</h2>
+
+          <p>Answer the following questions before submitting your work.</p>
+
+          <ol>
+            <li>
+              In your own words: why can a method see variables declared in the
+              main program, but the main program cannot see a method&#39;s
+              variables?
+            </li>
+            <li>
+              In Task 3, <code>AirAfter</code> left the tank at 100 and{" "}
+              <code>Breathe</code> took it down to 70. Explain the difference, and
+              say which one you would rather call without reading its code first.
+            </li>
+            <li>
+              Name something in this course you now use without thinking about
+              how it works. That is abstraction; say what it lets you ignore.
+            </li>
+          </ol>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Submit -->
+        <section id="submit">
+          <h2>Submit</h2>
+
+          <p>Submit four things to the dropbox:</p>
+
+          <ol>
+            <li>
+              Your <b class="text-sn-theme">2-5-treasure-dive</b> program file,
+              with your <code>AirUsed</code>.
+            </li>
+            <li>
+              Your Task 1 hand calculations and both swap results, and the Task 2
+              error exactly as it appeared.
+            </li>
+            <li>
+              Your Task 3 predictions, your sentence about the two{" "}
+              <code>used</code> variables, and your three games with the lamp
+              sentence.
+            </li>
+            <li>Your three reflection answers.</li>
+          </ol>
+
+          <h1
+            class="text-center mt-5 text-sn-theme border border-primary slow-flash"
+          >
+            Activity Complete
+          </h1>
+        </section>
+      </div>
+    </div>
+  </div>
+</Layout>
