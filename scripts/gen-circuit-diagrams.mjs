@@ -900,3 +900,95 @@ emit("breadboard-build-alarm", arrayBuild({ btn: true, light: true, sound: true,
 // Task 5: while the alarm sounds, all three flash together.
 emit("led-array-alarm-on", arrayFrame([0, 1, 2], "alarm: all on", { channels: REACTION_CHANNELS }));
 emit("led-array-alarm-off", arrayFrame([], "between beeps: all off", { channels: REACTION_CHANNELS }));
+
+// ---------------------------------------------------------------- 2.12 driver
+
+// 2.12 clears the bench and builds the TB6612FNG motor driver. The breakout
+// straddles the center channel in columns 11 to 18 with its pins in rows e
+// and f, in the order printed on the board. Each pin's connection goes in the
+// same column, at row a above the channel or row j below it.
+// Board pins come down from the header above. 3V3 and GND reach the bottom
+// rails through two bridges at the right end, so VCC and the driver's GND
+// take short jumpers. The battery feeds VM directly, never a rail.
+export const DRIVER = {
+  c0: 11,
+  top: ["PWMA", "AIN2", "AIN1", "STBY", "BIN1", "BIN2", "PWMB", "GND"],
+  bottom: ["VM", "VCC", "GND", "A01", "A02", "B02", "B01", "GND"],
+};
+const driverCol = (side, name) => DRIVER.c0 + DRIVER[side].indexOf(name);
+PIN_WIRE[21] = "rgb(120,200,60)";
+PIN_WIRE[34] = "rgb(240,100,60)";
+PIN_WIRE[35] = "rgb(0,185,200)";
+
+// A GPIO wire that leaves the header at labelX and lands in a(c): the pins
+// sit side by side, so their labels have to spread out further than 24 px.
+const pinWireAt = (c, pin, labelX) => [
+  wire(labelX, 30, colX(c), rowY("a"), PIN_WIRE[pin]),
+  `<text x="${labelX}" y="18" text-anchor="middle" fill="${PIN_WIRE[pin]}" font-size="15" font-weight="bold" ${FONT}>GPIO ${pin}</text>`,
+].join("\n  ");
+
+// An off-board lead running down out of the bottom of the picture.
+const OFF_Y = 518;
+const offLabel = (x, text, color) =>
+  `<text x="${x}" y="536" text-anchor="middle" fill="${color}" font-size="14" font-weight="bold" ${FONT}>${text}</text>`;
+
+function driverChip() {
+  const x1 = colX(DRIVER.c0) - 16, x2 = colX(DRIVER.c0 + 7) + 16;
+  const y1 = rowY("d") - 10, y2 = rowY("g") + 10;
+  const parts = [
+    `<rect x="${x1}" y="${y1}" width="${x2 - x1}" height="${y2 - y1}" rx="5" fill="rgb(190,30,45)" stroke="rgb(110,10,20)" stroke-width="2" />`,
+    `<rect x="${(x1 + x2) / 2 - 38}" y="${(rowY("e") + rowY("f")) / 2 - 10}" width="76" height="20" rx="2" fill="rgb(30,30,32)" />`,
+    `<text x="${(x1 + x2) / 2}" y="${(rowY("e") + rowY("f")) / 2 + 4}" text-anchor="middle" fill="white" font-size="11" font-weight="bold" ${FONT}>TB6612FNG</text>`,
+  ];
+  DRIVER.top.forEach((name, i) => {
+    const x = colX(DRIVER.c0 + i);
+    parts.push(`<circle cx="${x}" cy="${rowY("e")}" r="4.5" fill="rgb(200,170,60)" />`);
+    parts.push(`<text transform="translate(${x + 4} ${rowY("e") - 8}) rotate(-90)" fill="white" font-size="10" font-weight="bold" ${FONT}>${name}</text>`);
+  });
+  DRIVER.bottom.forEach((name, i) => {
+    const x = colX(DRIVER.c0 + i);
+    parts.push(`<circle cx="${x}" cy="${rowY("f")}" r="4.5" fill="rgb(200,170,60)" />`);
+    parts.push(`<text transform="translate(${x + 4} ${rowY("f") + 8}) rotate(-90)" text-anchor="end" fill="white" font-size="10" font-weight="bold" ${FONT}>${name}</text>`);
+  });
+  return parts.join("\n  ");
+}
+
+function driverBuild({ both = false } = {}) {
+  const BLACK = "rgb(30,30,30)";
+  const parts = [gndWire(), v3Wire()];
+  // Bridges: top rails to bottom rails at the right end.
+  parts.push(wire(colX(30), RAIL.topMinus, colX(30), RAIL.botMinus, BLACK));
+  parts.push(wire(colX(29), RAIL.topPlus, colX(29), RAIL.botPlus, RED));
+  // Battery: + straight to VM, − into the bottom − rail.
+  const vm = colX(driverCol("bottom", "VM"));
+  parts.push(wire(vm, rowY("j"), 330, OFF_Y, RED), offLabel(330, "battery +", RED));
+  parts.push(wire(40, RAIL.botMinus, colX(2), RAIL.botMinus, BLACK));
+  parts.push(`<text x="36" y="${RAIL.botMinus + 30}" fill="white" font-size="15" font-weight="bold" ${FONT}>battery −</text>`);
+  // Logic power, standby, and ground.
+  const vcc = driverCol("bottom", "VCC");
+  parts.push(wire(colX(vcc), rowY("j"), colX(vcc), RAIL.botPlus, RED));
+  parts.push(wire(colX(DRIVER.c0 + 7), rowY("j"), colX(DRIVER.c0 + 7), RAIL.botMinus, BLACK));
+  const stby = driverCol("top", "STBY");
+  parts.push(wire(colX(stby), rowY("a"), colX(stby), RAIL.topPlus, RED));
+  // Motor A's three control pins, and the right motor.
+  parts.push(pinWireAt(driverCol("top", "PWMA"), 33, 270));
+  parts.push(pinWireAt(driverCol("top", "AIN2"), 32, 340));
+  parts.push(pinWireAt(driverCol("top", "AIN1"), 31, 410));
+  const MOTOR = "rgb(225,225,225)";
+  parts.push(wire(colX(driverCol("bottom", "A01")), rowY("j"), 430, OFF_Y, MOTOR));
+  parts.push(wire(colX(driverCol("bottom", "A02")), rowY("j"), 454, OFF_Y, MOTOR));
+  parts.push(offLabel(442, "right motor", "white"));
+  if (both) {
+    parts.push(pinWireAt(driverCol("top", "BIN1"), 21, 510));
+    parts.push(pinWireAt(driverCol("top", "BIN2"), 35, 580));
+    parts.push(pinWireAt(driverCol("top", "PWMB"), 34, 650));
+    parts.push(wire(colX(driverCol("bottom", "B02")), rowY("j"), 560, OFF_Y, MOTOR));
+    parts.push(wire(colX(driverCol("bottom", "B01")), rowY("j"), 584, OFF_Y, MOTOR));
+    parts.push(offLabel(572, "left motor", "white"));
+  }
+  parts.push(driverChip());
+  return svg(BB_W, BB_H, parts.join("\n  "));
+}
+
+emit("breadboard-build-driver-a", driverBuild());
+emit("breadboard-build-driver", driverBuild({ both: true }));
