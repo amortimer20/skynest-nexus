@@ -1,0 +1,237 @@
+---
+import Divider from "../../../../components/ui/Divider.astro";
+import Layout from "../../../../layouts/Layout.astro";
+import { Code } from "astro-expressive-code/components";
+
+//#region CodeSnippets
+const Bug1 = `Console.WriteLine(AddTax(50));
+Console.WriteLine(taxed);
+
+double AddTax(double price)
+{
+    double taxed = price * 1.08;
+    return taxed;
+}`;
+
+const Bug2 = `int total = 100;
+
+AddFee(total);
+Console.WriteLine(total);
+
+void AddFee(int total)
+{
+    total = total + 5;
+}`;
+
+const Bug2Out = `100`;
+
+const Bug3 = `double rate = 0.08;
+
+Console.WriteLine(PriceWithTax(100));
+
+double PriceWithTax(double amount)
+{
+    double rate = 0.2;
+    return amount * (1 + rate);
+}`;
+
+const Bug3Out = `120`;
+
+const Bug4 = `Record();
+Record();
+Record();
+
+void Record()
+{
+    int count = 0;
+    count = count + 1;
+    Console.WriteLine(count);
+}`;
+
+const Bug4Out = `1
+1
+1`;
+//#endregion
+---
+
+<Layout>
+  <div class="container my-4">
+    <div class="row justify-content-center">
+      <div class="col-sm-12 col-md-10">
+        <a
+          href="/courses/ap-csp/unit-2/cc-set-2-6"
+          class="btn btn-sm btn-outline-light mb-3"
+        >
+          <i class="si-arrow-left"></i> Back to Challenge Set 17
+        </a>
+
+        <h1>Debug Challenge: Scope</h1>
+        <h4>
+          Difficulty&nbsp;&nbsp;
+          <i class="si-star text-sn-green"></i><i class="si-star text-sn-green"
+          ></i>
+        </h4>
+
+        <Divider variant="8" classes="mb-5" />
+
+        <section id="objective">
+          <h2>Objective</h2>
+
+          <p>
+            Four short programs about where a variable lives &mdash; Activity
+            2.5.
+          </p>
+
+          <p>
+            <b class="text-sn-theme">
+              One will not build. One builds with a warning, and the warning is
+              the whole clue. Two run cleanly and give a wrong answer with no
+              warning at all.
+            </b>
+          </p>
+
+          <p>
+            Part of each answer is saying <b>which kind of failure it is</b>
+            &mdash; because the kind tells you where to look.
+          </p>
+        </section>
+
+        <hr />
+
+        <section id="bugs">
+          <h2>The Four Programs</h2>
+
+          <hr class="my-4" />
+
+          <h3>Bug 1</h3>
+          <p>This should print the price with tax, twice. It does not build.</p>
+          <Code
+            code={Bug1}
+            frame="code"
+            lang="csharp"
+            title="Bug 1"
+            showLineNumbers={true}
+            class="mb-3"
+          />
+          <p>
+            <b>Also:</b> say in one sentence where <code>taxed</code> actually
+            exists, and for how long.
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>Bug 2</h3>
+          <p>
+            This should add 5 to the running total. It builds with no warning,
+            and the total never changes:
+          </p>
+          <Code
+            code={Bug2}
+            frame="code"
+            lang="csharp"
+            title="Bug 2"
+            showLineNumbers={true}
+            class="mb-3"
+          />
+          <Code
+            code={Bug2Out}
+            frame="terminal"
+            lang="txt"
+            title="Output"
+            showLineNumbers={false}
+            class="mb-3"
+          />
+          <p>
+            <b>Also:</b> there are two <code>total</code>s in this program. Say
+            which one line 8 changes.
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>Bug 3</h3>
+          <p>
+            This should use the shop&#39;s 8% rate, so 100 should cost 108. It
+            builds with one warning on line 1, and prints:
+          </p>
+          <Code
+            code={Bug3}
+            frame="code"
+            lang="csharp"
+            title="Bug 3"
+            showLineNumbers={true}
+            class="mb-3"
+          />
+          <Code
+            code={Bug3Out}
+            frame="terminal"
+            lang="txt"
+            title="Output"
+            showLineNumbers={false}
+            class="mb-3"
+          />
+          <p>
+            <b>Also:</b> both rates are written down and neither is a typo. Say
+            what decides which one the method uses &mdash; and what the warning
+            on line 1 was trying to tell you.
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>Bug 4</h3>
+          <p>This should count three calls: 1, 2, 3. It prints:</p>
+          <Code
+            code={Bug4}
+            frame="code"
+            lang="csharp"
+            title="Bug 4"
+            showLineNumbers={true}
+            class="mb-3"
+          />
+          <Code
+            code={Bug4Out}
+            frame="terminal"
+            lang="txt"
+            title="Output"
+            showLineNumbers={false}
+            class="mb-3"
+          />
+          <p>
+            <b>Also:</b> say when <code>count</code> is created and when it is
+            thrown away, and why that gives 1 every time.
+          </p>
+        </section>
+
+        <hr />
+
+        <section id="submit">
+          <h2>Submit</h2>
+
+          <p>For each program, give:</p>
+
+          <ul>
+            <li>
+              Which kind of failure it is &mdash; <b>will not build</b>,{" "}
+              <b>builds with a warning</b>, or <b>runs and is wrong</b>
+            </li>
+            <li>One sentence on what was wrong</li>
+            <li>The corrected line, or lines, of code</li>
+          </ul>
+
+          <p>Plus the four written answers.</p>
+
+          <p>
+            Work them out by reading first. Running the code tells you{" "}
+            <i>that</i> something is wrong; it rarely tells you <i>why</i>, and
+            on the exam there is no computer.
+          </p>
+        </section>
+
+        <h1
+          class="text-center mt-5 text-sn-theme border border-primary slow-flash"
+        >
+          Commence Debugging
+        </h1>
+      </div>
+    </div>
+  </div>
+</Layout>
