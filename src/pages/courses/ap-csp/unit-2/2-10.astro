@@ -1,0 +1,738 @@
+---
+import Presentation from "../../../../components/Presentation.astro";
+import Divider from "../../../../components/ui/Divider.astro";
+import Layout from "../../../../layouts/Layout.astro";
+import { Code } from "astro-expressive-code/components";
+
+//#region CodeSnippets
+const FigureHalving = `Pages left to search:  1000
+after 1 check:          500
+after 2 checks:         250
+after 3 checks:         125
+after 4 checks:          62
+after 5 checks:          31
+after 6 checks:          15
+after 7 checks:           7
+after 8 checks:           3
+after 9 checks:           1`;
+
+const FigureIds = `int[] ids = { 104, 211, 358, 407, 512, 663, 729, 810 };`;
+
+const FigureEdges = `int low = 0;
+int high = ids.Length - 1;
+
+while (low <= high)
+{
+    int mid = (low + high) / 2;
+    // check ids[mid], then move one edge
+}
+
+return -1;`;
+
+const FigureMove = `if (ids[mid] == target)
+{
+    return mid;
+}
+else if (ids[mid] < target)
+{
+    low = mid + 1;
+}
+else
+{
+    high = mid - 1;
+}`;
+
+const FigureCalls = `Console.WriteLine(Find(407));
+Console.WriteLine(Find(104));
+Console.WriteLine(Find(500));`;
+
+const FigureCallsOut = `3
+0
+-1`;
+
+const FigureTrace = `Find(500)          ids = { 104, 211, 358, 407, 512, 663, 729, 810 }
+
+check  low  high  mid  ids[mid]
+  1     0    7     3     407     too small: low = 4
+  2     4    7     5     663     too big:   high = 4
+  3     4    4     4     512     too big:   high = 3
+        4    3                   low > high: return -1`;
+
+const FigureScrambled = `int[] ids = { 104, 729, 358, 407, 512, 663, 211, 810 };
+
+Console.WriteLine(Find(211));`;
+
+const FigureScrambledOut = `-1`;
+
+const Task1 = `Console.WriteLine("Think of a whole number from 1 to 100. I will find it.");
+
+int guesses = Guess(1, 100);
+
+if (guesses == -1)
+{
+    Console.WriteLine("That cannot be right. Somebody gave me a wrong answer.");
+}
+else
+{
+    Console.WriteLine($"Got it. Guesses needed: {guesses}.");
+}
+
+int Guess(int low, int high)
+{
+    int guesses = 0;
+
+    while (low <= high)
+    {
+        int mid = (low + high) / 2;
+        guesses = guesses + 1;
+        Console.Write($"Is it {mid}? (h = higher, l = lower, y = yes) ");
+        string answer = Console.ReadLine();
+
+        if (answer == "y")
+        {
+            return guesses;
+        }
+
+        if (answer == "h")
+        {
+            low = mid + 1;
+        }
+        else
+        {
+            high = mid - 1;
+        }
+    }
+
+    return -1;
+}`;
+
+const Task3 = `Console.WriteLine("Think of a whole number from 1 to 1000. I will find it.");
+
+int guesses = Guess(1, 1000);
+
+if (guesses == -1)
+{
+    Console.WriteLine("That cannot be right. Somebody gave me a wrong answer.");
+}
+else
+{
+    Console.WriteLine($"Got it. Guesses needed: {guesses}.");
+}
+
+int Guess(int low, int high)
+{
+    int guesses = 0;
+
+    while (low <= high)
+    {
+        int mid = (low + high) / 2;
+        guesses = guesses + 1;
+        Console.Write($"Is it {mid}? (h = higher, l = lower, y = yes) ");
+        string answer = Console.ReadLine();
+
+        if (answer == "y")
+        {
+            return guesses;
+        }
+
+        if (answer == "h")
+        {
+            low = mid + 1;
+        }
+        else
+        {
+            high = mid - 1;
+        }
+    }
+
+    return -1;
+}`;
+
+const ExampleOutput = `Think of a whole number from 1 to 100. I will find it.
+Is it 50? (h = higher, l = lower, y = yes) h [Enter]
+Is it 75? (h = higher, l = lower, y = yes) l [Enter]
+Is it 62? (h = higher, l = lower, y = yes) h [Enter]
+Is it 68? (h = higher, l = lower, y = yes) h [Enter]
+Is it 71? (h = higher, l = lower, y = yes) h [Enter]
+Is it 73? (h = higher, l = lower, y = yes) y [Enter]
+Got it. Guesses needed: 6.`;
+
+const NotationCs = `int low = 0;
+int high = ids.Length - 1;
+
+while (low <= high)
+{
+    int mid = (low + high) / 2;
+    // ...
+}`;
+
+const NotationExam = `low ← 1
+high ← LENGTH(aList)
+REPEAT UNTIL(low > high)
+{
+    sum ← low + high
+    mid ← (sum - (sum MOD 2)) / 2
+    // ...
+}`;
+//#endregion
+---
+
+<Layout>
+  <div class="container my-4">
+    <div class="row justify-content-center">
+      <div class="col-sm-12 col-md-10">
+        <a href="/courses/ap-csp/" class="btn btn-sm btn-outline-light mb-3">
+          <i class="si-arrow-left"></i> Back
+        </a>
+
+        <h1>Activity 2.10: Binary Search</h1>
+        <Divider variant="8" classes="mb-5" />
+
+        <!-- Launch / Concept -->
+        <section id="launch">
+          <Presentation>
+            <section>
+              <h2>Activity 2.10</h2>
+              <h3 class="text-sn-theme">Binary Search</h3>
+            </section>
+
+            <section>
+              <h2>Key Concepts</h2>
+              <p>Halving the Problem</p>
+              <p>Tracking low, mid, and high</p>
+              <p>The Sorted Requirement</p>
+              <p>Failing Quietly</p>
+            </section>
+
+            <section>
+              <h2>Activity 2.9 Opened Every Door</h2>
+              <p>
+                Linear search&#39;s worst case checks every element: eight doors
+                in the haunted house, a million names in a list of a million.
+              </p>
+              <p class="fragment">
+                <b>There is a way to search a million names in twenty checks</b>,
+                and you already use it whenever you look something up in a
+                dictionary. It costs one thing linear search never needed.
+              </p>
+            </section>
+
+            <section>
+              <h2>Nobody Reads a Dictionary From Page One</h2>
+              <p>
+                Looking for <i>otter</i>, you open near the middle. You land on{" "}
+                <i>marble</i>: otter comes after it, so the whole first half of
+                the book is gone in one look.
+              </p>
+              <p class="fragment">
+                Open the middle of what is left, and do it again. <b>Every look
+                throws away half of the pages that remain</b> &mdash; and it only
+                works because a dictionary is in alphabetical order.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Every Check Throws Away Half</h2>
+              <p>
+                A 1000-page dictionary. <b>Predict how many looks it takes</b>{" "}
+                to get down to a single page.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Every Check Throws Away Half</h2>
+              <Code
+                code={FigureHalving}
+                frame="code"
+                title="Value Trace"
+                lang="txt"
+                showLineNumbers={false}
+                class="fragment"
+              />
+              <p class="fragment">
+                Nine looks narrow a thousand pages to one, and a tenth reads it:{" "}
+                <b>ten looks at most</b>, against up to a thousand page by page.
+                Double the book to 2000 pages and it takes <b>one</b> more look.
+                That is why it scales.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>low and high Are the Edges of What Is Left</h2>
+              <p>
+                In code, the dictionary is a <b>sorted</b> array. Two variables
+                mark the part still worth searching: <code>low</code> starts at
+                the first index and <code>high</code> at the last.
+              </p>
+              <Code
+                code={FigureIds}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                showLineNumbers={false}
+              />
+            </section>
+
+            <section data-auto-animate>
+              <h2>low and high Are the Edges of What Is Left</h2>
+              <p>
+                Each pass looks at the middle index, <code>mid</code>, between
+                the two edges. The loop keeps going while there is anything left
+                between them.
+              </p>
+              <Code
+                code={FigureEdges}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+              />
+            </section>
+
+            <section data-auto-animate>
+              <h2>low and high Are the Edges of What Is Left</h2>
+              <p>
+                <b>Too small?</b> The target is to the right: move{" "}
+                <code>low</code> past the middle. <b>Too big?</b> It is to the
+                left: move <code>high</code>.
+              </p>
+              <Code
+                code={FigureMove}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+              />
+            </section>
+
+            <section>
+              <h2>Activity 1.6&#39;s Trap Is Exactly Right Here</h2>
+              <p>
+                <code>(low + high) / 2</code> divides two <code>int</code>s, so
+                C# throws the remainder away: <code>(0 + 7) / 2</code> is{" "}
+                <b>3</b>, not 3.5.
+              </p>
+              <p class="fragment">
+                In Activity 1.6 that silent rounding was a bug waiting to
+                happen. <b>Here it is the whole point</b>: an index has to be a
+                whole number, and there is no element at position 3.5. The
+                exam notation has to do extra work for this, as the panel
+                further down shows.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Three Searches, Three Answers</h2>
+              <p>
+                Put the two pieces together into a method,{" "}
+                <code>Find(int target)</code>, that searches <code>ids</code>.{" "}
+                <b>Predict all three outputs.</b> 500 is not in the array.
+              </p>
+              <Code
+                code={FigureCalls}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                showLineNumbers={false}
+                class="mb-2"
+              />
+              <Code
+                code={FigureCallsOut}
+                frame="terminal"
+                lang="txt"
+                title="Demo"
+                showLineNumbers={false}
+                class="fragment"
+              />
+            </section>
+
+            <section data-auto-animate>
+              <h2>Three Searches, Three Answers</h2>
+              <p>Follow the search for 500, one check per row.</p>
+              <Code
+                code={FigureTrace}
+                frame="code"
+                title="Value Trace"
+                lang="txt"
+                showLineNumbers={false}
+                class="fragment"
+              />
+              <p class="fragment">
+                <b>The edges cross after three checks</b>, and nothing is left
+                to look at. Linear search would have needed all eight.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Binary Search Needs a Sorted Array</h2>
+              <p>
+                Every step trusts that &ldquo;too small&rdquo; means the target
+                is to the right. That is only true if the array is sorted.
+              </p>
+              <p>
+                Here <b>211 and 729 have swapped places</b>. 211 is still in the
+                array. <b>Predict what <code>Find(211)</code> returns.</b>
+              </p>
+              <Code
+                code={FigureScrambled}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                showLineNumbers={false}
+                class="mb-2"
+              />
+              <Code
+                code={FigureScrambledOut}
+                frame="terminal"
+                lang="txt"
+                title="Demo"
+                showLineNumbers={false}
+                class="fragment"
+              />
+            </section>
+
+            <section data-auto-animate>
+              <h2>Binary Search Needs a Sorted Array</h2>
+              <p>
+                <b>-1: not found.</b> The first check lands on 407, which is
+                bigger than 211, so the search throws away everything to the
+                right &mdash; including position 6, where 211 now sits.
+              </p>
+              <p class="fragment">
+                No error, no warning, no crash. Just a confident wrong answer.{" "}
+                <b>Those are worse than crashes</b>, because a crash at least
+                tells you something went wrong.
+              </p>
+            </section>
+
+            <section>
+              <h2>There Is No Winner, Only a Fit</h2>
+              <p>
+                <b>Unsorted, or searched only once:</b> linear search. Sorting
+                takes work, and one search does not repay it.
+              </p>
+              <p class="fragment">
+                <b>Sorted, and searched often:</b> binary search. The cost of
+                sorting is paid once and every search after that is fast.
+              </p>
+              <p class="fragment">
+                Activity 2.12 asks how much sorting costs, which is the other
+                half of this decision.
+              </p>
+            </section>
+
+            <section>
+              <h2>Today&#39;s Objectives</h2>
+              <ul>
+                <li>Explaining binary search as repeated halving</li>
+                <li>Tracking <code>low</code>, <code>mid</code>, and <code>high</code> through a search</li>
+                <li>Finding the worst case and seeing how slowly it grows</li>
+                <li>Showing that binary search on bad information fails without an error</li>
+              </ul>
+            </section>
+
+            <section>
+              <h2>Key Terms</h2>
+              <div class="text-start">
+                <dl>
+                  <dt>Binary search</dt>
+                  <dd>
+                    Repeatedly checking the middle of a sorted list and throwing
+                    away the half that cannot hold the target.
+                  </dd>
+                  <dt>Midpoint</dt>
+                  <dd>The index halfway between the current low and high.</dd>
+                  <dt>Silent failure</dt>
+                  <dd>A wrong answer produced with no error message.</dd>
+                </dl>
+              </div>
+            </section>
+          </Presentation>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Build -->
+        <section id="build">
+          <h2>Build</h2>
+
+          <p>
+            Today the computer reads your mind, in a new program named{" "}
+            <b class="text-sn-theme">2-10-mind-reader</b>. You think of a number
+            and the program guesses it, using only your answers:{" "}
+            <i>higher</i>, <i>lower</i>, or <i>yes</i>. It is binary search with
+            you as the sorted list &mdash; and <b>it never needs more than
+            seven guesses</b>.
+          </p>
+
+          <div class="alert alert-secondary" role="note">
+            <p class="mb-2">
+              <b class="text-sn-theme">How to read the code blocks.</b> Each
+              task&#39;s code block shows your{" "}
+              <b>whole program, from line 1</b>, as it should look when that
+              task is finished.
+            </p>
+            <p class="mb-0">
+              The green lines marked with a <b>+</b> are the ones you add or
+              change for that task &mdash; everything else is already in your
+              file. Do not type the <b>+</b> sign.
+            </p>
+          </div>
+
+          <hr class="my-4" />
+
+          <h3>Task 1: Read My Mind</h3>
+          <ul>
+            <li>
+              <code>Guess</code> takes the lowest and highest possible numbers
+              as its edges. Each pass guesses the middle and moves one edge from
+              your answer. It returns how many guesses it took, or{" "}
+              <code>-1</code> if the edges cross &mdash; Activity 2.9&#39;s
+              sentinel.
+            </li>
+            <li>
+              Write the code below. Think of a number, run it, and answer
+              honestly. <b>Write down your number and every guess it made.</b>
+            </li>
+            <li>Play two more times with different numbers.</li>
+          </ul>
+
+          <Code code={Task1} frame="code" lang="csharp" title="2-10-mind-reader" />
+
+          <hr class="my-4" />
+
+          <h3>Task 2: Best Case and Worst Case</h3>
+          <ul>
+            <li>
+              <b>Before you run anything</b>, say which number it finds in one
+              guess, and why.
+            </li>
+            <li>
+              Play with <b>1</b>, then with <b>100</b>. Record the guesses each
+              took. One of them takes seven &mdash; the most it ever needs for 1
+              to 100.
+            </li>
+            <li>
+              Find one more number that takes seven guesses, and write down how
+              you found it.
+            </li>
+          </ul>
+
+          <p>
+            <b>There is no code block for this task.</b> It uses your Task 1
+            program unchanged.
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>Task 3: Ten Times the Range</h3>
+          <ul>
+            <li>
+              Change lines 1 and 3 so the program reads minds from 1 to{" "}
+              <b>1000</b>.
+            </li>
+            <li>
+              <b>Before you play</b>, predict the most guesses it could ever
+              need. Use the deck&#39;s halving table.
+            </li>
+            <li>
+              Find a number that takes that many, and record it. Then explain in
+              one sentence why ten times as many numbers needed only three more
+              guesses.
+            </li>
+          </ul>
+
+          <Code
+            code={Task3}
+            frame="code"
+            lang="csharp"
+            title="2-10-mind-reader"
+            ins={{ range: "1, 3" }}
+          />
+
+          <hr class="my-4" />
+
+          <h3>Task 4: Lie to It</h3>
+          <ul>
+            <li>
+              Think of <b>73</b>. Answer the first question honestly, then{" "}
+              <b>give the wrong answer to the second</b>, and answer every
+              question after that honestly.
+            </li>
+            <li>
+              <b>Record every guess</b>, and what the program said at the end.
+            </li>
+            <li>
+              Find the guess where your number was thrown away for good, and
+              explain why the program can never get it back. Then say how this is
+              the same failure as binary search on an unsorted array.
+            </li>
+          </ul>
+
+          <p>
+            <b>There is no code block for this task.</b> Your program is still
+            the Task 3 version.
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>Challenge (Optional): Let It Play Itself</h3>
+          <ul>
+            <li>
+              Write <code>GuessesFor(int secret, int low, int high)</code>,
+              which plays the game against a number it already knows and returns
+              how many guesses it took &mdash; no <code>ReadLine</code> at all.
+            </li>
+            <li>
+              Call it for every number from 1 to 100 in a loop, and find the
+              worst case and <b>how many numbers</b> need it.
+            </li>
+          </ul>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Exam Notation -->
+        <section id="exam-notation">
+          <h2>Same Idea, Exam Notation</h2>
+
+          <p>
+            The opening of the deck&#39;s <code>Find</code>, written the way the
+            AP exam would write it.
+          </p>
+
+          <div class="row g-3 my-4">
+            <div class="col-md-6">
+              <Code code={NotationCs} frame="code" lang="csharp" title="C#" showLineNumbers={false} />
+            </div>
+            <div class="col-md-6">
+              <Code code={NotationExam} frame="code" lang="txt" title="Exam Notation" showLineNumbers={false} />
+            </div>
+          </div>
+
+          <h4>1. The Edges Start at 1 and LENGTH</h4>
+
+          <p>
+            Exam lists start at index 1, so <code>low</code> starts at{" "}
+            <code>1</code> and <code>high</code> at <code>LENGTH(aList)</code>.
+            The same search on the same list gives an answer one higher than C#
+            does, as in Activity 2.9.
+          </p>
+
+          <h4 class="mt-4">2. The Sheet&#39;s / Does Not Round</h4>
+
+          <p>
+            On the reference sheet, <code>/</code> is ordinary division:{" "}
+            <code>9 / 2</code> is <code>4.5</code>. <b>C# gets the whole-number
+            midpoint for free</b>, from integer division; the exam has to build
+            it.
+          </p>
+
+          <p>
+            It uses Activity 1.6&#39;s other tool: <b>take away the remainder,
+            then divide.</b> When <code>sum</code> is 9,{" "}
+            <code>9 MOD 2</code> is 1, and <code>(9 - 1) / 2</code> is{" "}
+            <b>4</b>. When <code>sum</code> is 12, <code>12 MOD 2</code> is 0,
+            and <code>12 / 2</code> is already <b>6</b>.
+          </p>
+
+          <p>
+            <b>Worth noticing:</b> the reference sheet is small on purpose, so
+            some familiar operations have to be rebuilt from the pieces it does
+            have.
+          </p>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Checkpoint -->
+        <section id="checkpoint">
+          <h2>Checkpoint</h2>
+
+          <p>
+            A real game from the Task 1 program, reading the number 73. Your
+            numbers will be different.
+          </p>
+
+          <Code
+            code={ExampleOutput}
+            frame="terminal"
+            lang="txt"
+            showLineNumbers={false}
+            title="Example Output"
+          />
+
+          <ul class="mt-4">
+            <li>
+              <code>Guess</code> uses <code>(low + high) / 2</code> and moves one
+              edge past the middle on every answer
+            </li>
+            <li>
+              You recorded three honest games, the one-guess number, and two
+              seven-guess numbers for 1 to 100
+            </li>
+            <li>
+              You predicted the 1 to 1000 worst case before playing, and found a
+              number that needs it
+            </li>
+            <li>You recorded the lie and found the guess that lost your number</li>
+          </ul>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Reflection -->
+        <section id="reflection">
+          <h2>Reflection</h2>
+
+          <p>Answer the following questions before submitting your work.</p>
+
+          <ol>
+            <li>
+              Your number 50 took one guess and 100 took seven. Why are
+              algorithms judged by the seven and not the one?
+            </li>
+            <li>
+              In Task 4, one wrong answer lost your number for good, and the
+              program did not notice until the end. Describe a real situation
+              where a search failing like that would be genuinely dangerous.
+            </li>
+            <li>
+              Sorting an array takes work. When is it worth sorting an array just
+              so you can binary search it?
+            </li>
+          </ol>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Submit -->
+        <section id="submit">
+          <h2>Submit</h2>
+
+          <p>Submit four things to the dropbox:</p>
+
+          <ol>
+            <li>
+              Your <b class="text-sn-theme">2-10-mind-reader</b> program file, at
+              1 to 1000.
+            </li>
+            <li>
+              Your three Task 1 games, and your Task 2 best case, worst cases,
+              and how you found the second seven-guess number.
+            </li>
+            <li>
+              Your Task 3 prediction and worst-case number, and your Task 4 lie
+              with the guess that lost your number.
+            </li>
+            <li>Your three reflection answers.</li>
+          </ol>
+
+          <h1
+            class="text-center mt-5 text-sn-theme border border-primary slow-flash"
+          >
+            Activity Complete
+          </h1>
+        </section>
+      </div>
+    </div>
+  </div>
+</Layout>

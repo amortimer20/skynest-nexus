@@ -1,0 +1,837 @@
+---
+import Presentation from "../../../../components/Presentation.astro";
+import Divider from "../../../../components/ui/Divider.astro";
+import Layout from "../../../../layouts/Layout.astro";
+import { Image } from "astro:assets";
+import BarsImage from "../../../../assets/courses/ap-csp/img/lab-2-11-bars.png";
+import LinearImage from "../../../../assets/courses/ap-csp/img/lab-2-11-linear.png";
+import BinaryFirstImage from "../../../../assets/courses/ap-csp/img/lab-2-11-binary-first.png";
+import BinaryFoundImage from "../../../../assets/courses/ap-csp/img/lab-2-11-binary-found.png";
+import ScrambledImage from "../../../../assets/courses/ap-csp/img/lab-2-11-scrambled.png";
+import { Code } from "astro-expressive-code/components";
+
+//#region CodeSnippets
+const FigureWhile = `while (low <= high)
+{
+    // one check: look at mid, move an edge
+}`;
+
+const FigureIf = `if (Raylib.IsKeyPressed(KeyboardKey.Space) && low <= high)
+{
+    // one check: look at mid, move an edge
+}`;
+
+const Task1 = `#:package Raylib-cs@8.0.0
+
+using Raylib_cs;
+
+int[] values = { 8, 15, 21, 30, 37, 44, 52, 60, 67, 75, 83, 91 };
+
+Raylib.InitWindow(800, 450, "Search");
+Raylib.SetTargetFPS(60);
+
+while (!Raylib.WindowShouldClose())
+{
+    Raylib.BeginDrawing();
+    Raylib.ClearBackground(Color.DarkBlue);
+
+    for (int i = 0; i < values.Length; i++)
+    {
+        DrawBar(i, Color.SkyBlue);
+    }
+
+    Raylib.EndDrawing();
+}
+
+Raylib.CloseWindow();
+
+void DrawBar(int index, Color color)
+{
+    int x = 40 + index * 62;
+    int height = values[index] * 3;
+
+    Raylib.DrawRectangle(x, 360 - height, 46, height, color);
+    Raylib.DrawText($"{values[index]}", x + 12, 372, 20, Color.White);
+}`;
+
+const Task2 = `#:package Raylib-cs@8.0.0
+
+using Raylib_cs;
+
+int[] values = { 8, 15, 21, 30, 37, 44, 52, 60, 67, 75, 83, 91 };
+int target = 67;
+int current = -1;
+int found = -1;
+
+Raylib.InitWindow(800, 450, "Search");
+Raylib.SetTargetFPS(60);
+
+while (!Raylib.WindowShouldClose())
+{
+    if (Raylib.IsKeyPressed(KeyboardKey.Space) && found == -1 && current < values.Length - 1)
+    {
+        current = current + 1;
+
+        if (values[current] == target)
+        {
+            found = current;
+        }
+    }
+
+    Raylib.BeginDrawing();
+    Raylib.ClearBackground(Color.DarkBlue);
+
+    for (int i = 0; i < values.Length; i++)
+    {
+        DrawBar(i, BarColor(i));
+    }
+
+    Raylib.DrawText($"Linear search for {target}. Checks: {current + 1}", 40, 20, 24, Color.White);
+
+    if (found != -1)
+    {
+        Raylib.DrawText($"Found at index {found}", 40, 410, 20, Color.Green);
+    }
+    else if (current == values.Length - 1)
+    {
+        Raylib.DrawText("Not in the list", 40, 410, 20, Color.Red);
+    }
+    else
+    {
+        Raylib.DrawText("Press Space to check the next bar", 40, 410, 20, Color.LightGray);
+    }
+
+    Raylib.EndDrawing();
+}
+
+Raylib.CloseWindow();
+
+void DrawBar(int index, Color color)
+{
+    int x = 40 + index * 62;
+    int height = values[index] * 3;
+
+    Raylib.DrawRectangle(x, 360 - height, 46, height, color);
+    Raylib.DrawText($"{values[index]}", x + 12, 372, 20, Color.White);
+}
+
+Color BarColor(int index)
+{
+    if (index == found)
+    {
+        return Color.Green;
+    }
+
+    if (index == current)
+    {
+        return Color.Yellow;
+    }
+
+    if (index < current)
+    {
+        return Color.DarkGray;
+    }
+
+    return Color.SkyBlue;
+}`;
+
+const Task3 = `#:package Raylib-cs@8.0.0
+
+using Raylib_cs;
+
+int[] values = { 8, 15, 21, 30, 37, 44, 52, 60, 67, 75, 83, 91 };
+int target = 67;
+int low = 0;
+int high = values.Length - 1;
+int mid = -1;
+int found = -1;
+int checks = 0;
+
+Raylib.InitWindow(800, 450, "Search");
+Raylib.SetTargetFPS(60);
+
+while (!Raylib.WindowShouldClose())
+{
+    if (Raylib.IsKeyPressed(KeyboardKey.Space) && found == -1 && low <= high)
+    {
+        mid = (low + high) / 2;
+        checks = checks + 1;
+
+        if (values[mid] == target)
+        {
+            found = mid;
+        }
+        else if (values[mid] < target)
+        {
+            low = mid + 1;
+        }
+        else
+        {
+            high = mid - 1;
+        }
+    }
+
+    Raylib.BeginDrawing();
+    Raylib.ClearBackground(Color.DarkBlue);
+
+    for (int i = 0; i < values.Length; i++)
+    {
+        DrawBar(i, BarColor(i));
+    }
+
+    Raylib.DrawText($"Binary search for {target}. Checks: {checks}", 40, 20, 24, Color.White);
+
+    if (found != -1)
+    {
+        Raylib.DrawText($"Found at index {found}", 40, 410, 20, Color.Green);
+    }
+    else if (low > high)
+    {
+        Raylib.DrawText("Not in the list", 40, 410, 20, Color.Red);
+    }
+    else
+    {
+        Raylib.DrawText("Press Space to check the middle bar", 40, 410, 20, Color.LightGray);
+    }
+
+    Raylib.EndDrawing();
+}
+
+Raylib.CloseWindow();
+
+void DrawBar(int index, Color color)
+{
+    int x = 40 + index * 62;
+    int height = values[index] * 3;
+
+    Raylib.DrawRectangle(x, 360 - height, 46, height, color);
+    Raylib.DrawText($"{values[index]}", x + 12, 372, 20, Color.White);
+}
+
+Color BarColor(int index)
+{
+    if (index == found)
+    {
+        return Color.Green;
+    }
+
+    if (index == mid)
+    {
+        return Color.Yellow;
+    }
+
+    if (index < low || index > high)
+    {
+        return Color.DarkGray;
+    }
+
+    return Color.SkyBlue;
+}`;
+
+const Task4 = `#:package Raylib-cs@8.0.0
+
+using Raylib_cs;
+
+int[] values = { 8, 15, 21, 30, 37, 44, 52, 60, 91, 75, 83, 67 };
+int target = 67;
+int low = 0;
+int high = values.Length - 1;
+int mid = -1;
+int found = -1;
+int checks = 0;
+
+Raylib.InitWindow(800, 450, "Search");
+Raylib.SetTargetFPS(60);
+
+while (!Raylib.WindowShouldClose())
+{
+    if (Raylib.IsKeyPressed(KeyboardKey.Space) && found == -1 && low <= high)
+    {
+        mid = (low + high) / 2;
+        checks = checks + 1;
+
+        if (values[mid] == target)
+        {
+            found = mid;
+        }
+        else if (values[mid] < target)
+        {
+            low = mid + 1;
+        }
+        else
+        {
+            high = mid - 1;
+        }
+    }
+
+    Raylib.BeginDrawing();
+    Raylib.ClearBackground(Color.DarkBlue);
+
+    for (int i = 0; i < values.Length; i++)
+    {
+        DrawBar(i, BarColor(i));
+    }
+
+    Raylib.DrawText($"Binary search for {target}. Checks: {checks}", 40, 20, 24, Color.White);
+
+    if (found != -1)
+    {
+        Raylib.DrawText($"Found at index {found}", 40, 410, 20, Color.Green);
+    }
+    else if (low > high)
+    {
+        Raylib.DrawText("Not in the list", 40, 410, 20, Color.Red);
+    }
+    else
+    {
+        Raylib.DrawText("Press Space to check the middle bar", 40, 410, 20, Color.LightGray);
+    }
+
+    Raylib.EndDrawing();
+}
+
+Raylib.CloseWindow();
+
+void DrawBar(int index, Color color)
+{
+    int x = 40 + index * 62;
+    int height = values[index] * 3;
+
+    Raylib.DrawRectangle(x, 360 - height, 46, height, color);
+    Raylib.DrawText($"{values[index]}", x + 12, 372, 20, Color.White);
+}
+
+Color BarColor(int index)
+{
+    if (index == found)
+    {
+        return Color.Green;
+    }
+
+    if (index == mid)
+    {
+        return Color.Yellow;
+    }
+
+    if (index < low || index > high)
+    {
+        return Color.DarkGray;
+    }
+
+    return Color.SkyBlue;
+}`;
+//#endregion
+---
+
+<Layout>
+  <div class="container my-4">
+    <div class="row justify-content-center">
+      <div class="col-sm-12 col-md-10">
+        <a href="/courses/ap-csp/" class="btn btn-sm btn-outline-light mb-3">
+          <i class="si-arrow-left"></i> Back
+        </a>
+
+        <h1>Activity 2.11: Raylib Lab 9 &mdash; Visualizing a Search</h1>
+
+        <p>
+          <span class="badge text-bg-secondary">Homework</span>
+          <span class="ms-2 text-body-secondary"
+            >Built at home. Verified in class at the start of the next
+            session.</span
+          >
+        </p>
+
+        <Divider variant="8" classes="mb-5" />
+
+        <!-- Target -->
+        <section id="target">
+          <h2>What You&#39;re Building</h2>
+
+          <p>
+            An array drawn as a row of bars, and a search you step through one
+            press of Space at a time. The bar being checked turns yellow, the
+            bars the search has ruled out go dark, and the target turns green
+            when it is found. <b>By the end you will watch linear search and
+            binary search side by side</b> &mdash; and watch binary search throw
+            away the very bar it is looking for.
+          </p>
+
+          <div class="text-center my-4">
+            <Image
+              src={BinaryFoundImage}
+              alt="Twelve bars of increasing height labeled 8 to 91. The six on the left are dark gray, the bar labeled 67 is green, and the rest are light blue. The text reads Binary search for 67. Checks: 2, and Found at index 8."
+              width={560}
+              class="img-fluid rounded"
+            />
+            <p class="text-body-secondary mt-2 mb-0">
+              Task 3: binary search finds 67 in two presses
+            </p>
+          </div>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Launch / Concept -->
+        <section id="launch">
+          <Presentation>
+            <section>
+              <h2>Activity 2.11</h2>
+              <h3 class="text-sn-theme">Raylib Lab 9 &mdash; Visualizing a Search</h3>
+            </section>
+
+            <section>
+              <h2>Key Concepts</h2>
+              <p>An Array You Can See</p>
+              <p>Color Carries the State</p>
+              <p>One Press, One Check</p>
+              <p>Watching a Search Go Wrong</p>
+            </section>
+
+            <section>
+              <h2>Activity 2.10&#39;s Search Finished Before You Could Blink</h2>
+              <p>
+                The loop in <code>Find</code> ran all of its checks in a
+                fraction of a millisecond. The only way to see what happened
+                inside was to trace <code>low</code>, <code>mid</code> and{" "}
+                <code>high</code> by hand.
+              </p>
+              <p class="fragment">
+                <b>This lab slows the search down to your speed</b> and draws
+                every step: which element it is checking, which ones it has
+                already ruled out, and where it ends up.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>The Array Becomes a Row of Bars</h2>
+              <p>
+                Each element becomes a bar. <b>Its index decides where it
+                goes</b>: index 0 at the left, every next index a little further
+                right. <b>Its value decides how tall it is.</b> One method,{" "}
+                <code>DrawBar</code>, draws any bar you name by its index.
+              </p>
+              <p>
+                The array is sorted, so the bars climb from left to right.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>The Array Becomes a Row of Bars</h2>
+              <Image
+                src={BarsImage}
+                alt="Twelve light blue bars rising from left to right, labeled 8, 15, 21, 30, 37, 44, 52, 60, 67, 75, 83, 91"
+                width={560}
+                class="img-fluid rounded fragment"
+              />
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Color Shows What the Search Knows</h2>
+              <p>
+                Four colors, four states: <b>yellow</b> is the bar being checked
+                right now, <b>dark gray</b> is ruled out, <b>green</b> is found,
+                and <b>light blue</b> is still possible.
+              </p>
+              <p>
+                <b>Predict:</b> binary search for 67 checks the middle first. What
+                does the row look like after one press?
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Color Shows What the Search Knows</h2>
+              <Image
+                src={BinaryFirstImage}
+                alt="The bar labeled 44 is yellow, the five bars to its left are dark gray, and the six to its right are light blue"
+                width={560}
+                class="img-fluid rounded fragment"
+              />
+              <p class="fragment">
+                44 is too small for 67, so <b>everything from 44 leftward is
+                ruled out in one check</b>. Nothing about the search changed from
+                Activity 2.10. You can just see it now.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>The while Becomes an if</h2>
+              <p>
+                In Activity 2.10, a <code>while</code> loop repeated the check
+                until the edges crossed.
+              </p>
+              <Code
+                code={FigureWhile}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                showLineNumbers={false}
+              />
+            </section>
+
+            <section data-auto-animate>
+              <h2>The while Becomes an if</h2>
+              <p>
+                A Raylib program is <i>already</i> a loop, running sixty times a
+                second. So the search does not need its own: an <code>if</code>{" "}
+                does one check, on the one frame Space goes down.
+              </p>
+              <Code
+                code={FigureIf}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                <b>You are the loop now.</b> Each press is one pass, and the check
+                count stops being a number in the output and becomes how many
+                times you pressed.
+              </p>
+            </section>
+
+            <section>
+              <h2>Linear Darkens One Bar a Press; Binary Darkens Half</h2>
+              <p>
+                Linear search for 67 rules out one bar per press, left to right,
+                and needs <b>nine</b> presses to reach it.
+              </p>
+              <p class="fragment">
+                Binary search rules out half of what is left per press, and needs{" "}
+                <b>two</b>. On twelve bars that is a small difference. On a
+                million it is the difference between a million presses and
+                twenty.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Watch Binary Search Throw the Target Away</h2>
+              <p>
+                Swap two values so the array is no longer sorted: 67 and 91 trade
+                places. 67 is still in the array, at the far right.
+              </p>
+              <p>
+                <b>Predict</b> what binary search for 67 does now.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Watch Binary Search Throw the Target Away</h2>
+              <Image
+                src={ScrambledImage}
+                alt="Every bar is dark gray except one yellow bar labeled 60. The bar labeled 67, at the far right, is gray. The text reads Not in the list."
+                width={560}
+                class="img-fluid rounded fragment"
+              />
+              <p class="fragment">
+                <b>&ldquo;Not in the list,&rdquo; with 67 standing right there in
+                gray.</b> It was ruled out by a check that trusted the array to be
+                sorted. Activity 2.10&#39;s silent failure, made visible.
+              </p>
+            </section>
+
+            <section>
+              <h2>This Lab Goes Home</h2>
+              <p>
+                You build it at home, with the C# workspace &mdash; Raylib does
+                not run in Juicemind.
+              </p>
+              <p class="fragment">
+                At the start of the next session you will be asked to make one
+                change and <b>predict what it does before you run it</b>. A
+                student who built the lab can answer in seconds; that is the
+                whole check.
+              </p>
+            </section>
+
+            <section>
+              <h2>Today&#39;s Objectives</h2>
+              <ul>
+                <li>Drawing an array as bars with a method that takes an index and a color</li>
+                <li>Using color to show the state of a search</li>
+                <li>Stepping linear and binary search one check per key press</li>
+                <li>Watching binary search fail on an unsorted array</li>
+              </ul>
+            </section>
+
+            <section>
+              <h2>Key Terms</h2>
+              <div class="text-start">
+                <dl>
+                  <dt>Visualization</dt>
+                  <dd>A picture of data or a process that makes its shape visible.</dd>
+                  <dt>State</dt>
+                  <dd>
+                    What a program currently knows; here, which bar it is
+                    checking and what it has ruled out.
+                  </dd>
+                  <dt>Ruled out</dt>
+                  <dd>
+                    An element the search has decided cannot be the target, and
+                    will never check again.
+                  </dd>
+                </dl>
+              </div>
+            </section>
+          </Presentation>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Build -->
+        <section id="build">
+          <h2>Build</h2>
+
+          <p>
+            Create a new Raylib program named{" "}
+            <b class="text-sn-theme">2-11-search</b>.
+          </p>
+
+          <div class="alert alert-secondary" role="note">
+            <p class="mb-2">
+              <b class="text-sn-theme">How to read the code blocks.</b> Each
+              task&#39;s code block shows your{" "}
+              <b>whole program, from line 1</b>, as it should look when that
+              task is finished.
+            </p>
+            <p class="mb-0">
+              The green lines marked with a <b>+</b> are the ones you add or
+              change for that task &mdash; everything else is already in your
+              file. Do not type the <b>+</b> sign.
+            </p>
+          </div>
+
+          <div class="alert alert-secondary" role="note">
+            <p class="mb-0">
+              <b class="text-sn-theme">This lab needs the workspace</b>, not
+              Juicemind &mdash; same as Raylib Lab 5.{" "}
+              <b>Close the window to end the program.</b> Escape works too.
+            </p>
+          </div>
+
+          <hr class="my-4" />
+
+          <h3>Task 1: The Array as Bars</h3>
+          <ul>
+            <li>
+              <code>DrawBar</code> takes an index and a color. It works out the
+              bar&#39;s x from the index and its height from the value at that
+              index, then draws the bar and its value underneath.
+            </li>
+            <li>
+              Write the code below and run it. Then change one number in{" "}
+              <code>values</code> and run it again. <b>Only one bar should
+              change.</b> Put it back.
+            </li>
+            <li>
+              <code>DrawBar</code> has two parameters, but the index ends up
+              deciding two things about the bar. <b>Write down which two</b>, and
+              what the color parameter decides.
+            </li>
+          </ul>
+
+          <Code code={Task1} frame="code" lang="csharp" title="2-11-search" />
+
+          <hr class="my-4" />
+
+          <h3>Task 2: Linear Search, One Press at a Time</h3>
+          <ul>
+            <li>
+              <code>current</code> is the index being checked, starting at{" "}
+              <code>-1</code> (nothing checked yet), and <code>found</code> is
+              where the target turned up. Each press of Space checks the next
+              bar. <code>BarColor</code> decides each bar&#39;s color from those
+              two numbers, and the drawing loop hands it to <code>DrawBar</code>.
+            </li>
+            <li>
+              Make the changes shown and run it. Press Space until 67 is found.{" "}
+              <b>Record the number of checks.</b>
+            </li>
+            <li>
+              Change <code>target</code> to <b>40</b>, which is not in the array,
+              and press through. <b>Record the checks</b> when it says it is not
+              there.
+            </li>
+          </ul>
+
+          <Code
+            code={Task2}
+            frame="code"
+            lang="csharp"
+            title="2-11-search"
+            ins={{ range: "6-8, 15-17, 19-23, 30-31, 33, 35-45, 62-67, 69-72, 74-77, 79-80" }}
+          />
+
+          <hr class="my-4" />
+
+          <h3>Task 3: Binary Search, One Press at a Time</h3>
+          <ul>
+            <li>
+              Now each press does one pass of Activity 2.10&#39;s loop:{" "}
+              <code>low</code> and <code>high</code> mark the bars still
+              possible, and <code>mid</code> is the one being checked. Anything
+              outside the edges is ruled out.
+            </li>
+            <li>
+              Make the changes shown, with <code>target</code> back at 67, and
+              press through. <b>Record the checks</b>, and compare with Task 2.
+            </li>
+            <li>
+              Search for <b>40</b> again and record the checks. Then search for{" "}
+              <b>91</b> and for <b>8</b>, the two ends, and record both.
+            </li>
+          </ul>
+
+          <Code
+            code={Task3}
+            frame="code"
+            lang="csharp"
+            title="2-11-search"
+            ins={{ range: "7-9, 11, 18, 20-21, 23, 25-33, 45, 51, 57, 81, 86" }}
+          />
+
+          <hr class="my-4" />
+
+          <h3>Task 4: Break It on Purpose</h3>
+          <ul>
+            <li>
+              On line 5, <b>swap 67 and 91</b>, so the array is no longer sorted.
+              Set <code>target</code> back to 67.
+            </li>
+            <li>
+              Press through the search. <b>Take a screenshot</b> of where it
+              ends.
+            </li>
+            <li>
+              Explain why the bar for 67 is gray. Find the check that threw it
+              away: what did the search compare there, and what did it decide?
+            </li>
+          </ul>
+
+          <Code
+            code={Task4}
+            frame="code"
+            lang="csharp"
+            title="2-11-search"
+            ins={{ range: "5" }}
+          />
+
+          <hr class="my-4" />
+
+          <h3>Challenge (Optional): Start Again</h3>
+          <ul>
+            <li>
+              Make <b>R</b> reset the search, so you can step through it again
+              without restarting the program. Every variable that changes during
+              a search has to go back to its starting value.
+            </li>
+            <li>
+              Then make the Up and Down keys change <code>target</code> by 1
+              before a search starts, and show the target on screen.
+            </li>
+          </ul>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Checkpoint -->
+        <section id="checkpoint">
+          <h2>Checkpoint</h2>
+
+          <p>
+            Every picture here is a screenshot of this page&#39;s own programs,
+            with the key presses played back automatically.
+          </p>
+
+          <div class="row g-4 my-4 justify-content-center">
+            <div class="col-md-6 text-center">
+              <Image
+                src={LinearImage}
+                alt="Linear search for 67 after nine checks: the eight bars on the left are dark gray, 67 is green, and the three on the right are light blue"
+                width={400}
+                class="img-fluid rounded"
+              />
+              <p class="text-body-secondary mt-2 mb-0">Task 2, linear search finds 67</p>
+            </div>
+            <div class="col-md-6 text-center">
+              <Image
+                src={ScrambledImage}
+                alt="Binary search on the scrambled array: every bar gray except a yellow 60, and the text Not in the list"
+                width={400}
+                class="img-fluid rounded"
+              />
+              <p class="text-body-secondary mt-2 mb-0">Task 4, 67 and 91 swapped</p>
+            </div>
+          </div>
+
+          <ul class="mt-4">
+            <li>
+              <code>DrawBar</code> draws every bar, and <code>BarColor</code>{" "}
+              decides every color
+            </li>
+            <li>Each press of Space does exactly one check, in both searches</li>
+            <li>
+              You recorded the checks for 67 and 40 with both searches, and for
+              91 and 8 with binary search
+            </li>
+            <li>You have a screenshot of Task 4 and an explanation of the gray 67</li>
+          </ul>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Reflection -->
+        <section id="reflection">
+          <h2>Reflection</h2>
+
+          <p>Answer the following questions before submitting your work.</p>
+
+          <ol>
+            <li>
+              The search logic in Task 3 is the same as Activity 2.10&#39;s. What
+              did watching it change about your understanding, if anything? An
+              honest &ldquo;nothing&rdquo; is fine if you can say why.
+            </li>
+            <li>
+              Linear search for 40 took twelve presses and binary search took
+              four. How many presses would each need on an array of 1000 bars,
+              in the worst case?
+            </li>
+            <li>
+              <code>DrawBar</code> and <code>BarColor</code> are yours; the key
+              check for Space is not. Explain which part of the Create task&#39;s
+              rules decides that.
+            </li>
+          </ol>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Submit -->
+        <section id="submit">
+          <h2>Submit</h2>
+
+          <p>Submit four things to the dropbox:</p>
+
+          <ol>
+            <li>
+              Your <b class="text-sn-theme">2-11-search</b> program file, in its
+              Task 4 form.
+            </li>
+            <li>Your Task 4 screenshot.</li>
+            <li>
+              Your Task 1 answer about the parameters, and every check count from
+              Tasks 2 and 3.
+            </li>
+            <li>Your three reflection answers.</li>
+          </ol>
+
+          <h1
+            class="text-center mt-5 text-sn-theme border border-primary slow-flash"
+          >
+            Activity Complete
+          </h1>
+        </section>
+      </div>
+    </div>
+  </div>
+</Layout>

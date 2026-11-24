@@ -1,0 +1,785 @@
+---
+import Presentation from "../../../../components/Presentation.astro";
+import Divider from "../../../../components/ui/Divider.astro";
+import Layout from "../../../../layouts/Layout.astro";
+import { Code } from "astro-expressive-code/components";
+
+//#region CodeSnippets
+const FigureScores = `int[] scores = { 12, 40, 91, 7, 63 };`;
+
+const FigureLargestA = `int LargestA()
+{
+    int best = scores[0];
+
+    for (int i = 1; i < scores.Length; i++)
+    {
+        if (scores[i] > best)
+        {
+            best = scores[i];
+        }
+    }
+
+    return best;
+}`;
+
+const FigureLargestB = `for (int i = 0; i < scores.Length; i++)
+{
+    bool beatsEveryone = true;
+    for (int j = 0; j < scores.Length; j++)
+    {
+        if (scores[j] > scores[i])
+        {
+            beatsEveryone = false;
+        }
+    }
+    if (beatsEveryone)
+    {
+        return scores[i];
+    }
+}`;
+
+const FigureCountTrace = `scores = { 12, 40, 91, 7, 63 }
+
+LargestA   looks at 40, 91, 7, 63 once each        4 comparisons
+LargestB   12 against all five    -> beaten
+           40 against all five    -> beaten
+           91 against all five    -> wins         15 comparisons`;
+
+const FigureFindCalls = `string[] crew = { "Vega", "Orion", "Lyra", "Draco", "Cygnus" };
+
+Console.WriteLine(Find("Lyra"));
+Console.WriteLine(Find("Rigel"));`;
+
+const FigureFind = `int Find(string name)
+{
+    for (int i = 0; i < crew.Length; i++)
+    {
+        if (crew[i] == name)
+        {
+            return i;
+        }
+    }
+
+    return -1;
+}`;
+
+const FigureFindOut = `2
+-1`;
+
+const Task1 = `string[] rooms = { "Hall", "Kitchen", "Library", "Parlor", "Cellar", "Nursery", "Study", "Tower" };
+string[] contents = { "dust", "cobwebs", "dust", "ghost", "rats", "dust", "cobwebs", "bats" };
+
+SearchHouse("ghost");
+
+int SearchHouse(string target)
+{
+    int doors = 0;
+
+    for (int i = 0; i < rooms.Length; i++)
+    {
+        doors = doors + 1;
+        Console.WriteLine($"Opening the {rooms[i]}... {contents[i]}");
+
+        if (contents[i] == target)
+        {
+            Console.WriteLine($"Found the {target} in the {rooms[i]}. Doors opened: {doors}.");
+            return i;
+        }
+    }
+
+    Console.WriteLine($"No {target} anywhere. Doors opened: {doors}.");
+    return -1;
+}`;
+
+const Task2 = `string[] rooms = { "Hall", "Kitchen", "Library", "Parlor", "Cellar", "Nursery", "Study", "Tower" };
+string[] contents = { "dust", "cobwebs", "dust", "ghost", "rats", "dust", "cobwebs", "bats" };
+
+SearchHouse("dust");
+SearchHouse("bats");
+SearchHouse("pirate");
+
+int SearchHouse(string target)
+{
+    int doors = 0;
+
+    for (int i = 0; i < rooms.Length; i++)
+    {
+        doors = doors + 1;
+        Console.WriteLine($"Opening the {rooms[i]}... {contents[i]}");
+
+        if (contents[i] == target)
+        {
+            Console.WriteLine($"Found the {target} in the {rooms[i]}. Doors opened: {doors}.");
+            return i;
+        }
+    }
+
+    Console.WriteLine($"No {target} anywhere. Doors opened: {doors}.");
+    return -1;
+}`;
+
+const Task3 = `string[] rooms = { "Hall", "Kitchen", "Library", "Parlor", "Cellar", "Nursery", "Study", "Tower" };
+string[] contents = { "dust", "cobwebs", "dust", "candles", "rats", "dust", "cobwebs", "bats" };
+
+int hiding = Random.Shared.Next(0, rooms.Length);
+contents[hiding] = "ghost";
+
+SearchHouse("ghost");
+
+int SearchHouse(string target)
+{
+    int doors = 0;
+
+    for (int i = 0; i < rooms.Length; i++)
+    {
+        doors = doors + 1;
+        Console.WriteLine($"Opening the {rooms[i]}... {contents[i]}");
+
+        if (contents[i] == target)
+        {
+            Console.WriteLine($"Found the {target} in the {rooms[i]}. Doors opened: {doors}.");
+            return i;
+        }
+    }
+
+    Console.WriteLine($"No {target} anywhere. Doors opened: {doors}.");
+    return -1;
+}`;
+
+const Task4 = `string[] rooms = { "Hall", "Kitchen", "Library", "Parlor", "Cellar", "Nursery", "Study", "Tower" };
+string[] contents = { "dust", "cobwebs", "dust", "candles", "rats", "dust", "cobwebs", "bats" };
+
+int hiding = Random.Shared.Next(0, rooms.Length);
+contents[hiding] = "ghost";
+
+SearchHouse("ghost");
+Console.WriteLine($"Rooms with dust: {CountInHouse("dust")}");
+
+int SearchHouse(string target)
+{
+    int doors = 0;
+
+    for (int i = 0; i < rooms.Length; i++)
+    {
+        doors = doors + 1;
+        Console.WriteLine($"Opening the {rooms[i]}... {contents[i]}");
+
+        if (contents[i] == target)
+        {
+            Console.WriteLine($"Found the {target} in the {rooms[i]}. Doors opened: {doors}.");
+            return i;
+        }
+    }
+
+    Console.WriteLine($"No {target} anywhere. Doors opened: {doors}.");
+    return -1;
+}
+
+// CountInHouse(target) returns how many rooms hold target.
+//   Check every room, and add 1 to a counter each time the
+//   room's contents match. Return the counter at the end.
+// Write it here, below SearchHouse.`;
+
+const ExampleOutput = `Opening the Hall... dust
+Found the dust in the Hall. Doors opened: 1.
+Opening the Hall... dust
+Opening the Kitchen... cobwebs
+Opening the Library... dust
+Opening the Parlor... ghost
+Opening the Cellar... rats
+Opening the Nursery... dust
+Opening the Study... cobwebs
+Opening the Tower... bats
+Found the bats in the Tower. Doors opened: 8.
+Opening the Hall... dust
+Opening the Kitchen... cobwebs
+Opening the Library... dust
+Opening the Parlor... ghost
+Opening the Cellar... rats
+Opening the Nursery... dust
+Opening the Study... cobwebs
+Opening the Tower... bats
+No pirate anywhere. Doors opened: 8.`;
+
+const NotationCs = `int Find(string name)
+{
+    for (int i = 0; i < crew.Length; i++)
+    {
+        if (crew[i] == name)
+        {
+            return i;
+        }
+    }
+
+    return -1;
+}`;
+
+const NotationExam = `PROCEDURE find(aList, name)
+{
+    i ← 1
+    REPEAT UNTIL(i > LENGTH(aList))
+    {
+        IF(aList[i] = name)
+        {
+            RETURN(i)
+        }
+        i ← i + 1
+    }
+    RETURN(-1)
+}`;
+//#endregion
+---
+
+<Layout>
+  <div class="container my-4">
+    <div class="row justify-content-center">
+      <div class="col-sm-12 col-md-10">
+        <a href="/courses/ap-csp/" class="btn btn-sm btn-outline-light mb-3">
+          <i class="si-arrow-left"></i> Back
+        </a>
+
+        <h1>Activity 2.9: Algorithms and Linear Search</h1>
+        <Divider variant="8" classes="mb-5" />
+
+        <!-- Launch / Concept -->
+        <section id="launch">
+          <Presentation>
+            <section>
+              <h2>Activity 2.9</h2>
+              <h3 class="text-sn-theme">Algorithms and Linear Search</h3>
+            </section>
+
+            <section>
+              <h2>Key Concepts</h2>
+              <p>What an Algorithm Is</p>
+              <p>Many Algorithms, One Problem</p>
+              <p>Linear Search</p>
+              <p>Best Case and Worst Case</p>
+            </section>
+
+            <section>
+              <h2>Part 1 Asked Whether Your Code Worked</h2>
+              <p>
+                Every program in Part 1 was judged one way: does it give the
+                right answer? Build 1 passed or failed on its requirements, and
+                none of them asked how much work the program did to get there.
+              </p>
+              <p class="fragment">
+                <b>Part 3 asks the second question.</b> Two programs can give
+                exactly the same answer while one of them does several times
+                the work. On five numbers nobody notices. On five million,
+                that difference decides whether a program is usable.
+              </p>
+            </section>
+
+            <section>
+              <h2>You Have Been Writing Algorithms All Year</h2>
+              <p>
+                An <b>algorithm</b> is a finite set of instructions that
+                accomplishes a task. <i>Finite</i> means it ends: Activity
+                1.17&#39;s loop that never stopped was a set of instructions, but
+                not an algorithm.
+              </p>
+              <p class="fragment">
+                Every method you have written with a loop that reaches its end
+                was one. Today&#39;s question is not whether something is an
+                algorithm, but <b>how to compare two of them</b>.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Same Problem, Two Algorithms</h2>
+              <p>
+                The problem: find the largest number in an array. Here is the
+                array both answers will use.
+              </p>
+              <Code
+                code={FigureScores}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                showLineNumbers={false}
+                class="mb-2"
+              />
+              <p>
+                <b>Algorithm A</b> remembers the best so far and looks at each
+                number once &mdash; Activity 1.20&#39;s running maximum.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Same Problem, Two Algorithms</h2>
+              <Code
+                code={FigureLargestA}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+              />
+            </section>
+
+            <section data-auto-animate>
+              <h2>Same Problem, Two Algorithms</h2>
+              <p>
+                <b>Algorithm B</b> takes each number in turn and checks whether it
+                beats every number in the array. The first one that does is the
+                answer. Its body, on the next slide, is a loop inside a loop.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Same Problem, Two Algorithms</h2>
+              <Code
+                code={FigureLargestB}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+              />
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Same Answer, Different Work</h2>
+              <p>
+                Both return <b>91</b>. Both are correct.{" "}
+                <b>Predict how many comparisons each one makes</b> &mdash; how
+                many times an <code>if</code> compares two numbers.
+              </p>
+              <Code
+                code={FigureCountTrace}
+                frame="code"
+                title="Value Trace"
+                lang="txt"
+                showLineNumbers={false}
+                class="fragment"
+              />
+            </section>
+
+            <section data-auto-animate>
+              <h2>Same Answer, Different Work</h2>
+              <p>
+                <b>4 against 15</b>, on five numbers, for the same answer. And B
+                got lucky: the largest number was third. Had it been last, B
+                would have made 25 comparisons.
+              </p>
+              <p class="fragment">
+                <b>Correctness is not the only thing worth measuring.</b> That gap
+                is the whole of Part 3, and Activity 2.12 puts real numbers on
+                it.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Check Each One in Order</h2>
+              <p>
+                The search everyone invents first: start at the beginning, check
+                each element, and stop when you find it. It is called{" "}
+                <b>linear search</b>, or <b>sequential search</b> &mdash; two
+                names for one algorithm, and the exam uses both.
+              </p>
+              <Code
+                code={FigureFindCalls}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                showLineNumbers={false}
+                class="mb-2"
+              />
+              <p>
+                <b>Predict both outputs</b> from the method on the next slide.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Check Each One in Order</h2>
+              <Code
+                code={FigureFind}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                class="mb-2"
+              />
+              <Code
+                code={FigureFindOut}
+                frame="terminal"
+                lang="txt"
+                title="Demo"
+                showLineNumbers={false}
+                class="fragment"
+              />
+            </section>
+
+            <section data-auto-animate>
+              <h2>Check Each One in Order</h2>
+              <p>
+                Lyra is at index <b>2</b>, and the <code>return</code> inside the
+                loop stops the search the moment she is found &mdash; Activity
+                2.3&#39;s early return doing real work. Cygnus and Draco are never
+                looked at.
+              </p>
+              <p class="fragment">
+                Rigel is not in the array, so the loop runs to the end and the
+                method reaches <code>return -1</code>.
+              </p>
+            </section>
+
+            <section>
+              <h2>-1 Means Not Here Because No Index Can Be -1</h2>
+              <p>
+                Every real index is 0 or bigger. So <code>-1</code> cannot be
+                mistaken for a place in the array, and the caller can test for
+                it: <code>if (Find(name) == -1)</code>.
+              </p>
+              <p class="fragment">
+                Return <code>0</code> for not-found instead and the caller cannot
+                tell &ldquo;not here&rdquo; from &ldquo;first in the
+                list.&rdquo; A value chosen <b>because it cannot be a real
+                answer</b> is called a sentinel, and you will meet the idea
+                again.
+              </p>
+            </section>
+
+            <section>
+              <h2>Three Cases, and the Worst One Counts</h2>
+              <p>
+                <b>Best case:</b> the target is first. One check.
+              </p>
+              <p class="fragment">
+                <b>Worst case:</b> the target is last, or not there at all. Every
+                element is checked &mdash; five for <code>crew</code>, a million
+                for a million names.
+              </p>
+              <p class="fragment">
+                <b>Algorithms are compared by their worst case</b>, because that
+                is the one a user eventually hits. &ldquo;It is usually
+                fast&rdquo; is not a promise anyone can rely on.
+              </p>
+            </section>
+
+            <section>
+              <h2>Linear Search Never Fails, and That Costs Something</h2>
+              <p>
+                It works on <b>any</b> array: sorted or not, numbers or names. It
+                makes no assumptions, so nothing can break them.
+              </p>
+              <p class="fragment">
+                The price is the worst case: every element, every time. Activity
+                2.10 gives up the &ldquo;any array&rdquo; guarantee and gets
+                something far faster in return.
+              </p>
+            </section>
+
+            <section>
+              <h2>Today&#39;s Objectives</h2>
+              <ul>
+                <li>Defining an algorithm as a finite set of instructions</li>
+                <li>Showing that one problem has many correct algorithms</li>
+                <li>Writing a linear search that reports where it found something</li>
+                <li>Counting the checks in the best, worst, and not-found cases</li>
+              </ul>
+            </section>
+
+            <section>
+              <h2>Key Terms</h2>
+              <div class="text-start">
+                <dl>
+                  <dt>Algorithm</dt>
+                  <dd>A finite set of instructions that accomplishes a task.</dd>
+                  <dt>Linear search</dt>
+                  <dd>
+                    Checking each element in order until the target is found or
+                    every element has been checked; also called sequential
+                    search.
+                  </dd>
+                  <dt>Worst case</dt>
+                  <dd>The input that makes an algorithm do the most work.</dd>
+                  <dt>Sentinel</dt>
+                  <dd>
+                    A value chosen because it can never be a real answer, such
+                    as -1 for not found.
+                  </dd>
+                </dl>
+              </div>
+            </section>
+          </Presentation>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Build -->
+        <section id="build">
+          <h2>Build</h2>
+
+          <p>
+            Tonight you search a haunted house, in a new program named{" "}
+            <b class="text-sn-theme">2-9-haunted-house</b>. Eight rooms, each
+            holding something &mdash; dust, cobwebs, bats, and one ghost. You
+            open doors in order until you find what you are looking for, and{" "}
+            <b>every door you open is one check</b>.
+          </p>
+
+          <div class="alert alert-secondary" role="note">
+            <p class="mb-2">
+              <b class="text-sn-theme">How to read the code blocks.</b> Each
+              task&#39;s code block shows your{" "}
+              <b>whole program, from line 1</b>, as it should look when that
+              task is finished.
+            </p>
+            <p class="mb-0">
+              The green lines marked with a <b>+</b> are the ones you add or
+              change for that task &mdash; everything else is already in your
+              file. Do not type the <b>+</b> sign.
+            </p>
+          </div>
+
+          <hr class="my-4" />
+
+          <h3>Task 1: Find the Ghost</h3>
+          <ul>
+            <li>
+              Two arrays line up by position: <code>rooms</code> names each room,
+              and <code>contents</code> says what is in it. <code>SearchHouse</code>{" "}
+              opens doors in order, counts them, and returns the room&#39;s index
+              &mdash; or <code>-1</code> if it never finds the target.
+            </li>
+            <li>
+              <b>Before you run it, predict how many doors it opens.</b> Then
+              write the code below, run it, and compare.
+            </li>
+          </ul>
+
+          <Code code={Task1} frame="code" lang="csharp" title="2-9-haunted-house" />
+
+          <hr class="my-4" />
+
+          <h3>Task 2: Three Cases</h3>
+          <ul>
+            <li>
+              Replace the one search with the three on lines 4&ndash;6, and run
+              it.
+            </li>
+            <li>
+              One of the three is the <b>best case</b>, one is the{" "}
+              <b>worst case</b>, and one is <b>not found</b>.{" "}
+              <b>Label each one, with its door count.</b>
+            </li>
+            <li>
+              Explain why searching for something that is not in the house costs
+              exactly the same as searching for whatever is in the last room.
+            </li>
+          </ul>
+
+          <Code
+            code={Task2}
+            frame="code"
+            lang="csharp"
+            title="2-9-haunted-house"
+            ins={{ range: "4-6" }}
+          />
+
+          <hr class="my-4" />
+
+          <h3>Task 3: The Ghost Moves Every Night</h3>
+          <ul>
+            <li>
+              Put the single ghost search back, but now the ghost hides in a{" "}
+              <b>random</b> room each time the program runs. The Parlor gets
+              candles instead, and lines 4&ndash;5 put the ghost in a random room
+              with Activity 1.15&#39;s <code>Next</code>.
+            </li>
+            <li>
+              <b>Run it ten times</b> and record the door count each time.
+            </li>
+            <li>
+              Write down the fewest and most doors you saw, the fewest and most
+              that are <i>possible</i>, and the average of your ten. How close
+              is the average to halfway through the house?
+            </li>
+          </ul>
+
+          <Code
+            code={Task3}
+            frame="code"
+            lang="csharp"
+            title="2-9-haunted-house"
+            ins={{ range: "2, 4-5" }}
+          />
+
+          <hr class="my-4" />
+
+          <h3>Task 4: A Search That Cannot Stop Early</h3>
+          <ul>
+            <li>
+              <b>Replace the comments at the bottom with{" "}
+              <code>CountInHouse</code></b>, written yourself. It returns how
+              many rooms hold the target. Line 8 calls it for dust.
+            </li>
+            <li>
+              <code>SearchHouse</code> stops at the first match.{" "}
+              <b>Explain why <code>CountInHouse</code> cannot</b>, and what that
+              does to its best case.
+            </li>
+            <li>
+              Run it several times. <b>Every so often, the dust count drops from
+              3 to 2.</b> Work out why, and say which line causes it.
+            </li>
+          </ul>
+
+          <Code
+            code={Task4}
+            frame="code"
+            lang="csharp"
+            title="2-9-haunted-house"
+            ins={{ range: "8, 30-33" }}
+          />
+
+          <hr class="my-4" />
+
+          <h3>Challenge (Optional): Start From the Tower</h3>
+          <ul>
+            <li>
+              Write <code>SearchFromTop</code>, which opens the doors in the
+              opposite order: Tower first, Hall last. A <code>for</code> loop can
+              count down as well as up.
+            </li>
+            <li>
+              Search for the same things as Task 2. Which searches got faster,
+              which got slower, and is the worst case any better?
+            </li>
+          </ul>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Exam Notation -->
+        <section id="exam-notation">
+          <h2>Same Idea, Exam Notation</h2>
+
+          <p>
+            The deck&#39;s <code>Find</code>, written the way the AP exam would
+            write it.
+          </p>
+
+          <div class="row g-3 my-4">
+            <div class="col-md-6">
+              <Code code={NotationCs} frame="code" lang="csharp" title="C#" showLineNumbers={false} />
+            </div>
+            <div class="col-md-6">
+              <Code code={NotationExam} frame="code" lang="txt" title="Exam Notation" showLineNumbers={false} />
+            </div>
+          </div>
+
+          <h4>1. There Is No for Loop</h4>
+
+          <p>
+            The reference sheet has no <code>for</code>. You keep the counter
+            yourself: set <code>i</code> before the loop and add 1 to it at the
+            bottom of the loop&#39;s body. <b>Forgetting the <code>i ← i + 1</code>{" "}
+            makes a loop that never ends</b>, exactly as a <code>while</code>{" "}
+            without its update did in Activity 1.17.
+          </p>
+
+          <h4 class="mt-4">2. REPEAT UNTIL Is the Opposite of while</h4>
+
+          <p>
+            C# repeats <i>while</i> there is more array to check. The exam
+            repeats <i>until</i> it has gone past the end, so the condition is
+            flipped: <code>i &gt; LENGTH(aList)</code>.
+          </p>
+
+          <h4 class="mt-4">3. Exam Lists Start at 1</h4>
+
+          <p>
+            <b>This is the one that costs points.</b> Lyra is at index{" "}
+            <code>2</code> in C# and index <code>3</code> on the exam. Both are
+            correct in their own notation. Before you answer a question about a
+            position, check which notation you are reading.
+          </p>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Checkpoint -->
+        <section id="checkpoint">
+          <h2>Checkpoint</h2>
+
+          <p>Task 2 prints exactly this.</p>
+
+          <Code
+            code={ExampleOutput}
+            frame="terminal"
+            lang="txt"
+            showLineNumbers={false}
+            title="Example Output"
+          />
+
+          <ul class="mt-4">
+            <li>
+              <code>SearchHouse</code> returns the index it found, or{" "}
+              <code>-1</code>, and counts every door it opens
+            </li>
+            <li>You labeled the best case, the worst case, and not found, with their door counts</li>
+            <li>You recorded ten random searches, with the fewest, most, and average</li>
+            <li>
+              <code>CountInHouse</code> returns 3 for dust unless the ghost
+              lands in a dusty room, and you explained why it is then 2
+            </li>
+          </ul>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Reflection -->
+        <section id="reflection">
+          <h2>Reflection</h2>
+
+          <p>Answer the following questions before submitting your work.</p>
+
+          <ol>
+            <li>
+              Algorithm B on the deck is correct and does almost four times the
+              work of Algorithm A. Is it a bad algorithm? Defend your answer.
+            </li>
+            <li>
+              Linear search works on any array, sorted or not. Name the price you
+              pay for that guarantee, using your door counts.
+            </li>
+            <li>
+              <code>SearchHouse</code> returns <code>-1</code> for not found. What
+              would go wrong if it returned <code>0</code> instead?
+            </li>
+          </ol>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Submit -->
+        <section id="submit">
+          <h2>Submit</h2>
+
+          <p>Submit four things to the dropbox:</p>
+
+          <ol>
+            <li>
+              Your <b class="text-sn-theme">2-9-haunted-house</b> program file,
+              with your <code>CountInHouse</code>.
+            </li>
+            <li>
+              Your Task 1 prediction, and the Task 2 labels with their door
+              counts and your not-found explanation.
+            </li>
+            <li>
+              Your ten Task 3 door counts with the fewest, most, and average,
+              and your Task 4 answers about stopping early and the dust count.
+            </li>
+            <li>Your three reflection answers.</li>
+          </ol>
+
+          <h1
+            class="text-center mt-5 text-sn-theme border border-primary slow-flash"
+          >
+            Activity Complete
+          </h1>
+        </section>
+      </div>
+    </div>
+  </div>
+</Layout>
