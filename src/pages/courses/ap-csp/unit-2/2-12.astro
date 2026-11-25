@@ -1,0 +1,949 @@
+---
+import Presentation from "../../../../components/Presentation.astro";
+import Divider from "../../../../components/ui/Divider.astro";
+import Layout from "../../../../layouts/Layout.astro";
+import { Code } from "astro-expressive-code/components";
+
+//#region CodeSnippets
+const FigureIdea = `{ 42, 17, 93, 8, 55, 31 }
+
+Look at everything. The smallest is 8.
+Swap it with the first element, 42.
+
+{ 8, 17, 93, 42, 55, 31 }
+  ^ done. Never look at it again.
+
+Now do the same to everything after it.`;
+
+const FigureSmallest = `int smallest = i;
+
+for (int j = i + 1; j < list.Length; j++)
+{
+    if (list[j] < list[smallest])
+    {
+        smallest = j;
+    }
+}`;
+
+const FigureBadSwap = `int[] list = { 8, 3 };
+
+list[0] = list[1];
+list[1] = list[0];
+
+Console.WriteLine($"{list[0]} {list[1]}");`;
+
+const FigureBadSwapOut = `3 3`;
+
+const FigureSwap = `int[] list = { 8, 3 };
+
+int temp = list[0];
+list[0] = list[1];
+list[1] = temp;
+
+Console.WriteLine($"{list[0]} {list[1]}");`;
+
+const FigureSwapOut = `3 8`;
+
+const FigureGrowth = `n          binary    linear     sort
+8          4         8          28
+16         5         16         120
+32         6         32         496
+1000000    20        1000000    499999500000`;
+
+const FigureShapes = `Double the list, and the work...
+
+binary search     goes up by one step
+linear search     doubles
+selection sort    goes up about four times`;
+
+const FigureDoubling = `n     doubling: 2 multiplied by itself n times
+8     256
+16    65536
+32    4294967296
+64    18446744073709551616`;
+
+const Task1 = `string[] racers = { "Zippy", "Blaze", "Comet", "Rocket", "Nova", "Turbo" };
+int[] times = { 94, 87, 102, 79, 91, 85 };
+
+int comparisons = SortByTime(true);
+Console.WriteLine($"Comparisons: {comparisons}");
+Console.WriteLine($"Winner: {racers[0]} in {times[0]} seconds");
+
+int SortByTime(bool show)
+{
+    int comparisons = 0;
+
+    for (int i = 0; i < times.Length - 1; i++)
+    {
+        int fastest = i;
+
+        for (int j = i + 1; j < times.Length; j++)
+        {
+            comparisons = comparisons + 1;
+
+            if (times[j] < times[fastest])
+            {
+                fastest = j;
+            }
+        }
+
+        int tempTime = times[i];
+        times[i] = times[fastest];
+        times[fastest] = tempTime;
+
+        string tempName = racers[i];
+        racers[i] = racers[fastest];
+        racers[fastest] = tempName;
+
+        if (show)
+        {
+            Console.Write($"After pass {i + 1}:");
+
+            for (int k = 0; k < times.Length; k++)
+            {
+                Console.Write($" {times[k]}");
+            }
+
+            Console.WriteLine();
+        }
+    }
+
+    return comparisons;
+}`;
+
+const Task2 = `string[] racers = { "Zippy", "Blaze", "Comet", "Rocket", "Nova", "Turbo" };
+int[] times = { 94, 87, 102, 79, 91, 85 };
+
+int comparisons = SortByTime(true);
+Console.WriteLine($"Comparisons: {comparisons}");
+Console.WriteLine($"Winner: {racers[0]} in {times[0]} seconds");
+
+Console.WriteLine("Sorting the sorted results again:");
+Console.WriteLine($"Comparisons: {SortByTime(true)}");
+
+int SortByTime(bool show)
+{
+    int comparisons = 0;
+
+    for (int i = 0; i < times.Length - 1; i++)
+    {
+        int fastest = i;
+
+        for (int j = i + 1; j < times.Length; j++)
+        {
+            comparisons = comparisons + 1;
+
+            if (times[j] < times[fastest])
+            {
+                fastest = j;
+            }
+        }
+
+        int tempTime = times[i];
+        times[i] = times[fastest];
+        times[fastest] = tempTime;
+
+        string tempName = racers[i];
+        racers[i] = racers[fastest];
+        racers[fastest] = tempName;
+
+        if (show)
+        {
+            Console.Write($"After pass {i + 1}:");
+
+            for (int k = 0; k < times.Length; k++)
+            {
+                Console.Write($" {times[k]}");
+            }
+
+            Console.WriteLine();
+        }
+    }
+
+    return comparisons;
+}`;
+
+const Task3 = `string[] racers = { "Zippy", "Blaze", "Comet", "Rocket", "Nova", "Turbo" };
+int[] times = { 94, 87, 102, 79, 91, 85 };
+
+int comparisons = SortByTime(true);
+Console.WriteLine($"Comparisons: {comparisons}");
+Console.WriteLine($"Winner: {racers[0]} in {times[0]} seconds");
+
+Console.WriteLine("Sorting the sorted results again:");
+Console.WriteLine($"Comparisons: {SortByTime(true)}");
+
+int[] sizes = { 8, 16, 32, 64 };
+
+for (int s = 0; s < sizes.Length; s++)
+{
+    times = new int[sizes[s]];
+    racers = new string[sizes[s]];
+
+    for (int k = 0; k < times.Length; k++)
+    {
+        times[k] = Random.Shared.Next(60, 181);
+        racers[k] = $"Racer {k + 1}";
+    }
+
+    Console.WriteLine($"{sizes[s]} racers: {SortByTime(false)} comparisons");
+}
+
+int SortByTime(bool show)
+{
+    int comparisons = 0;
+
+    for (int i = 0; i < times.Length - 1; i++)
+    {
+        int fastest = i;
+
+        for (int j = i + 1; j < times.Length; j++)
+        {
+            comparisons = comparisons + 1;
+
+            if (times[j] < times[fastest])
+            {
+                fastest = j;
+            }
+        }
+
+        int tempTime = times[i];
+        times[i] = times[fastest];
+        times[fastest] = tempTime;
+
+        string tempName = racers[i];
+        racers[i] = racers[fastest];
+        racers[fastest] = tempName;
+
+        if (show)
+        {
+            Console.Write($"After pass {i + 1}:");
+
+            for (int k = 0; k < times.Length; k++)
+            {
+                Console.Write($" {times[k]}");
+            }
+
+            Console.WriteLine();
+        }
+    }
+
+    return comparisons;
+}`;
+
+const Task4 = `string[] racers = { "Zippy", "Blaze", "Comet", "Rocket", "Nova", "Turbo" };
+int[] times = { 94, 87, 102, 79, 91, 85 };
+
+int comparisons = SortByTime(true);
+Console.WriteLine($"Comparisons: {comparisons}");
+Console.WriteLine($"Winner: {racers[0]} in {times[0]} seconds");
+
+Console.WriteLine("Sorting the sorted results again:");
+Console.WriteLine($"Comparisons: {SortByTime(true)}");
+
+int[] sizes = { 8, 16, 32, 64 };
+
+for (int s = 0; s < sizes.Length; s++)
+{
+    times = new int[sizes[s]];
+    racers = new string[sizes[s]];
+
+    for (int k = 0; k < times.Length; k++)
+    {
+        times[k] = Random.Shared.Next(60, 181);
+        racers[k] = $"Racer {k + 1}";
+    }
+
+    Console.WriteLine($"{sizes[s]} racers: {SortByTime(false)} comparisons");
+}
+
+Console.WriteLine($"Doubling(32): {Doubling(32)}");
+Console.WriteLine($"Doubling(62): {Doubling(62)}");
+Console.WriteLine($"Doubling(63): {Doubling(63)}");
+Console.WriteLine($"Doubling(64): {Doubling(64)}");
+
+int SortByTime(bool show)
+{
+    int comparisons = 0;
+
+    for (int i = 0; i < times.Length - 1; i++)
+    {
+        int fastest = i;
+
+        for (int j = i + 1; j < times.Length; j++)
+        {
+            comparisons = comparisons + 1;
+
+            if (times[j] < times[fastest])
+            {
+                fastest = j;
+            }
+        }
+
+        int tempTime = times[i];
+        times[i] = times[fastest];
+        times[fastest] = tempTime;
+
+        string tempName = racers[i];
+        racers[i] = racers[fastest];
+        racers[fastest] = tempName;
+
+        if (show)
+        {
+            Console.Write($"After pass {i + 1}:");
+
+            for (int k = 0; k < times.Length; k++)
+            {
+                Console.Write($" {times[k]}");
+            }
+
+            Console.WriteLine();
+        }
+    }
+
+    return comparisons;
+}
+
+long Doubling(int n)
+{
+    long total = 1;
+
+    for (int i = 0; i < n; i++)
+    {
+        total = total * 2;
+    }
+
+    return total;
+}`;
+
+const ExampleOutput = `After pass 1: 79 87 102 94 91 85
+After pass 2: 79 85 102 94 91 87
+After pass 3: 79 85 87 94 91 102
+After pass 4: 79 85 87 91 94 102
+After pass 5: 79 85 87 91 94 102
+Comparisons: 15
+Winner: Rocket in 79 seconds`;
+
+const NotationCs = `int temp = list[i];
+list[i] = list[smallest];
+list[smallest] = temp;`;
+
+const NotationExam = `temp ← aList[i]
+aList[i] ← aList[smallest]
+aList[smallest] ← temp`;
+
+const NotationCount = `i ← 1
+REPEAT UNTIL(i > n)
+{
+    j ← 1
+    REPEAT UNTIL(j > n)
+    {
+        <one step>
+        j ← j + 1
+    }
+    i ← i + 1
+}`;
+//#endregion
+---
+
+<Layout>
+  <div class="container my-4">
+    <div class="row justify-content-center">
+      <div class="col-sm-12 col-md-10">
+        <a href="/courses/ap-csp/" class="btn btn-sm btn-outline-light mb-3">
+          <i class="si-arrow-left"></i> Back
+        </a>
+
+        <h1>Activity 2.12: Sorting and Algorithmic Efficiency</h1>
+        <Divider variant="8" classes="mb-5" />
+
+        <!-- Launch / Concept -->
+        <section id="launch">
+          <Presentation>
+            <section>
+              <h2>Activity 2.12</h2>
+              <h3 class="text-sn-theme">Sorting and Algorithmic Efficiency</h3>
+            </section>
+
+            <section>
+              <h2>Key Concepts</h2>
+              <p>Sorting Has a Cost</p>
+              <p>Counting Steps as the Input Grows</p>
+              <p>Reasonable and Unreasonable Time</p>
+            </section>
+
+            <section>
+              <h2>Binary Search Left a Bill on the Table</h2>
+              <p>
+                Activity 2.10&#39;s binary search was dramatically faster than
+                linear search, with one condition: the array had to be sorted.
+              </p>
+              <p class="fragment">
+                <b>Somebody has to do the sorting, and it is not free.</b> Today
+                puts a number on what sorting costs &mdash; and then uses that
+                number to compare every algorithm you have met this unit.
+              </p>
+            </section>
+
+            <section>
+              <h2>Many Ways to Sort, One Finished Order</h2>
+              <p>
+                There are dozens of sorting algorithms. Fed the same array, they
+                all finish with the same order, and they take completely
+                different routes to it &mdash; with different amounts of work.
+                In class you will watch three of them run side by side.
+              </p>
+              <p class="fragment">
+                <b class="text-sn-theme">No sorting algorithm is on the AP
+                exam.</b> The one you build today is here because{" "}
+                <i>counting its steps</i> is: the exam asks you to compare
+                algorithms by how much work they do.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Selection Sort Picks the Smallest, Again and Again</h2>
+              <p>
+                The idea fits in one sentence: find the smallest element, swap it
+                to the front, and repeat on everything after it. Each pass fixes
+                one more position for good.
+              </p>
+              <Code
+                code={FigureIdea}
+                frame="code"
+                title="Value Trace"
+                lang="txt"
+                showLineNumbers={false}
+              />
+            </section>
+
+            <section data-auto-animate>
+              <h2>Selection Sort Picks the Smallest, Again and Again</h2>
+              <p>
+                Finding the smallest is Activity 2.9&#39;s Algorithm A, run on
+                the part of the array starting at <code>i</code>.
+              </p>
+              <Code
+                code={FigureSmallest}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+              />
+              <p class="fragment">
+                <b>It remembers the index, not the value.</b> To swap the
+                smallest into place, you need to know <i>where</i> it was.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>A Swap Needs Three Lines</h2>
+              <p>
+                Swapping two elements looks like two assignments: copy the
+                second into the first, then the first into the second.{" "}
+                <b>Predict what this prints.</b>
+              </p>
+              <Code
+                code={FigureBadSwap}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                class="mb-2"
+              />
+              <Code
+                code={FigureBadSwapOut}
+                frame="terminal"
+                lang="txt"
+                title="Demo"
+                showLineNumbers={false}
+                class="fragment"
+              />
+            </section>
+
+            <section data-auto-animate>
+              <h2>A Swap Needs Three Lines</h2>
+              <p>
+                <b>3 and 3.</b> The first assignment overwrote the 8 before the
+                second one could copy it. A third variable holds the 8 for exactly
+                one line.
+              </p>
+              <Code
+                code={FigureSwap}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                class="mb-2"
+              />
+              <Code
+                code={FigureSwapOut}
+                frame="terminal"
+                lang="txt"
+                title="Demo"
+                showLineNumbers={false}
+                class="fragment"
+              />
+            </section>
+
+            <section>
+              <h2>Selection Sort Cannot Tell When It Is Done</h2>
+              <p>
+                Some passes change nothing, because the smallest remaining
+                element is already in place. The array can be completely sorted
+                with passes still left to run, and <b>selection sort has no way
+                to notice</b>: it runs every pass regardless.
+              </p>
+              <p class="fragment">
+                So an already-sorted array costs exactly as much as a scrambled
+                one. <b>There is no best case.</b> Linear search got faster when
+                it got lucky; this does not.
+              </p>
+            </section>
+
+            <section>
+              <h2>Count Steps, Not Seconds</h2>
+              <p>
+                For three sessions you have counted checks and comparisons, not
+                timed anything. That is deliberate.
+              </p>
+              <p class="fragment">
+                A fast computer makes a slow algorithm look fine on small input.
+                The College Board defines <b>efficiency</b> as an estimate of the
+                computational resources an algorithm uses,{" "}
+                <b>&ldquo;typically expressed as a function of the size of the
+                input&rdquo;</b> &mdash; how the step count grows as the input
+                grows.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Every Algorithm From This Unit, Side by Side</h2>
+              <p>
+                Binary search, linear search, and selection sort, counted on
+                arrays of 8, 16, 32 and a million elements. Each number is the
+                worst-case step count. <b>Predict the bottom row first.</b>
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Every Algorithm From This Unit, Side by Side</h2>
+              <Code
+                code={FigureGrowth}
+                frame="code"
+                title="Value Trace"
+                lang="txt"
+                showLineNumbers={false}
+                class="fragment"
+              />
+              <p class="fragment">
+                A million elements: binary search needs <b>20</b> steps, and
+                selection sort nearly <b>500 billion</b>.
+              </p>
+            </section>
+
+            <section>
+              <h2>The Shape Matters More Than the Numbers</h2>
+              <Code
+                code={FigureShapes}
+                frame="code"
+                title="Value Trace"
+                lang="txt"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                Each shape comes from the code. <b>Halving</b> each pass gives one
+                more step per doubling. <b>One loop</b> over the array grows with
+                its size. <b>A loop inside a loop</b>, like the sort, grows with
+                the size multiplied by itself.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Then There Is Doubling</h2>
+              <p>
+                Some algorithms double their work every time the input grows by
+                just <b>one</b>. <b>Predict</b> how long the n = 64 row takes at
+                a billion steps a second.
+              </p>
+              <Code
+                code={FigureDoubling}
+                frame="code"
+                title="Value Trace"
+                lang="txt"
+                showLineNumbers={false}
+              />
+            </section>
+
+            <section data-auto-animate>
+              <h2>Then There Is Doubling</h2>
+              <p>
+                <b>About 585 years.</b> Not because the computer is slow: because
+                each extra item doubles the work, the input only has to grow a
+                little for the time to become impossible.
+              </p>
+            </section>
+
+            <section>
+              <h2>Reasonable Time and Unreasonable Time</h2>
+              <p>
+                <b>Reasonable time</b> is polynomial efficiency or lower:
+                constant, halving, linear, square, cube. Binary search, linear
+                search and selection sort all qualify.
+              </p>
+              <p class="fragment">
+                <b>Unreasonable time</b> is exponential (doubling) or factorial
+                efficiency.
+              </p>
+              <p class="fragment">
+                Cube on a million items is a very long time and is still called
+                reasonable. <b>The line is about whether better hardware can ever
+                rescue you</b>: a machine 1000 times faster solves a much bigger
+                reasonable problem, but handles about ten more items of a doubling
+                one.
+              </p>
+            </section>
+
+            <section>
+              <h2>Today&#39;s Objectives</h2>
+              <ul>
+                <li>Describing selection sort, and why a swap needs three assignments</li>
+                <li>Measuring an algorithm by counting how many times a statement runs</li>
+                <li>Showing that two correct algorithms for one problem can cost differently</li>
+                <li>Telling reasonable running time from unreasonable</li>
+              </ul>
+            </section>
+
+            <section>
+              <h2>Key Terms</h2>
+              <div class="text-start">
+                <dl>
+                  <dt>Selection sort</dt>
+                  <dd>Repeatedly selecting the smallest remaining element and putting it next.</dd>
+                  <dt>Swap</dt>
+                  <dd>Exchanging two values, using a third variable so neither is lost.</dd>
+                  <dt>Efficiency</dt>
+                  <dd>
+                    An estimate of the computational resources an algorithm uses,
+                    as a function of the size of its input.
+                  </dd>
+                  <dt>Reasonable time</dt>
+                  <dd>Polynomial efficiency or lower: constant, halving, linear, square, cube.</dd>
+                  <dt>Unreasonable time</dt>
+                  <dd>Exponential or factorial efficiency.</dd>
+                </dl>
+              </div>
+            </section>
+          </Presentation>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Build -->
+        <section id="build">
+          <h2>Build</h2>
+
+          <p>
+            The go-kart race is over, in a new program named{" "}
+            <b class="text-sn-theme">2-12-race-results</b>, and the results
+            board is in the order people crossed the timing mat, not the order
+            they finished. <b>Your job is to sort it</b> &mdash; and then to find
+            out how much work sorting a bigger race would take.
+          </p>
+
+          <div class="alert alert-secondary" role="note">
+            <p class="mb-2">
+              <b class="text-sn-theme">How to read the code blocks.</b> Each
+              task&#39;s code block shows your{" "}
+              <b>whole program, from line 1</b>, as it should look when that
+              task is finished.
+            </p>
+            <p class="mb-0">
+              The green lines marked with a <b>+</b> are the ones you add or
+              change for that task &mdash; everything else is already in your
+              file. Do not type the <b>+</b> sign.
+            </p>
+          </div>
+
+          <hr class="my-4" />
+
+          <h3>Task 1: Sort the Results</h3>
+          <ul>
+            <li>
+              Two parallel arrays: <code>racers</code> and their lap{" "}
+              <code>times</code> in seconds. <code>SortByTime</code> is
+              selection sort on the times, and it counts every comparison. Its{" "}
+              <code>bool</code> parameter decides whether it prints the times
+              after each pass.
+            </li>
+            <li>
+              <b>Every swap of a time swaps the matching racer too</b>, so names
+              stay with their times. That is why there are two swaps.
+            </li>
+            <li>
+              Write the code below and run it. <b>One of the five passes changes
+              nothing.</b> Find it, and say why the array did not move.
+            </li>
+            <li>
+              <b class="text-sn-theme">Now delete the three lines that swap the
+              racers&#39; names</b> and run it. Record who it says won, and say
+              why there was no error. Put the lines back.
+            </li>
+          </ul>
+
+          <Code code={Task1} frame="code" lang="csharp" title="2-12-race-results" />
+
+          <hr class="my-4" />
+
+          <h3>Task 2: Sort It Again</h3>
+          <ul>
+            <li>
+              Add lines 8&ndash;9, which sort the results a second time &mdash;
+              now that they are already in order.
+            </li>
+            <li>
+              <b>Before you run it, predict the comparison count.</b> Then run it
+              and record it. Linear search got faster when it got lucky; say why
+              this sort does not.
+            </li>
+          </ul>
+
+          <Code
+            code={Task2}
+            frame="code"
+            lang="csharp"
+            title="2-12-race-results"
+            ins={{ range: "8-9" }}
+          />
+
+          <hr class="my-4" />
+
+          <h3>Task 3: Bigger Races</h3>
+          <ul>
+            <li>
+              The new loop builds races of 8, 16, 32 and 64 racers with random
+              times between 60 and 180 seconds, and sorts each one with{" "}
+              <code>show</code> set to <code>false</code> &mdash; nobody wants
+              to read 63 passes.
+            </li>
+            <li>
+              It works because <code>SortByTime</code> reads <code>times</code>{" "}
+              and <code>racers</code> from the main program, and line 15 and 16
+              point those names at new, bigger arrays (Activity 2.5: a method
+              sees outward).
+            </li>
+            <li>
+              Run it and record the four counts.{" "}
+              <b>Each race is twice as big as the one before. Roughly how many
+              times more comparisons does each one need?</b> Compare with the
+              deck&#39;s table.
+            </li>
+          </ul>
+
+          <Code
+            code={Task3}
+            frame="code"
+            lang="csharp"
+            title="2-12-race-results"
+            ins={{ range: "11, 13-16, 18-22, 24-25" }}
+          />
+
+          <hr class="my-4" />
+
+          <h3>Task 4: Put a Time on It</h3>
+          <ul>
+            <li>
+              A computer does about a billion steps a second. <b>Work out roughly
+              how long each of these takes</b>, and write down your arithmetic:
+              <ol class="mt-2">
+                <li>Linear search through a billion records</li>
+                <li>Binary search through a billion sorted records</li>
+                <li>Selection sort on a million records</li>
+                <li>A doubling algorithm on an input of 64</li>
+              </ol>
+              One of these four does not finish in your lifetime. Say which.
+            </li>
+            <li>
+              Add <code>Doubling</code> and the four lines that print it.{" "}
+              <code>Doubling</code> returns a <code>long</code>: a whole number
+              like <code>int</code>, but stored in 64 bits instead of 32, so it
+              holds numbers about four billion times bigger.{" "}
+              <b>Compare <code>Doubling(64)</code> with the deck&#39;s table.</b>{" "}
+              It is not even close. Record all four results and explain what
+              happened, using what Activity 1.2 showed about a fixed number of
+              bits.
+            </li>
+          </ul>
+
+          <Code
+            code={Task4}
+            frame="code"
+            lang="csharp"
+            title="2-12-race-results"
+            ins={{ range: "27-30, 74-76, 78-81, 83-84" }}
+          />
+
+          <hr class="my-4" />
+
+          <h3>Challenge (Optional): Stop When It Is Done</h3>
+          <ul>
+            <li>
+              Selection sort cannot tell it has finished. Describe in words what
+              a sort would have to check on each pass to notice the array is
+              already in order.
+            </li>
+            <li>
+              Then make <code>SortByTime</code> count how many passes actually
+              swapped two <i>different</i> positions, and print that count too.
+            </li>
+          </ul>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Exam Notation -->
+        <section id="exam-notation">
+          <h2>Same Idea, Exam Notation</h2>
+
+          <div class="row g-3 my-4">
+            <div class="col-md-6">
+              <Code code={NotationCs} frame="code" lang="csharp" title="C#" showLineNumbers={false} />
+            </div>
+            <div class="col-md-6">
+              <Code code={NotationExam} frame="code" lang="txt" title="Exam Notation" showLineNumbers={false} />
+            </div>
+          </div>
+
+          <h4>1. The Swap Lines Up Almost Exactly</h4>
+
+          <p>
+            Assigning one list element to another is written the same way in
+            both notations, with <code>←</code> in place of <code>=</code>. The
+            exam expects you to read a three-line swap and know why it needs the
+            third variable.
+          </p>
+
+          <h4 class="mt-4">2. Copying a List Does Not Mean the Same Thing</h4>
+
+          <p>
+            On the reference sheet, <code>aList ← bList</code> assigns a{" "}
+            <b>copy</b> of the list. In C#, <code>int[] a = b;</code> makes a
+            second name for <b>the same array</b> &mdash; Activity 1.23&#39;s
+            copy pair. Sort through one name, and the other sees the change.
+          </p>
+
+          <p>
+            So an exam question can hand you two list names, sort one, and
+            expect the other to be untouched. <b>The same question in C# would
+            have a different answer.</b>
+          </p>
+
+          <h4 class="mt-4">3. Counting the Steps in a Nested Loop</h4>
+
+          <Code code={NotationCount} frame="code" lang="txt" title="Exam Notation" showLineNumbers={false} class="my-3" />
+
+          <p>
+            The question is almost always the same: how many times does the inner
+            statement run? <b>Read the bounds, not the shape.</b> Two loops that
+            each run <code>n</code> times give <code>n</code> &times;{" "}
+            <code>n</code> steps. If the inner loop ran 3 times instead, it would
+            be 3 &times; <code>n</code>, which grows like <code>n</code>, not
+            like <code>n</code> &times; <code>n</code>.
+          </p>
+
+          <p>
+            <b>And one thing you will not be asked for.</b> There is a formal
+            notation for efficiency, and the course framework puts it outside
+            the exam. <i>Twice the input, four times the work</i> is the level
+            of answer the exam wants.
+          </p>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Checkpoint -->
+        <section id="checkpoint">
+          <h2>Checkpoint</h2>
+
+          <p>Task 1 prints exactly this.</p>
+
+          <Code
+            code={ExampleOutput}
+            frame="terminal"
+            lang="txt"
+            showLineNumbers={false}
+            title="Example Output"
+          />
+
+          <ul class="mt-4">
+            <li>
+              <code>SortByTime</code> swaps the times and the racers together, so
+              Rocket wins in 79 seconds
+            </li>
+            <li>
+              You recorded the pass that changed nothing, the wrong winner with
+              the name swap removed, and the count for the sorted array
+            </li>
+            <li>You recorded the four race-size counts and how they grow</li>
+            <li>
+              You estimated all four Task 4 times, and explained what{" "}
+              <code>Doubling(64)</code> printed
+            </li>
+          </ul>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Reflection -->
+        <section id="reflection">
+          <h2>Reflection</h2>
+
+          <p>Answer the following questions before submitting your work.</p>
+
+          <ol>
+            <li>
+              Sorting six racers took 15 comparisons, and binary search on six
+              takes about three. When is it worth paying the 15?
+            </li>
+            <li>
+              Deleting the name swap gave the wrong winner with no error. Why
+              could C# not catch that mistake?
+            </li>
+            <li>
+              Your computer gets a thousand times faster overnight. Which kind of
+              algorithm from the deck benefits least, and why?
+            </li>
+          </ol>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Submit -->
+        <section id="submit">
+          <h2>Submit</h2>
+
+          <p>Submit four things to the dropbox:</p>
+
+          <ol>
+            <li>
+              Your <b class="text-sn-theme">2-12-race-results</b> program file.
+            </li>
+            <li>
+              The pass that changed nothing, the wrong winner, and your Task 2
+              prediction and count.
+            </li>
+            <li>
+              Your four Task 3 counts with how they grow, your four Task 4
+              estimates, and what <code>Doubling</code> printed with your
+              explanation.
+            </li>
+            <li>Your three reflection answers.</li>
+          </ol>
+
+          <h1
+            class="text-center mt-5 text-sn-theme border border-primary slow-flash"
+          >
+            Activity Complete
+          </h1>
+        </section>
+      </div>
+    </div>
+  </div>
+</Layout>

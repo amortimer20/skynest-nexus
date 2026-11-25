@@ -1,0 +1,308 @@
+---
+import Divider from "../../../../components/ui/Divider.astro";
+import Layout from "../../../../layouts/Layout.astro";
+import { Code } from "astro-expressive-code/components";
+
+//#region CodeSnippets
+const Bug1 = `string[] crew = { "Vega", "Orion", "Lyra", "Draco" };
+
+Console.WriteLine(Find("Vega"));
+Console.WriteLine(Find("Lyra"));
+Console.WriteLine(Find("Nope"));
+
+int Find(string name)
+{
+    for (int i = 0; i < crew.Length; i++)
+    {
+        if (crew[i] == name)
+        {
+            return i;
+        }
+        else
+        {
+            return -1;
+        }
+    }
+
+    return -1;
+}`;
+
+const Bug1Out = `0
+-1
+-1`;
+
+const Bug2 = `int[] ids = { 10, 20, 30, 40, 50 };
+int target = 35;
+int low = 0;
+int high = ids.Length - 1;
+
+while (low <= high)
+{
+    int mid = (low + high) / 2;
+
+    if (ids[mid] == target)
+    {
+        Console.WriteLine($"found at {mid}");
+        break;
+    }
+
+    if (ids[mid] < target)
+    {
+        low = mid;
+    }
+    else
+    {
+        high = mid - 1;
+    }
+}
+
+Console.WriteLine("done");`;
+
+const Bug3 = `int[] ids = { 40, 10, 50, 20, 30 };
+
+Console.WriteLine($"looking for 10 -> {Find(10)}");
+Console.WriteLine($"looking for 50 -> {Find(50)}");
+Console.WriteLine($"looking for 20 -> {Find(20)}");
+
+int Find(int target)
+{
+    int low = 0;
+    int high = ids.Length - 1;
+
+    while (low <= high)
+    {
+        int mid = (low + high) / 2;
+
+        if (ids[mid] == target)
+        {
+            return mid;
+        }
+
+        if (ids[mid] < target)
+        {
+            low = mid + 1;
+        }
+        else
+        {
+            high = mid - 1;
+        }
+    }
+
+    return -1;
+}`;
+
+const Bug3Out = `looking for 10 -> -1
+looking for 50 -> 2
+looking for 20 -> -1`;
+
+const Bug4 = `int[] scores = { 10, 20, 30, 40 };
+
+Console.WriteLine($"looking for 10 -> {Find(10)}");
+Console.WriteLine($"looking for 30 -> {Find(30)}");
+Console.WriteLine($"looking for 40 -> {Find(40)}");
+
+int Find(int target)
+{
+    for (int i = 0; i < scores.Length - 1; i++)
+    {
+        if (scores[i] == target)
+        {
+            return i;
+        }
+    }
+
+    return -1;
+}`;
+
+const Bug4Out = `looking for 10 -> 0
+looking for 30 -> 2
+looking for 40 -> -1`;
+//#endregion
+---
+
+<Layout>
+  <div class="container my-4">
+    <div class="row justify-content-center">
+      <div class="col-sm-12 col-md-10">
+        <a href="/courses/ap-csp/" class="btn btn-sm btn-outline-light mb-3">
+          <i class="si-arrow-left"></i> Back
+        </a>
+
+        <h1>Debug Challenge: Search</h1>
+        <h4>
+          Difficulty&nbsp;&nbsp;
+          <i class="si-star text-sn-green"></i><i class="si-star text-sn-green"
+          ></i>
+        </h4>
+
+        <Divider variant="8" classes="mb-5" />
+
+        <section id="objective">
+          <h2>Objective</h2>
+
+          <p>
+            Four searches &mdash; Activities 2.9 and 2.10.{" "}
+            <b>Not one of them crashes</b>, and only one gets so much as a
+            warning.
+          </p>
+
+          <p>
+            <b class="text-sn-theme">
+              Three give a confident wrong answer. One never gives an answer at
+              all.
+            </b>
+          </p>
+
+          <p>
+            A search that returns <code>-1</code> looks exactly the same whether
+            the item is really missing or the code is broken. So you cannot debug
+            these by reading the output alone. <b>You have to check the output
+            against an array you can see.</b>
+          </p>
+        </section>
+
+        <hr />
+
+        <section id="bugs">
+          <h2>The Four Programs</h2>
+
+          <hr class="my-4" />
+
+          <h3>Bug 1</h3>
+          <p>
+            This should find any name in the crew. It finds exactly one of them,
+            and it builds with a warning on line 9: <i>Unreachable code
+            detected</i>.
+          </p>
+          <Code
+            code={Bug1}
+            frame="code"
+            lang="csharp"
+            title="Bug 1"
+            showLineNumbers={true}
+            class="mb-3"
+          />
+          <Code
+            code={Bug1Out}
+            frame="terminal"
+            lang="txt"
+            title="Output"
+            showLineNumbers={false}
+            class="mb-3"
+          />
+          <p>
+            <b>Also:</b> <code>"Lyra"</code> is in the crew and the program says
+            it is not. Say which line decided that, and on which pass of the
+            loop. Then say which part of line 9 the warning is about, and why it
+            can never run.
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>Bug 2</h3>
+          <p>
+            <b>This one never stops.</b> 35 is not in the array, and the program
+            never reaches the last line.
+          </p>
+          <p class="text-body-secondary">
+            Read it before you run it. If you do run it, press Ctrl+C to stop it.
+          </p>
+          <Code
+            code={Bug2}
+            frame="code"
+            lang="csharp"
+            title="Bug 2"
+            showLineNumbers={true}
+            class="mb-3"
+          />
+          <p>
+            <b>Also:</b> trace <code>low</code>, <code>mid</code>, and{" "}
+            <code>high</code> until they stop changing, and write down the three
+            values they get stuck on. <b>The fix is a <code>+ 1</code>.</b>
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>Bug 3</h3>
+          <p>
+            <code>Find</code> is a correct binary search &mdash; check it against
+            Activity 2.10 if you like. It reports that 10 and 20 are missing.
+            Both are in the array. It finds 50.
+          </p>
+          <Code
+            code={Bug3}
+            frame="code"
+            lang="csharp"
+            title="Bug 3"
+            showLineNumbers={true}
+            class="mb-3"
+          />
+          <Code
+            code={Bug3Out}
+            frame="terminal"
+            lang="txt"
+            title="Output"
+            showLineNumbers={false}
+            class="mb-3"
+          />
+          <p>
+            <b>Also:</b> the fix is not in the method. Say what it is, and then
+            explain why 50 was found anyway.
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>Bug 4</h3>
+          <p>This should find all four scores. It finds three.</p>
+          <Code
+            code={Bug4}
+            frame="code"
+            lang="csharp"
+            title="Bug 4"
+            showLineNumbers={true}
+            class="mb-3"
+          />
+          <Code
+            code={Bug4Out}
+            frame="terminal"
+            lang="txt"
+            title="Output"
+            showLineNumbers={false}
+            class="mb-3"
+          />
+          <p>
+            <b>Also:</b> name the one element this search can never find, in an
+            array of any length, and say which test value you would always
+            include to catch this bug.
+          </p>
+        </section>
+
+        <hr />
+
+        <section id="submit">
+          <h2>Submit</h2>
+
+          <p>For each program, give:</p>
+
+          <ul>
+            <li>One sentence on what was wrong</li>
+            <li>The corrected line, or lines, of code</li>
+            <li>Your answer to its <b>Also</b> question</li>
+          </ul>
+
+          <p>
+            <b>And one more, for the set as a whole:</b> three of these four gave
+            a wrong answer with no error. Name one thing you could add to a
+            search program so that a wrong answer would be noticed.
+          </p>
+        </section>
+
+        <h1
+          class="text-center mt-5 text-sn-theme border border-primary slow-flash"
+        >
+          Commence Debugging
+        </h1>
+      </div>
+    </div>
+  </div>
+</Layout>
