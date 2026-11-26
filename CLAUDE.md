@@ -102,6 +102,11 @@ These apply wherever code or course content is written, not just under
   [`docs/authoring-conventions.md`](docs/authoring-conventions.md) — read it
   before writing or revising an activity page, a slide deck, a code challenge,
   or a course index page.
+- **Game Design follows [`docs/game-design-conventions.md`](docs/game-design-conventions.md)**
+  for every activity, deck and course-index change — read it before writing
+  any Game Design content. It adapts the new site's (v4) conventions so the
+  course migrates in summer 2027 with little rework, and where it disagrees
+  with `authoring-conventions.md`, it wins for Game Design.
 - **Slide decks are expressive, not neutral-textbook** — headings that assert
   rather than label, claims that carry their consequence, a hook naming what
   the last activity could not do. Just as important, **the reveal
