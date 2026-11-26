@@ -11,18 +11,19 @@ course content for AP Computer Science Principles, AP Computer Science A,
 Fundamentals of Computer Engineering (FoCE), Engineering: Design &
 Fabrication, Fundamentals of Game Design, and a Lua bridge course.
 
-## Repo topology — three sibling repos live inside this one
+## Repo topology — four sibling repos live inside this one
 
-Three directories at the repo root are **separate git repositories**, each
+Four directories at the repo root are **separate git repositories**, each
 with its own GitHub remote, each listed in `.gitignore` here on purpose:
 
 | Directory | What it is | Why it's gitignored here |
 |---|---|---|
 | `course-docs/` | Instructor-facing material: answer keys, lecture guides, quizzes, rubrics, schedules, grading | Nothing in it may ship with the public site — there is no path from a built page to an answer key |
 | `course-qa/` | **Retired 2026-10-16.** The user's personal QA notes and old cross-machine handoffs | Private; kept on disk and on GitHub in case it returns. Do not read it or write to it unless asked |
-| `game-design-projects/` | Reference Godot builds the Game Design course's activities are cut from | A Godot web export runs ~40 MB, almost all engine binary; a few of those in this repo's history would dwarf the site |
+| `unity-game-projects/` | Unity reference projects the Game Design course's activities are cut from, one tag per activity | Students download its tags as zips; web builds of it are generated into `public/games/`, never committed |
+| `game-design-projects/` | **Retired 2026-11-25** when Game Design moved from Godot to Unity. The old Godot reference builds | Same as above; kept until the user decides whether to archive or delete it |
 
-**Do not remove any of the three from `.gitignore`.** If git stopped ignoring
+**Do not remove any of the four from `.gitignore`.** If git stopped ignoring
 one, it would start tracking that directory as an embedded repo (a gitlink),
 which is not what anyone wants and breaks its independence.
 
@@ -30,7 +31,7 @@ Each has its own `git status`, its own commits, its own push. Nothing you do
 inside them shows up in this repo's `git status`, and vice versa.
 
 **Read each one's own `README.md`, `CLAUDE.md`, and `AGENTS.md` before
-working inside it.** This file only covers what's true across all four
+working inside it.** This file only covers what's true across all of these
 repos, plus what's specific to this one.
 
 ## Picking work back up
