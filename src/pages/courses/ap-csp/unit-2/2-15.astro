@@ -1,0 +1,616 @@
+---
+import Presentation from "../../../../components/Presentation.astro";
+import Divider from "../../../../components/ui/Divider.astro";
+import Layout from "../../../../layouts/Layout.astro";
+import { Image } from "astro:assets";
+import SwatchesImage from "../../../../assets/courses/ap-csp/img/lab-2-15-swatches.png";
+import TargetImage from "../../../../assets/courses/ap-csp/img/lab-2-15-target.png";
+import LevelsImage from "../../../../assets/courses/ap-csp/img/lab-2-15-levels.png";
+import { Code } from "astro-expressive-code/components";
+
+//#region CodeSnippets
+const FigureColor = `Color slime = new Color(120, 220, 80, 255);`;
+
+const FigureChannels = `red     120     one byte: 0 to 255
+green   220     one byte: 0 to 255
+blue     80     one byte: 0 to 255
+alpha   255     how solid: 255 is fully solid`;
+
+const FigurePalette = `int[] reds   = { 120, 230, 150,  90, 200 };
+int[] greens = { 220,  90, 210, 110, 190 };
+int[] blues  = {  80,  40, 245,  60, 230 };`;
+
+const FigureRound = `step = 256 / 4             = 64
+120 - 120 % 64  =  120 - 56  =  64
+220 - 220 % 64  =  220 - 28  =  192
+ 80 -  80 % 64  =   80 - 16  =  64`;
+
+const Task1 = `#:package Raylib-cs@8.0.0
+
+using Raylib_cs;
+
+string[] names = { "slime", "lava", "ice", "swamp", "ghost" };
+int[] reds = { 120, 230, 150, 90, 200 };
+int[] greens = { 220, 90, 210, 110, 190 };
+int[] blues = { 80, 40, 245, 60, 230 };
+
+Raylib.InitWindow(800, 450, "Monster Palette");
+Raylib.SetTargetFPS(60);
+
+while (!Raylib.WindowShouldClose())
+{
+    Raylib.BeginDrawing();
+    Raylib.ClearBackground(new Color(24, 26, 34, 255));
+
+    for (int i = 0; i < names.Length; i++)
+    {
+        DrawSwatch(i, 40 + i * 150);
+    }
+
+    Raylib.EndDrawing();
+}
+
+Raylib.CloseWindow();
+
+void DrawSwatch(int index, int x)
+{
+    Color color = new Color(reds[index], greens[index], blues[index], 255);
+
+    Raylib.DrawRectangle(x, 40, 110, 70, color);
+    Raylib.DrawText(names[index], x, 120, 20, Color.White);
+}`;
+
+const Task2 = `#:package Raylib-cs@8.0.0
+
+using Raylib_cs;
+
+string[] names = { "slime", "lava", "ice", "swamp", "ghost" };
+int[] reds = { 120, 230, 150, 90, 200 };
+int[] greens = { 220, 90, 210, 110, 190 };
+int[] blues = { 80, 40, 245, 60, 230 };
+
+Raylib.InitWindow(800, 450, "Monster Palette");
+Raylib.SetTargetFPS(60);
+
+while (!Raylib.WindowShouldClose())
+{
+    Raylib.BeginDrawing();
+    Raylib.ClearBackground(new Color(24, 26, 34, 255));
+
+    for (int i = 0; i < names.Length; i++)
+    {
+        DrawSwatch(i, 40 + i * 150);
+        DrawChannels(i, 40 + i * 150);
+    }
+
+    Raylib.EndDrawing();
+}
+
+Raylib.CloseWindow();
+
+void DrawSwatch(int index, int x)
+{
+    Color color = new Color(reds[index], greens[index], blues[index], 255);
+
+    Raylib.DrawRectangle(x, 40, 110, 70, color);
+    Raylib.DrawText(names[index], x, 120, 20, Color.White);
+}
+
+void DrawChannels(int index, int x)
+{
+    int[] values = { reds[index], greens[index], blues[index] };
+    Color[] bars = { Color.Red, Color.Green, Color.Blue };
+
+    for (int c = 0; c < 3; c++)
+    {
+        int height = values[c] * 4 / 5;
+
+        Raylib.DrawRectangle(x + c * 38, 400 - height, 30, height, bars[c]);
+        Raylib.DrawText($"{values[c]}", x + c * 38, 408, 16, Color.LightGray);
+    }
+}`;
+
+const Task3 = `#:package Raylib-cs@8.0.0
+
+using Raylib_cs;
+
+string[] names = { "slime", "lava", "ice", "swamp", "ghost" };
+int[] reds = { 120, 230, 150, 90, 200 };
+int[] greens = { 220, 90, 210, 110, 190 };
+int[] blues = { 80, 40, 245, 60, 230 };
+
+Raylib.InitWindow(800, 450, "Monster Palette");
+Raylib.SetTargetFPS(60);
+
+while (!Raylib.WindowShouldClose())
+{
+    Raylib.BeginDrawing();
+    Raylib.ClearBackground(new Color(24, 26, 34, 255));
+
+    for (int i = 0; i < names.Length; i++)
+    {
+        DrawSwatch(i, 40 + i * 150);
+    }
+
+    DrawRow(190, 4);
+    DrawRow(310, 2);
+
+    Raylib.EndDrawing();
+}
+
+Raylib.CloseWindow();
+
+void DrawSwatch(int index, int x)
+{
+    Color color = new Color(reds[index], greens[index], blues[index], 255);
+
+    Raylib.DrawRectangle(x, 40, 110, 70, color);
+    Raylib.DrawText(names[index], x, 120, 20, Color.White);
+}
+
+void DrawRow(int y, int levels)
+{
+    int step = 256 / levels;
+
+    for (int i = 0; i < names.Length; i++)
+    {
+        int r = reds[i] - reds[i] % step;
+        int g = greens[i] - greens[i] % step;
+        int b = blues[i] - blues[i] % step;
+
+        Raylib.DrawRectangle(40 + i * 150, y, 110, 70, new Color(r, g, b, 255));
+    }
+
+    Raylib.DrawText($"{levels} levels per channel", 40, y + 78, 18, Color.LightGray);
+}`;
+//#endregion
+---
+
+<Layout>
+  <div class="container my-4">
+    <div class="row justify-content-center">
+      <div class="col-sm-12 col-md-10">
+        <a href="/courses/ap-csp/" class="btn btn-sm btn-outline-light mb-3">
+          <i class="si-arrow-left"></i> Back
+        </a>
+
+        <h1>Activity 2.15: Raylib Lab 10 &mdash; Color as Data</h1>
+
+        <p>
+          <span class="badge text-bg-secondary">Homework</span>
+          <span class="ms-2 text-body-secondary"
+            >Built at home. Verified in class at the start of the next
+            session.</span
+          >
+        </p>
+
+        <Divider variant="8" classes="mb-5" />
+
+        <!-- Target -->
+        <section id="target">
+          <h2>What You&#39;re Building</h2>
+
+          <p>
+            A palette of five monster colors, each drawn as a swatch with its
+            three color numbers charted underneath. <b>The swatch and the bars are
+            the same information</b> &mdash; one you read with your eyes, one you
+            read as numbers. Then you take bits away and watch the colors fall
+            apart.
+          </p>
+
+          <div class="text-center my-4">
+            <Image
+              src={TargetImage}
+              alt="Five color swatches labeled slime, lava, ice, swamp and ghost, each with a red, a green and a blue bar underneath showing its three channel values"
+              width={560}
+              class="img-fluid rounded"
+            />
+            <p class="text-body-secondary mt-2 mb-0">Task 2: every color, and its numbers</p>
+          </div>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Launch / Concept -->
+        <section id="launch">
+          <Presentation>
+            <section>
+              <h2>Activity 2.15</h2>
+              <h3 class="text-sn-theme">Raylib Lab 10 &mdash; Color as Data</h3>
+            </section>
+
+            <section>
+              <h2>Key Concepts</h2>
+              <p>A Color Is Numbers</p>
+              <p>A Palette Is a Dataset</p>
+              <p>Bit Depth</p>
+            </section>
+
+            <section>
+              <h2>Every Raylib Color So Far Had a Name</h2>
+              <p>
+                <code>Color.SkyBlue</code>, <code>Color.Lime</code>,{" "}
+                <code>Color.DarkBlue</code>: every lab this year picked a color by
+                name. That was abstraction, from Activity 2.14 &mdash; a name that
+                let you ignore what was underneath.
+              </p>
+              <p class="fragment">
+                <b>Underneath, every one of them is four numbers.</b> Today you
+                make colors from the numbers directly, and then treat a whole
+                palette as data.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>A Color Is Four Numbers</h2>
+              <p>
+                <code>new Color</code> builds a color from four numbers: how much
+                red, green and blue light to mix, and how solid it is.
+              </p>
+              <Code
+                code={FigureColor}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                showLineNumbers={false}
+              />
+            </section>
+
+            <section data-auto-animate>
+              <h2>A Color Is Four Numbers</h2>
+              <Code
+                code={FigureChannels}
+                frame="code"
+                title="Value Trace"
+                lang="txt"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                <b>Each channel is one byte</b> &mdash; 2.14&#39;s eight bits, so 0
+                to 255. Three channels give 256 &times; 256 &times; 256 ={" "}
+                <b>16,777,216</b> colors. Lots of green and some red, very little
+                blue: a bright yellow-green.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>A Palette Is a Dataset</h2>
+              <p>
+                Five colors are fifteen numbers. Put each channel in its own array,
+                lined up by position, and the palette is three parallel arrays
+                &mdash; the same shape as the race results and the leaderboards.
+              </p>
+              <Code
+                code={FigurePalette}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                showLineNumbers={false}
+              />
+            </section>
+
+            <section data-auto-animate>
+              <h2>A Palette Is a Dataset</h2>
+              <p>
+                Anything you can put in an array you can chart. <b>Predict</b>: which
+                of the five has the most blue?
+              </p>
+              <Image
+                src={TargetImage}
+                alt="The five swatches with red, green and blue bars under each"
+                width={480}
+                class="img-fluid rounded fragment"
+              />
+              <p class="fragment">
+                The third, <b>ice</b>, at 245. The bars answer that in a glance; the
+                swatches alone would leave you guessing.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Bit Depth Is How Many Levels Each Channel Gets</h2>
+              <p>
+                Eight bits per channel gives 256 levels. Use only two bits and each
+                channel gets <b>4</b> levels: 0, 64, 128, 192. To squeeze a value
+                into those levels, round it <b>down</b> to the nearest step &mdash;
+                2.14&#39;s <code>%</code> again.
+              </p>
+              <Code
+                code={FigureRound}
+                frame="code"
+                title="Value Trace"
+                lang="txt"
+                showLineNumbers={false}
+                class="fragment"
+              />
+            </section>
+
+            <section data-auto-animate>
+              <h2>Bit Depth Is How Many Levels Each Channel Gets</h2>
+              <p>
+                <b>Predict</b> which monster survives 4 levels best, and which falls
+                apart completely at 2.
+              </p>
+              <Image
+                src={LevelsImage}
+                alt="Three rows of the five swatches: full color, 4 levels per channel, and 2 levels per channel, where swamp is black and ice and ghost are the same gray"
+                width={480}
+                class="img-fluid rounded fragment"
+              />
+              <p class="fragment">
+                At 2 levels, <b>swamp turns black</b>, and <b>ice and ghost become
+                the same gray</b>: two different colors, now identical. Activity 1.2
+                showed this with a slider; this time you built it.
+              </p>
+            </section>
+
+            <section>
+              <h2>This Lab Goes Home</h2>
+              <p>
+                You build it at home, with the C# workspace &mdash; Raylib does not
+                run in Juicemind.
+              </p>
+              <p class="fragment">
+                At the start of the next session you will be asked to change the
+                bit depth and <b>predict the result before you run it</b>. A student
+                who built the lab can answer in seconds.
+              </p>
+            </section>
+
+            <section>
+              <h2>Today&#39;s Objectives</h2>
+              <ul>
+                <li>Making a color from its red, green, blue and alpha numbers</li>
+                <li>Treating a palette as parallel arrays and charting it</li>
+                <li>Reducing bit depth and calculating how many colors remain</li>
+              </ul>
+            </section>
+
+            <section>
+              <h2>Key Terms</h2>
+              <div class="text-start">
+                <dl>
+                  <dt>Channel</dt>
+                  <dd>One of the numbers that make a color: red, green or blue.</dd>
+                  <dt>Alpha</dt>
+                  <dd>How solid a color is, from 0 (invisible) to 255 (fully solid).</dd>
+                  <dt>Bit depth</dt>
+                  <dd>
+                    How many bits each channel gets, which sets how many levels it
+                    can have.
+                  </dd>
+                </dl>
+              </div>
+            </section>
+          </Presentation>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Build -->
+        <section id="build">
+          <h2>Build</h2>
+
+          <p>
+            Create a new Raylib program named{" "}
+            <b class="text-sn-theme">2-15-color-data</b>.
+          </p>
+
+          <div class="alert alert-secondary" role="note">
+            <p class="mb-2">
+              <b class="text-sn-theme">How to read the code blocks.</b> Each
+              task&#39;s code block shows your{" "}
+              <b>whole program, from line 1</b>, as it should look when that
+              task is finished.
+            </p>
+            <p class="mb-0">
+              The green lines marked with a <b>+</b> are the ones you add or
+              change for that task &mdash; everything else is already in your
+              file. Do not type the <b>+</b> sign.
+            </p>
+          </div>
+
+          <div class="alert alert-secondary" role="note">
+            <p class="mb-0">
+              <b class="text-sn-theme">This lab needs the workspace</b>, not
+              Juicemind &mdash; same as Raylib Labs 5 and 9.{" "}
+              <b>Close the window to end the program.</b> Escape works too.
+            </p>
+          </div>
+
+          <hr class="my-4" />
+
+          <h3>Task 1: The Swatches</h3>
+          <ul>
+            <li>
+              Four parallel arrays: the monsters&#39; <code>names</code> and their{" "}
+              <code>reds</code>, <code>greens</code> and <code>blues</code>.{" "}
+              <code>DrawSwatch</code> builds each color with{" "}
+              <code>new Color</code> and stores it in a variable of type{" "}
+              <code>Color</code>, just as an <code>int</code> variable stores a
+              number. The background is a color made the same way.
+            </li>
+            <li>
+              Write the code below and run it. Then change one number in{" "}
+              <code>greens</code> and run it again. <b>Only one swatch should
+              change.</b> Put it back.
+            </li>
+            <li>
+              <b>Add a sixth monster of your own.</b> Write down how many arrays you
+              had to change. It will not fit on screen until you change one number
+              in the loop: find which. Then take your monster out again, so the
+              rest of the lab matches.
+            </li>
+          </ul>
+
+          <Code code={Task1} frame="code" lang="csharp" title="2-15-color-data" />
+
+          <hr class="my-4" />
+
+          <h3>Task 2: Draw the Numbers Too</h3>
+          <ul>
+            <li>
+              <code>DrawChannels</code> draws one bar per channel under each swatch,
+              as tall as the channel&#39;s value, with the value printed below it.
+              Its <code>bars</code> array holds three named colors, the way the
+              other arrays hold numbers.
+            </li>
+            <li>
+              Make the changes shown and run it.{" "}
+              <b>Answer from the chart, not the swatches:</b> which monster has the
+              most blue? Which has the least green? Which has the most even mix of
+              all three? Then check your answers against the swatches.
+            </li>
+          </ul>
+
+          <Code
+            code={Task2}
+            frame="code"
+            lang="csharp"
+            title="2-15-color-data"
+            ins={{ range: "21, 37-49" }}
+          />
+
+          <hr class="my-4" />
+
+          <h3>Task 3: Take the Bits Away</h3>
+          <ul>
+            <li>
+              <b>Delete <code>DrawChannels</code> and its call</b>, and add{" "}
+              <code>DrawRow</code>. It draws the whole palette again at a lower bit
+              depth: <code>levels</code> is how many values each channel may take,
+              and every channel is rounded down to its step.
+            </li>
+            <li>
+              Run it. The top row is the full colors; under it, 4 levels per
+              channel, then 2.
+            </li>
+            <li>
+              <b>Work out how many different colors each row can make</b>, with the
+              arithmetic: 256 levels, 4 levels, 2 levels.
+            </li>
+            <li>
+              Which monster changed most at 4 levels? At 2 levels, which two
+              monsters became the same color, and why? You threw away three quarters
+              of the bits at 4 levels: was the picture three quarters worse?
+            </li>
+          </ul>
+
+          <Code
+            code={Task3}
+            frame="code"
+            lang="csharp"
+            title="2-15-color-data"
+            ins={{ range: "23-24, 39-53" }}
+          />
+
+          <hr class="my-4" />
+
+          <h3>Challenge (Optional): Turn the Bit Depth by Hand</h3>
+          <ul>
+            <li>
+              Keep a variable <code>levels</code> in the main program, starting at
+              4, and pass it to the second <code>DrawRow</code> call.
+            </li>
+            <li>
+              Make the Up key double it and the Down key halve it, staying between 2
+              and 256, and show its value on screen. Find the lowest number of levels
+              where you can still tell all five monsters apart.
+            </li>
+          </ul>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Checkpoint -->
+        <section id="checkpoint">
+          <h2>Checkpoint</h2>
+
+          <p>
+            Both pictures are screenshots of this page&#39;s own programs.
+          </p>
+
+          <div class="row g-4 my-4 justify-content-center">
+            <div class="col-md-6 text-center">
+              <Image
+                src={SwatchesImage}
+                alt="Five color swatches labeled slime, lava, ice, swamp and ghost"
+                width={400}
+                class="img-fluid rounded"
+              />
+              <p class="text-body-secondary mt-2 mb-0">Task 1</p>
+            </div>
+            <div class="col-md-6 text-center">
+              <Image
+                src={LevelsImage}
+                alt="The palette at full color, at 4 levels per channel, and at 2 levels per channel"
+                width={400}
+                class="img-fluid rounded"
+              />
+              <p class="text-body-secondary mt-2 mb-0">Task 3</p>
+            </div>
+          </div>
+
+          <ul class="mt-4">
+            <li>Every color is built with <code>new Color</code> from the four arrays</li>
+            <li>You answered the Task 2 questions from the chart before checking the swatches</li>
+            <li>You worked out the color count for 256, 4 and 2 levels, with the arithmetic</li>
+            <li>You explained which monsters became the same color at 2 levels</li>
+          </ul>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Reflection -->
+        <section id="reflection">
+          <h2>Reflection</h2>
+
+          <p>Answer the following questions before submitting your work.</p>
+
+          <ol>
+            <li>
+              The swatch and the bars carry the same information. Name one thing
+              each form shows you better than the other.
+            </li>
+            <li>
+              At 4 levels each channel kept 2 of its 8 bits, and the monsters were
+              still recognizable. What does that suggest about how much of the
+              original data was needed?
+            </li>
+            <li>
+              Adding a monster meant changing four arrays in step. What could go
+              wrong if you changed three of them and got distracted?
+            </li>
+          </ol>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Submit -->
+        <section id="submit">
+          <h2>Submit</h2>
+
+          <p>Submit three things to the dropbox:</p>
+
+          <ol>
+            <li>
+              Your <b class="text-sn-theme">2-15-color-data</b> program file, in
+              its Task 3 form.
+            </li>
+            <li>
+              Your Task 1 and Task 2 answers, and your Task 3 color counts and
+              answers.
+            </li>
+            <li>Your three reflection answers.</li>
+          </ol>
+
+          <h1
+            class="text-center mt-5 text-sn-theme border border-primary slow-flash"
+          >
+            Activity Complete
+          </h1>
+        </section>
+      </div>
+    </div>
+  </div>
+</Layout>
