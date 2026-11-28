@@ -60,15 +60,20 @@ npm run dev       # local dev server
 npm run build     # production build to dist/
 npm run preview   # preview the build
 npm run deploy    # build + firebase deploy
-node scripts/export-games.mjs [game]   # export game-design-projects builds into public/games/
+node scripts/export-games.mjs [game]   # copy unity-game-projects web builds into public/games/
 ```
 
-`export-games.mjs` requires `game-design-projects/` present as a sibling
-directory (it is, per the topology above — the script resolves it as
-`<repo-root>/game-design-projects`) and a Godot 4.7.1 binary. It defaults to
-a macOS path (`/Applications/Godot.app/Contents/MacOS/Godot`) — **on any
-other OS, set `GODOT_BIN` to the real binary path** before running it. The
-generated `public/games/` output is deliberately never committed.
+`export-games.mjs` copies each game's existing web build,
+`unity-game-projects/<game>/Builds/Web`, into `public/games/<game>/` and adds
+a stylesheet that makes Unity's canvas fill the site's iframe. **It does not
+run Unity:** make the build first in that project with the Unity CLI
+(`unity command build run --target WebGL --output-path Builds/Web`, editor
+open on the project). It refuses a build older than any committed file under
+the game's `Assets/`, because a stale build plays as if it were current —
+Junkyard's page once served the Activity 1.6 game this way. **Run it before
+`npm run deploy`**; nothing else fills `public/games/`, and a missing build is
+a 404 on the Play page. The generated `public/games/` output is deliberately
+never committed.
 
 ## Cross-cutting content conventions (all courses, all four repos)
 
