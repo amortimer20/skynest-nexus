@@ -5,17 +5,37 @@ import { Code } from "astro-expressive-code/components";
 import { Code as CodeSnippet } from "astro:components";
 
 //#region CodeSnippets
-const CachedRefs = `extends CharacterBody2D
+const GrabOnce = `using UnityEngine;
 
-@onready var sprite: Sprite2D = $Sprite2D
-@onready var shape: CollisionShape2D = $CollisionShape2D
+public class PlayerMovement : MonoBehaviour
+{
+    public float speed = 7f;
 
+    Rigidbody2D body;
 
-func _physics_process(delta: float) -> void:
-	sprite.flip_h = velocity.x < 0.0`;
+    void Start()
+    {
+        body = GetComponent<Rigidbody2D>();
+    }
+}`;
 
-const NoDeepPaths = `# Don't do this. It breaks the moment anyone moves a node.
-get_node("../../Player/Sprite2D").flip_h = true`;
+const NoFind = `// Don't do this. It breaks the moment anyone renames the object.
+GameObject.Find("Player").GetComponent<Rigidbody2D>();`;
+
+const GameManagerCall = `GameManager.instance.AddPoint();`;
+
+const ReadAKey = `if (Keyboard.current.spaceKey.wasPressedThisFrame)
+{
+    Launch();
+}`;
+
+const Braces = `void Update()
+{
+    if (gameOver)
+    {
+        return;
+    }
+}`;
 //#endregion
 ---
 
@@ -27,202 +47,211 @@ get_node("../../Player/Sprite2D").flip_h = true`;
           <i class="si-arrow-left"></i> Back
         </a>
 
-        <h1>How This Course Uses Godot</h1>
+        <h1>How This Course Uses Unity</h1>
         <Divider variant="8" classes="mb-5" />
 
         <p>
-          Godot lets you build a game a hundred different ways. That flexibility
-          is great once you know what you are doing, and confusing before then
-          &mdash; every tutorial you find online will do things a little
-          differently, and none of them will explain why.
+          Unity lets you build a game a hundred different ways. Every tutorial
+          you find online does it a little differently, and most of them never
+          say why.
         </p>
 
         <p>
           <b class="text-sn-theme">This page is the way we do it in this class.</b>{" "}
-          Five rules, and the reason for each one. Every activity assumes them,
-          so when a video online does something that contradicts a rule here,
+          Each rule is the simplest common way to do something in Unity, so it
+          will look familiar when you watch tutorials later. Every activity
+          assumes these rules. When a video online does something different,
           the rule here wins.
         </p>
 
         <Divider variant="8" classes="my-5" />
 
         <section id="version">
-          <h2>The Version</h2>
+          <h2>One Version of Unity</h2>
 
           <p>
-            This course uses <b class="text-sn-theme">Godot 4.7</b>. Every
-            screenshot, every menu, and every property name in these activities
-            comes from that version.
+            This course uses <b class="text-sn-theme">Unity 6.7</b>, version{" "}
+            <CodeSnippet code="6000.7.0b10" lang="txt" theme={"material-theme-ocean"} inline />.
+            Every screenshot, menu and setting name in these activities comes
+            from that version.
           </p>
 
           <p>
-            Godot changes between versions. If you install a different one at
-            home, buttons will have moved and some things will be named
-            something else. Use 4.7 and the pictures will match what is on your
-            screen.
+            Opening a project in a different version of Unity quietly upgrades
+            it, and an upgraded project cannot go back. If you install Unity at
+            home, install this exact version.
           </p>
         </section>
 
         <Divider variant="8" classes="my-5" />
 
-        <section id="prefabs">
-          <h2>A Scene Is a Reusable Object</h2>
+        <section id="storage">
+          <h2>Where Your Project Lives</h2>
 
           <p>
-            This is the single most important idea in Godot, and it is the one
-            people find strangest coming from other engines.
+            Keep every project in a folder called <b>Unity</b> in your own
+            home folder on the lab computer:
           </p>
 
-          <p>
-            A <b class="text-sn-theme">scene</b> is a saved{" "}
-            <CodeSnippet code=".tscn" lang="txt" theme={"material-theme-ocean"} inline />{" "}
-            file describing an object and everything it is made of. Once saved,
-            you can drop as many copies of it into your game as you like, and
-            every copy behaves the same way.
-          </p>
-
-          <p>Read a scene like this:</p>
+          <Code
+            code={`C:\\Users\\<your name>\\Unity\\Junkyard`}
+            frame="none"
+            lang="txt"
+            showLineNumbers={false}
+          />
 
           <ul>
             <li>
-              The <b>root node</b> is <i>the thing itself</i> &mdash; the crate,
-              the player, the bullet.
+              <b class="text-sn-theme">Keep the path short.</b> Windows
+              cannot handle a file path longer than 260 characters, and Unity
+              makes some very long ones inside your project. A project buried
+              in <i>Documents\School\Game Design\</i> can fail to open with
+              errors about missing files.
             </li>
             <li>
-              Its <b>children</b> are <i>the parts it is made of</i> &mdash; a
-              sprite so you can see it, a collision shape so it can be hit, a
-              timer, a sound.
+              <b class="text-sn-theme">Not the Z: drive.</b> It holds 1 GB,
+              and one Unity project outgrows that by itself.
             </li>
             <li>
-              Dropping a copy into your level is called{" "}
-              <b class="text-sn-theme">instancing</b>. Each copy is an{" "}
-              <b>instance</b>.
+              <b class="text-sn-theme">Not Google Drive or OneDrive.</b> Unity
+              writes hundreds of small files while you work, and sync software
+              can corrupt them.
             </li>
+            <li>
+              <b class="text-sn-theme">Sit at the same computer.</b> Your
+              project lives on that one machine. If you sit somewhere else, it
+              isn't there.
+            </li>
+          </ul>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <section id="recovery">
+          <h2>A Broken Project Is One Download Away From Fixed</h2>
+
+          <p>
+            Every activity has a finished copy of the project as it should look
+            at the end of that activity. If your project breaks, or you are at
+            a different computer, download the copy for the{" "}
+            <b>activity before</b> the one you are on and keep working from it.
+          </p>
+
+          <p>
+            The copies are named by game and activity number. For example, to
+            start Activity 1.3 from a clean copy, download{" "}
+            <b class="text-sn-theme">junkyard/1-2</b>:
+          </p>
+
+          <Code
+            code={`https://github.com/amortimer20/unity-game-projects/archive/refs/tags/junkyard/1-2.zip`}
+            frame="none"
+            lang="txt"
+            showLineNumbers={false}
+          />
+
+          <p>
+            Change the end of the address to the copy you need. The zip holds
+            all three course games; open the folder for the one you are working
+            on (<i>junkyard</i>, <i>shooter</i> or <i>platformer</i>) in Unity
+            Hub with <b>Add &rarr; Add project from disk</b>.
+          </p>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <section id="submitting">
+          <h2>Submit Three Folders, Not the Whole Project</h2>
+
+          <p>
+            A Unity project folder holds a lot of files that Unity rebuilds on
+            its own whenever the project opens. To submit, zip only the three
+            folders that are actually your work:
+          </p>
+
+          <ul>
+            <li><b class="text-sn-theme">Assets</b> &mdash; your scenes, art, sounds and scripts</li>
+            <li><b class="text-sn-theme">Packages</b> &mdash; the list of Unity add-ons the project uses</li>
+            <li><b class="text-sn-theme">ProjectSettings</b> &mdash; the project's settings</li>
           </ul>
 
           <p>
-            A "scene" does not have to mean a whole level. A single crate is a
-            scene. A bullet is a scene. Your level is also a scene, one that
-            happens to contain instances of the others.
+            Never include <b>Library</b>, <b>Temp</b>, <b>Logs</b> or{" "}
+            <b>UserSettings</b>. Unity rebuilds them, and they are most of the
+            size. Activities that change only what is in the editor ask for a
+            screenshot instead of a zip; each activity says which.
+          </p>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <section id="gameobjects">
+          <h2>Everything in a Game Is an Object Built From Parts</h2>
+
+          <p>
+            Every thing in a Unity game &mdash; a crate, the player, the
+            camera, the score on screen &mdash; is a{" "}
+            <b class="text-sn-theme">GameObject</b>. On its own, a GameObject
+            does nothing at all. It is a container with a name.
+          </p>
+
+          <p>
+            What a GameObject can do comes from the{" "}
+            <b class="text-sn-theme">components</b> you add to it. Each component
+            is one part with one job:
+          </p>
+
+          <ul>
+            <li>A <b>Transform</b> says where it is, how big, and which way it is turned. Every GameObject has one.</li>
+            <li>A <b>Sprite Renderer</b> draws a picture, so you can see it.</li>
+            <li>A <b>Rigidbody 2D</b> makes it fall and get knocked around.</li>
+            <li>A <b>Collider</b> gives it a shape that other things can hit.</li>
+            <li>A <b>script</b> you write gives it a behavior nobody else's game has.</li>
+          </ul>
+
+          <p>
+            A crate is a GameObject with a Sprite Renderer, a Rigidbody 2D and a
+            collider. Take the Rigidbody 2D away and it hangs in the air. Take
+            the Sprite Renderer away and it is still there, invisible. That is
+            true of every game engine, not just Unity: objects are built from
+            parts, and the parts decide what the object can do.
+          </p>
+
+          <p>
+            When you need many copies of the same object, you save one as a{" "}
+            <b class="text-sn-theme">prefab</b>: a template. Every copy made
+            from it starts out the same, and changing the prefab changes all of
+            them at once.
           </p>
         </section>
 
         <Divider variant="8" classes="my-5" />
 
         <section id="rules">
-          <h2>The Five Rules</h2>
-
-          <hr class="my-4" />
-
-          <h3>1. Scripts go on root nodes only</h3>
+          <h2>The Rules</h2>
 
           <p>
-            A script attaches to the <b>root</b> of a scene, never to one of its
-            children. The crate's script goes on the crate, not on the crate's
-            sprite.
-          </p>
-
-          <p>
-            <b class="text-sn-theme">Why.</b> If every part of an object can
-            have its own script, then finding the code that controls something
-            means hunting through the whole tree. One object, one script, one
-            place to look.
+            Rules 1 and 2 apply from the first activity. The rest are about
+            scripts, which start in Activity 1.7. Come back to them then.
           </p>
 
           <hr class="my-4" />
 
-          <h3>2. Two levels deep, no more</h3>
+          <h3>1. Folders by type</h3>
 
           <p>
-            A scene is a root and its parts. Parts do not get their own parts.
-          </p>
-
-          <p>
-            <b class="text-sn-theme">Why.</b> Deep trees are where beginners get
-            lost, and they are also fragile &mdash; the deeper a node sits, the
-            more ways there are for a path to it to break. If you find yourself
-            needing a third level, that is usually a sign the thing you are
-            nesting should be its own scene.
-          </p>
-
-          <hr class="my-4" />
-
-          <h3>3. Grab your nodes once, at the top</h3>
-
-          <p>
-            When a script needs to talk to one of its own parts, grab a
-            reference at the top of the file and use that name everywhere else.
+            Inside the <b>Assets</b> folder, files are sorted by what kind of
+            file they are:
           </p>
 
           <Code
-            code={CachedRefs}
-            frame="code"
-            lang="gdscript"
-            title="player.gd"
-            showLineNumbers={false}
-          />
-
-          <p>Never go looking for a node in the middle of your logic:</p>
-
-          <Code
-            code={NoDeepPaths}
-            frame="code"
-            lang="gdscript"
-            showLineNumbers={false}
-          />
-
-          <p>
-            <b class="text-sn-theme">Why.</b> That second version is a string
-            describing a route through the tree. Rename a node or drag it
-            somewhere else, and the string is still perfectly valid text that
-            now points at nothing. Your game breaks at run time, with an error
-            that does not mention the thing you actually changed.
-          </p>
-
-          <hr class="my-4" />
-
-          <h3>4. Signals announce, they don't command</h3>
-
-          <p>
-            Use a <b class="text-sn-theme">signal</b> when an object needs to
-            announce that something happened and does not care who is listening
-            &mdash; "I died", "I was collected", "the timer ran out".
-          </p>
-
-          <p>
-            When you know exactly which object you want to act on, just call its
-            function directly.
-          </p>
-
-          <p>
-            <b class="text-sn-theme">Why.</b> Signals are genuinely useful, and
-            Godot tutorials use them for everything, including cases where a
-            plain function call would be shorter and clearer. Once a project has
-            twenty signals in it, tracing what happens when you press a button
-            means opening twenty files.
-          </p>
-
-          <hr class="my-4" />
-
-          <h3>5. One folder per scene</h3>
-
-          <p>
-            Everything that belongs to an object lives in one folder with it
-            &mdash; its scene, its script, its art.
-          </p>
-
-          <Code
-            code={`crate/
-  crate.tscn
-  crate.png
-
-ball/
-  ball.tscn
-  ball.png
-
-main/
-  main.tscn
-  main.gd`}
+            code={`Assets/
+  Scenes/       the levels
+  Sprites/      the pictures
+  Prefabs/      the templates
+  Scripts/      the C# code
+  Materials/    physics materials
+  Audio/        the sounds and music`}
             frame="none"
             lang="txt"
             title="Project layout"
@@ -230,20 +259,137 @@ main/
           />
 
           <p>
-            <b class="text-sn-theme">Why.</b> The alternative &mdash; all scenes
-            in one folder, all scripts in another, all art in a third &mdash;
-            looks tidy for about a week. Then you have forty files in three
-            folders and deleting an object means hunting its pieces down one at
-            a time.
+            <b class="text-sn-theme">Why.</b> It is what nearly every Unity
+            tutorial does, so the folders will look the same everywhere you
+            look. Make a folder the first time you need it, not before.
           </p>
-        </section>
 
-        <Divider variant="8" classes="my-5" />
+          <hr class="my-4" />
 
-        <section id="naming">
-          <h2>Naming</h2>
+          <h3>2. Name everything you make</h3>
 
-          <p>Godot is picky about this, and so is this class.</p>
+          <p>
+            Rename every GameObject the moment you make it, so its name says
+            what it is: <b>Crate</b>, <b>Ground</b>, <b>Background</b>, not{" "}
+            <b>GameObject</b> or <b>stone-block</b>. Copies of a named object
+            can keep the number Unity adds, like <b>Crate (1)</b>.
+          </p>
+
+          <p>
+            <b class="text-sn-theme">Why.</b> The Hierarchy is the list of
+            everything in your scene. With good names you can read it like a
+            list of what is in the level. Without them, finding one object
+            means clicking through all of them.
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>3. A script goes on the object it controls</h3>
+
+          <p>
+            The script that moves the player goes on the player. One script does
+            one job, and its name says what the job is:{" "}
+            <b>PlayerMovement</b>, <b>Health</b>, <b>EnemySpawner</b>.
+          </p>
+
+          <p>
+            <b class="text-sn-theme">Why.</b> When something goes wrong with
+            the player's movement, you know exactly which object to click and
+            which script to open.
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>4. Numbers you will tune are public</h3>
+
+          <p>
+            Speeds, forces, timers and amounts are{" "}
+            <CodeSnippet code="public" lang="csharp" theme={"material-theme-ocean"} inline />{" "}
+            fields, like{" "}
+            <CodeSnippet code="public float speed = 7f;" lang="csharp" theme={"material-theme-ocean"} inline />.
+          </p>
+
+          <p>
+            <b class="text-sn-theme">Why.</b> A public field shows up in the
+            Inspector, where you can change it while the game is playing and
+            feel the difference straight away. Getting a number right by feel
+            is most of game design.
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>5. Grab your components once, in Start</h3>
+
+          <p>
+            When a script needs another component on the same GameObject, get it
+            once in{" "}
+            <CodeSnippet code="Start" lang="csharp" theme={"material-theme-ocean"} inline />{" "}
+            and keep it in a field. For anything on a different GameObject, make
+            a public slot and drag that object into it in the Inspector.
+          </p>
+
+          <Code
+            code={GrabOnce}
+            lang="csharp"
+            title="PlayerMovement.cs"
+            showLineNumbers={false}
+          />
+
+          <p>Never search for an object by its name:</p>
+
+          <Code code={NoFind} lang="csharp" showLineNumbers={false} />
+
+          <p>
+            <b class="text-sn-theme">Why.</b> That name is just text. Rename
+            the object and the code still looks fine, but it finds nothing, and
+            the game breaks with an error that does not mention the thing you
+            changed.
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>6. One GameManager keeps the score</h3>
+
+          <p>
+            Each game has one <b>GameManager</b> that holds the things the
+            whole game shares: score, lives, and whether the game is over. Any
+            script can reach it:
+          </p>
+
+          <Code code={GameManagerCall} lang="csharp" showLineNumbers={false} />
+
+          <p>
+            Everything else talks by calling each other's methods directly, or
+            through Unity's own collision messages.
+          </p>
+
+          <p>
+            <b class="text-sn-theme">Why.</b> There is exactly one place the
+            score lives, so there is exactly one place to look when it is
+            wrong.
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>7. Read keys with Keyboard.current</h3>
+
+          <Code code={ReadAKey} lang="csharp" showLineNumbers={false} />
+
+          <p>
+            Mouse buttons work the same way, through{" "}
+            <CodeSnippet code="Mouse.current" lang="csharp" theme={"material-theme-ocean"} inline />.
+            Tutorials often set up an "Input Actions" file instead. This course
+            does not use one.
+          </p>
+
+          <p>
+            <b class="text-sn-theme">Why.</b> One line you can read beats a
+            settings file you have to configure before anything happens.
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>8. Names and braces</h3>
 
           <table class="table table-dark table-striped">
             <thead>
@@ -255,39 +401,35 @@ main/
             </thead>
             <tbody>
               <tr>
-                <td>Nodes</td>
+                <td>Scripts and classes</td>
                 <td>PascalCase</td>
-                <td><CodeSnippet code="CollisionShape2D" lang="txt" theme={"material-theme-ocean"} inline /></td>
+                <td><CodeSnippet code="PlayerMovement" lang="csharp" theme={"material-theme-ocean"} inline /></td>
               </tr>
               <tr>
-                <td>Scene files</td>
-                <td>lowercase</td>
-                <td><CodeSnippet code="crate.tscn" lang="txt" theme={"material-theme-ocean"} inline /></td>
+                <td>Methods</td>
+                <td>PascalCase</td>
+                <td><CodeSnippet code="ResetScene()" lang="csharp" theme={"material-theme-ocean"} inline /></td>
               </tr>
               <tr>
-                <td>Variables</td>
-                <td>snake_case</td>
-                <td><CodeSnippet code="launch_power" lang="gdscript" theme={"material-theme-ocean"} inline /></td>
+                <td>Fields and variables</td>
+                <td>camelCase</td>
+                <td><CodeSnippet code="launchPower" lang="csharp" theme={"material-theme-ocean"} inline /></td>
               </tr>
               <tr>
-                <td>Functions</td>
-                <td>snake_case</td>
-                <td><CodeSnippet code="reset_scene()" lang="gdscript" theme={"material-theme-ocean"} inline /></td>
-              </tr>
-              <tr>
-                <td>Constants</td>
-                <td>ALL_CAPS</td>
-                <td><CodeSnippet code="LAUNCH_POWER" lang="gdscript" theme={"material-theme-ocean"} inline /></td>
+                <td>GameObjects</td>
+                <td>Words, capitalized</td>
+                <td><b>Wrecking Ball</b></td>
               </tr>
             </tbody>
           </table>
 
           <p>
-            GDScript uses <b>indentation</b> to decide what belongs inside what
-            &mdash; there are no curly braces. A tab in the wrong place changes
-            what your program does, so let the editor indent for you and do not
-            fight it.
+            A script's file name must match its class name exactly, or Unity
+            cannot attach it to anything. Every opening brace goes on its own
+            line:
           </p>
+
+          <Code code={Braces} lang="csharp" showLineNumbers={false} />
         </section>
 
         <Divider variant="8" classes="my-5" />
@@ -296,16 +438,19 @@ main/
           <h2>The Short Version</h2>
 
           <ol>
-            <li>Scripts go on root nodes only.</li>
-            <li>Two levels deep, no more.</li>
-            <li>Grab your nodes once, at the top.</li>
-            <li>Signals announce, they don't command.</li>
-            <li>One folder per scene.</li>
+            <li>Folders by type.</li>
+            <li>Name everything you make.</li>
+            <li>A script goes on the object it controls.</li>
+            <li>Numbers you will tune are public.</li>
+            <li>Grab your components once, in Start.</li>
+            <li>One GameManager keeps the score.</li>
+            <li>Read keys with Keyboard.current.</li>
+            <li>PascalCase, camelCase, and braces on their own line.</li>
           </ol>
 
           <p>
             Come back to this page whenever a tutorial has you doing something
-            that feels tangled. Usually it is breaking one of these five.
+            that feels tangled. It is usually breaking one of these.
           </p>
         </section>
       </div>

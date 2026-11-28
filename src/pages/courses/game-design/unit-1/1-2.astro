@@ -1,0 +1,469 @@
+---
+import { Image } from "astro:assets";
+import Presentation from "../../../../components/Presentation.astro";
+import Divider from "../../../../components/ui/Divider.astro";
+import Layout from "../../../../layouts/Layout.astro";
+import PracticeQuiz from "../../../../components/PracticeQuiz.svelte";
+
+import ProjectSprites from "../../../../assets/courses/game-design/unit-1/1-2-project-sprites.png";
+import CrateImport from "../../../../assets/courses/game-design/unit-1/1-2-crate-import.png";
+import BackgroundInspector from "../../../../assets/courses/game-design/unit-1/1-2-background-inspector.png";
+import BackgroundGame from "../../../../assets/courses/game-design/unit-1/1-2-background-game.png";
+import GroundInspector from "../../../../assets/courses/game-design/unit-1/1-2-ground-inspector.png";
+import GroundGame from "../../../../assets/courses/game-design/unit-1/1-2-ground-game.png";
+import CrateOriginGame from "../../../../assets/courses/game-design/unit-1/1-2-crate-origin-game.png";
+import CrateOriginScene from "../../../../assets/courses/game-design/unit-1/1-2-crate-origin-scene.png";
+import CratePlacedGame from "../../../../assets/courses/game-design/unit-1/1-2-crate-placed-game.png";
+import FinalGame from "../../../../assets/courses/game-design/unit-1/1-2-final-game.png";
+import Hierarchy from "../../../../assets/courses/game-design/unit-1/1-2-hierarchy.png";
+import Coordinates from "../../../../assets/courses/game-design/unit-1/1-2-unity-coordinates.svg";
+---
+
+<Layout>
+  <div class="container my-4">
+    <div class="row justify-content-center">
+      <div class="col-sm-12 col-md-10">
+        <a href="/courses/game-design/" class="btn btn-sm btn-outline-light mb-3">
+          <i class="si-arrow-left"></i> Back
+        </a>
+
+        <h1>Activity 1.2: A World Built From Objects</h1>
+        <p class="text-secondary mb-3">Lesson &middot; Junkyard</p>
+
+        <h2 class="h5">Objectives</h2>
+        <ul>
+          <li>Describe a game world as objects, each built from parts that do one job.</li>
+          <li>Bring images into Unity as sprites at the right size.</li>
+          <li>Place objects with a Transform's position and scale, using 2D coordinates.</li>
+          <li>Decide which picture is drawn in front of which.</li>
+        </ul>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Launch -->
+        <section id="launch">
+          <Presentation>
+            <section>
+              <h2>Activity 1.2</h2>
+              <h3 class="text-sn-theme">A World Built From Objects</h3>
+            </section>
+
+            <section>
+              <h2>An Empty Scene Is Not a Game</h2>
+              <p>
+                Activity 1.1 ended with a Unity project and a scene with nothing
+                in it. There is nothing to look at, so there is nothing to
+                play.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Every Game Is a Pile of Objects</h2>
+              <p>
+                Mario, every brick, every coin, every pipe and the sky behind
+                them: each one is a separate object the game keeps track of.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Every Game Is a Pile of Objects</h2>
+              <Image src={FinalGame} alt="The Junkyard scene: a sky with hills, a stone floor, and three wooden crates stacked in a pyramid" width={720} class="img-fluid" />
+              <p class="fragment">Five objects: a sky, a floor, three crates.</p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>An Object Does Nothing Until You Give It Parts</h2>
+              <p>
+                In Unity an object is a <b class="text-sn-theme">GameObject</b>.
+                Each part you add to it is a{" "}
+                <b class="text-sn-theme">component</b>, and each component has
+                one job.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>An Object Does Nothing Until You Give It Parts</h2>
+              <Image src={BackgroundInspector} alt="The Inspector for Background, showing two components: Transform and Sprite Renderer" width={300} class="img-fluid" />
+              <p class="fragment">
+                Transform: where it is and how big. Sprite Renderer: what it
+                looks like. Nothing here makes it fall.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>A Position Is Two Numbers</h2>
+              <p>
+                A crate is placed at <b>(0, 0)</b>. Where on the screen does it
+                show up?
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>A Position Is Two Numbers</h2>
+              <Image src={CrateOriginGame} alt="The crate at position 0, 0, sitting in the exact center of the Game view" width={720} class="img-fluid" />
+              <p class="fragment">
+                Dead center. (0, 0) is the middle of the world, not a corner.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Up Is Positive</h2>
+              <Image src={Coordinates} alt="Unity's 2D coordinates: X grows to the right, Y grows upward, origin in the center; the camera sees Y from -5 to 5; a crate sits at 4, -3.5" width={640} class="img-fluid" />
+              <p class="fragment">
+                A bigger Y moves things up. Type <b>-3.5</b> and the crate drops
+                below the middle.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Scale Stretches the Picture</h2>
+              <p>
+                The floor is a small stone block, stretched 12.5 times wider and
+                squashed to half its height. No new art needed.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Scale Stretches the Picture</h2>
+              <Image src={GroundGame} alt="The stone block stretched into a long gray floor across the bottom of the Game view" width={720} class="img-fluid" />
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>The Sky Goes Behind Everything</h2>
+              <p>
+                When two pictures overlap, one has to be drawn on top. Forget to
+                choose, and the sky can cover your crates.
+              </p>
+              <p class="fragment">
+                <b class="text-sn-theme">Order in Layer</b>: lower numbers are
+                drawn first, further back. The sky gets <b>-10</b>.
+              </p>
+            </section>
+
+            <section>
+              <h2>Press Play. Nothing Moves.</h2>
+              <p>
+                The crates hang in the air exactly where you typed them. They
+                are pictures with positions, and nothing yet gives them weight.
+              </p>
+              <p class="fragment">That part comes in Activity 1.3.</p>
+            </section>
+          </Presentation>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Build -->
+        <section id="build">
+          <h2>Build</h2>
+
+          <p>
+            Today Junkyard gets a sky, a floor and three crates. Everything is
+            done in the editor, with no code.
+          </p>
+
+          <div class="border-start border-3 border-primary ps-3 my-3">
+            <p class="mb-0">
+              <b class="text-sn-theme">Starting point.</b> Open your Junkyard
+              project from Activity 1.1. If it is missing or broken, download
+              the <b>junkyard/1-1</b> copy, as{" "}
+              <a href="/courses/game-design/conventions#recovery">How This Course Uses Unity</a>{" "}
+              explains.
+            </p>
+          </div>
+
+          <hr class="my-4" />
+
+          <h3>Task 1: Bring the art into Unity</h3>
+
+          <p>
+            A <b class="text-sn-theme">sprite</b> is a 2D picture a game can
+            place and move, like Mario or a coin. Unity measures its world in{" "}
+            <b class="text-sn-theme">units</b>, not pixels, so every image needs
+            a setting that says how many pixels make one unit. The crate is 70
+            pixels wide, so 70 pixels per unit makes one crate exactly one unit:
+            easy numbers for everything that follows.
+          </p>
+
+          <ol>
+            <li>
+              Download the{" "}
+              <a href="/courses/game-design/junkyard-starter-pack.zip" download="junkyard-starter-pack.zip">Junkyard Starter Pack</a>{" "}
+              and unzip it.
+            </li>
+            <li>
+              In the <b>Project</b> window, right-click the <b>Assets</b>{" "}
+              folder and choose <b>Create &rarr; Folder</b>. Name it{" "}
+              <b class="text-sn-theme">Sprites</b>.
+            </li>
+            <li>Open the Sprites folder. Drag the six <b>.png</b> files from the starter pack into it.</li>
+            <li>Click the first image, then Shift-click the last one, so all six are selected.</li>
+            <li>
+              In the <b>Inspector</b>, set <b>Sprite Mode</b> to{" "}
+              <b class="text-sn-theme">Single</b> and <b>Pixels Per Unit</b>{" "}
+              to <b class="text-sn-theme">70</b>.
+            </li>
+            <li>Scroll to the bottom of the Inspector and click <b>Apply</b>.</li>
+          </ol>
+
+          <Image src={ProjectSprites} alt="The Project window with Assets, Sprites open, showing six images: background, ball, crate, crate-alt, explosive and stone-block" width={1100} class="img-fluid my-3" />
+
+          <p>
+            <b>Check it:</b> click <b>crate</b> on its own. The Inspector should
+            read Single and 70.
+          </p>
+
+          <Image src={CrateImport} alt="Import settings for crate: Texture Type Sprite (2D and UI), Sprite Mode Single, Pixels Per Unit 70, both outlined in red" width={453} class="img-fluid my-3" />
+
+          <hr class="my-4" />
+
+          <h3>Task 2: Hang the sky</h3>
+
+          <p>
+            Dragging a sprite into the <b>Hierarchy</b> (the list of everything
+            in your scene) makes a new <b class="text-sn-theme">GameObject</b>{" "}
+            with two <b class="text-sn-theme">components</b> already on it. The{" "}
+            <b>Transform</b> holds where the object is, how big, and how it is
+            turned. The <b>Sprite Renderer</b> draws the picture. Click any
+            GameObject and the Inspector lists its components.
+          </p>
+
+          <ol>
+            <li>Drag <b>background</b> from the Sprites folder into the Hierarchy.</li>
+            <li>
+              It is named <b>background</b>. Right-click it, choose{" "}
+              <b>Rename</b>, and call it{" "}
+              <b class="text-sn-theme">Background</b>.
+            </li>
+            <li>In the Inspector, under Transform, set <b>Position</b> to X <b>0</b>, Y <b>0.6</b>.</li>
+            <li>Set <b>Scale</b> to X <b>1.7</b>, Y <b>1.7</b>.</li>
+            <li>
+              Under Sprite Renderer, open <b>Additional Settings</b> and set{" "}
+              <b>Order in Layer</b> to <b class="text-sn-theme">-10</b>.
+            </li>
+          </ol>
+
+          <Image src={BackgroundInspector} alt="The Inspector for Background with its name, Position 0, 0.6, 0, Scale 1.7, 1.7, 1, and Order in Layer -10 outlined in red" width={453} class="img-fluid my-3" />
+
+          <p>
+            <b class="text-sn-theme">Order in Layer</b> decides which picture
+            is drawn on top when two overlap. Lower numbers are drawn first, so
+            they end up behind. The sky goes far back at -10 so nothing you add
+            later ends up behind it.
+          </p>
+
+          <p>
+            Click the <b>Game</b> tab above the scene. It shows what the
+            player's camera sees. You should see sky and hills filling the
+            whole view:
+          </p>
+
+          <Image src={BackgroundGame} alt="The Game view filled with a pale blue sky, white clouds and green hills" width={720} class="img-fluid my-3" />
+
+          <hr class="my-4" />
+
+          <h3>Task 3: Lay down the floor</h3>
+
+          <p>
+            Scale multiplies an object's size. The stone block is 140 pixels, so
+            at 70 pixels per unit it is 2 units square. A scale of 12.5 across
+            makes it 25 units wide, and 0.5 tall makes it 1 unit thick: a long
+            floor from one small picture.
+          </p>
+
+          <ol>
+            <li>Drag <b>stone-block</b> into the Hierarchy and rename it <b class="text-sn-theme">Ground</b>.</li>
+            <li>Set its <b>Position</b> to X <b>0</b>, Y <b>-4.5</b>.</li>
+            <li>Set its <b>Scale</b> to X <b>12.5</b>, Y <b>0.5</b>.</li>
+          </ol>
+
+          <Image src={GroundInspector} alt="The Inspector for Ground with its name, Position 0, -4.5, 0 and Scale 12.5, 0.5, 1 outlined in red" width={453} class="img-fluid my-3" />
+
+          <p>In the Game view, a gray stone floor runs along the bottom edge:</p>
+
+          <Image src={GroundGame} alt="The Game view with the sky and a long gray stone floor across the bottom" width={720} class="img-fluid my-3" />
+
+          <hr class="my-4" />
+
+          <h3>Task 4: Find the middle of the world</h3>
+
+          <p>
+            Every position is two numbers, X and Y. <b>(0, 0)</b>, called the{" "}
+            <b class="text-sn-theme">origin</b>, is the center of the world.
+            X grows to the right. Y grows <b>upward</b>, the same as on a math
+            graph or in Scratch, but not like most image editors, where Y grows
+            down.
+          </p>
+
+          <ol>
+            <li>Drag <b>crate</b> into the Hierarchy and rename it <b class="text-sn-theme">Crate</b>.</li>
+            <li>Check that its <b>Position</b> reads X <b>0</b>, Y <b>0</b>. If not, type the zeros in.</li>
+            <li>Look at the Game view, then click the <b>Scene</b> tab to go back.</li>
+          </ol>
+
+          <p>The crate sits in the exact center of the Game view:</p>
+
+          <Image src={CrateOriginGame} alt="The crate at 0, 0, in the center of the Game view, floating in the sky" width={720} class="img-fluid my-3" />
+
+          <p>
+            In the <b>Scene</b> view, the selected crate shows two arrows. The{" "}
+            <b>red</b> arrow points along +X and the <b>green</b> arrow along
+            +Y. (The camera's icon sits on top of the crate, because the camera
+            is at (0, 0) too.)
+          </p>
+
+          <Image src={CrateOriginScene} alt="The Scene view with the crate selected at the origin: a red arrow points right along X and a green arrow points up along Y" width={1100} class="img-fluid my-3" />
+
+          <p>
+            The camera shows 5 units above the origin and 5 below. A position
+            is the object's <b>center</b>. The floor's top edge is at -4, and
+            the crate is 1 unit tall, so its center has to be at -3.5 for it to
+            sit on the floor:
+          </p>
+
+          <Image src={Coordinates} alt="Unity's 2D coordinates: X grows to the right, Y grows upward, origin in the center; the camera sees Y from -5 to 5; a crate sits at 4, -3.5 on the floor" width={680} class="img-fluid my-3" />
+
+          <ol start="4">
+            <li>Set the Crate's <b>Position</b> to X <b>4</b>, Y <b>-3.5</b>.</li>
+          </ol>
+
+          <p>The crate now sits on the floor, right of center:</p>
+
+          <Image src={CratePlacedGame} alt="The crate resting on the stone floor to the right of center" width={720} class="img-fluid my-3" />
+
+          <hr class="my-4" />
+
+          <h3>Task 5: Stack three crates</h3>
+
+          <p>
+            Ctrl+D duplicates the selected GameObject, components and all. Unity
+            names the copy after the original with a number, like{" "}
+            <b>Crate (1)</b>.
+          </p>
+
+          <ol>
+            <li>Select <b>Crate</b> in the Hierarchy and press <b>Ctrl+D</b>. Set the copy's Position to X <b>5</b>, Y <b>-3.5</b>.</li>
+            <li>Press <b>Ctrl+D</b> again. Set this copy's Position to X <b>4.5</b>, Y <b>-2.5</b>.</li>
+            <li>Save the scene with <b>Ctrl+S</b>.</li>
+          </ol>
+
+          <p>Your Hierarchy lists six objects plus the light:</p>
+
+          <Image src={Hierarchy} alt="The Hierarchy for the Junkyard scene: Main Camera, Global Light 2D, Background, Ground, Crate, Crate (1), Crate (2)" width={362} class="img-fluid my-3" />
+
+          <p>
+            Press <b>Play</b> (the triangle at the top of the editor). Three
+            crates sit in a small pyramid on the floor, and nothing moves.
+            That is correct: nothing has weight yet. Press Play again to stop.
+          </p>
+
+          <Image src={FinalGame} alt="The finished scene: three crates stacked in a pyramid on the right side of the stone floor, with the sky behind" width={720} class="img-fluid my-3" />
+
+          <hr class="my-4" />
+
+          <h3>Task 6: Push the numbers to the edge</h3>
+
+          <p>
+            Record both answers on your worksheet, then put everything back the
+            way it was.
+          </p>
+
+          <ol>
+            <li>
+              <b>Find the edge.</b> Select <b>Crate (2)</b>. Raise its Y by{" "}
+              <b>0.5</b> at a time, watching the Game view, until no part of the
+              crate is visible. Record the Y where it disappears completely.
+              Then set it back to <b>-2.5</b>.
+            </li>
+            <li>
+              <b>Break it on purpose.</b> Set the Ground's{" "}
+              <b>Order in Layer</b> to <b>-20</b>. Describe what happens in the
+              Game view and explain why. Then set it back to <b>0</b>.
+            </li>
+          </ol>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Wrap up -->
+        <section id="wrap-up">
+          <h2>Wrap Up</h2>
+
+          <h3>Practice (optional, not graded)</h3>
+          <PracticeQuiz dataUrl="/json/game-design-1-2.json" isShuffled={false} client:load />
+
+          <section id="reflection">
+          <h3 class="mt-5">Reflection</h3>
+          <ol>
+            <li>
+              A crate in your scene is a GameObject with two components. Pick
+              one object from a game you play and list the parts it would need,
+              and what job each part does.
+            </li>
+            <li>
+              You placed every object by typing numbers instead of dragging it
+              into place. Give one reason a designer would want an exact number
+              for where something sits.
+            </li>
+            <li>
+              The crates do not fall when you press Play. Looking at a crate in
+              the Inspector, what do you think is missing?
+            </li>
+          </ol>
+          </section>
+
+          <h3 class="mt-5">Submit</h3>
+          <p>
+            Submit one screenshot showing your Hierarchy and Game view with the
+            three crates, and your worksheet.
+          </p>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Key terms -->
+        <section id="key-terms">
+          <h2>Key Terms</h2>
+
+          <h3 class="h5 mt-4">Design terms</h3>
+          <dl>
+            <dt>object</dt>
+            <dd>One thing a game keeps track of, such as a player, a coin or a wall.</dd>
+            <dt>coordinates</dt>
+            <dd>The pair of numbers, X and Y, that says where something is.</dd>
+            <dt>origin</dt>
+            <dd>The point (0, 0), where X and Y are both zero.</dd>
+            <dt>draw order</dt>
+            <dd>Which picture is drawn first when two overlap; the one drawn last appears in front.</dd>
+          </dl>
+
+          <h3 class="h5 mt-4">Unity terms</h3>
+          <dl>
+            <dt>GameObject</dt>
+            <dd>Unity's name for an object in a scene; on its own it is an empty container with a name.</dd>
+            <dt>component</dt>
+            <dd>A part added to a GameObject that gives it one job, like drawing a picture.</dd>
+            <dt>Transform</dt>
+            <dd>The component every GameObject has, holding its position, rotation and scale.</dd>
+            <dt>Sprite Renderer</dt>
+            <dd>The component that draws a sprite on screen.</dd>
+            <dt>sprite</dt>
+            <dd>A 2D picture the game can place and move.</dd>
+            <dt>unit</dt>
+            <dd>Unity's measure of distance; in Junkyard, one crate is one unit.</dd>
+            <dt>Pixels Per Unit</dt>
+            <dd>An image setting saying how many of its pixels make one unit.</dd>
+            <dt>Order in Layer</dt>
+            <dd>A Sprite Renderer setting; lower numbers are drawn further back.</dd>
+            <dt>Hierarchy</dt>
+            <dd>The window listing every GameObject in the open scene.</dd>
+            <dt>Inspector</dt>
+            <dd>The window showing the components of whatever is selected.</dd>
+            <dt>Scene view and Game view</dt>
+            <dd>The Scene view is where you arrange the world; the Game view shows what the player's camera sees.</dd>
+          </dl>
+        </section>
+      </div>
+    </div>
+  </div>
+</Layout>
