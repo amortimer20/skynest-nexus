@@ -1,0 +1,803 @@
+---
+import Presentation from "../../../../components/Presentation.astro";
+import Divider from "../../../../components/ui/Divider.astro";
+import Layout from "../../../../layouts/Layout.astro";
+import { Code } from "astro-expressive-code/components";
+
+//#region CodeSnippets
+const Scale = `BUILD 1 was two sessions.
+  A person could use it in under two minutes.
+
+BUILD 2 is six.
+  So it can be three times as big?`;
+
+const ScaleAnswer = `BUILD 1 was two sessions.
+  A person could use it in under two minutes.
+
+BUILD 2 is six.
+  So it can be three times as big?
+  No.`;
+
+const GateForm = `Program: <name>
+What it does: <two sentences>
+
+Input:      <what you ask for, or which keys>
+Array:      <its name, what is in it, why the program needs it>
+Method:     <its name, and its parameter>
+Inside it:  <the loop, and the decision>
+Output:     <what comes out, and what it depends on>
+
+Six sessions. What is done by the end of each one?
+  47  the plan (this)
+  48  ...
+  49  ...
+  50  ...   (requirement 4 gets checked this session)
+  51  ...
+  52  ...
+
+What I will cut first if I run out of time:
+  <name it now, while it is cheap>`;
+
+const ReqFourShape = `int PriceFor(int tier)
+{
+    int total = 0;
+
+    for (int i = 0; i < prices.Length; i++)
+    {
+        if (tiers[i] == tier)
+        {
+            // ... add it up
+        }
+    }
+
+    if (total == 0)
+    {
+        // ... nothing in that tier
+    }
+
+    return total;
+}`;
+
+const PprSegments = `PROCEDURE (i)   the method itself: its name, its parameter,
+                and an algorithm with sequencing, selection
+                and iteration inside its body
+PROCEDURE (ii)  where you call it
+LIST (i)        where data goes into the array
+LIST (ii)       where that same array's data gets used`;
+
+const Commented = `// Counts the classes under the cutoff and prints each one.
+int ClassesBelow(int cutoff)
+{
+    int count = 0;
+
+    for (int i = 0; i < classNames.Length; i++)
+    {
+        if (averages[i] < cutoff) // below the line
+        {`;
+
+const Stripped = `int ClassesBelow(int cutoff)
+{
+    int count = 0;
+
+    for (int i = 0; i < classNames.Length; i++)
+    {
+        if (averages[i] < cutoff)
+        {`;
+//#endregion
+---
+
+<Layout>
+  <div class="container my-4">
+    <div class="row justify-content-center">
+      <div class="col-sm-12 col-md-10">
+        <a href="/courses/ap-csp/" class="btn btn-sm btn-outline-light mb-3">
+          <i class="si-arrow-left"></i> Back
+        </a>
+
+        <h1>Build 2: The Long One</h1>
+        <Divider variant="8" classes="mb-5" />
+
+        <!-- The Brief -->
+        <section id="brief">
+          <h2>The Brief</h2>
+
+          <p>
+            Six sessions of building. <b>You choose what to make</b>: a console
+            program or a Raylib program, your call. <b>100 points</b>, the largest
+            single item in the quarter.
+          </p>
+
+          <p>
+            Only two things are imposed, and they are the same two the Create task
+            will impose in Quarter 3: it must use <b>an array</b>, and{" "}
+            <b>a method you wrote, with a parameter that changes what it does</b>.
+          </p>
+
+          <p>
+            Everything else is yours. That is not generosity; it is the point. The
+            Create task hands you a blank page and eight sessions, and this is the
+            last time you find out what you do with one while it still only costs
+            points.
+          </p>
+
+          <p>
+            <b>Before the gate, read{" "}
+            <a href="/courses/ap-csp/unit-3/ex-sample-project">Sample Project: How
+            Small Is Big Enough</a>.</b> It is a whole program that meets every
+            requirement in 39 lines, and it is the size check for your plan.
+          </p>
+
+          <p>
+            <b>There is a practice Personalized Project Reference</b>, homework due
+            at session 53: four code segments from your program with{" "}
+            <b>every comment removed</b>. It is explained below. Read that part
+            before session 52, not on the night.
+          </p>
+
+          <p class="text-body-secondary">
+            <b>No video.</b> That part of the Create task is mechanical (one
+            minute, no narration, show input and output) and it arrives with the
+            real thing in Quarter 3. Nothing about it needs six sessions of
+            rehearsal.
+          </p>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Launch -->
+        <section id="launch">
+          <Presentation>
+            <section>
+              <h2>Build 2</h2>
+              <h3 class="text-sn-theme">The Long One</h3>
+            </section>
+
+            <section>
+              <h2>Key Concepts</h2>
+              <p>Planning Six Sessions, Not One</p>
+              <p>All Six Requirements</p>
+              <p>Coming Back Cold on Day Four</p>
+              <p>The Practice Project Reference</p>
+            </section>
+
+            <section>
+              <h2>You Have Done This Once</h2>
+              <p>
+                At Build 1 you wrote a plan, and the next session you read it out
+                loud and said what actually happened. <b>Most of you said
+                &ldquo;I had to cut&hellip;&rdquo;</b>
+              </p>
+              <p class="fragment">
+                Today that memory is the most useful thing in the room. Before you
+                write a word of this plan, remember what you dropped last time, and
+                why.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>The Arithmetic Is a Trap</h2>
+              <p>
+                Build 2 has three times the sessions. <b>Decide before the answer
+                appears.</b>
+              </p>
+              <Code
+                code={Scale}
+                frame="code"
+                title="Value Trace"
+                lang="txt"
+                showLineNumbers={false}
+              />
+            </section>
+
+            <section data-auto-animate>
+              <h2>The Arithmetic Is a Trap</h2>
+              <Code
+                code={ScaleAnswer}
+                frame="code"
+                title="Value Trace"
+                lang="txt"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                Six sessions do not buy three times the program, because{" "}
+                <b>day four is not like day one</b>.
+              </p>
+            </section>
+
+            <section>
+              <h2>Day Four Is Not Like Day One</h2>
+              <p>
+                You come back to code you wrote three sessions ago and have to read
+                it like someone else&#39;s. You meet a bug you cannot make happen
+                again. You decide halfway through that the structure is wrong.
+              </p>
+              <p class="fragment">
+                <b>About half of a long build is spent on the build itself</b>:
+                rereading, re-finding, and repairing. A two-session program fits in
+                your head; a six-session one does not.
+              </p>
+            </section>
+
+            <section>
+              <h2>That Is Why This Block Is Long</h2>
+              <p>
+                Build 1 taught <b>scoping</b>: how big a thing you can make.
+                Build 2 teaches <b>duration</b>: how to keep one program going for
+                days.
+              </p>
+              <p class="fragment">
+                The Create task is eight sessions. If Build 2 were short, the
+                Create task would be the first time you had ever carried one
+                program past two days, and it is <b>30% of the exam</b>.
+              </p>
+            </section>
+
+            <section>
+              <h2>Two Requirements Imposed</h2>
+              <p>
+                <b>An array the program actually needs.</b> Delete it, and the
+                program should break.
+              </p>
+              <p class="fragment">
+                <b>A method you wrote, with a parameter that changes what it
+                does.</b> Pass a different argument, and something different should
+                happen.
+              </p>
+              <p class="fragment">That is all. The idea is yours.</p>
+            </section>
+
+            <section>
+              <h2>But Aim at All Six</h2>
+              <p>
+                The Create task scores six requirements. Build 1 asked for four, and
+                the other two (calling your method, and output that depends on the
+                input) came almost free.
+              </p>
+              <p class="fragment">
+                <b>All six are on this rubric.</b> Hit them here and Quarter 3 is a
+                repeat, not a first attempt.
+              </p>
+            </section>
+
+            <section>
+              <h2>And Number Four Again</h2>
+              <p>
+                Sequencing, selection and iteration <b>inside your method&#39;s
+                body</b>. You cleared it once at Build 1.
+              </p>
+              <p class="fragment">
+                <b>It gets checked again at session 50, for everyone</b>, because
+                people who got away with it once assume they have it. Session 50 is
+                early enough to restructure. Session 52 is not.
+              </p>
+            </section>
+
+            <section>
+              <h2>If You Build in Raylib</h2>
+              <p>
+                The <code>while</code> loop that keeps the window open, and the key
+                checks inside it, belong to the <b>main program</b>. The College
+                Board does not count the main program or event handlers as yours.
+              </p>
+              <p class="fragment">
+                <b>You need a method of your own beside them</b>, with its own loop
+                and its own <code>if</code>, called from the main loop. You have
+                heard this at Build 1 and in every Raylib lab since.
+              </p>
+            </section>
+
+            <section>
+              <h2>Today: The Gate</h2>
+              <p>
+                <b>No code until your plan is approved.</b> Same rule as Build 1,
+                and the plan is longer.
+              </p>
+              <p class="fragment">
+                It now includes <b>what will be done by the end of each
+                session</b>, and <b>one line naming what you will cut first</b>.
+              </p>
+            </section>
+
+            <section>
+              <h2>Name the Cut Now</h2>
+              <p>
+                Everyone cut something at Build 1, and most people decided what to
+                cut at the last minute, with a broken program in front of them.
+              </p>
+              <p class="fragment">
+                <b>Deciding what goes while you are calm is worth more than deciding
+                at session 51.</b> A project cut back to its named first cut, and
+                working, loses nothing on the rubric.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>And One New Thing</h2>
+              <p>
+                A <b>practice Personalized Project Reference</b>, due at session
+                53: four code segments from your own program.{" "}
+                <b>With every comment taken out.</b>
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>And One New Thing</h2>
+              <p>
+                The real Create task submits your code <b>twice</b>. The full
+                program <i>with</i> comments, which is required. And the Project
+                Reference, four segments <i>without</i> them.
+              </p>
+              <p class="fragment">
+                <b>Comments left in the Project Reference score zero on the whole
+                Create task</b>, including the written answers you give in May. That
+                is 30% of the exam, lost to a copy-and-paste habit. This is where
+                you rehearse it for 15 points instead.
+              </p>
+            </section>
+
+            <section>
+              <h2>Session 53</h2>
+              <p>
+                The quarter checkpoint first: exam format, 30 minutes.
+              </p>
+              <p class="fragment">
+                Then a <b>gallery walk</b>: everyone runs their program at their
+                own computer, half the room walks around while the other half
+                demonstrates, then you swap.
+              </p>
+            </section>
+
+            <section>
+              <h2>Today&#39;s Objectives</h2>
+              <ul>
+                <li>Scoping a six-session project against your own Build 1 experience</li>
+                <li>Naming, in advance, what you will cut first</li>
+                <li>Planning session by session rather than as one block of time</li>
+                <li>Identifying which of your methods meets requirement 4</li>
+              </ul>
+            </section>
+
+            <section>
+              <h2>Key Terms</h2>
+              <div class="text-start">
+                <dl>
+                  <dt>Personalized Project Reference</dt>
+                  <dd>
+                    Four code segments from your program, submitted with the Create
+                    task, with no comments.
+                  </dd>
+                  <dt>Gallery walk</dt>
+                  <dd>
+                    Everyone runs their program; half the room walks around while
+                    half demonstrates, then they swap.
+                  </dd>
+                </dl>
+              </div>
+            </section>
+          </Presentation>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Requirements -->
+        <section id="requirements">
+          <h2>All Six Requirements</h2>
+
+          <p>
+            Two are imposed and all six are on the rubric. These are the Create
+            task&#39;s own requirements, and they will not change in Quarter 3. It is
+            written for every language, so it says <i>list</i> where C# has an
+            array and <i>procedure</i> where C# has a method.
+          </p>
+
+          <ol>
+            <li class="mb-2">
+              <b>Input.</b> Your program asks for something and uses the answer:{" "}
+              <code>Console.ReadLine()</code> in the console, or a key check such as{" "}
+              <code>Raylib.IsKeyPressed</code> in Raylib.
+            </li>
+            <li class="mb-2">
+              <b>An array that stores data and that the program needs.</b>{" "}
+              <i>Imposed.</i> The test is deletion: remove it and the program
+              should break.
+            </li>
+            <li class="mb-2">
+              <b>A method you wrote, with a name, a return type if it needs one,
+              and a parameter that affects what it does.</b> <i>Imposed.</i>
+            </li>
+            <li class="mb-2">
+              <b>An algorithm with sequencing, selection and iteration inside that
+              method&#39;s body.</b> Checked for everyone at session 50.
+            </li>
+            <li class="mb-2">
+              <b>Calls to that method.</b> If it is never called, C# warns you
+              with <code>CS8321</code>, the warning from Activity 2.1.
+            </li>
+            <li class="mb-2">
+              <b>Output based on the input and what the program does.</b> Text,
+              pictures, or sound.
+            </li>
+          </ol>
+
+          <p>
+            Requirements 5 and 6 arrive almost free if the rest are real. They are
+            on the rubric anyway, because a method that is never called is a method
+            you did not need.
+          </p>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Requirement 4 -->
+        <section id="requirement-four">
+          <h2>Requirement 4, and Why It Gets Checked Twice</h2>
+
+          <p>
+            This is the requirement that a program meets <i>somewhere</i> and
+            misses <i>inside the method</i>. Build 1 drilled it and you cleared it.
+            That is exactly why it is worth checking again: a student who got away
+            with it once assumes it is handled.
+          </p>
+
+          <Code
+            code={ReqFourShape}
+            frame="code"
+            lang="csharp"
+            title="The shape: everything between one method's braces"
+            class="mt-3"
+          />
+
+          <p class="mt-3">
+            A statement that just runs, a loop, and a decision, all between the
+            braces of a method that takes a parameter. The bodies are left out on
+            purpose; your program is yours.
+          </p>
+
+          <p>
+            <b>At session 50 you will put a finger on your method&#39;s opening and
+            closing braces and name the three structures between them.</b> If one
+            is missing, you restructure that session.{" "}
+            <a href="/courses/ap-csp/unit-3/ex-sample-project#nearmiss">The sample
+            project&#39;s near miss</a> is this check, already worked.
+          </p>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Size -->
+        <section id="size">
+          <h2>How Big Is Six Sessions?</h2>
+
+          <p>
+            Build 1&#39;s rule was that a person could use the finished thing in
+            under two minutes. There is no rule like that here, because the limit
+            has changed shape. Here is the honest guidance. A six-session project is
+            roughly a two-session project with:
+          </p>
+
+          <ul>
+            <li>a second thing it can do, chosen by the user;</li>
+            <li>data that lasts the whole run, rather than one answer;</li>
+            <li>output somebody would actually want to look at;</li>
+            <li><b>and three sessions of finding out what is wrong with it.</b></li>
+          </ul>
+
+          <p>
+            That last line is not padding. It is what usually happens, and plans
+            that do not budget for it are the ones that get cut in half at session
+            51.
+          </p>
+
+          <h3 class="mt-4">If You Want a Starting Point</h3>
+
+          <p>
+            You do not have to use one of these. They are here so nobody spends
+            session 47 staring at a blank page.
+          </p>
+
+          <ul>
+            <li>
+              <b>A study planner.</b> Add subjects with a time cost, then ask it what
+              fits in the hours you have tonight. This was Build 1&#39;s
+              over-scoped example; at six sessions it is about right.
+            </li>
+            <li>
+              <b>A quiz</b> that keeps score across rounds and tells you which
+              category you are weakest in.
+            </li>
+            <li>
+              <b>A budget tracker.</b> Log spending against categories, then report
+              by category, with a warning when one goes over.
+            </li>
+            <li>
+              <b>A team drafter.</b> Players with ratings, split into balanced teams,
+              with the difference between the teams reported.
+            </li>
+            <li>
+              <b>Raylib:</b> a drawing tool where keys place shapes from a palette
+              you can cycle through, with an undo.
+            </li>
+            <li>
+              <b>Raylib:</b> a dashboard for a dataset you care about, with more than
+              one view of it. Lab 11&#39;s win chart is a starting point.
+            </li>
+          </ul>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Session 47 -->
+        <section id="gate">
+          <h2>Session 47: The Gate</h2>
+
+          <p>
+            <b>No code until your plan is approved.</b> Same rule as Build 1, and the
+            plan is longer this time.
+          </p>
+
+          <Code
+            code={GateForm}
+            frame="code"
+            lang="txt"
+            title="The Build 2 plan"
+            showLineNumbers={false}
+            class="mt-3"
+          />
+
+          <p class="mt-3">Two parts of that are new, and both matter more than the idea.</p>
+
+          <ul>
+            <li>
+              <b>The session-by-session plan.</b> Six lines, and not &ldquo;build the
+              main part&rdquo;: something you could be held to. This is the first
+              time you have had to plan <i>duration</i> rather than size.
+            </li>
+            <li>
+              <b>The line naming what you will cut first.</b> Everybody cut something
+              at Build 1. Deciding now, calmly, is worth more than deciding at
+              session 51 with a broken program.
+            </li>
+          </ul>
+
+          <p>
+            <b>Expect to be asked about Build 1.</b> What did you drop, and what is
+            different about this plan? A plan that ignores what happened last time
+            is not a plan; it is hope.
+          </p>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Sessions 48-52 -->
+        <section id="build">
+          <h2>Sessions 48&ndash;52: The Build</h2>
+
+          <p>
+            Five sessions of work. Two things happen inside them that are not just
+            &ldquo;keep going.&rdquo;
+          </p>
+
+          <h3 class="mt-4">Session 50: The Requirement 4 Audit</h3>
+
+          <p>
+            Everyone gets checked. Point at your method&#39;s braces and name the
+            statement that just runs, the loop, and the <code>if</code> between
+            them. If one is missing you restructure that session, which is why the
+            check is at 50 and not at 52.
+          </p>
+
+          <h3 class="mt-4">Every Session: The Day-Four Problem</h3>
+
+          <p>
+            You will come back to code you have not read for days.{" "}
+            <b>Spend the first three minutes of each session reading what you wrote
+            last time, before you type anything.</b> It feels like a waste. It is
+            the cheapest three minutes in the block.
+          </p>
+
+          <p>
+            <b>And before you leave, write down what you were in the middle of</b>,
+            in one line, as a comment at the top of your program. Future you will
+            have forgotten.
+          </p>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Practice PPR -->
+        <section id="ppr">
+          <h2>The Practice Project Reference</h2>
+
+          <p>
+            <b>Homework, assigned at session 50 and due at session 53.</b> Four code
+            segments copied from your own program:
+          </p>
+
+          <Code
+            code={PprSegments}
+            frame="code"
+            lang="txt"
+            title="The four segments"
+            showLineNumbers={false}
+            class="mt-3"
+          />
+
+          <p class="mt-3"><b>And every comment taken out.</b></p>
+
+          <div class="row g-3 my-4">
+            <div class="col-md-6">
+              <Code code={Commented} frame="code" lang="csharp" title="In your program: fine" showLineNumbers={false} />
+            </div>
+            <div class="col-md-6">
+              <Code code={Stripped} frame="code" lang="csharp" title="In the Project Reference: required" showLineNumbers={false} />
+            </div>
+          </div>
+
+          <p>
+            That includes comments at the end of a line, like{" "}
+            <code>// below the line</code>, and <code>/* */</code> blocks. Keep the
+            code exactly as it is otherwise.
+          </p>
+
+          <h3 class="mt-4">Why You Are Practicing This Now</h3>
+
+          <p>
+            In Quarter 3 the Create task submits your code twice. The full program
+            goes in <b>with</b> comments, and comments are required there, to say
+            where any code you did not write came from. The Project Reference is
+            these four segments <b>with no comments at all</b>.
+          </p>
+
+          <p>
+            <b>Leaving comments in the Project Reference scores zero on the entire
+            Create task</b>, including the written answers you give in May. It is
+            30% of your exam grade, lost to a copy-and-paste habit.
+          </p>
+
+          <p>
+            <b>There is a second way to score zero, and it is a deadline.</b> If the
+            Project Reference is not submitted as final on time, you answer the
+            written questions without it: four questions about your own program,
+            from memory.
+          </p>
+
+          <p>
+            Both are worth rehearsing on something that costs 15 points instead of
+            30% of an exam. That is what this is.
+          </p>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Session 53 -->
+        <section id="gallery">
+          <h2>Session 53: Checkpoint, Then the Gallery Walk</h2>
+
+          <p>
+            The quarter checkpoint first: 30 minutes, exam format. Then 20 minutes
+            of sharing.
+          </p>
+
+          <p>
+            <b>It is a gallery walk, not presentations.</b> Everyone runs their
+            program at their own computer. Half the room walks around while half
+            demonstrates, then you swap. Twenty-five presentations do not fit in
+            twenty minutes, and most of the room stops watching by the sixth.
+          </p>
+
+          <p>
+            <b>When you are walking around, ask two questions at every
+            computer:</b> what is the array for, and which method is the one that
+            counts? You will answer both about your own program in Quarter 3, and
+            hearing twenty-four other answers first is worth more than
+            demonstrating once.
+          </p>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Rubric -->
+        <section id="rubric">
+          <h2>Rubric</h2>
+
+          <div class="table-responsive">
+            <table class="table table-dark table-striped align-middle">
+              <thead>
+                <tr>
+                  <th>What</th>
+                  <th class="text-end">Points</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Plan approved at the session 47 gate, with a session-by-session plan and a named first cut</td>
+                  <td class="text-end">10</td>
+                </tr>
+                <tr>
+                  <td>Input: the program asks for something and uses the answer</td>
+                  <td class="text-end">5</td>
+                </tr>
+                <tr>
+                  <td>An array the program actually needs</td>
+                  <td class="text-end">10</td>
+                </tr>
+                <tr>
+                  <td>A method you wrote, with a parameter that changes what it does</td>
+                  <td class="text-end">15</td>
+                </tr>
+                <tr>
+                  <td>Sequencing, selection and iteration inside that method&#39;s body</td>
+                  <td class="text-end">15</td>
+                </tr>
+                <tr>
+                  <td>Calls to that method</td>
+                  <td class="text-end">5</td>
+                </tr>
+                <tr>
+                  <td>Output based on the input and the functionality</td>
+                  <td class="text-end">5</td>
+                </tr>
+                <tr>
+                  <td>Sustained work across the block, including the session 50 audit</td>
+                  <td class="text-end">10</td>
+                </tr>
+                <tr>
+                  <td>Practice Project Reference: four segments, comments removed, on time</td>
+                  <td class="text-end">15</td>
+                </tr>
+                <tr>
+                  <td>Gallery walk: ran your program and answered both questions</td>
+                  <td class="text-end">10</td>
+                </tr>
+                <tr>
+                  <td><b>Total</b></td>
+                  <td class="text-end"><b>100</b></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>
+            <b>Same omission as Build 1:</b> nothing on this list scores how
+            ambitious the idea was, or whether everything you planned got finished.
+            A project that got cut back to its named first cut, and works, loses
+            nothing here.
+          </p>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Submit -->
+        <section id="submit">
+          <h2>Submit</h2>
+
+          <p>Submit four things to the dropbox:</p>
+
+          <ol>
+            <li>Your session 47 plan, as approved on the day.</li>
+            <li>Your program, <b>with</b> comments.</li>
+            <li>
+              Your practice Project Reference: four segments, <b>no comments</b>.
+            </li>
+            <li>
+              One line naming your method and its parameter, so your teacher knows
+              which one to check requirement 4 against.
+            </li>
+          </ol>
+
+          <p>
+            <b>Items 2 and 3 contain the same code and must differ in exactly one
+            way.</b> If you can hand those in correctly here, the Quarter 3 version
+            is a formality.
+          </p>
+
+          <h1
+            class="text-center mt-5 text-sn-theme border border-primary slow-flash"
+          >
+            Build Complete
+          </h1>
+        </section>
+      </div>
+    </div>
+  </div>
+</Layout>

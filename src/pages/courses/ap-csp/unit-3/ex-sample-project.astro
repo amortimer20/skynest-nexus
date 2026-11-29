@@ -1,0 +1,428 @@
+---
+import Divider from "../../../../components/ui/Divider.astro";
+import Layout from "../../../../layouts/Layout.astro";
+import { Code } from "astro-expressive-code/components";
+
+//#region CodeSnippets
+const Program = `Console.Write("How many classes? ");
+int howMany = int.Parse(Console.ReadLine());
+
+string[] classNames = new string[howMany];
+int[] averages = new int[howMany];
+
+for (int i = 0; i < howMany; i++)
+{
+    Console.Write("Class name: ");
+    classNames[i] = Console.ReadLine();
+    Console.Write("Current average: ");
+    averages[i] = int.Parse(Console.ReadLine());
+}
+
+Console.WriteLine();
+Console.WriteLine("Below 70:");
+int failing = ClassesBelow(70);
+Console.WriteLine($"  {failing} class(es)");
+
+Console.WriteLine();
+Console.WriteLine("Below 80:");
+int shaky = ClassesBelow(80);
+Console.WriteLine($"  {shaky} class(es)");
+
+int ClassesBelow(int cutoff)
+{
+    int count = 0;
+
+    for (int i = 0; i < classNames.Length; i++)
+    {
+        if (averages[i] < cutoff)
+        {
+            Console.WriteLine($"  {classNames[i]} - {averages[i]}");
+            count = count + 1;
+        }
+    }
+
+    return count;
+}`;
+
+const Run = `How many classes? 4
+Class name: Algebra 2
+Current average: 84
+Class name: Chemistry
+Current average: 68
+Class name: US History
+Current average: 77
+Class name: Spanish 3
+Current average: 91
+
+Below 70:
+  Chemistry - 68
+  1 class(es)
+
+Below 80:
+  Chemistry - 68
+  US History - 77
+  2 class(es)`;
+
+const FilledSpec = `Program: Grade Check
+What it does: you type in each class and your current
+average. It tells you which ones are below a cutoff.
+
+Who would use it: me, the night before progress
+reports, to work out which class to worry about first.
+
+Input:      how many classes, then a name and an
+            average for each one
+Array:      classNames and averages, one entry per
+            class. Without them there is nothing to search
+Method:     ClassesBelow, parameter cutoff. Pass 70 and
+            you get one class back; pass 80 and you get two
+Inside it:  the loop ....... over every class
+            the decision ... is this average below cutoff?
+Output:     the classes under the cutoff, and how many`;
+
+const OverScoped = `Program: StudySphere
+What it does: a study planner with accounts, a calendar,
+automatic grade import, reminders, a dashboard and a
+phone app.
+
+Who would use it: every student in the school.
+
+Input:      log in, courses, assignments, due dates ...
+Array:      users, courses, assignments, reminders ...
+Method:     about forty of them
+Inside it:  ...
+Output:     ...
+
+Sessions you have ......... 6 for Build 2, 8 for the
+                            Create task
+Sessions this needs ....... a great many more than 8
+
+Score if it is finished ......... the same as Grade Check
+Score if it is not finished ..... whatever the half-built
+                                  version can prove`;
+
+const NearMiss = `Console.Write("How many classes? ");
+int howMany = int.Parse(Console.ReadLine());
+
+string[] classNames = new string[howMany];
+int[] averages = new int[howMany];
+
+for (int i = 0; i < howMany; i++)
+{
+    Console.Write("Class name: ");
+    classNames[i] = Console.ReadLine();
+    Console.Write("Current average: ");
+    averages[i] = int.Parse(Console.ReadLine());
+}
+
+Console.WriteLine();
+Console.WriteLine("Below 70:");
+int failing = 0;
+
+for (int i = 0; i < classNames.Length; i++)
+{
+    if (IsBelow(averages[i], 70))
+    {
+        Console.WriteLine($"  {classNames[i]} - {averages[i]}");
+        failing = failing + 1;
+    }
+}
+
+Console.WriteLine($"  {failing} class(es)");
+
+Console.WriteLine();
+Console.WriteLine("Below 80:");
+int shaky = 0;
+
+for (int i = 0; i < classNames.Length; i++)
+{
+    if (IsBelow(averages[i], 80))
+    {
+        Console.WriteLine($"  {classNames[i]} - {averages[i]}");
+        shaky = shaky + 1;
+    }
+}
+
+Console.WriteLine($"  {shaky} class(es)");
+
+bool IsBelow(int score, int cutoff)
+{
+    if (score < cutoff)
+    {
+        return true;
+    }
+
+    return false;
+}`;
+//#endregion
+---
+
+<Layout>
+  <div class="container my-4">
+    <div class="row justify-content-center">
+      <div class="col-sm-12 col-md-10">
+        <a href="/courses/ap-csp/unit-2/2-21" class="btn btn-sm btn-outline-light mb-3">
+          <i class="si-arrow-left"></i> Back to Build 2
+        </a>
+
+        <h1>Sample Project: How Small Is Big Enough</h1>
+
+        <h4 class="text-sn-theme">Reference &mdash; Read Before You Scope</h4>
+
+        <Divider variant="8" classes="mb-5" />
+
+        <section id="objective">
+          <h2>Why This Page Exists</h2>
+
+          <p>
+            Read the Create task&#39;s six requirements and it is easy to picture an
+            app: accounts, a database, a dashboard, something with a logo.{" "}
+            <b>The requirements do not ask for that.</b>
+          </p>
+
+          <p>
+            Below is a complete C# program that meets <b>all six</b>. It is{" "}
+            <b class="text-sn-cyan">39 lines</b>, including the blank ones, it took
+            one sitting to write, and somebody could use it in about ninety seconds.
+          </p>
+
+          <p>
+            <b>This is not a template and you cannot hand it in.</b> Work that comes
+            from a teacher&#39;s sample, a curriculum provider&#39;s sample, or a
+            practice task may not be submitted as your own. It is here so you have
+            something to <i>measure against</i>: a floor, not a ceiling, and
+            definitely not a starting file.
+          </p>
+        </section>
+
+        <hr />
+
+        <section id="program">
+          <h2>The Whole Program</h2>
+
+          <Code code={Program} frame="code" lang="csharp" title="Grade Check" />
+
+          <p class="mt-3">
+            <b>That is all of it.</b> Nothing was left out to make it fit on the
+            page.
+          </p>
+        </section>
+
+        <hr />
+
+        <section id="run">
+          <h2>What It Does</h2>
+
+          <Code
+            code={Run}
+            frame="terminal"
+            lang="txt"
+            title="Grade Check"
+            showLineNumbers={false}
+          />
+
+          <p class="mt-3">
+            <b>Look at the two answers.</b> The same method was called twice with a
+            different number and gave back a different list. That is not a nice
+            touch. It is the parameter requirement, made visible.
+          </p>
+        </section>
+
+        <hr />
+
+        <section id="map">
+          <h2>Where Each Requirement Lives</h2>
+
+          <p>
+            The Create task is written for every language, so it says{" "}
+            <i>list</i> where C# has an array and <i>procedure</i> where C# has a
+            method.
+          </p>
+
+          <div class="table-responsive">
+            <table class="table table-dark table-striped align-middle">
+              <thead>
+                <tr>
+                  <th>Requirement</th>
+                  <th>Lines</th>
+                  <th>What satisfies it</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><b>1 Input</b></td>
+                  <td><code>2, 10, 12</code></td>
+                  <td>
+                    Three questions, and every answer ends up in the arrays that
+                    everything else reads
+                  </td>
+                </tr>
+                <tr>
+                  <td><b>2 List</b></td>
+                  <td><code>4&ndash;5, 10, 12</code></td>
+                  <td>
+                    <code>classNames</code> and <code>averages</code>. Delete them
+                    and there is nothing left to search
+                  </td>
+                </tr>
+                <tr>
+                  <td><b>3 Procedure</b></td>
+                  <td><code>25</code></td>
+                  <td>
+                    <code>ClassesBelow(int cutoff)</code>, written by the student,
+                    with a parameter that changes the result
+                  </td>
+                </tr>
+                <tr>
+                  <td><b>4 Algorithm</b></td>
+                  <td><code>26&ndash;39</code></td>
+                  <td>
+                    Sequencing, <b>iteration</b> at line 29, and <b>selection</b> at
+                    line 31: all three <i>inside the method&#39;s body</i>
+                  </td>
+                </tr>
+                <tr>
+                  <td><b>5 Calls</b></td>
+                  <td><code>17, 22</code></td>
+                  <td>Called twice, with different arguments</td>
+                </tr>
+                <tr>
+                  <td><b>6 Output</b></td>
+                  <td><code>18, 23, 33</code></td>
+                  <td>
+                    Depends on what was typed in and on which cutoff was passed
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>
+            <b>Requirement 4 is the one that fails silently</b>, and it is worth
+            saying exactly what it asks: the loop and the decision have to be{" "}
+            <b class="text-sn-cyan">inside the method you wrote</b>. Not somewhere
+            in the program. Inside those braces.
+          </p>
+        </section>
+
+        <hr />
+
+        <section id="proposal">
+          <h2>The Proposal That Produced It</h2>
+
+          <p>
+            This is the planning sheet from the Build 1 gate, filled in for the
+            program above. Notice how little there is to say.
+          </p>
+
+          <Code
+            code={FilledSpec}
+            frame="code"
+            lang="txt"
+            title="Proposal"
+            showLineNumbers={false}
+          />
+        </section>
+
+        <hr />
+
+        <section id="overscoped">
+          <h2>And the Proposal Most People Write First</h2>
+
+          <Code
+            code={OverScoped}
+            frame="code"
+            lang="txt"
+            title="Proposal"
+            showLineNumbers={false}
+          />
+
+          <p class="mt-3">
+            <b>Finished, this scores exactly what Grade Check scores.</b> There is no
+            bonus for ambition. The rubric asks whether an array is there, whether a
+            method is there, and whether the loop and the decision are inside it,
+            and a 39-line program answers yes just as loudly as a 3,000-line one.
+          </p>
+
+          <p>
+            <b>Unfinished, it scores whatever the half-built version can prove</b>,
+            which is usually much less. That is the entire risk, and it is
+            avoidable.
+          </p>
+
+          <p>
+            <b>The honest version of the advice:</b> pick something you could
+            describe to somebody in one sentence, build it until it works, and then,
+            only then, add a second feature if the time is there.
+          </p>
+        </section>
+
+        <hr />
+
+        <section id="nearmiss">
+          <h2>The Version That Loses a Point</h2>
+
+          <p>
+            Here is the same program with the method rewritten. It runs. Given the
+            same answers, it prints{" "}
+            <b>character-for-character the same output</b> as the version above.
+          </p>
+
+          <Code code={NearMiss} frame="code" lang="csharp" title="Grade Check, changed" />
+
+          <p class="mt-3">
+            <b>The loop moved out of the method.</b> <code>IsBelow</code> is a real
+            method, and it does have a parameter that changes what it does, but its
+            body has only a decision. No loop. So{" "}
+            <b class="text-sn-cyan">requirement 4 is not met</b>, and the program you
+            see on screen is identical. The loops that remain are in the main
+            program, which the College Board does not count as yours.
+          </p>
+
+          <p>
+            <b>This is why the requirement fails silently.</b> You cannot catch it
+            by running the program. You catch it by opening the method and looking
+            for all three things between its braces.
+          </p>
+        </section>
+
+        <hr />
+
+        <section id="rules">
+          <h2>What You May and May Not Do With This</h2>
+
+          <ul>
+            <li>
+              <b>Read it, take it apart, and run it.</b> That is what it is for.
+            </li>
+            <li>
+              <b>Use it as a size check.</b> If your plan is more than a few times
+              this big, say so at the gate and cut it down early.
+            </li>
+            <li>
+              <b>Do not submit it, or a lightly edited copy of it.</b> Work taken
+              from a sample and handed in as your own is not your own.
+            </li>
+            <li>
+              <b>Do not pick the same idea.</b> Grade Check is deliberately dull.
+              Yours should be something you actually want.
+            </li>
+          </ul>
+
+          <p>
+            <b>Your program has to be yours.</b> Not because copying is hard to catch,
+            but because on exam day you write about your own code, from memory, with
+            only your Project Reference in front of you. A program you did not write
+            is a program you cannot describe.
+          </p>
+        </section>
+
+        <h1
+          class="text-center mt-5 text-sn-theme border border-primary slow-flash"
+        >
+          Smaller Than You Think
+        </h1>
+      </div>
+    </div>
+  </div>
+</Layout>
