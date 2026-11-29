@@ -1,0 +1,596 @@
+---
+import Presentation from "../../../../components/Presentation.astro";
+import Divider from "../../../../components/ui/Divider.astro";
+import Layout from "../../../../layouts/Layout.astro";
+import { Code } from "astro-expressive-code/components";
+
+//#region CodeSnippets
+const FigureCity = `What people typed into the "city" box:
+  New York
+  new york
+  NY
+  N.Y.
+  New York City
+  new york city`;
+
+const FigureAges = `ages typed into a form:   17  -4  16  999  18  0  17  15
+
+average of every entry          134.8
+average of the possible ones     16.6`;
+
+const FigureSurvey = `A survey of how students get to school.
+  Collected through:  a form on the school website
+  Missing:            anyone without internet at home`;
+
+const FigureMore = `A survey of how students get to school.
+  Collected through:  a form on the school website
+  Missing:            anyone without internet at home
+
+Collect ten times as many responses.
+  Still missing:      the same students`;
+
+const FigureToLower = `string shout = "PePPeRoNi";
+Console.WriteLine(shout.ToLower());
+Console.WriteLine(shout);`;
+
+const FigureToLowerOut = `pepperoni
+PePPeRoNi`;
+
+const Task1 = `string[] votes = { "Pepperoni", "pepperoni", "Cheese", "PEPPERONI", "pep", "cheese", "Peperoni", "plain cheese", "Pepperoni", "Mushroom" };
+string[] spellings = { "pepperoni", "pep", "peperoni", "cheese", "plain cheese", "mushroom" };
+string[] standards = { "Pepperoni", "Pepperoni", "Pepperoni", "Cheese", "Cheese", "Mushroom" };
+string[] cleaned = new string[votes.Length];
+
+for (int i = 0; i < votes.Length; i++)
+{
+    cleaned[i] = Clean(votes[i]);
+    Console.WriteLine($"{votes[i]}  ->  {cleaned[i]}");
+}
+
+Console.WriteLine();
+CountVotes("Pepperoni");
+CountVotes("Cheese");
+
+string Clean(string vote)
+{
+    string lower = vote.ToLower();
+
+    for (int i = 0; i < spellings.Length; i++)
+    {
+        if (lower == spellings[i])
+        {
+            return standards[i];
+        }
+    }
+
+    return vote;
+}
+
+void CountVotes(string topping)
+{
+    int before = 0;
+    int after = 0;
+
+    for (int i = 0; i < votes.Length; i++)
+    {
+        if (votes[i] == topping)
+        {
+            before = before + 1;
+        }
+
+        if (cleaned[i] == topping)
+        {
+            after = after + 1;
+        }
+    }
+
+    Console.WriteLine($"{topping}: {before} before cleaning, {after} after");
+}`;
+
+const Task2 = `int[] times = { 245, 198, -12, 260, 0, 99999, 231, 214 };
+
+double keptTotal = 0;
+int kept = 0;
+double allTotal = 0;
+
+for (int i = 0; i < times.Length; i++)
+{
+    allTotal = allTotal + times[i];
+
+    if (times[i] >= 100 && times[i] <= 1000)
+    {
+        keptTotal = keptTotal + times[i];
+        kept = kept + 1;
+    }
+    else
+    {
+        Console.WriteLine($"  dropped {times[i]}");
+    }
+}
+
+Console.WriteLine();
+Console.WriteLine($"Kept {kept} of {times.Length}");
+Console.WriteLine($"Average of what was kept: {keptTotal / kept:F1} ms");
+Console.WriteLine($"Average if you kept everything: {allTotal / times.Length:F1} ms");`;
+
+const Output1 = `Pepperoni  ->  Pepperoni
+pepperoni  ->  Pepperoni
+Cheese  ->  Cheese
+PEPPERONI  ->  Pepperoni
+pep  ->  Pepperoni
+cheese  ->  Cheese
+Peperoni  ->  Pepperoni
+plain cheese  ->  Cheese
+Pepperoni  ->  Pepperoni
+Mushroom  ->  Mushroom
+
+Pepperoni: 2 before cleaning, 6 after
+Cheese: 1 before cleaning, 3 after`;
+
+const Output2 = `  dropped -12
+  dropped 0
+  dropped 99999
+
+Kept 5 of 8
+Average of what was kept: 229.6 ms
+Average if you kept everything: 12641.9 ms`;
+//#endregion
+---
+
+<Layout>
+  <div class="container my-4">
+    <div class="row justify-content-center">
+      <div class="col-sm-12 col-md-10">
+        <a href="/courses/ap-csp/" class="btn btn-sm btn-outline-light mb-3">
+          <i class="si-arrow-left"></i> Back
+        </a>
+
+        <h1>Activity 2.19: Cleaning, Bias, and Scale</h1>
+        <Divider variant="8" classes="mb-5" />
+
+        <!-- Launch / Concept -->
+        <section id="launch">
+          <Presentation>
+            <section>
+              <h2>Activity 2.19</h2>
+              <h3 class="text-sn-theme">Cleaning, Bias, and Scale</h3>
+            </section>
+
+            <section>
+              <h2>Key Concepts</h2>
+              <p>Cleaning Without Changing the Meaning</p>
+              <p>Invalid Data</p>
+              <p>Bias Comes From How Data Is Collected</p>
+              <p>When One Computer Is Not Enough</p>
+            </section>
+
+            <section>
+              <h2>Activity 2.18 Trusted Its Data</h2>
+              <p>
+                Every taco sale and every survey answer was assumed to be typed
+                correctly and to stand for everyone. <b>Real data almost never
+                earns that trust.</b>
+              </p>
+              <p class="fragment">
+                The College Board: datasets pose challenges{" "}
+                <b>regardless of size</b>. Data that needs cleaning, data that is
+                incomplete, data that is invalid, and sources that have to be
+                combined. Today you meet three of them, and two can be fixed in
+                code.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Open Boxes Make a Mess</h2>
+              <p>
+                A form asked people which city they live in, and gave them a box to
+                type into. <b>How many cities are in this list?</b>
+              </p>
+              <Code
+                code={FigureCity}
+                frame="code"
+                title="Value Trace"
+                lang="txt"
+                showLineNumbers={false}
+              />
+            </section>
+
+            <section data-auto-animate>
+              <h2>Open Boxes Make a Mess</h2>
+              <p>
+                <b>Six spellings, one city.</b> Nobody did anything wrong. People
+                abbreviate, spell and capitalize differently, and an open box lets
+                them.
+              </p>
+              <p class="fragment">
+                To a program, <code>"NY"</code> and <code>"New York"</code> are as
+                different as <code>"NY"</code> and <code>"Boston"</code>. Count the
+                New Yorkers with <code>==</code> and you find one.
+              </p>
+            </section>
+
+            <section>
+              <h2>Cleaning Has Two Halves</h2>
+              <p>
+                The College Board: cleaning data <b>makes the data uniform without
+                changing its meaning</b>.
+              </p>
+              <p class="fragment">
+                <b>Uniform:</b> all six become exactly <code>New York</code>.
+              </p>
+              <p class="fragment">
+                <b>Without changing its meaning:</b> turning <code>Newark</code>{" "}
+                into <code>New York</code> because they look alike is not cleaning.
+                It is damage, and it looks just as tidy.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>One New Tool: ToLower</h2>
+              <p>
+                Capital letters are the commonest mess, so C# has a fix built in.{" "}
+                <code>ToLower()</code> hands back a <b>copy</b> of a string with
+                every letter lowercase. <b>Predict both lines.</b>
+              </p>
+              <Code
+                code={FigureToLower}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                showLineNumbers={false}
+                class="mb-2"
+              />
+              <Code
+                code={FigureToLowerOut}
+                frame="terminal"
+                lang="txt"
+                title="Demo"
+                showLineNumbers={false}
+                class="fragment"
+              />
+            </section>
+
+            <section data-auto-animate>
+              <h2>One New Tool: ToLower</h2>
+              <p>
+                The second line shows the original is untouched.{" "}
+                <code>ToLower()</code> is a method that belongs to the string, so
+                it is written after the string with a dot, the way{" "}
+                <code>numbers.Length</code> belongs to an array.
+              </p>
+              <p class="fragment">
+                <b>Lowercase both sides before comparing</b> and capitals stop
+                mattering, without destroying anyone&#39;s answer.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Some Data Is Just Wrong</h2>
+              <p>
+                <b>Invalid data</b> is an entry that cannot be true, whatever the
+                form says. <b>Predict how far three bad entries can move an
+                average.</b>
+              </p>
+              <Code
+                code={FigureAges}
+                frame="code"
+                title="Value Trace"
+                lang="txt"
+                showLineNumbers={false}
+                class="fragment"
+              />
+            </section>
+
+            <section data-auto-animate>
+              <h2>Some Data Is Just Wrong</h2>
+              <p>
+                Three bad entries out of eight moved the average by{" "}
+                <b>118 years</b>. Nothing crashed and nothing warned anyone.
+              </p>
+              <p class="fragment">
+                <b>But dropping entries is a decision.</b> You chose which ages are
+                possible; someone else&#39;s range would give a different answer. So
+                whenever you drop data, <b>say what you dropped and why</b>.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Now the One Code Cannot Fix</h2>
+              <Code
+                code={FigureSurvey}
+                frame="code"
+                title="Value Trace"
+                lang="txt"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                Every answer the survey got is accurate.{" "}
+                <b>The problem is the answers it never got.</b> The students it
+                missed may well travel to school differently.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Now the One Code Cannot Fix</h2>
+              <Code
+                code={FigureMore}
+                frame="code"
+                title="Value Trace"
+                lang="txt"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                The College Board: <b>bias is often created by the type or source
+                of the data collected</b>, and <b>bias is not eliminated by simply
+                collecting more data</b>. Ten times as much of the same gap is the
+                same gap.
+              </p>
+            </section>
+
+            <section>
+              <h2>You Have Seen This Before</h2>
+              <p>
+                <code>mcq-12</code>&#39;s Question 6: a hiring tool trained on a
+                company&#39;s past hiring records.
+              </p>
+              <p class="fragment">
+                The records were accurate. <b>The pattern in them was the
+                problem</b>, and ten more years of records would have taught the
+                tool the same pattern more firmly. The fix is in{" "}
+                <i>how</i> data is collected, not how much.
+              </p>
+            </section>
+
+            <section>
+              <h2>Size Changes What You Can Learn</h2>
+              <p>
+                The College Board: <b>the size of a dataset affects how much
+                information can be extracted from it</b>. Six survey answers
+                cannot show a pattern that six thousand can.
+              </p>
+              <p class="fragment">
+                But a dataset can grow too large for one computer to process. Then
+                the work is shared across many computers at once, a{" "}
+                <b>parallel system</b>. <b>Scalability</b> is whether a system keeps
+                up as its data grows. Quarter 3 covers parallel computing
+                properly.
+              </p>
+            </section>
+
+            <section>
+              <h2>Today&#39;s Objectives</h2>
+              <ul>
+                <li>Cleaning data to make it uniform without changing its meaning</li>
+                <li>Filtering invalid entries, and reporting what was dropped</li>
+                <li>Explaining that bias comes from the type or source of data collected</li>
+                <li>Explaining why more data does not remove bias</li>
+              </ul>
+            </section>
+
+            <section>
+              <h2>Key Terms</h2>
+              <div class="text-start">
+                <dl>
+                  <dt>Cleaning data</dt>
+                  <dd>Making data uniform without changing its meaning.</dd>
+                  <dt>Invalid data</dt>
+                  <dd>An entry that cannot be true, whatever the source says.</dd>
+                  <dt>Bias</dt>
+                  <dd>
+                    A problem created by the type or source of the data collected.
+                    Collecting more of it does not fix it.
+                  </dd>
+                  <dt>Scalability</dt>
+                  <dd>Whether a system can keep up as its data grows.</dd>
+                </dl>
+              </div>
+            </section>
+          </Presentation>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Build -->
+        <section id="build">
+          <h2>Build</h2>
+
+          <p>
+            The student council has put you in charge of the data for Spirit Week.
+            Two jobs need code and one needs judgment. Tasks 1 and 2 are separate
+            programs, so start a new file for each.
+          </p>
+
+          <div class="alert alert-secondary" role="note">
+            <p class="mb-0">
+              <b class="text-sn-theme">How to read the code blocks.</b> Each code
+              block shows a <b>whole program, from line 1</b>.
+            </p>
+          </div>
+
+          <hr class="my-4" />
+
+          <h3>Task 1: The Pizza Poll</h3>
+          <ul>
+            <li>
+              The council asked students to type their favorite pizza topping into
+              an open box, and the pizza order depends on the count. Write{" "}
+              <b class="text-sn-theme">2-19-pizza-poll</b> and run it.
+            </li>
+            <li>
+              <code>spellings</code> and <code>standards</code> are parallel
+              arrays, like Activity 1.26&#39;s: <code>spellings[2]</code> is a
+              lowercase way people wrote a topping, and <code>standards[2]</code>{" "}
+              is the clean name it stands for. <code>Clean</code> lowercases a
+              vote, looks it up, and returns the clean name. A vote it does not
+              recognize comes back as it was typed.
+            </li>
+            <li>
+              Pepperoni goes from 2 votes to 6. <b>Nothing was miscounted
+              before.</b> Explain what was wrong with the first count.
+            </li>
+            <li>
+              Add the vote <code>"Peppironi"</code> to <code>votes</code> and run
+              it. It is not cleaned. <b>Fix it without touching{" "}
+              <code>Clean</code></b>, and say which two arrays you changed.
+            </li>
+            <li>
+              Someone suggests adding <code>"pepper"</code> to the pepperoni
+              spellings. Explain why that is damage, not cleaning.
+            </li>
+          </ul>
+
+          <Code code={Task1} frame="code" lang="csharp" title="2-19-pizza-poll" />
+
+          <hr class="my-4" />
+
+          <h3>Task 2: The Reaction-Time Booth</h3>
+          <ul>
+            <li>
+              A Spirit Week booth timed how fast students could hit a button when
+              a light came on, in milliseconds (thousandths of a second). The
+              booth&#39;s computer glitched a few times. Write{" "}
+              <b class="text-sn-theme">2-19-reaction-times</b> and run it.
+            </li>
+            <li>
+              The loop adds every time to <code>allTotal</code>, but only times
+              from 100 to 1000 to <code>keptTotal</code>, and prints the ones it
+              drops. The totals are <code>double</code> so the averages keep their
+              decimals.
+            </li>
+            <li>
+              <b>Record both averages</b>, and say which one you would put on the
+              Spirit Week poster.
+            </li>
+            <li>
+              <b>You chose 100 to 1000.</b> Name a real person whose real time the
+              filter would throw away, and say whether that changes your range.
+            </li>
+          </ul>
+
+          <Code code={Task2} frame="code" lang="csharp" title="2-19-reaction-times" />
+
+          <hr class="my-4" />
+
+          <h3>Task 3: The Survey You Cannot Code Away</h3>
+          <ul>
+            <li>
+              <b>No code for this one.</b> A game studio wants to know how hard to
+              make its next game, so it posts a survey in its own chat server and
+              collects 400 answers.
+            </li>
+            <li>
+              <b>(a)</b> List at least four groups of players whose answers would
+              be missing or under-counted, and say why for each.{" "}
+              <b>(b)</b> Pick one group. What would the survey conclude, and how
+              would that conclusion be wrong?{" "}
+              <b>(c)</b> The studio collects 4,000 answers the same way. Why does
+              that not fix it?{" "}
+              <b>(d)</b> Describe one change to <i>how</i> the data is collected
+              that would actually help. Not more data: different collection.
+            </li>
+          </ul>
+
+          <hr class="my-4" />
+
+          <h3>Challenge (Optional): Spaces Count Too</h3>
+          <ul>
+            <li>
+              Add the vote <code>" cheese "</code>, with a space at each end. It is
+              not cleaned, and it is hard to see why.
+            </li>
+            <li>
+              C# has <code>Trim()</code>, which works like <code>ToLower()</code>{" "}
+              but hands back a copy with spaces removed from both ends. Use it in{" "}
+              <code>Clean</code> so the vote cleans, and explain why an invisible
+              difference is the hardest kind of mess to spot.
+            </li>
+          </ul>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Checkpoint -->
+        <section id="checkpoint">
+          <h2>Checkpoint</h2>
+
+          <p>Task 1, before you add any votes, prints exactly this.</p>
+
+          <Code
+            code={Output1}
+            frame="terminal"
+            lang="txt"
+            showLineNumbers={false}
+            title="Task 1"
+          />
+
+          <p class="mt-4">And Task 2 prints exactly this.</p>
+
+          <Code
+            code={Output2}
+            frame="terminal"
+            lang="txt"
+            showLineNumbers={false}
+            title="Task 2"
+          />
+
+          <ul class="mt-4">
+            <li>Peppironi cleans to Pepperoni, and <code>Clean</code> is unchanged</li>
+            <li>You recorded both averages and chose one for the poster</li>
+            <li>You answered all four parts of Task 3, and part (d) changes how, not how much</li>
+          </ul>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Reflection -->
+        <section id="reflection">
+          <h2>Reflection</h2>
+
+          <p>Answer the following questions before submitting your work.</p>
+
+          <ol>
+            <li>
+              Cleaning makes data uniform <i>without changing its meaning</i>.
+              Describe a change that makes data uniform and <b>does</b> change its
+              meaning.
+            </li>
+            <li>
+              Task 2&#39;s bad entries moved the average by more than twelve
+              seconds and produced no error. Why does that make invalid data more
+              dangerous than data that crashes your program?
+            </li>
+            <li>
+              More data fixes a dataset that is too small. It does not fix one that
+              is biased. Explain the difference between those two problems.
+            </li>
+          </ol>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Submit -->
+        <section id="submit">
+          <h2>Submit</h2>
+
+          <p>Submit four things to the dropbox:</p>
+
+          <ol>
+            <li>
+              Your <b class="text-sn-theme">2-19-pizza-poll</b> and{" "}
+              <b class="text-sn-theme">2-19-reaction-times</b> program files.
+            </li>
+            <li>Your Task 1 and Task 2 answers.</li>
+            <li>Your four Task 3 answers.</li>
+            <li>Your three reflection answers.</li>
+          </ol>
+
+          <h1
+            class="text-center mt-5 text-sn-theme border border-primary slow-flash"
+          >
+            Activity Complete
+          </h1>
+        </section>
+      </div>
+    </div>
+  </div>
+</Layout>

@@ -1,0 +1,571 @@
+---
+import Presentation from "../../../../components/Presentation.astro";
+import Divider from "../../../../components/ui/Divider.astro";
+import Layout from "../../../../layouts/Layout.astro";
+import { Image } from "astro:assets";
+import HonestImage from "../../../../assets/courses/ap-csp/img/lab-2-20-honest.png";
+import TargetImage from "../../../../assets/courses/ap-csp/img/lab-2-20-target.png";
+import { Code } from "astro-expressive-code/components";
+
+//#region CodeSnippets
+const FigureScores = `quiz average, five class periods
+
+P1  82    P2  79    P3  84    P4  81    P5  80`;
+
+const FigureFromZero = `counting from 0
+
+P1  82  ####################
+P2  79  ###################
+P3  84  ####################
+P4  81  ###################
+P5  80  ###################`;
+
+const FigureFrom75 = `counting from 75
+
+P1  82  ################
+P2  79  #########
+P3  84  ####################
+P4  81  #############
+P5  80  ###########`;
+
+const FigureHeight = `height = (value - baseline) * 140 / (biggest - baseline)
+
+baseline 0     a bar's height is its share of the biggest value
+baseline 380   a bar's height is its share of the part above 380`;
+
+const Task1 = `#:package Raylib-cs@8.0.0
+
+using Raylib_cs;
+
+string[] heroes = { "Knight", "Archer", "Mage", "Rogue", "Bard" };
+int[] wins = { 412, 388, 401, 455, 423 };
+
+Raylib.InitWindow(800, 460, "Win Chart");
+Raylib.SetTargetFPS(60);
+
+while (!Raylib.WindowShouldClose())
+{
+    Raylib.BeginDrawing();
+    Raylib.ClearBackground(new Color(24, 26, 34, 255));
+
+    DrawChart(0, 10, "Wins, counting from 0");
+
+    Raylib.EndDrawing();
+}
+
+Raylib.CloseWindow();
+
+void DrawChart(int baseline, int top, string title)
+{
+    int biggest = 0;
+
+    for (int i = 0; i < wins.Length; i++)
+    {
+        if (wins[i] > biggest)
+        {
+            biggest = wins[i];
+        }
+    }
+
+    Raylib.DrawText(title, 60, top, 20, Color.White);
+
+    for (int i = 0; i < wins.Length; i++)
+    {
+        int height = (wins[i] - baseline) * 140 / (biggest - baseline);
+        int x = 60 + i * 140;
+
+        Raylib.DrawRectangle(x, top + 170 - height, 100, height, Color.SkyBlue);
+        Raylib.DrawText(heroes[i], x, top + 176, 16, Color.LightGray);
+        Raylib.DrawText($"{wins[i]}", x, top + 194, 16, Color.LightGray);
+    }
+}`;
+
+const Task2 = `#:package Raylib-cs@8.0.0
+
+using Raylib_cs;
+
+string[] heroes = { "Knight", "Archer", "Mage", "Rogue", "Bard" };
+int[] wins = { 412, 388, 401, 455, 423 };
+
+Raylib.InitWindow(800, 460, "Win Chart");
+Raylib.SetTargetFPS(60);
+
+while (!Raylib.WindowShouldClose())
+{
+    Raylib.BeginDrawing();
+    Raylib.ClearBackground(new Color(24, 26, 34, 255));
+
+    DrawChart(0, 10, "Wins, counting from 0");
+    DrawChart(380, 240, "Wins, counting from 380");
+
+    Raylib.EndDrawing();
+}
+
+Raylib.CloseWindow();
+
+void DrawChart(int baseline, int top, string title)
+{
+    int biggest = 0;
+
+    for (int i = 0; i < wins.Length; i++)
+    {
+        if (wins[i] > biggest)
+        {
+            biggest = wins[i];
+        }
+    }
+
+    Raylib.DrawText(title, 60, top, 20, Color.White);
+
+    for (int i = 0; i < wins.Length; i++)
+    {
+        int height = (wins[i] - baseline) * 140 / (biggest - baseline);
+        int x = 60 + i * 140;
+
+        Raylib.DrawRectangle(x, top + 170 - height, 100, height, Color.SkyBlue);
+        Raylib.DrawText(heroes[i], x, top + 176, 16, Color.LightGray);
+        Raylib.DrawText($"{wins[i]}", x, top + 194, 16, Color.LightGray);
+    }
+}`;
+//#endregion
+---
+
+<Layout>
+  <div class="container my-4">
+    <div class="row justify-content-center">
+      <div class="col-sm-12 col-md-10">
+        <a href="/courses/ap-csp/" class="btn btn-sm btn-outline-light mb-3">
+          <i class="si-arrow-left"></i> Back
+        </a>
+
+        <h1>Activity 2.20: Raylib Lab 11 &mdash; Visualizing a Dataset</h1>
+        <Divider variant="8" classes="mb-5" />
+
+        <!-- Target -->
+        <section id="target">
+          <h2>What You&#39;re Building</h2>
+
+          <p>
+            By the end of <b>Task 2</b> you have two charts of the{" "}
+            <b>same five numbers</b>: how many matches each hero in a game has
+            won. In the top chart the heroes look evenly matched. In the bottom
+            one, Rogue looks like it wins ten times as often as Archer.
+          </p>
+
+          <div class="text-center my-4">
+            <Image
+              src={TargetImage}
+              alt="Two bar charts of the same five win counts for Knight, Archer, Mage, Rogue and Bard. Counting from 0, the bars are nearly the same height. Counting from 380, Rogue's bar towers over Archer's."
+              width={560}
+              class="img-fluid rounded"
+            />
+            <p class="text-body-secondary mt-2 mb-0">Task 2: one dataset, two stories</p>
+          </div>
+
+          <p>
+            <b>Neither chart is lying.</b> Every bar is the right height for its
+            own scale, and every bar has its real number under it. One number in
+            one line of code separates them.
+          </p>
+
+          <p class="text-body-secondary">
+            <b>Task 3 is not shown.</b> That one is yours to work out.
+          </p>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Launch / Concept -->
+        <section id="launch">
+          <Presentation>
+            <section>
+              <h2>Raylib Lab 11</h2>
+              <h3 class="text-sn-theme">Visualizing a Dataset</h3>
+            </section>
+
+            <section>
+              <h2>Key Concepts</h2>
+              <p>A Chart Is a Program</p>
+              <p>The Baseline Decides the Story</p>
+              <p>True Bars, False Impressions</p>
+              <p>How to Read Someone Else&#39;s Chart</p>
+            </section>
+
+            <section>
+              <h2>The Last Step With Data Is Showing It</h2>
+              <p>
+                Activity 2.18 turned data into information. Activity 2.19 cleaned
+                it first. <b>Today you show someone what you found</b>, as a chart.
+              </p>
+              <p class="fragment">
+                The College Board lists the ways programs process data: transforming
+                every element, filtering, combining and comparing, and{" "}
+                <b>visualizing</b>. A chart does the first and last at once: it
+                transforms every number into a bar height, then draws it.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Five Numbers</h2>
+              <p>
+                A teacher&#39;s quiz averages across five class periods.{" "}
+                <b>Is any period doing much better than the others?</b>
+              </p>
+              <Code
+                code={FigureScores}
+                frame="code"
+                title="Value Trace"
+                lang="txt"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                Not really. The best is 84 and the worst is 79. It is a steady
+                week.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Five Numbers</h2>
+              <p>Draw them as bars that start counting at 0.</p>
+              <Code
+                code={FigureFromZero}
+                frame="code"
+                title="Value Trace"
+                lang="txt"
+                showLineNumbers={false}
+              />
+              <p class="fragment">The picture agrees with the numbers.</p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Five Numbers</h2>
+              <p>Now start counting at 75. Same numbers, same labels.</p>
+              <Code
+                code={FigureFrom75}
+                frame="code"
+                title="Value Trace"
+                lang="txt"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                <b>Period 2 now looks like it is failing.</b> Its bar is half of
+                Period 3&#39;s, though its score is 5 points lower out of 84.
+              </p>
+            </section>
+
+            <section>
+              <h2>The Baseline Is a Choice</h2>
+              <p>
+                A chart&#39;s <b>baseline</b> is the value its bars start counting
+                from. Starting at 75 cut off the bottom 75 points of every bar,
+                which is the part they all share.
+              </p>
+              <p class="fragment">
+                What is left is only the <b>differences</b>, so small differences
+                look huge. Sometimes that is exactly what you want to show. It must
+                never be a surprise to the reader.
+              </p>
+            </section>
+
+            <section>
+              <h2>A Chart Can Mislead With Only True Numbers</h2>
+              <p>
+                Every bar in the second chart has the right height for its scale.
+                Every score is printed next to its bar.
+              </p>
+              <p class="fragment">
+                <b>The numbers are true and the impression is false.</b> Most
+                readers look at the shapes, not the labels, and the shape says
+                Period 2 is failing.
+              </p>
+            </section>
+
+            <section>
+              <h2>Three Activities, One Lesson</h2>
+              <p>
+                <b>2.16:</b> every sample was measured correctly, and three samples
+                hid the shape of the wave.
+              </p>
+              <p class="fragment">
+                <b>2.19:</b> every survey answer was accurate, and the survey was
+                still biased.
+              </p>
+              <p class="fragment">
+                <b>Today:</b> every bar is the right height, and the chart still
+                misleads. <b>Correct data is not the same as a correct
+                conclusion.</b>
+              </p>
+            </section>
+
+            <section>
+              <h2>So Read Charts Like This</h2>
+              <ul>
+                <li class="fragment"><b>Where does the axis start?</b> Look for the baseline before the bars.</li>
+                <li class="fragment"><b>What is not plotted?</b> Missing years, missing groups.</li>
+                <li class="fragment"><b>Who chose the range, and what did they want you to think?</b></li>
+              </ul>
+            </section>
+
+            <section>
+              <h2>Today&#39;s Objectives</h2>
+              <ul>
+                <li>Writing a program that turns a dataset into a chart</li>
+                <li>Using a parameter to change the chart&#39;s baseline</li>
+                <li>Explaining how a chart can mislead without a single wrong value</li>
+                <li>Naming what to check before believing someone else&#39;s chart</li>
+              </ul>
+            </section>
+
+            <section>
+              <h2>Key Terms</h2>
+              <div class="text-start">
+                <dl>
+                  <dt>Visualization</dt>
+                  <dd>
+                    A chart, graph or other picture used to communicate what was
+                    found in data.
+                  </dd>
+                  <dt>Baseline</dt>
+                  <dd>
+                    The value an axis starts counting from. Choosing it is a
+                    decision, not a fact.
+                  </dd>
+                </dl>
+              </div>
+            </section>
+          </Presentation>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Build -->
+        <section id="build">
+          <h2>Build</h2>
+
+          <p>
+            The game studio&#39;s balance team is arguing about whether the Rogue
+            hero is too strong, and they want a chart for tomorrow&#39;s meeting.
+            Create a new Raylib program named{" "}
+            <b class="text-sn-theme">2-20-win-chart</b>.
+          </p>
+
+          <div class="alert alert-secondary" role="note">
+            <p class="mb-2">
+              <b class="text-sn-theme">How to read the code blocks.</b> Each
+              task&#39;s code block shows your{" "}
+              <b>whole program, from line 1</b>, as it should look when that
+              task is finished.
+            </p>
+            <p class="mb-0">
+              The green lines marked with a <b>+</b> are the ones you add or
+              change for that task &mdash; everything else is already in your
+              file. Do not type the <b>+</b> sign.
+            </p>
+          </div>
+
+          <div class="alert alert-secondary" role="note">
+            <p class="mb-0">
+              <b class="text-sn-theme">This lab needs the workspace</b>, not
+              Juicemind.{" "}
+              <b>Close the window to end the program.</b> Escape works too.
+            </p>
+          </div>
+
+          <hr class="my-4" />
+
+          <h3>Task 1: One Honest Chart</h3>
+          <ul>
+            <li>
+              <code>DrawChart</code> first finds the biggest win count, then draws
+              one bar per hero. Every bar is up to 140 pixels tall, and its height
+              is worked out by this line:
+            </li>
+          </ul>
+
+          <Code
+            code={FigureHeight}
+            frame="code"
+            lang="txt"
+            title="Value Trace"
+            showLineNumbers={false}
+          />
+
+          <ul class="mt-3">
+            <li>
+              The multiplication comes before the division on purpose. In integer
+              division, <code>412 / 455</code> is 0, so dividing first would make
+              every bar but the biggest 0 pixels tall.
+            </li>
+            <li>
+              <code>DrawChart</code> takes three parameters.{" "}
+              <b>Name each one and say what changes when you change it.</b>
+            </li>
+            <li>
+              Change Rogue&#39;s 455 to 600 and run it. <b>Every other bar
+              shrinks</b>, though their numbers did not change. Explain why, using
+              the loop that finds <code>biggest</code>. Then put 455 back.
+            </li>
+          </ul>
+
+          <Code code={Task1} frame="code" lang="csharp" title="2-20-win-chart" />
+
+          <hr class="my-4" />
+
+          <h3>Task 2: The Same Data, Told Differently</h3>
+          <ul>
+            <li>
+              Add the second call on line 17. <b>Change nothing else.</b> The only
+              difference between the two calls is the baseline, and where the
+              chart is drawn.
+            </li>
+            <li>
+              Rogue has won 455 matches and Archer 388. Work out how many times
+              taller Rogue&#39;s bar is than Archer&#39;s <b>in each chart</b>, using
+              the heights from the formula. Then compare with 455 &divide; 388.
+            </li>
+            <li>
+              <b>Which chart would you bring</b> to argue that Rogue must be made
+              weaker? Which would you bring to argue the game is balanced? Be
+              honest about it.
+            </li>
+          </ul>
+
+          <Code
+            code={Task2}
+            frame="code"
+            lang="csharp"
+            title="2-20-win-chart"
+            ins={{ range: "17" }}
+          />
+
+          <hr class="my-4" />
+
+          <h3>Task 3: Read Your Own Charts</h3>
+          <ul>
+            <li>
+              <b>Draw an average line on both charts</b>, with a label giving the
+              average. Work out the average inside <code>DrawChart</code>, find its
+              height with the same formula as a bar, and draw a rectangle two
+              pixels tall across the chart at that height.
+            </li>
+            <li>
+              Write a one-sentence <b>headline for each chart</b>: the headline a
+              gaming website would run if it had seen only that chart.
+            </li>
+            <li>
+              <b>Now pick the data yourself.</b> Replace the five win counts with
+              numbers of your own, all above 380, so that the two charts tell the{" "}
+              <i>same</i> story. Say what is true about your numbers that makes it
+              work.
+            </li>
+          </ul>
+
+          <hr class="my-4" />
+
+          <h3>Challenge (Optional): Highlight the Leader</h3>
+          <ul>
+            <li>
+              Draw the bar for the hero with the most wins in a different color
+              from the rest.
+            </li>
+            <li>
+              Did that help a reader, or only decorate the chart? Say how you
+              would tell the difference.
+            </li>
+          </ul>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Checkpoint -->
+        <section id="checkpoint">
+          <h2>Checkpoint</h2>
+
+          <p>
+            Both pictures are screenshots of this page&#39;s own programs.
+          </p>
+
+          <div class="row g-4 my-4 justify-content-center">
+            <div class="col-md-6 text-center">
+              <Image
+                src={HonestImage}
+                alt="One bar chart of five win counts, counting from 0, with all five bars nearly the same height"
+                width={400}
+                class="img-fluid rounded"
+              />
+              <p class="text-body-secondary mt-2 mb-0">Task 1</p>
+            </div>
+            <div class="col-md-6 text-center">
+              <Image
+                src={TargetImage}
+                alt="The same chart, and below it the same five numbers counted from 380"
+                width={400}
+                class="img-fluid rounded"
+              />
+              <p class="text-body-secondary mt-2 mb-0">Task 2</p>
+            </div>
+          </div>
+
+          <ul class="mt-4">
+            <li>You named <code>DrawChart</code>&#39;s three parameters and explained why the bars shrank</li>
+            <li>You compared Rogue and Archer in both charts with 455 &divide; 388</li>
+            <li>Both charts have a labeled average line</li>
+            <li>You found five numbers of your own where both charts agree, and said why</li>
+          </ul>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Reflection -->
+        <section id="reflection">
+          <h2>Reflection</h2>
+
+          <p>Answer the following questions before submitting your work.</p>
+
+          <ol>
+            <li>
+              Both charts printed the true number under every bar. Explain why that
+              did not stop the bottom chart from misleading.
+            </li>
+            <li>
+              You chose five numbers in Task 3 so that both charts agreed. What had
+              to be true about them?
+            </li>
+            <li>
+              Name one thing you will now check before believing a chart in a news
+              article or a video.
+            </li>
+          </ol>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Submit -->
+        <section id="submit">
+          <h2>Submit</h2>
+
+          <p>Submit four things to the dropbox:</p>
+
+          <ol>
+            <li>
+              Your <b class="text-sn-theme">2-20-win-chart</b> program file, with
+              your Task 3 numbers and average lines.
+            </li>
+            <li>Your Task 1 answers.</li>
+            <li>
+              Your Task 2 heights and comparison, and which chart you would bring
+              to each argument.
+            </li>
+            <li>Your two headlines, why your Task 3 numbers work, and your reflection answers.</li>
+          </ol>
+
+          <h1
+            class="text-center mt-5 text-sn-theme border border-primary slow-flash"
+          >
+            Activity Complete
+          </h1>
+        </section>
+      </div>
+    </div>
+  </div>
+</Layout>
