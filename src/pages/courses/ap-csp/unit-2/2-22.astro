@@ -1,0 +1,562 @@
+---
+import Presentation from "../../../../components/Presentation.astro";
+import Divider from "../../../../components/ui/Divider.astro";
+import Layout from "../../../../layouts/Layout.astro";
+import { Code } from "astro-expressive-code/components";
+
+//#region CodeSnippets
+const FigureQuarter = `QUARTER 1 gave you the pieces.
+  input, variables, decisions, loops, arrays
+
+QUARTER 2 gave you three ways to think about them.`;
+
+const FigureQuarterFull = `QUARTER 1 gave you the pieces.
+  input, variables, decisions, loops, arrays
+
+QUARTER 2 gave you three ways to think about them.
+  ABSTRACTION   package it up and stop looking inside
+  ALGORITHMS    two correct answers can cost differently
+  DATA          the number is not the same as the truth`;
+
+const FigureThread = `THE PATTERN THIS QUARTER KEPT MAKING
+
+  2.10   a correct search, a wrong answer, no error
+  2.14   the same bits, four different meanings
+  2.16   every sample measured right, the shape lost
+  2.19   every record accurate, the conclusion biased
+  2.20   every bar true, the impression false`;
+
+const FigureThreadFull = `THE PATTERN THIS QUARTER KEPT MAKING
+
+  2.10   a correct search, a wrong answer, no error
+  2.14   the same bits, four different meanings
+  2.16   every sample measured right, the shape lost
+  2.19   every record accurate, the conclusion biased
+  2.20   every bar true, the impression false
+
+  Correct is not the same as right.`;
+
+const Notation = `a ← expression           assign a COPY of the result
+aList ← bList            assigns a COPY of the list
+DISPLAY(expression)      show it, FOLLOWED BY A SPACE
+=  ≠  >  <  ≥  ≤         comparison.  = means EQUALS
+
+aList[1]                 THE FIRST ELEMENT
+LENGTH(aList)            how many
+INSERT(aList, i, value)  shift right, place at i
+APPEND(aList, value)     place at the end
+REMOVE(aList, i)         remove and shift left
+
+a MOD b                  remainder
+a / b                    TRUE division.  17 / 5 is 3.4
+                         there is no rounding operator
+
+REPEAT n TIMES { }       no loop counter is provided
+REPEAT UNTIL(cond) { }   repeats UNTIL it becomes true
+FOR EACH item IN aList { }
+
+IF(cond) { } ELSE { }    the only two selection forms
+
+PROCEDURE name(p1, p2)
+{
+  RETURN(expression)     hands back AND exits immediately
+}
+result ← name(a, b)`;
+
+const T1 = `int size = 10;
+
+Console.WriteLine(Grow(size));
+Console.WriteLine(size);
+
+int Grow(int size)
+{
+    size = size * 2;
+    return size;
+}`;
+
+const T2 = `int[] ids = { 3, 8, 15, 22, 30, 41, 56 };
+
+Console.WriteLine(Find(22));
+Console.WriteLine(Find(3));
+Console.WriteLine(Find(7));
+
+int Find(int target)
+{
+    int low = 0;
+    int high = ids.Length - 1;
+    int checks = 0;
+
+    while (low <= high)
+    {
+        int mid = (low + high) / 2;
+        checks = checks + 1;
+
+        if (ids[mid] == target)
+        {
+            return checks;
+        }
+
+        if (ids[mid] < target)
+        {
+            low = mid + 1;
+        }
+        else
+        {
+            high = mid - 1;
+        }
+    }
+
+    return -1;
+}`;
+
+const T3 = `PROCEDURE label(n)
+{
+  IF(n MOD 2 = 0)
+  {
+    RETURN("even")
+  }
+  RETURN("odd")
+}
+
+aList ← [4, 7, 10]
+
+FOR EACH item IN aList
+{
+  DISPLAY(label(item))
+}`;
+
+const T4 = `int steps = 0;
+int n = 6;
+
+for (int i = 0; i < n; i++)
+{
+    for (int j = i + 1; j < n; j++)
+    {
+        steps = steps + 1;
+    }
+}
+
+Console.WriteLine(steps);`;
+
+const T5 = `bList ← [2, 4, 6]
+aList ← bList
+
+aList[2] ← 99
+
+FOR EACH item IN aList
+{
+  DISPLAY(item)
+}
+FOR EACH item IN bList
+{
+  DISPLAY(item)
+}`;
+
+const T6 = `int[] bits = { 0, 0, 0, 1, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0 };
+
+Console.WriteLine(ToDecimal(0));
+Console.WriteLine(ToDecimal(8));
+
+int ToDecimal(int start)
+{
+    int total = 0;
+    int place = 1;
+
+    for (int i = start + 7; i >= start; i--)
+    {
+        if (bits[i] == 1)
+        {
+            total = total + place;
+        }
+
+        place = place * 2;
+    }
+
+    return total;
+}`;
+//#endregion
+---
+
+<Layout>
+  <div class="container my-4">
+    <div class="row justify-content-center">
+      <div class="col-sm-12 col-md-10">
+        <a href="/courses/ap-csp/" class="btn btn-sm btn-outline-light mb-3">
+          <i class="si-arrow-left"></i> Back
+        </a>
+
+        <h1>Activity 2.22: Quarter 2 Review</h1>
+        <Divider variant="8" classes="mb-5" />
+
+        <!-- Launch -->
+        <section id="launch">
+          <Presentation>
+            <section>
+              <h2>Activity 2.22</h2>
+              <h3 class="text-sn-theme">Quarter 2 Review</h3>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>What This Quarter Was</h2>
+              <p>
+                Before the list appears: <b>name the three big ideas</b> this
+                quarter was built from.
+              </p>
+              <Code
+                code={FigureQuarter}
+                frame="code"
+                title="Value Trace"
+                lang="txt"
+                showLineNumbers={false}
+              />
+            </section>
+
+            <section data-auto-animate>
+              <h2>What This Quarter Was</h2>
+              <Code
+                code={FigureQuarterFull}
+                frame="code"
+                title="Value Trace"
+                lang="txt"
+                showLineNumbers={false}
+              />
+            </section>
+
+            <section>
+              <h2>Abstraction: Write It Once, Then Stop Looking Inside</h2>
+              <p>
+                A method with a parameter lets you name a job and stop thinking about
+                how it is done. <b>Scope is what makes that safe</b>: a method can
+                see the main program&#39;s variables, and nothing outside can see the
+                method&#39;s own.
+              </p>
+              <p class="fragment">
+                And you built two projects on it. Build 1 taught you how big a thing
+                you can make; Build 2, how to keep one going for days.
+              </p>
+            </section>
+
+            <section>
+              <h2>Algorithms: Correct Is Only the Start</h2>
+              <p>
+                Linear search never fails. Binary search is far faster, and{" "}
+                <b>it needs sorted data</b>. Selection sort takes about four times
+                as long when the list doubles.
+              </p>
+              <p class="fragment">
+                Polynomial time or lower is <b>reasonable</b>; exponential or
+                factorial is not. When a problem is too slow to solve exactly, a{" "}
+                <b>heuristic</b> gets close. And some problems are{" "}
+                <b>undecidable</b>: no algorithm can answer them for every input.
+              </p>
+            </section>
+
+            <section>
+              <h2>Data: The Number Is Not the Truth</h2>
+              <p>
+                <b>Bits mean nothing until a program says what they are.</b> A fixed
+                number of them has limits: overflow, round-off, and what sampling
+                misses.
+              </p>
+              <p class="fragment">
+                Compression trades size against exactness. And information is
+                something you <b>extract</b> from data, after you have cleaned it,
+                questioned where it came from, and decided how to show it.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>But Here Is the Thread</h2>
+              <p>
+                Five activities, five different topics. <b>What do they have in
+                common?</b>
+              </p>
+              <Code
+                code={FigureThread}
+                frame="code"
+                title="Value Trace"
+                lang="txt"
+                showLineNumbers={false}
+              />
+            </section>
+
+            <section data-auto-animate>
+              <h2>But Here Is the Thread</h2>
+              <Code
+                code={FigureThreadFull}
+                frame="code"
+                title="Value Trace"
+                lang="txt"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                Every one of those produced accurate output, and every one could
+                mislead somebody. <b>That is the most useful idea in the quarter</b>,
+                and it is not on the reference sheet.
+              </p>
+            </section>
+
+            <section>
+              <h2>This Was Half the Exam</h2>
+              <p>
+                Algorithms and Programming is <b>30&ndash;35%</b> of the multiple
+                choice. Data is <b>17&ndash;22%</b>.
+              </p>
+              <p class="fragment">
+                Between them, roughly half the paper. That was this quarter.
+              </p>
+            </section>
+
+            <section>
+              <h2>Today</h2>
+              <p>Six traces. Then the checklist. Then the checkpoint.</p>
+              <p class="fragment">
+                Then the gallery walk: you run your Build 2 program for everybody.
+              </p>
+            </section>
+          </Presentation>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Notation -->
+        <section id="notation">
+          <h2>The Exam Notation, Assembled</h2>
+
+          <p>
+            Everything you have met, on one card. You get this sheet on exam day and
+            it is collected afterward. <b>Read it before the traces.</b>
+          </p>
+
+          <Code
+            code={Notation}
+            frame="code"
+            lang="txt"
+            title="Exam Reference Sheet, Condensed"
+            showLineNumbers={false}
+            class="mt-3"
+          />
+
+          <p class="mt-3">
+            <b>Three things on that card cost more marks than the rest put
+            together:</b>
+          </p>
+
+          <ul>
+            <li>
+              <b><code>DISPLAY</code> prints a space after every value</b>, so two
+              calls in a row give space-separated output on one line.{" "}
+              <code>Console.WriteLine</code> starts a new line instead.
+            </li>
+            <li>
+              <b>Lists start at 1.</b> Every index answer is one higher than the C#
+              one.
+            </li>
+            <li>
+              <b><code>aList ← bList</code> makes a copy.</b> In C#,{" "}
+              <code>int[] aList = bList;</code> does not: both names point at the
+              same array, and the same program gives different answers in the two
+              notations.
+            </li>
+          </ul>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Traces -->
+        <section id="traces">
+          <h2>Warm-Up: Six Traces</h2>
+
+          <p>
+            <b>On paper. Do not run anything.</b> Four are C# and two are exam
+            notation, and they are not in the order you might expect. Check which
+            one you are in before you answer.
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>Trace 1 &mdash; C#</h3>
+          <p>What does this print?</p>
+          <Code code={T1} frame="code" lang="csharp" title="Trace 1" />
+
+          <hr class="my-4" />
+
+          <h3>Trace 2 &mdash; C#</h3>
+          <p>
+            Three numbers. Make a table of <code>low</code>, <code>high</code>,{" "}
+            <code>mid</code> and <code>checks</code> for the first call before you
+            answer.
+          </p>
+          <Code code={T2} frame="code" lang="csharp" title="Trace 2" />
+          <p class="mt-3">
+            <b>Then answer:</b> one of these is found in a single check. Say why
+            that value, without the word &ldquo;luck.&rdquo;
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>Trace 3 &mdash; Exam Notation</h3>
+          <p>What does this display? Every character, including spaces.</p>
+          <Code code={T3} frame="code" lang="txt" title="Trace 3" />
+          <p class="mt-3">
+            <b>Then answer:</b> there is no <code>ELSE</code>, and the procedure
+            still always returns exactly one value. Explain why.
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>Trace 4 &mdash; C#</h3>
+          <p>What does this print?</p>
+          <Code code={T4} frame="code" lang="csharp" title="Trace 4" />
+          <p class="mt-3">
+            <b>Then answer:</b> you met this number this quarter, attached to an
+            algorithm on a list of the same length. Which one, and why is that not
+            a coincidence?
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>Trace 5 &mdash; Exam Notation</h3>
+          <p>What does this display?</p>
+          <Code code={T5} frame="code" lang="txt" title="Trace 5" />
+          <p class="mt-3">
+            <b>Then answer:</b> write the same thing in C# with{" "}
+            <code>int[] aList = bList;</code> and <code>aList[1] = 99;</code>, and
+            work out what it prints. The answers differ. Say which one the exam
+            expects.
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>Trace 6 &mdash; C#</h3>
+          <p>
+            Two bytes, eight lamps each, as in Activity 2.14. What does this print?
+          </p>
+          <Code code={T6} frame="code" lang="csharp" title="Trace 6" />
+          <p class="mt-3">
+            <b>Then answer:</b> the second number is a power of 2. Say how you can
+            tell from the bits alone, without adding anything up.
+          </p>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Checklist -->
+        <section id="checklist">
+          <h2>Before the Checkpoint</h2>
+
+          <p>
+            Go down this list and mark anything you cannot do without looking it
+            up. <b>Whatever you mark is your revision</b>, and nothing else is worth
+            spending time on.
+          </p>
+
+          <h4 class="mt-4">Abstraction</h4>
+          <ul>
+            <li>Write a method with two parameters and a return value</li>
+            <li>Predict what a parameter with the same name as an outer variable does to that variable</li>
+            <li>Say why a method can see the main program&#39;s variables, but the main program cannot see the method&#39;s</li>
+            <li>Name a method in your own code that would count as student-developed, and something that would not</li>
+          </ul>
+
+          <h4 class="mt-4">Algorithms</h4>
+          <ul>
+            <li>Trace a linear search and give its worst case for a list of <i>n</i></li>
+            <li>Trace a binary search and count the comparisons</li>
+            <li>Say what binary search requires, and what happens without it</li>
+            <li>Count how many times a statement inside nested loops runs</li>
+            <li>Say what makes a running time reasonable rather than unreasonable</li>
+            <li>Define an undecidable problem, and a heuristic</li>
+            <li>Tell a decision problem from an optimization problem</li>
+          </ul>
+
+          <h4 class="mt-4">Data</h4>
+          <ul>
+            <li>Convert decimal to binary and back</li>
+            <li>Compare and order binary numbers</li>
+            <li>Say why the same byte can be a number, a letter, or a color</li>
+            <li>Explain overflow and round-off, and say how they differ</li>
+            <li>Describe sampling, and say what too low a rate loses</li>
+            <li>Calculate a compression ratio; choose lossless or lossy for a situation</li>
+            <li>Say what metadata is for, and what changing it does not change</li>
+            <li>Explain why a correlation does not establish a cause</li>
+            <li>Explain why collecting more data does not remove bias</li>
+          </ul>
+
+          <h4 class="mt-4">Notation</h4>
+          <ul>
+            <li>Translate a <code>while</code> loop into <code>REPEAT UNTIL</code></li>
+            <li>Give the output of two <code>DISPLAY</code> calls in a row, spaces included</li>
+            <li>Convert a C# index into the exam&#39;s, which starts at 1</li>
+            <li>State what <code>aList ← bList</code> does, and what C#&#39;s <code>int[] aList = bList;</code> does instead</li>
+          </ul>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Checkpoint -->
+        <section id="checkpoint">
+          <h2>The Checkpoint</h2>
+
+          <p>Same session, straight after this. 30 minutes, on paper, closed notes.</p>
+
+          <ul>
+            <li><b>Exam format and exam pace.</b> C# and exam notation mixed, with no warning about which is which.</li>
+            <li><b>Includes a select-all-that-apply question</b>, with no partial credit for a partial answer.</li>
+            <li><b>Covers the whole quarter</b>, weighted the way the exam is: algorithms heaviest, then data.</li>
+            <li><b>40 points.</b></li>
+          </ul>
+
+          <p>
+            <b>Then the gallery walk.</b> Everybody runs their Build 2 program. Bring
+            it working, or bring it broken and be able to say what broke.
+          </p>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Reflection -->
+        <section id="reflection">
+          <h2>Reflection</h2>
+
+          <p>Answer the following questions before submitting your work.</p>
+
+          <ol>
+            <li>
+              You built two projects this quarter. What did Build 2 teach you that
+              Build 1 could not have?
+            </li>
+            <li>
+              Pick one of the five items in the <i>correct is not the same as
+              right</i> list. Describe a situation outside this class where the same
+              trap would matter.
+            </li>
+            <li>
+              Quarter 3 opens with the Create task. Name the requirement you are
+              least confident about, and what you will do about it before session
+              54.
+            </li>
+          </ol>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Submit -->
+        <section id="submit">
+          <h2>Submit</h2>
+
+          <p>
+            Your six trace answers with the follow-up questions, your marked
+            checklist, and your three reflection answers.
+          </p>
+
+          <h1
+            class="text-center mt-5 text-sn-theme border border-primary slow-flash"
+          >
+            Quarter Complete
+          </h1>
+        </section>
+      </div>
+    </div>
+  </div>
+</Layout>
