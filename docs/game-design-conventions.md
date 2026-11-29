@@ -16,11 +16,13 @@ Game design jargon to watch: GameObject, component, prefab, sprite, collider, Ri
 
 Sections are `<section>` blocks separated by `<Divider>`s:
 
-1. Header: back link, `<h1>Activity 1.3: Title</h1>`, a line naming the activity kind, then an Objectives list.
+1. Header: back link, `<h1>Activity 1.3: Title</h1>`, a line naming the activity kind and game ("Lesson · Junkyard"), then an Objectives list. **The first objective is the design idea**, true in any engine; the Unity skill comes second.
 2. Launch: the `<Presentation>` deck, if there is one.
 3. Build: the tasks, one `<h3>` each.
-4. Wrap up: an optional practice quiz, then reflection questions, then what to submit.
-5. Key terms: every term the page explained, with its definition.
+4. Wrap up: an optional practice quiz, then reflection questions, then what to submit. **The reflection sits in its own `<section id="reflection">` inside Wrap up**, or `course-docs/scripts/check-reflections.py` cannot find it.
+5. Key terms: every term the page explained, with its definition, split under two headings: **Design terms** (true in any engine) and **Unity terms**.
+
+Activity 1.2 (`unit-1/1-2.astro`) is the reference page for all of this.
 
 Changes from `templates/game-design-activity-template.astro`, on purpose:
 - Objectives go on the page under the title, not on a slide.
@@ -101,6 +103,7 @@ Voice:
 - A still by default; a clip only when motion is the point, always with a text description under it.
 - Placeholders carry their own shot spec: `[STILL — the Inspector with Speed set to 5 · from tag junkyard/1-3]`. Tags are the `unity-game-projects` tags, `<game>/<activity>`.
 - Every image has alt text saying what it shows.
+- Editor figures are real captures from the pinned editor, never mock-ups, with changed fields marked by red boxes. How they are made: the course plan's *Media* section.
 - Names: activity number, then what it shows (`1-3-inspector-speed.png`). One folder per unit: `src/assets/courses/game-design/unit-1/`.
 - Formats: `.png` screenshots, `.jpg` photos, `.svg` diagrams, short `.webm` or `.mp4` clips.
 - `PlayableGame.astro` embeds a web build (Unity's web export, once the build pipeline is rewritten); use it where playing the finished feature teaches more than describing it.
