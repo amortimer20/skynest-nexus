@@ -1,0 +1,725 @@
+---
+import Presentation from "../../../../components/Presentation.astro";
+import Divider from "../../../../components/ui/Divider.astro";
+import Layout from "../../../../layouts/Layout.astro";
+import { Code } from "astro-expressive-code/components";
+
+//#region CodeSnippets
+const FigureIntRange = `an int has 32 bits
+
+smallest   -2147483648
+largest     2147483647`;
+
+const FigureOverflow = `int big = 2147483647;
+big = big + 1;
+Console.WriteLine(big);`;
+
+const FigureOverflowOut = `-2147483648`;
+
+const FigureLong = `int    32 bits   up to about 2 billion
+long   64 bits   up to about 9 quintillion
+
+Activity 2.12:  Doubling(64)  ->  0`;
+
+const FigureThird = `1/3 in base 10    0.3333333333...   the 3s never stop
+1/10 in base 2    0.0001100110011...   the 0011s never stop`;
+
+const FigureRound = `Console.WriteLine(0.1 + 0.2);
+Console.WriteLine(0.1 + 0.2 == 0.3);`;
+
+const FigureRoundOut = `0.30000000000000004
+False`;
+
+const FigureSampling = `the real signal   a smooth curve: there is always a value in between
+
+3 samples    |         |         |      was it a curve? a zigzag? a line?
+21 samples   | | | | | | | | | | |      the shape is plain to see`;
+
+const Task1 = `int score = 0;
+int bonus = 500000000;
+
+for (int round = 1; round <= 6; round++)
+{
+    score = score + bonus;
+    Console.WriteLine($"Round {round}: score {score}");
+}`;
+
+const Task2 = `long score = 0;
+int bonus = 500000000;
+
+for (int round = 1; round <= 6; round++)
+{
+    score = score + bonus;
+    Console.WriteLine($"Round {round}: score {score}");
+}
+
+Console.WriteLine();
+
+double paid = 0;
+
+for (int coin = 1; coin <= 10; coin++)
+{
+    paid = paid + 0.10;
+    Console.WriteLine($"Dime {coin}: paid \${paid:F2}");
+}
+
+if (paid >= 1.00)
+{
+    Console.WriteLine("Here is your snack.");
+}
+else
+{
+    Console.WriteLine("Please insert more coins.");
+}`;
+
+const Task3 = `ShowSamples(20);
+ShowSamples(5);
+ShowSamples(2);
+
+void ShowSamples(int step)
+{
+    Console.WriteLine($"One sample every {step} seconds:");
+
+    for (int t = 0; t <= 40; t = t + step)
+    {
+        double level = Wave(t);
+
+        for (int k = 0; k < level / 5; k++)
+        {
+            Console.Write("#");
+        }
+
+        Console.WriteLine($" {level:F0}");
+    }
+
+    Console.WriteLine();
+}
+
+// Wave stands in for a microphone. Do not change it.
+double Wave(int t)
+{
+    return 50 + 40 * Math.Sin(t / 5.0);
+}`;
+
+const ExampleOutput1 = `Round 1: score 500000000
+Round 2: score 1000000000
+Round 3: score 1500000000
+Round 4: score 2000000000
+Round 5: score 2500000000
+Round 6: score 3000000000`;
+
+const ExampleOutput3 = `One sample every 20 seconds:
+########## 50
+#### 20
+################## 90
+
+One sample every 5 seconds:
+########## 50
+################# 84
+################## 86
+############ 56
+#### 20
+### 12
+######## 39
+################ 76
+################## 90
+
+One sample every 2 seconds:
+########## 50
+############## 66
+################ 79
+################## 87
+################## 90
+################## 86
+################ 77
+############# 63
+########## 48
+####### 32
+#### 20
+### 12
+### 10
+### 15
+##### 25
+######## 39
+########### 55
+############## 70
+################# 82
+################## 89
+################## 90`;
+
+const NotationCs = `long big = 1;
+
+for (int i = 0; i < 64; i++)
+{
+    big = big * 2;
+}
+
+Console.WriteLine(big);`;
+
+const NotationExam = `big ← 1
+
+REPEAT 64 TIMES
+{
+    big ← big * 2
+}
+
+DISPLAY(big)`;
+//#endregion
+---
+
+<Layout>
+  <div class="container my-4">
+    <div class="row justify-content-center">
+      <div class="col-sm-12 col-md-10">
+        <a href="/courses/ap-csp/" class="btn btn-sm btn-outline-light mb-3">
+          <i class="si-arrow-left"></i> Back
+        </a>
+
+        <h1>Activity 2.16: The Limits of Bits</h1>
+        <Divider variant="8" classes="mb-5" />
+
+        <!-- Launch / Concept -->
+        <section id="launch">
+          <Presentation>
+            <section>
+              <h2>Activity 2.16</h2>
+              <h3 class="text-sn-theme">The Limits of Bits</h3>
+            </section>
+
+            <section>
+              <h2>Key Concepts</h2>
+              <p>Overflow</p>
+              <p>Round-Off</p>
+              <p>Analog Data and Sampling</p>
+              <p>Digital Data Is an Abstraction</p>
+            </section>
+
+            <section>
+              <h2>Activity 2.14&#39;s 300 Came Back as 44</h2>
+              <p>
+                Eight lamps had no place worth 256, so the 256 was dropped and 44
+                was left. <b>No error. Just a believable, wrong number.</b>
+              </p>
+              <p class="fragment">
+                Today you find the same wall inside C#&#39;s own numbers: in whole
+                numbers, in decimals, and in anything from the real world that
+                changes smoothly. <b>Every one of them is stored in a fixed number
+                of bits</b>, and each runs into that limit in its own way.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>An int Is 32 Lamps</h2>
+              <p>
+                Every <code>int</code> you have ever declared is
+                stored in <b>32 bits</b>. Thirty-two lamps can make about four
+                billion patterns, and C# splits them between negative and
+                positive numbers.
+              </p>
+              <Code
+                code={FigureIntRange}
+                frame="code"
+                title="Value Trace"
+                lang="txt"
+                showLineNumbers={false}
+                class="fragment"
+              />
+            </section>
+
+            <section data-auto-animate>
+              <h2>An int Is 32 Lamps</h2>
+              <p>
+                So what is the largest <code>int</code>, plus one?{" "}
+                <b>Predict it before the output appears.</b>
+              </p>
+              <Code
+                code={FigureOverflow}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                showLineNumbers={false}
+                class="mb-2"
+              />
+              <Code
+                code={FigureOverflowOut}
+                frame="terminal"
+                lang="txt"
+                title="Demo"
+                showLineNumbers={false}
+                class="fragment"
+              />
+            </section>
+
+            <section>
+              <h2>That Is an Overflow Error</h2>
+              <p>
+                The College Board&#39;s definition: an <b>overflow error</b> happens
+                when a computer tries to handle a number{" "}
+                <b>outside the defined range of values</b>.
+              </p>
+              <p class="fragment">
+                The count does not stop at the top. <b>It wraps around</b> to the
+                bottom of the range, the way a car&#39;s odometer rolls from 99999 to
+                00000. And C# does not stop the program or print a warning. The
+                program carries on with the wrong number.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>A Bigger Type Moves the Wall</h2>
+              <p>
+                Activity 2.12 met <code>long</code>: the same idea as{" "}
+                <code>int</code>, with 64 bits instead of 32.
+              </p>
+              <Code
+                code={FigureLong}
+                frame="code"
+                title="Value Trace"
+                lang="txt"
+                showLineNumbers={false}
+                class="fragment"
+              />
+            </section>
+
+            <section data-auto-animate>
+              <h2>A Bigger Type Moves the Wall</h2>
+              <p>
+                A <code>long</code> holds numbers four billion times bigger.{" "}
+                <b>It still has a top.</b> Doubling(64) needed 65 bits, and the
+                answer came out as 0.
+              </p>
+              <p class="fragment">
+                <b>Choosing a type is choosing a range.</b> The programmer has to
+                know how big the numbers can get, because the computer will not
+                tell them when they get too big.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Decimals Run Out a Different Way</h2>
+              <p>
+                Write one third as a decimal. You start 0.333&hellip; and{" "}
+                <b>the threes never stop</b>. You write as many as you have room for,
+                then stop, and what you wrote is slightly too small.
+              </p>
+              <Code
+                code={FigureThird}
+                frame="code"
+                title="Value Trace"
+                lang="txt"
+                showLineNumbers={false}
+                class="fragment"
+              />
+            </section>
+
+            <section data-auto-animate>
+              <h2>Decimals Run Out a Different Way</h2>
+              <p>
+                One tenth is that kind of number in base 2. A{" "}
+                <code>double</code> keeps about sixteen digits of it and stops.{" "}
+                <b>Predict both lines.</b>
+              </p>
+              <Code
+                code={FigureRound}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                showLineNumbers={false}
+                class="mb-2"
+              />
+              <Code
+                code={FigureRoundOut}
+                frame="terminal"
+                lang="txt"
+                title="Demo"
+                showLineNumbers={false}
+                class="fragment"
+              />
+            </section>
+
+            <section>
+              <h2>That Is a Round-Off Error</h2>
+              <p>
+                <b>Some real numbers can only be stored as approximations.</b> The
+                tiny difference between the stored value and the true one is a{" "}
+                <b>round-off error</b>.
+              </p>
+              <p class="fragment">
+                Overflow is a problem of <b>range</b>: the number is too big to
+                fit. Round-off is a problem of <b>precision</b>: the number fits,
+                but not exactly.
+              </p>
+            </section>
+
+            <section>
+              <h2>So Never Test Calculated Decimals With ==</h2>
+              <p>
+                <code>0.1 + 0.2 == 0.3</code> was <code>False</code>. Any{" "}
+                <code>==</code> on decimals you calculated can fail the same way.
+              </p>
+              <p class="fragment">
+                <b>Two fixes.</b> Check that the difference is tiny instead of
+                zero. Or, where you can, <b>count in whole numbers</b>: whole
+                numbers in an <code>int</code> are exact, so a program that stores
+                money as whole cents never has this problem.
+              </p>
+              <p class="fragment text-body-secondary">
+                How large or small a <code>double</code> can get is not on the
+                exam. That they are approximations is.
+              </p>
+            </section>
+
+            <section>
+              <h2>Some Data Has No Next Value</h2>
+              <p>
+                <b>Analog data</b> changes smoothly rather than in steps. The pitch
+                and volume of music. The colors in a painting. A sprinter&#39;s
+                position during a race.
+              </p>
+              <p class="fragment">
+                Between any two moments in the race there is another moment, with
+                its own position. <b>There is always something in between</b>, and
+                bits come only in whole steps.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>So You Measure It Often</h2>
+              <p>
+                <b>Sampling</b> means measuring an analog signal at regular
+                intervals. Each measurement, a <b>sample</b>, is stored in a fixed
+                number of bits. A song on your phone is thousands of samples a
+                second.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>So You Measure It Often</h2>
+              <Code
+                code={FigureSampling}
+                frame="code"
+                title="Value Trace"
+                lang="txt"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                <b>Sample too rarely and very different signals give the same
+                numbers.</b> Sample more often and the shape comes back, at the
+                cost of more numbers to store.
+              </p>
+            </section>
+
+            <section>
+              <h2>A Recording Is Not the Sound</h2>
+              <p>
+                The College Board: using digital data to approximate real-world
+                analog data <b>is an example of abstraction</b>.
+              </p>
+              <p class="fragment">
+                Abstraction keeps the main idea and drops the detail. Samples keep
+                the shape of the sound and drop everything between them.{" "}
+                <b>It is close enough, and it is never all of it.</b>
+              </p>
+            </section>
+
+            <section>
+              <h2>Today&#39;s Objectives</h2>
+              <ul>
+                <li>Explaining overflow as a number outside the range its storage defines</li>
+                <li>Explaining why some real numbers are stored as approximations</li>
+                <li>Distinguishing analog data from digital data</li>
+                <li>Describing sampling, and judging when a sample rate is too low</li>
+              </ul>
+            </section>
+
+            <section>
+              <h2>Key Terms</h2>
+              <div class="text-start">
+                <dl>
+                  <dt>Overflow error</dt>
+                  <dd>
+                    An error that occurs when a computer tries to handle a number
+                    outside the defined range of values.
+                  </dd>
+                  <dt>Round-off error</dt>
+                  <dd>The error introduced when a real number is stored as an approximation.</dd>
+                  <dt>Analog data</dt>
+                  <dd>Data whose values change smoothly rather than in discrete intervals.</dd>
+                  <dt>Sampling</dt>
+                  <dd>Measuring the value of an analog signal at regular intervals.</dd>
+                </dl>
+              </div>
+            </section>
+          </Presentation>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Build -->
+        <section id="build">
+          <h2>Build</h2>
+
+          <p>
+            Three glitch reports have come in from the arcade, and you are on bug
+            duty. A player&#39;s score went negative, the snack machine kept a
+            dollar and gave nothing back, and the sound meter shows garbage. Each
+            one is a limit of bits. Tasks 1 and 2 go in a program named{" "}
+            <b class="text-sn-theme">2-16-glitch-hunt</b>; Task 3 is a second
+            program, <b class="text-sn-theme">2-16-sampling</b>.
+          </p>
+
+          <div class="alert alert-secondary" role="note">
+            <p class="mb-2">
+              <b class="text-sn-theme">How to read the code blocks.</b> Each
+              task&#39;s code block shows your{" "}
+              <b>whole program, from line 1</b>, as it should look when that
+              task is finished.
+            </p>
+            <p class="mb-0">
+              The green lines marked with a <b>+</b> are the ones you add or
+              change for that task &mdash; everything else is already in your
+              file. Do not type the <b>+</b> sign.
+            </p>
+          </div>
+
+          <hr class="my-4" />
+
+          <h3>Task 1: The Score That Went Negative</h3>
+          <ul>
+            <li>
+              The arcade&#39;s jackpot round adds a bonus of five hundred million
+              points each round. Write the program below, but{" "}
+              <b>before you run it, predict the score after round 5</b> and write
+              it down.
+            </li>
+            <li>
+              Run it. The player did nothing wrong. <b>Say exactly where the
+              information was lost</b>, using the deck&#39;s range of an{" "}
+              <code>int</code>.
+            </li>
+            <li>
+              Fix it by changing <b>one word on line 1</b>, then run it again.
+              Task 2&#39;s code block shows the fix.
+            </li>
+          </ul>
+
+          <Code code={Task1} frame="code" lang="csharp" title="2-16-glitch-hunt" />
+
+          <hr class="my-4" />
+
+          <h3>Task 2: The Snack Machine That Kept a Dollar</h3>
+          <ul>
+            <li>
+              A snack costs $1.00. Add the snack machine below, which takes ten
+              dimes, and run it. <b>It shows $1.00 paid, then asks for more
+              coins.</b>
+            </li>
+            <li>
+              The display is hiding the bug. <b>Delete the <code>:F2</code> on
+              line 17</b> so it prints exactly what <code>paid</code> holds, and
+              run it again. Record what dimes 3, 8 and 10 show.
+            </li>
+            <li>
+              Is this a <i>range</i> problem, like Task 1, or a <i>precision</i>{" "}
+              problem? Explain why the <code>if</code> on line 20 chose the{" "}
+              <code>else</code>.
+            </li>
+            <li>
+              <b>Fix the machine by counting in cents.</b> Replace{" "}
+              <code>paid</code> with an <code>int</code> called{" "}
+              <code>paidCents</code>, add <code>10</code> for each dime, and
+              compare with <code>100</code>. Change the message to print cents.
+              Then explain why whole numbers cannot have this problem.
+            </li>
+          </ul>
+
+          <Code
+            code={Task2}
+            frame="code"
+            lang="csharp"
+            title="2-16-glitch-hunt"
+            ins={{ range: "1, 10, 12, 14-18, 20-27" }}
+          />
+
+          <hr class="my-4" />
+
+          <h3>Task 3: The Sound Meter</h3>
+          <ul>
+            <li>
+              Start the second program, <b>2-16-sampling</b>. <code>Wave</code>{" "}
+              plays the part of a microphone: give it a time in seconds and it
+              returns the volume of a sound at that moment. It changes smoothly,
+              so it is analog. <b>Do not change it.</b>
+            </li>
+            <li>
+              <code>ShowSamples(step)</code> measures the wave every{" "}
+              <code>step</code> seconds from 0 to 40 and draws each sample as a
+              bar of <code>#</code>, one for every 5 units of volume, then the
+              number. Read the bars down the screen like a graph turned on its
+              side.
+            </li>
+            <li>
+              Run it, then answer three questions.{" "}
+              <b>(a)</b> The real sound rises, falls, and rises again, smoothly. At which
+              rate can you first see that in the bars?{" "}
+              <b>(b)</b> One sample every 20 seconds gives 50, 20, 90. Describe a
+              completely different sound that would give those same three numbers.{" "}
+              <b>(c)</b> More samples cost more storage. Why would a music app not
+              sample a million times a second?
+            </li>
+          </ul>
+
+          <Code code={Task3} frame="code" lang="csharp" title="2-16-sampling" />
+
+          <hr class="my-4" />
+
+          <h3>Challenge (Optional): Close Enough</h3>
+          <ul>
+            <li>
+              Back in the snack machine&#39;s <code>double</code> version, write{" "}
+              <code>bool CloseEnough(double a, double b)</code> that returns{" "}
+              <code>true</code> when <code>a - b</code> and <code>b - a</code> are
+              both less than <code>0.000001</code>. Use it so the machine gives the
+              snack.
+            </li>
+            <li>
+              You had to choose how close is close enough. Say why there is no
+              single right answer for every program.
+            </li>
+          </ul>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Exam Notation -->
+        <section id="exam-notation">
+          <h2>Same Idea, Exam Notation &mdash; and It Behaves Differently</h2>
+
+          <p>Doubling 1 sixty-four times, in both languages.</p>
+
+          <div class="row g-3 my-4">
+            <div class="col-md-6">
+              <Code code={NotationCs} frame="code" lang="csharp" title="C#" showLineNumbers={false} />
+            </div>
+            <div class="col-md-6">
+              <Code code={NotationExam} frame="code" lang="txt" title="Exam Notation" showLineNumbers={false} />
+            </div>
+          </div>
+
+          <h4>1. C# Prints 0. The Exam Prints the Real Answer.</h4>
+
+          <p>
+            The C# version overflows, as Doubling(64) did in Activity 2.12. The exam
+            version displays <b>18446744073709551616</b>, all twenty digits. The
+            College Board says the exam&#39;s language stores integers in{" "}
+            <b>as much space as they need, limited only by the computer&#39;s
+            memory</b>.
+          </p>
+
+          <p>
+            <b>This is one of the few places where the exam&#39;s language behaves
+            differently from C#, not just looks different.</b> An exam question
+            about a very large number is asking for the arithmetic. It is not
+            testing whether you know C#&#39;s limits. A question about overflow
+            will say the storage has a fixed number of bits.
+          </p>
+
+          <h4 class="mt-4">2. REPEAT n TIMES Has No Counter</h4>
+
+          <p>
+            The C# loop needs <code>i</code> to count, even though the body never
+            uses it. <code>REPEAT 64 TIMES</code> just repeats. When an exam loop
+            does need to know which pass it is on, it keeps its own variable and
+            adds 1 to it.
+          </p>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Checkpoint -->
+        <section id="checkpoint">
+          <h2>Checkpoint</h2>
+
+          <p>After the fix in Task 1, the score prints exactly this.</p>
+
+          <Code
+            code={ExampleOutput1}
+            frame="terminal"
+            lang="txt"
+            showLineNumbers={false}
+            title="Task 1, Fixed"
+          />
+
+          <p class="mt-4">And Task 3 prints exactly this.</p>
+
+          <Code
+            code={ExampleOutput3}
+            frame="terminal"
+            lang="txt"
+            showLineNumbers={false}
+            title="Task 3"
+          />
+
+          <ul class="mt-4">
+            <li>You predicted round 5 before running Task 1, and fixed it with one word</li>
+            <li>You recorded what dimes 3, 8 and 10 really held</li>
+            <li>Your snack machine counts in cents and gives the snack</li>
+            <li>You answered Task 3&#39;s three questions</li>
+          </ul>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Reflection -->
+        <section id="reflection">
+          <h2>Reflection</h2>
+
+          <p>Answer the following questions before submitting your work.</p>
+
+          <ol>
+            <li>
+              Overflow and round-off both come from having a fixed number of bits.
+              Explain the difference between them in your own words.
+            </li>
+            <li>
+              The snack machine&#39;s display said $1.00 while the machine
+              disagreed. Why does a display that rounds make a bug harder to find?
+            </li>
+            <li>
+              Every number in the 20-second samples was measured correctly. Explain
+              how correct measurements can still be misleading.
+            </li>
+          </ol>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Submit -->
+        <section id="submit">
+          <h2>Submit</h2>
+
+          <p>Submit four things to the dropbox:</p>
+
+          <ol>
+            <li>
+              Your <b class="text-sn-theme">2-16-glitch-hunt</b> and{" "}
+              <b class="text-sn-theme">2-16-sampling</b> program files.
+            </li>
+            <li>Your Task 1 prediction and explanation.</li>
+            <li>
+              The values of dimes 3, 8 and 10, your range-or-precision answer, and
+              your Task 3 answers.
+            </li>
+            <li>Your three reflection answers.</li>
+          </ol>
+
+          <h1
+            class="text-center mt-5 text-sn-theme border border-primary slow-flash"
+          >
+            Activity Complete
+          </h1>
+        </section>
+      </div>
+    </div>
+  </div>
+</Layout>

@@ -1,0 +1,654 @@
+---
+import Presentation from "../../../../components/Presentation.astro";
+import Divider from "../../../../components/ui/Divider.astro";
+import Layout from "../../../../layouts/Layout.astro";
+import { Code } from "astro-expressive-code/components";
+
+//#region CodeSnippets
+const FigureData = `DATA          plays per day of one song
+              820, 790, 845, 810, 2240, 2610, 2390`;
+
+const FigureInfo = `DATA          plays per day of one song
+              820, 790, 845, 810, 2240, 2610, 2390
+
+INFORMATION   plays nearly tripled on Friday and stayed up,
+              so something happened on Friday`;
+
+const FigureMeta = `THE DATA        3 minutes 12 seconds of sound
+
+THE METADATA    title:    Night Drive
+                artist:   The Parallels
+                added:    2026-10-30
+                length:   3:12
+                size:     4.6 MB`;
+
+const FigureColumns = `month   cones sold   drownings
+May        120            3
+Jun        260            7
+Jul        410           11
+Aug        395           10
+Sep        180            4`;
+
+const Task1 = `string[] days = { "Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun" };
+int[] tacos = { 140, 132, 151, 168, 240, 395, 310 };
+
+Summarize();
+
+void Summarize()
+{
+    int total = 0;
+    int busiest = 0;
+
+    for (int i = 0; i < tacos.Length; i++)
+    {
+        total = total + tacos[i];
+
+        if (tacos[i] > tacos[busiest])
+        {
+            busiest = i;
+        }
+    }
+
+    double average = total / 7.0;
+    int aboveAverage = 0;
+
+    for (int i = 0; i < tacos.Length; i++)
+    {
+        if (tacos[i] > average)
+        {
+            aboveAverage = aboveAverage + 1;
+        }
+    }
+
+    Console.WriteLine($"Tacos sold this week: {total}");
+    Console.WriteLine($"Average per day: {average:F1}");
+    Console.WriteLine($"Busiest day: {days[busiest]} with {tacos[busiest]}");
+    Console.WriteLine($"Days above average: {aboveAverage} of {tacos.Length}");
+}`;
+
+const Task2 = `string[] players = { "Ava", "Ben", "Cal", "Dee", "Eli", "Fay" };
+int[] gameHours = { 2, 4, 5, 7, 9, 12 };
+int[] shoeSizes = { 1, 3, 4, 6, 8, 10 };
+
+for (int i = 0; i < players.Length; i++)
+{
+    Console.WriteLine($"{players[i]}: {gameHours[i]} hours a week, shoe size {shoeSizes[i]}");
+}
+
+int together = 0;
+
+for (int i = 1; i < players.Length; i++)
+{
+    if (gameHours[i] > gameHours[i - 1] && shoeSizes[i] > shoeSizes[i - 1])
+    {
+        together = together + 1;
+    }
+}
+
+Console.WriteLine();
+Console.WriteLine($"More gaming, bigger feet: {together} of {players.Length - 1} steps");`;
+
+const Task2b = `string[] players = { "Ava", "Ben", "Cal", "Dee", "Eli", "Fay" };
+int[] gameHours = { 2, 4, 5, 7, 9, 12 };
+int[] shoeSizes = { 1, 3, 4, 6, 8, 10 };
+int[] ages = { 7, 9, 10, 12, 14, 16 };
+
+for (int i = 0; i < players.Length; i++)
+{
+    Console.WriteLine($"{players[i]}: {gameHours[i]} hours a week, shoe size {shoeSizes[i]}, age {ages[i]}");
+}
+
+int together = 0;
+
+for (int i = 1; i < players.Length; i++)
+{
+    if (gameHours[i] > gameHours[i - 1] && shoeSizes[i] > shoeSizes[i - 1])
+    {
+        together = together + 1;
+    }
+}
+
+Console.WriteLine();
+Console.WriteLine($"More gaming, bigger feet: {together} of {players.Length - 1} steps");`;
+
+const Task3 = `string[] images = { "..##..##..", "#.#.#.#.#.", "...####...", "##......##", ".#..##..#." };
+string[] levels = { "Lava Cave", "Ice Peak", "Lava Cave", "Sky Fort", "Ice Peak" };
+string[] dates = { "2026-09-14", "2026-09-20", "2026-10-02", "2026-11-11", "2026-11-19" };
+string[] places = { "Columbus, OH", "Columbus, OH", "Dayton, OH", "Columbus, OH", "Toledo, OH" };
+
+Console.WriteLine("Every Lava Cave screenshot:");
+FindLevel("Lava Cave");
+
+StripPlaces();
+Console.WriteLine("After stripping the places:");
+FindLevel("Lava Cave");
+
+void FindLevel(string level)
+{
+    for (int i = 0; i < images.Length; i++)
+    {
+        if (levels[i] == level)
+        {
+            ShowShot(i);
+        }
+    }
+}
+
+void ShowShot(int i)
+{
+    Console.WriteLine($"  image:  {images[i]}");
+    Console.WriteLine($"  level:  {levels[i]}");
+    Console.WriteLine($"  taken:  {dates[i]}");
+    Console.WriteLine($"  place:  {places[i]}");
+    Console.WriteLine();
+}
+
+void StripPlaces()
+{
+    for (int i = 0; i < places.Length; i++)
+    {
+        places[i] = "(removed)";
+    }
+}`;
+
+const Output1 = `Tacos sold this week: 1536
+Average per day: 219.4
+Busiest day: Sat with 395
+Days above average: 3 of 7`;
+
+const Output2 = `Ava: 2 hours a week, shoe size 1
+Ben: 4 hours a week, shoe size 3
+Cal: 5 hours a week, shoe size 4
+Dee: 7 hours a week, shoe size 6
+Eli: 9 hours a week, shoe size 8
+Fay: 12 hours a week, shoe size 10
+
+More gaming, bigger feet: 5 of 5 steps`;
+
+const Output3 = `Every Lava Cave screenshot:
+  image:  ..##..##..
+  level:  Lava Cave
+  taken:  2026-09-14
+  place:  Columbus, OH
+
+  image:  ...####...
+  level:  Lava Cave
+  taken:  2026-10-02
+  place:  Dayton, OH
+
+After stripping the places:
+  image:  ..##..##..
+  level:  Lava Cave
+  taken:  2026-09-14
+  place:  (removed)
+
+  image:  ...####...
+  level:  Lava Cave
+  taken:  2026-10-02
+  place:  (removed)`;
+//#endregion
+---
+
+<Layout>
+  <div class="container my-4">
+    <div class="row justify-content-center">
+      <div class="col-sm-12 col-md-10">
+        <a href="/courses/ap-csp/" class="btn btn-sm btn-outline-light mb-3">
+          <i class="si-arrow-left"></i> Back
+        </a>
+
+        <h1>Activity 2.18: Information, Metadata, and Correlation</h1>
+        <Divider variant="8" classes="mb-5" />
+
+        <!-- Launch / Concept -->
+        <section id="launch">
+          <Presentation>
+            <section>
+              <h2>Activity 2.18</h2>
+              <h3 class="text-sn-theme">Information, Metadata, and Correlation</h3>
+            </section>
+
+            <section>
+              <h2>Key Concepts</h2>
+              <p>Data Is Not Yet Information</p>
+              <p>One Source Is Often Not Enough</p>
+              <p>Metadata</p>
+              <p>Moving Together Is Not Causing</p>
+            </section>
+
+            <section>
+              <h2>Activities 2.14 to 2.17 Were About Storing Data</h2>
+              <p>
+                Bits, their limits, and how to squeeze them. All of it answers{" "}
+                <i>how do you keep data?</i>
+              </p>
+              <p class="fragment">
+                <b>The rest of this part asks why you would want it.</b> Today: how
+                a pile of numbers becomes something a person can act on, what the
+                labels on a file are for, and the most common wrong conclusion
+                people draw from data.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Data Is Not Yet Information</h2>
+              <p>
+                Here is a week of data from a music app. <b>What does it tell
+                you?</b> Decide before the next step.
+              </p>
+              <Code
+                code={FigureData}
+                frame="code"
+                title="Value Trace"
+                lang="txt"
+                showLineNumbers={false}
+              />
+            </section>
+
+            <section data-auto-animate>
+              <h2>Data Is Not Yet Information</h2>
+              <Code
+                code={FigureInfo}
+                frame="code"
+                title="Value Trace"
+                lang="txt"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                The College Board: <b>information is the collection of facts and
+                patterns extracted from data.</b> The numbers were always there.
+                The sentence took work.
+              </p>
+            </section>
+
+            <section>
+              <h2>You Already Know What That Work Looks Like</h2>
+              <p>
+                A total. An average. The biggest value. How many are above some
+                line. <b>You wrote every one of those loops</b> in
+                Unit 1.
+              </p>
+              <p class="fragment">
+                Data gives you the <i>chance</i> to spot a trend. It does not hand
+                you one. Someone has to decide which question to ask of it.
+              </p>
+            </section>
+
+            <section>
+              <h2>One Source Is Often Not Enough</h2>
+              <p>
+                The play counts say Friday changed something. <b>They cannot say
+                what.</b> A new music video? A movie soundtrack? A famous person
+                posting it?
+              </p>
+              <p class="fragment">
+                The College Board: <b>often, a single source does not contain the
+                data needed to draw a conclusion.</b> Answering <i>why</i> usually
+                means combining this data with another source.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Data About Data</h2>
+              <p>
+                <b>Metadata</b> is data about data. The song is the data. Its
+                labels are the metadata.
+              </p>
+              <Code
+                code={FigureMeta}
+                frame="code"
+                title="Value Trace"
+                lang="txt"
+                showLineNumbers={false}
+                class="fragment"
+              />
+            </section>
+
+            <section data-auto-animate>
+              <h2>Data About Data</h2>
+              <p>
+                Metadata is used for <b>finding, organizing and managing</b>{" "}
+                information.
+              </p>
+              <ul>
+                <li class="fragment">
+                  <b>Finding:</b> every song by The Parallels, without playing a
+                  single one.
+                </li>
+                <li class="fragment">
+                  <b>Organizing:</b> sort a library by the date songs were added.
+                </li>
+                <li class="fragment">
+                  <b>Managing:</b> know a song is 4.6 MB before you download it on
+                  a slow connection.
+                </li>
+              </ul>
+            </section>
+
+            <section>
+              <h2>Changing the Label Does Not Change the Song</h2>
+              <p>
+                The College Board: <b>changes and deletions made to metadata do not
+                change the primary data.</b>
+              </p>
+              <p class="fragment">
+                Rename the song or delete its date and every sample of the sound is
+                exactly as it was. <b>You changed a label, not the thing it
+                labels.</b> People get this wrong in both directions, so it is
+                worth saying twice.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Two Columns That Agree</h2>
+              <p>
+                A town recorded two things every summer month.{" "}
+                <b>Look for the pattern.</b>
+              </p>
+              <Code
+                code={FigureColumns}
+                frame="code"
+                title="Value Trace"
+                lang="txt"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                They rise together and fall together, every month. That is a{" "}
+                <b>correlation</b>: two things that move together.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Two Columns That Agree</h2>
+              <p><b>So does ice cream cause drowning?</b></p>
+              <p class="fragment">
+                No. In hot months people swim more <i>and</i> buy more ice cream.{" "}
+                <b>Something causes both, and it is in neither column.</b>
+              </p>
+            </section>
+
+            <section>
+              <h2>Say It the Careful Way</h2>
+              <p>
+                The College Board: <b>a correlation found in data does not
+                necessarily indicate that a causal relationship exists.</b>{" "}
+                Additional research is needed to understand the exact nature of
+                the relationship.
+              </p>
+              <p class="fragment">
+                The data was not wrong. <b>The conclusion was.</b> A program can
+                find correlations by the thousand; deciding which ones mean
+                anything is still a person&#39;s job.
+              </p>
+            </section>
+
+            <section>
+              <h2>Today&#39;s Objectives</h2>
+              <ul>
+                <li>Extracting information from data with totals, averages and counts</li>
+                <li>Explaining why one source of data is often not enough</li>
+                <li>Using metadata to find data, and explaining that changing it leaves the data alone</li>
+                <li>Explaining why a correlation does not show a cause</li>
+              </ul>
+            </section>
+
+            <section>
+              <h2>Key Terms</h2>
+              <div class="text-start">
+                <dl>
+                  <dt>Information</dt>
+                  <dd>The collection of facts and patterns extracted from data.</dd>
+                  <dt>Metadata</dt>
+                  <dd>
+                    Data about data, used for finding, organizing and managing
+                    information.
+                  </dd>
+                  <dt>Correlation</dt>
+                  <dd>
+                    Two things that move together. On its own, not evidence that one
+                    causes the other.
+                  </dd>
+                </dl>
+              </div>
+            </section>
+          </Presentation>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Build -->
+        <section id="build">
+          <h2>Build</h2>
+
+          <p>
+            Three short programs today, each a different job a data analyst gets
+            asked to do. Each task is its own program, so start a new file for
+            each one.
+          </p>
+
+          <div class="alert alert-secondary" role="note">
+            <p class="mb-2">
+              <b class="text-sn-theme">How to read the code blocks.</b> Each
+              code block shows a <b>whole program, from line 1</b>.
+            </p>
+            <p class="mb-0">
+              Where a task changes a program you already have, the green lines
+              marked with a <b>+</b> are the ones you add or change &mdash;
+              everything else is already in your file. Do not type the <b>+</b>{" "}
+              sign.
+            </p>
+          </div>
+
+          <hr class="my-4" />
+
+          <h3>Task 1: The Taco Truck&#39;s Week</h3>
+          <ul>
+            <li>
+              A taco truck owner has sent you a week of sales and asked one
+              question: <i>what should I do differently?</i> Write{" "}
+              <b class="text-sn-theme">2-18-taco-truck</b> and run it.
+            </li>
+            <li>
+              <code>Summarize</code> is four loops you already know: a total, a
+              busiest day, an average, and a count above the average.{" "}
+              <code>total / 7.0</code> divides by a <code>double</code> so the
+              average keeps its decimal.
+            </li>
+            <li>
+              The four printed lines are data. <b>Write one sentence the owner
+              could act on.</b> Not a number: a sentence, such as when to bring
+              extra staff. That sentence is the information.
+            </li>
+            <li>
+              Add one more finding of your own to <code>Summarize</code> that
+              supports your sentence, and say why you chose it.
+            </li>
+          </ul>
+
+          <Code code={Task1} frame="code" lang="csharp" title="2-18-taco-truck" />
+
+          <hr class="my-4" />
+
+          <h3>Task 2: Gaming Grows Feet?</h3>
+          <ul>
+            <li>
+              A survey of six young gamers recorded how many hours a week each one
+              plays and their shoe size. Write{" "}
+              <b class="text-sn-theme">2-18-big-feet</b> and run it. The second
+              loop counts the steps down the list where <b>both</b> numbers went
+              up.
+            </li>
+            <li>
+              <b>Write down the headline someone might publish</b> from that last
+              line.
+            </li>
+          </ul>
+
+          <Code code={Task2} frame="code" lang="csharp" title="2-18-big-feet" />
+
+          <ul class="mt-3">
+            <li>
+              The survey&#39;s sign-up sheet had one more column. Add the{" "}
+              <code>ages</code> array and print each age, as below, and run it
+              again.
+            </li>
+            <li>
+              Now <b>write the real explanation</b>, naming the thing that causes
+              both. Which of the deck&#39;s ideas did adding a second source show?
+            </li>
+            <li>
+              Finally: what survey would you run to find out whether gaming
+              hours and shoe size have anything to do with each other at all?
+            </li>
+          </ul>
+
+          <Code
+            code={Task2b}
+            frame="code"
+            lang="csharp"
+            title="2-18-big-feet"
+            ins={{ range: "4, 8" }}
+          />
+
+          <hr class="my-4" />
+
+          <h3>Task 3: The Screenshot Gallery</h3>
+          <ul>
+            <li>
+              A game lets players share screenshots. <code>images</code> holds
+              five tiny screenshots, the data. <code>levels</code>,{" "}
+              <code>dates</code> and <code>places</code> are their metadata,
+              matched by position: screenshot 2 was taken in{" "}
+              <code>levels[2]</code> on <code>dates[2]</code>. Write{" "}
+              <b class="text-sn-theme">2-18-screenshots</b> and run it.
+            </li>
+            <li>
+              <code>FindLevel</code> finds every Lava Cave screenshot{" "}
+              <b>without ever looking at an image</b>: it only reads{" "}
+              <code>levels</code>. <code>StripPlaces</code> then deletes every
+              place, the way a careful app does before sharing.
+            </li>
+            <li>
+              Answer three questions. <b>(a)</b> Compare the two Lava Cave
+              printouts. What changed, and what did not? <b>(b)</b> Name two
+              things this metadata lets the game do that a folder of images with
+              no metadata could not. <b>(c)</b> Stripping places protects whom,
+              and what can the game no longer do afterward?
+            </li>
+          </ul>
+
+          <Code code={Task3} frame="code" lang="csharp" title="2-18-screenshots" />
+
+          <hr class="my-4" />
+
+          <h3>Challenge (Optional): Organizing</h3>
+          <ul>
+            <li>
+              In <b>2-18-screenshots</b>, write{" "}
+              <code>int CountLevel(string level)</code> that returns how many
+              screenshots were taken in that level. Use it to print a count for
+              each of the three levels.
+            </li>
+            <li>
+              Which search from Activity 2.9 or 2.10 does it use, and why could it
+              not use the other one?
+            </li>
+          </ul>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Checkpoint -->
+        <section id="checkpoint">
+          <h2>Checkpoint</h2>
+
+          <p>Task 1, before your own finding, prints exactly this.</p>
+
+          <Code
+            code={Output1}
+            frame="terminal"
+            lang="txt"
+            showLineNumbers={false}
+            title="Task 1"
+          />
+
+          <p class="mt-4">Task 2, before adding ages, prints exactly this.</p>
+
+          <Code
+            code={Output2}
+            frame="terminal"
+            lang="txt"
+            showLineNumbers={false}
+            title="Task 2"
+          />
+
+          <p class="mt-4">And Task 3 prints exactly this.</p>
+
+          <Code
+            code={Output3}
+            frame="terminal"
+            lang="txt"
+            showLineNumbers={false}
+            title="Task 3"
+          />
+
+          <ul class="mt-4">
+            <li>You wrote one sentence the taco truck owner could act on, and added a finding</li>
+            <li>You wrote the headline, then the real explanation once ages were added</li>
+            <li>You answered Task 3&#39;s three questions</li>
+          </ul>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Reflection -->
+        <section id="reflection">
+          <h2>Reflection</h2>
+
+          <p>Answer the following questions before submitting your work.</p>
+
+          <ol>
+            <li>
+              Task 1 printed four numbers and you wrote one sentence. Which of
+              those is the information, and what did the numbers give you?
+            </li>
+            <li>
+              Stripping the places left every image identical. Explain why it was
+              still worth doing.
+            </li>
+            <li>
+              Gaming hours and shoe size agreed at every single step. Explain why
+              perfect agreement still does not prove a cause.
+            </li>
+          </ol>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Submit -->
+        <section id="submit">
+          <h2>Submit</h2>
+
+          <p>Submit four things to the dropbox:</p>
+
+          <ol>
+            <li>
+              Your <b class="text-sn-theme">2-18-taco-truck</b>,{" "}
+              <b class="text-sn-theme">2-18-big-feet</b> and{" "}
+              <b class="text-sn-theme">2-18-screenshots</b> program files.
+            </li>
+            <li>Your sentence for the owner, and why you chose your extra finding.</li>
+            <li>Your headline, the real explanation, and your survey idea, and your Task 3 answers.</li>
+            <li>Your three reflection answers.</li>
+          </ol>
+
+          <h1
+            class="text-center mt-5 text-sn-theme border border-primary slow-flash"
+          >
+            Activity Complete
+          </h1>
+        </section>
+      </div>
+    </div>
+  </div>
+</Layout>

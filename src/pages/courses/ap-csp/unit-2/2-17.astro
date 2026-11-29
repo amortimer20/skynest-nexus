@@ -1,0 +1,829 @@
+---
+import Presentation from "../../../../components/Presentation.astro";
+import Divider from "../../../../components/ui/Divider.astro";
+import Layout from "../../../../layouts/Layout.astro";
+import { Code } from "astro-expressive-code/components";
+
+//#region CodeSnippets
+const FigureRun = `AAAAAAAAAABBBBBCC       17 letters
+
+A10 B5 C2                 6 symbols
+
+ratio  6 / 17  =  0.35`;
+
+const FigureNoRun = `ABCABCABCABCABCABC      18 letters
+
+A1 B1 C1 A1 B1 C1 ...     36 symbols
+
+ratio  36 / 18  =  2.00`;
+
+const FigureFamilies = `LOSSLESS   the original can be rebuilt exactly
+           usually saves less
+           ZIP files, PNG images
+
+LOSSY      only an approximation can be rebuilt
+           usually saves more
+           JPEG photos, streamed music and video`;
+
+const Task1 = `int[] image =
+{
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0,
+    0, 0, 0, 1, 1, 0, 0, 0, 0, 1, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0,
+    0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1
+};
+string[] names = { "Rooftop", "Brick wall", "Checkerboard" };
+int[] codes = new int[40];
+
+for (int row = 0; row < 3; row++)
+{
+    int start = row * 20;
+    int used = Encode(start);
+
+    Console.WriteLine(names[row]);
+    Console.Write("  original: ");
+    ShowImage(start);
+    Console.Write("  encoded: ");
+    ShowCodes(used);
+    Console.WriteLine($"  20 numbers became {used}, ratio {used / 20.0:F2}");
+    Console.WriteLine();
+}
+
+int Encode(int start)
+{
+    int used = 0;
+    int i = start;
+
+    while (i < start + 20)
+    {
+        int run = 1;
+
+        while (i + run < start + 20 && image[i + run] == image[i])
+        {
+            run = run + 1;
+        }
+
+        codes[used] = image[i];
+        codes[used + 1] = run;
+        used = used + 2;
+        i = i + run;
+    }
+
+    return used;
+}
+
+void ShowImage(int start)
+{
+    for (int i = start; i < start + 20; i++)
+    {
+        if (image[i] == 1)
+        {
+            Console.Write("#");
+        }
+        else
+        {
+            Console.Write(".");
+        }
+    }
+
+    Console.WriteLine();
+}
+
+void ShowCodes(int used)
+{
+    for (int i = 0; i < used; i = i + 2)
+    {
+        Console.Write($" {codes[i]}x{codes[i + 1]}");
+    }
+
+    Console.WriteLine();
+}`;
+
+const Task2 = `int[] image =
+{
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0,
+    0, 0, 0, 1, 1, 0, 0, 0, 0, 1, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0,
+    0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1
+};
+string[] names = { "Rooftop", "Brick wall", "Checkerboard" };
+int[] codes = new int[40];
+int[] restored = new int[20];
+
+for (int row = 0; row < 3; row++)
+{
+    int start = row * 20;
+    int used = Encode(start);
+
+    Console.WriteLine(names[row]);
+    Console.Write("  original: ");
+    ShowImage(start);
+    Console.Write("  encoded: ");
+    ShowCodes(used);
+    Console.WriteLine($"  20 numbers became {used}, ratio {used / 20.0:F2}");
+
+    Decode(used);
+    Console.Write("  restored: ");
+    ShowRestored();
+    Console.WriteLine($"  pixels wrong: {CountWrong(start)}");
+    Console.WriteLine();
+}
+
+int Encode(int start)
+{
+    int used = 0;
+    int i = start;
+
+    while (i < start + 20)
+    {
+        int run = 1;
+
+        while (i + run < start + 20 && image[i + run] == image[i])
+        {
+            run = run + 1;
+        }
+
+        codes[used] = image[i];
+        codes[used + 1] = run;
+        used = used + 2;
+        i = i + run;
+    }
+
+    return used;
+}
+
+void Decode(int used)
+{
+    int next = 0;
+
+    for (int i = 0; i < used; i = i + 2)
+    {
+        for (int j = 0; j < codes[i + 1]; j++)
+        {
+            restored[next] = codes[i];
+            next = next + 1;
+        }
+    }
+}
+
+int CountWrong(int start)
+{
+    int wrong = 0;
+
+    for (int i = 0; i < 20; i++)
+    {
+        if (restored[i] != image[start + i])
+        {
+            wrong = wrong + 1;
+        }
+    }
+
+    return wrong;
+}
+
+void ShowImage(int start)
+{
+    for (int i = start; i < start + 20; i++)
+    {
+        if (image[i] == 1)
+        {
+            Console.Write("#");
+        }
+        else
+        {
+            Console.Write(".");
+        }
+    }
+
+    Console.WriteLine();
+}
+
+void ShowRestored()
+{
+    for (int i = 0; i < 20; i++)
+    {
+        if (restored[i] == 1)
+        {
+            Console.Write("#");
+        }
+        else
+        {
+            Console.Write(".");
+        }
+    }
+
+    Console.WriteLine();
+}
+
+void ShowCodes(int used)
+{
+    for (int i = 0; i < used; i = i + 2)
+    {
+        Console.Write($" {codes[i]}x{codes[i + 1]}");
+    }
+
+    Console.WriteLine();
+}`;
+
+const Task3 = `int[] image =
+{
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0,
+    0, 0, 0, 1, 1, 0, 0, 0, 0, 1, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0,
+    0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1
+};
+string[] names = { "Rooftop", "Brick wall", "Checkerboard" };
+int[] codes = new int[40];
+int[] restored = new int[20];
+int[] kept = new int[10];
+
+for (int row = 0; row < 3; row++)
+{
+    int start = row * 20;
+    int used = Encode(start);
+
+    Console.WriteLine(names[row]);
+    Console.Write("  original: ");
+    ShowImage(start);
+    Console.Write("  encoded: ");
+    ShowCodes(used);
+    Console.WriteLine($"  20 numbers became {used}, ratio {used / 20.0:F2}");
+
+    Decode(used);
+    Console.Write("  restored: ");
+    ShowRestored();
+    Console.WriteLine($"  pixels wrong: {CountWrong(start)}");
+
+    Squash(start);
+    Stretch();
+    Console.Write("  lossy:    ");
+    ShowRestored();
+    Console.WriteLine($"  20 numbers became 10, ratio 0.50, pixels wrong: {CountWrong(start)}");
+    Console.WriteLine();
+}
+
+int Encode(int start)
+{
+    int used = 0;
+    int i = start;
+
+    while (i < start + 20)
+    {
+        int run = 1;
+
+        while (i + run < start + 20 && image[i + run] == image[i])
+        {
+            run = run + 1;
+        }
+
+        codes[used] = image[i];
+        codes[used + 1] = run;
+        used = used + 2;
+        i = i + run;
+    }
+
+    return used;
+}
+
+void Decode(int used)
+{
+    int next = 0;
+
+    for (int i = 0; i < used; i = i + 2)
+    {
+        for (int j = 0; j < codes[i + 1]; j++)
+        {
+            restored[next] = codes[i];
+            next = next + 1;
+        }
+    }
+}
+
+void Squash(int start)
+{
+    for (int i = 0; i < 10; i++)
+    {
+        kept[i] = image[start + i * 2];
+    }
+}
+
+void Stretch()
+{
+    for (int i = 0; i < 10; i++)
+    {
+        restored[i * 2] = kept[i];
+        restored[i * 2 + 1] = kept[i];
+    }
+}
+
+int CountWrong(int start)
+{
+    int wrong = 0;
+
+    for (int i = 0; i < 20; i++)
+    {
+        if (restored[i] != image[start + i])
+        {
+            wrong = wrong + 1;
+        }
+    }
+
+    return wrong;
+}
+
+void ShowImage(int start)
+{
+    for (int i = start; i < start + 20; i++)
+    {
+        if (image[i] == 1)
+        {
+            Console.Write("#");
+        }
+        else
+        {
+            Console.Write(".");
+        }
+    }
+
+    Console.WriteLine();
+}
+
+void ShowRestored()
+{
+    for (int i = 0; i < 20; i++)
+    {
+        if (restored[i] == 1)
+        {
+            Console.Write("#");
+        }
+        else
+        {
+            Console.Write(".");
+        }
+    }
+
+    Console.WriteLine();
+}
+
+void ShowCodes(int used)
+{
+    for (int i = 0; i < used; i = i + 2)
+    {
+        Console.Write($" {codes[i]}x{codes[i + 1]}");
+    }
+
+    Console.WriteLine();
+}`;
+
+const ExampleOutput = `Rooftop
+  original: .........#########..
+  encoded:  0x9 1x9 0x2
+  20 numbers became 6, ratio 0.30
+  restored: .........#########..
+  pixels wrong: 0
+  lossy:    ..........########..
+  20 numbers became 10, ratio 0.50, pixels wrong: 1
+
+Brick wall
+  original: ...##....###..####..
+  encoded:  0x3 1x2 0x4 1x3 0x2 1x4 0x2
+  20 numbers became 14, ratio 0.70
+  restored: ...##....###..####..
+  pixels wrong: 0
+  lossy:    ....##....##..####..
+  20 numbers became 10, ratio 0.50, pixels wrong: 3
+
+Checkerboard
+  original: .#.#.#.#.#.#.#.#.#.#
+  encoded:  0x1 1x1 0x1 1x1 0x1 1x1 0x1 1x1 0x1 1x1 0x1 1x1 0x1 1x1 0x1 1x1 0x1 1x1 0x1 1x1
+  20 numbers became 40, ratio 2.00
+  restored: .#.#.#.#.#.#.#.#.#.#
+  pixels wrong: 0
+  lossy:    ....................
+  20 numbers became 10, ratio 0.50, pixels wrong: 10`;
+//#endregion
+---
+
+<Layout>
+  <div class="container my-4">
+    <div class="row justify-content-center">
+      <div class="col-sm-12 col-md-10">
+        <a href="/courses/ap-csp/" class="btn btn-sm btn-outline-light mb-3">
+          <i class="si-arrow-left"></i> Back
+        </a>
+
+        <h1>Activity 2.17: Compression</h1>
+        <Divider variant="8" classes="mb-5" />
+
+        <!-- Launch / Concept -->
+        <section id="launch">
+          <Presentation>
+            <section>
+              <h2>Activity 2.17</h2>
+              <h3 class="text-sn-theme">Compression</h3>
+            </section>
+
+            <section>
+              <h2>Key Concepts</h2>
+              <p>Redundancy</p>
+              <p>Compression Ratio</p>
+              <p>Lossless and Lossy</p>
+              <p>Choosing Between Them</p>
+            </section>
+
+            <section>
+              <h2>Activity 2.16 Ended With a Bill</h2>
+              <p>
+                Sampling more often made the sound meter more accurate, and every
+                extra sample was one more number to store. Every photo, song and
+                video has the same bill.
+              </p>
+              <p class="fragment">
+                <b>Compression is how you pay less of it.</b> Activity 1.2 named the
+                two kinds, lossless and lossy. Today you build one of each, measure
+                what they save, and find data that compression makes{" "}
+                <i>bigger</i>.
+              </p>
+            </section>
+
+            <section>
+              <h2>What Compression Means</h2>
+              <p>
+                <b>Data compression</b> reduces the number of bits needed to store
+                or send some data.
+              </p>
+              <p class="fragment">
+                It works by finding a shorter way to say the same thing. The
+                question is always <b>what shorter way</b>, and that depends on what
+                the data looks like.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Say "Ten A&#39;s" Instead of Ten A&#39;s</h2>
+              <p>
+                <b>Run-length encoding</b> stores each run of repeated symbols as
+                the symbol and how many times it repeats.{" "}
+                <b>Work out the encoding of this line</b> before it appears.
+              </p>
+              <Code
+                code={FigureRun}
+                frame="code"
+                title="Value Trace"
+                lang="txt"
+                showLineNumbers={false}
+                class="fragment"
+              />
+            </section>
+
+            <section data-auto-animate>
+              <h2>Say "Ten A&#39;s" Instead of Ten A&#39;s</h2>
+              <p>
+                The <b>compression ratio</b> is the compressed size divided by the
+                original size. 0.35 means the encoded line is about a third as big.
+              </p>
+              <p class="fragment">
+                <b>And nothing was lost.</b> From <code>A10 B5 C2</code> you can
+                write the original back out, letter for letter.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Now Try It on This</h2>
+              <p>
+                Same algorithm, different data. <b>Predict the ratio</b> before it
+                appears.
+              </p>
+              <Code
+                code={FigureNoRun}
+                frame="code"
+                title="Value Trace"
+                lang="txt"
+                showLineNumbers={false}
+                class="fragment"
+              />
+            </section>
+
+            <section data-auto-animate>
+              <h2>Now Try It on This</h2>
+              <p>
+                <b>It doubled.</b> Every letter is a run of one, so every letter now
+                costs two symbols.
+              </p>
+              <p class="fragment">
+                Compression saves by removing <b>redundancy</b>: repetition in the
+                original. The College Board&#39;s wording: how much you save
+                depends on <b>both the amount of redundancy in the original and the
+                algorithm applied</b>. No redundancy the algorithm can see, no
+                saving.
+              </p>
+            </section>
+
+            <section>
+              <h2>Fewer Bits Is Not Less Information</h2>
+              <p>
+                <code>A10 B5 C2</code> holds everything the 17 letters held. You
+                could rebuild them from it without a single guess.
+              </p>
+              <p class="fragment">
+                <b>Size and information are different quantities.</b> The size is
+                how many bits are stored. The information is what you can get back
+                out of them.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Two Families</h2>
+              <Code
+                code={FigureFamilies}
+                frame="code"
+                title="Lossless and Lossy"
+                lang="txt"
+                showLineNumbers={false}
+              />
+            </section>
+
+            <section data-auto-animate>
+              <h2>Two Families</h2>
+              <p>
+                <b>Lossless</b> compression guarantees the original can be rebuilt
+                exactly. Run-length encoding is lossless.
+              </p>
+              <p class="fragment">
+                <b>Lossy</b> compression throws away detail you are unlikely to
+                miss, such as tiny color differences in a photo, so only an
+                approximation comes back. Because it is allowed to throw things
+                away, it <b>usually saves much more</b>.
+              </p>
+            </section>
+
+            <section>
+              <h2>So How Do You Choose?</h2>
+              <p>
+                <b>If the exact original or its quality matters most</b>, choose
+                lossless. A contract, a medical scan, a program&#39;s source code.
+              </p>
+              <p class="fragment">
+                <b>If size or the time to send it matters most</b>, choose lossy. A
+                video call, a song streamed on a phone, a photo posted online.
+              </p>
+            </section>
+
+            <section>
+              <h2>Test Yourself Before the Build</h2>
+              <p>
+                Your C# program, compressed lossily. It is 40% smaller and{" "}
+                <i>almost</i> the same.
+              </p>
+              <p class="fragment">
+                <b>What would &ldquo;almost the same source code&rdquo; mean?</b>{" "}
+                One changed character can stop it compiling, or change what it
+                does. That is why the C# workspace you downloaded is a ZIP file:
+                lossless.
+              </p>
+            </section>
+
+            <section>
+              <h2>Today&#39;s Objectives</h2>
+              <ul>
+                <li>Calculating a compression ratio</li>
+                <li>Explaining why saving depends on redundancy and on the algorithm</li>
+                <li>Distinguishing lossless from lossy compression</li>
+                <li>Choosing between them for a stated situation, and defending the choice</li>
+              </ul>
+            </section>
+
+            <section>
+              <h2>Key Terms</h2>
+              <div class="text-start">
+                <dl>
+                  <dt>Data compression</dt>
+                  <dd>Reducing the number of bits needed to store or send data.</dd>
+                  <dt>Redundancy</dt>
+                  <dd>Repetition in the original data, which compression removes.</dd>
+                  <dt>Lossless compression</dt>
+                  <dd>Compression that guarantees the original can be rebuilt exactly.</dd>
+                  <dt>Lossy compression</dt>
+                  <dd>
+                    Compression that allows only an approximation to be rebuilt, and
+                    usually saves more.
+                  </dd>
+                </dl>
+              </div>
+            </section>
+          </Presentation>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Build -->
+        <section id="build">
+          <h2>Build</h2>
+
+          <p>
+            You are squeezing the art for a retro game onto a tiny memory chip, in
+            a new program named <b class="text-sn-theme">2-17-pixel-packer</b>.
+            The image is three rows of twenty pixels, stored back to back in one
+            array: <code>1</code> is a lit pixel, drawn as <code>#</code>, and{" "}
+            <code>0</code> is dark, drawn as <code>.</code>. You will pack it
+            losslessly, unpack it to prove nothing was lost, then pack it lossily
+            and count the damage.
+          </p>
+
+          <div class="alert alert-secondary" role="note">
+            <p class="mb-2">
+              <b class="text-sn-theme">How to read the code blocks.</b> Each
+              task&#39;s code block shows your{" "}
+              <b>whole program, from line 1</b>, as it should look when that
+              task is finished.
+            </p>
+            <p class="mb-0">
+              The green lines marked with a <b>+</b> are the ones you add or
+              change for that task &mdash; everything else is already in your
+              file. Do not type the <b>+</b> sign.
+            </p>
+          </div>
+
+          <hr class="my-4" />
+
+          <h3>Task 1: Pack It</h3>
+          <ul>
+            <li>
+              Each row starts at a multiple of 20, the same way Activity 2.14&#39;s{" "}
+              <code>ReadSignal</code> took a <code>start</code>.{" "}
+              <code>Encode(start)</code> walks along the row. At each pixel, the
+              inner <code>while</code> counts how many in a row match it, then the
+              pixel&#39;s value and that count go into <code>codes</code> as a
+              pair. It returns how many numbers it used.
+            </li>
+            <li>
+              <code>ShowCodes</code> prints each pair as value <code>x</code>{" "}
+              count, so <code>0x9</code> means nine dark pixels.
+            </li>
+            <li>
+              <b>Before you run it, encode the brick wall by hand</b> and work out
+              its ratio. Then run it and check.
+            </li>
+            <li>
+              The checkerboard&#39;s ratio is above 1. <b>Explain why</b>, using
+              the word <i>redundancy</i>.
+            </li>
+          </ul>
+
+          <Code code={Task1} frame="code" lang="csharp" title="2-17-pixel-packer" />
+
+          <hr class="my-4" />
+
+          <h3>Task 2: Unpack It</h3>
+          <ul>
+            <li>
+              Packing is only half of it: the game has to draw the art.{" "}
+              <code>Decode</code> reads the pairs in <code>codes</code> and writes
+              each value into <code>restored</code> as many times as its count
+              says.
+            </li>
+            <li>
+              <code>CountWrong</code> compares <code>restored</code> with the
+              original row, pixel by pixel. <b>All three rows must show 0 pixels
+              wrong.</b> If one does not, <code>Encode</code> and{" "}
+              <code>Decode</code> disagree about the format, and the compression
+              is not lossless.
+            </li>
+            <li>
+              Break it on purpose: change line 45 so <code>Encode</code> stores{" "}
+              <code>run - 1</code> instead of <code>run</code>. Record what
+              happens to the pixels-wrong counts, then change it back.
+            </li>
+          </ul>
+
+          <Code
+            code={Task2}
+            frame="code"
+            lang="csharp"
+            title="2-17-pixel-packer"
+            ins={{ range: "9, 23-26, 53-55, 57-65, 67-69, 71-77, 79-80, 87-94, 96-97, 99-103" }}
+          />
+
+          <hr class="my-4" />
+
+          <h3>Task 3: Pack It Smaller, and Lose Something</h3>
+          <ul>
+            <li>
+              Now a lossy version. <code>Squash</code> keeps only every other
+              pixel, which is always 10 numbers. <code>Stretch</code> rebuilds the
+              row by drawing each kept pixel twice.
+            </li>
+            <li>
+              Run it and record, for each row, the lossy ratio and pixels wrong
+              next to run-length encoding&#39;s.
+            </li>
+            <li>
+              Answer three questions. <b>(a)</b> On which row did the lossy version
+              save more <i>and</i> lose nothing that mattered, and on which did
+              it destroy the picture? <b>(b)</b> Why did the checkerboard come
+              back completely dark? <b>(c)</b> Name a game where you would ship
+              the lossy version anyway, and data you never would.
+            </li>
+          </ul>
+
+          <Code
+            code={Task3}
+            frame="code"
+            lang="csharp"
+            title="2-17-pixel-packer"
+            ins={{ range: "10, 29-33, 71-72, 74-80, 82-87" }}
+          />
+
+          <hr class="my-4" />
+
+          <h3>Challenge (Optional): Never Make It Bigger</h3>
+          <ul>
+            <li>
+              Real compressors refuse to make data bigger. When{" "}
+              <code>Encode</code> uses more than 20 numbers, print{" "}
+              <code>stored raw</code> instead of the codes, and report the ratio
+              as if the row were stored unchanged plus <b>one extra number</b>.
+            </li>
+            <li>
+              What is that one extra number for? (Think about what{" "}
+              <code>Decode</code> would need to know.)
+            </li>
+          </ul>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Checkpoint -->
+        <section id="checkpoint">
+          <h2>Checkpoint</h2>
+
+          <p>Task 3 prints exactly this.</p>
+
+          <Code
+            code={ExampleOutput}
+            frame="terminal"
+            lang="txt"
+            showLineNumbers={false}
+            title="Example Output"
+          />
+
+          <ul class="mt-4">
+            <li>You encoded the brick wall by hand before running, and it matched</li>
+            <li>Every row restores with 0 pixels wrong</li>
+            <li>You broke <code>Encode</code> on purpose, recorded what happened, and fixed it</li>
+            <li>You answered Task 3&#39;s three questions</li>
+          </ul>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Reflection -->
+        <section id="reflection">
+          <h2>Reflection</h2>
+
+          <p>Answer the following questions before submitting your work.</p>
+
+          <ol>
+            <li>
+              The checkerboard row packed to twice its original size. Explain what
+              that says about the relationship between the data and the algorithm.
+            </li>
+            <li>
+              The lossy version saved more than run-length encoding did on the
+              brick wall. Why is that not enough to make it the better choice?
+            </li>
+            <li>
+              <code>0x9 1x9 0x2</code> is 6 numbers and holds what 20 numbers held.
+              Explain, in one sentence, why fewer bits does not mean less
+              information.
+            </li>
+          </ol>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Submit -->
+        <section id="submit">
+          <h2>Submit</h2>
+
+          <p>Submit four things to the dropbox:</p>
+
+          <ol>
+            <li>
+              Your <b class="text-sn-theme">2-17-pixel-packer</b> program file.
+            </li>
+            <li>Your hand encoding of the brick wall, and its ratio.</li>
+            <li>
+              What breaking <code>Encode</code> did, and your Task 3 table and
+              answers.
+            </li>
+            <li>Your three reflection answers.</li>
+          </ol>
+
+          <h1
+            class="text-center mt-5 text-sn-theme border border-primary slow-flash"
+          >
+            Activity Complete
+          </h1>
+        </section>
+      </div>
+    </div>
+  </div>
+</Layout>
