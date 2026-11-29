@@ -1,0 +1,208 @@
+---
+import Divider from "../../../../components/ui/Divider.astro";
+import Layout from "../../../../layouts/Layout.astro";
+import { Code } from "astro-expressive-code/components";
+
+//#region CodeSnippets
+const Bug1 = `int[] original = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0 };
+int[] encoded = { 0, 9, 1, 9, 0, 2 };
+
+double originalSize = original.Length;
+double encodedSize = encoded.Length;
+double ratio = originalSize / encodedSize;
+
+Console.WriteLine($"Original: {original.Length} numbers");
+Console.WriteLine($"Encoded:  {encoded.Length} numbers");
+Console.WriteLine($"Compression ratio: {ratio:F2}");`;
+
+const Bug2 = `Console.WriteLine($"2 bits per channel: {ColorCount(2)} colors");
+Console.WriteLine($"8 bits per channel: {ColorCount(8)} colors");
+
+int ColorCount(int bitsPerChannel)
+{
+    int levels = bitsPerChannel * 2;
+
+    return levels * levels * levels;
+}`;
+
+const Bug3 = `int[] scores = { 7, 8, 8 };
+
+int total = 0;
+
+for (int i = 0; i < scores.Length; i++)
+{
+    total = total + scores[i];
+}
+
+double average = total / scores.Length;
+
+Console.WriteLine($"Judges' scores: {scores[0]}, {scores[1]}, {scores[2]}");
+Console.WriteLine($"Average score: {average:F2}");`;
+
+const Bug4 = `int[] ages = { 17, 16, 999, 18, 15 };
+
+int kept = 0;
+
+for (int i = 0; i < ages.Length; i++)
+{
+    if (ages[i] >= 13 && ages[i] <= 19)
+    {
+        kept = kept + 1;
+    }
+}
+
+double total = 0;
+
+for (int i = 0; i < ages.Length; i++)
+{
+    total = total + ages[i];
+}
+
+Console.WriteLine($"Kept {kept} valid ages out of {ages.Length}");
+Console.WriteLine($"Average of the valid ages: {total / kept:F1}");`;
+//#endregion
+---
+
+<Layout>
+  <div class="container my-4">
+    <div class="row justify-content-center">
+      <div class="col-sm-12 col-md-10">
+        <a
+          href="/courses/ap-csp/unit-2/cc-set-2-18"
+          class="btn btn-sm btn-outline-light mb-3"
+        >
+          <i class="si-arrow-left"></i> Back to Challenge Set 23
+        </a>
+
+        <h1>Debug Challenge: Data</h1>
+
+        <Divider variant="8" classes="mb-5" />
+
+        <section id="objective">
+          <h2>Objective</h2>
+
+          <p>
+            Four programs that report a number about some data.{" "}
+            <b>All four run. All four print a number. Every one of those numbers
+            is wrong.</b>
+          </p>
+
+          <p>
+            There is nothing to fix in the <i>data</i> here &mdash; the datasets
+            are fine. The faults are all in the arithmetic, one of them breaks a
+            C# rule you have met before, and none of them announces itself.
+          </p>
+
+          <p>
+            <b>The technique for this page is to check every number against
+            something you can work out yourself.</b> All four are small enough to
+            do on paper, which is exactly why they were chosen.
+          </p>
+        </section>
+
+        <hr />
+
+        <section id="bugs">
+          <h2>The Four Programs</h2>
+
+          <hr class="my-4" />
+
+          <h3>Bug 1</h3>
+
+          <p>
+            This should report the compression ratio. It reports{" "}
+            <code>3.33</code>.
+          </p>
+
+          <Code code={Bug1} frame="code" lang="csharp" title="Bug 1" class="mb-3" />
+
+          <p>
+            <b>Also:</b> a colleague reads <code>3.33</code> and says{" "}
+            <i>"great, three times smaller."</i> They have reached the right
+            conclusion from a wrong number. Explain how that is possible, and why
+            it makes this bug more dangerous rather than less.
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>Bug 2</h3>
+
+          <p>
+            This should report how many colors a given bit depth can make. It says
+            8 bits per channel gives <code>4096</code>.
+          </p>
+
+          <Code code={Bug2} frame="code" lang="csharp" title="Bug 2" class="mb-3" />
+
+          <p>
+            <b>Also:</b> the real answer for 8 bits is a number you have seen
+            before. State it, and say where in the course you met it.
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>Bug 3</h3>
+
+          <p>
+            Three judges scored a skateboard run 7, 8 and 8. This reports an
+            average of <code>7.00</code>.
+          </p>
+
+          <p class="text-body-secondary">
+            <code>average</code> is a <code>double</code>, and it still lost the
+            decimal. Look at what is being divided before the answer is stored.
+          </p>
+
+          <Code code={Bug3} frame="code" lang="csharp" title="Bug 3" class="mb-3" />
+
+          <p>
+            <b>Also:</b> work out the correct average by hand. Then say how far off
+            the program was, and whether you would have noticed if you had not been
+            told to check.
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>Bug 4</h3>
+
+          <p>
+            This filters out an impossible age and then reports the average of what
+            is left. It says the average of four teenagers is <code>266.2</code>.
+          </p>
+
+          <Code code={Bug4} frame="code" lang="csharp" title="Bug 4" class="mb-3" />
+
+          <p>
+            <b>Also:</b> the filtering loop is correct and the counting is correct.
+            Name the exact line where the program stops talking about the data it
+            said it was talking about.
+          </p>
+        </section>
+
+        <hr />
+
+        <section id="submit">
+          <h2>Submit</h2>
+
+          <p>
+            For each program: one sentence on what was wrong, the corrected line,
+            and the answers to the <b>Also</b> questions.
+          </p>
+
+          <p>
+            <b>And one more, for the set as a whole:</b> Bug 4 printed{" "}
+            <code>266.2</code> as the average age of four teenagers. Say what
+            check, applied to any of these four programs, would have caught the
+            fault immediately &mdash; and why nobody applies it.
+          </p>
+
+          <p>It is collected as <b>Homework 10</b>, together with Question Set 13: Reading Passage. <b>The drop is worth 5 points</b> for everything in it, graded on completion.</p>
+        </section>
+
+        <h1 class="text-center mt-5 text-sn-theme border border-primary slow-flash">
+          Commence Debugging
+        </h1>
+      </div>
+    </div>
+  </div>
+</Layout>
