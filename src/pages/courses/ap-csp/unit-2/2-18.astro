@@ -29,43 +29,6 @@ Jul        410           11
 Aug        395           10
 Sep        180            4`;
 
-const Task1 = `string[] days = { "Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun" };
-int[] tacos = { 140, 132, 151, 168, 240, 395, 310 };
-
-Summarize();
-
-void Summarize()
-{
-    int total = 0;
-    int busiest = 0;
-
-    for (int i = 0; i < tacos.Length; i++)
-    {
-        total = total + tacos[i];
-
-        if (tacos[i] > tacos[busiest])
-        {
-            busiest = i;
-        }
-    }
-
-    double average = total / 7.0;
-    int aboveAverage = 0;
-
-    for (int i = 0; i < tacos.Length; i++)
-    {
-        if (tacos[i] > average)
-        {
-            aboveAverage = aboveAverage + 1;
-        }
-    }
-
-    Console.WriteLine($"Tacos sold this week: {total}");
-    Console.WriteLine($"Average per day: {average:F1}");
-    Console.WriteLine($"Busiest day: {days[busiest]} with {tacos[busiest]}");
-    Console.WriteLine($"Days above average: {aboveAverage} of {tacos.Length}");
-}`;
-
 const Task2 = `string[] players = { "Ava", "Ben", "Cal", "Dee", "Eli", "Fay" };
 int[] gameHours = { 2, 4, 5, 7, 9, 12 };
 int[] shoeSizes = { 1, 3, 4, 6, 8, 10 };
@@ -151,11 +114,6 @@ void StripPlaces()
     }
 }`;
 
-const Output1 = `Tacos sold this week: 1536
-Average per day: 219.4
-Busiest day: Sat with 395
-Days above average: 3 of 7`;
-
 const Output2 = `Ava: 2 hours a week, shoe size 1
 Ben: 4 hours a week, shoe size 3
 Cal: 5 hours a week, shoe size 4
@@ -186,8 +144,105 @@ After stripping the places:
   level:  Lava Cave
   taken:  2026-10-02
   place:  (removed)`;
+
+const FigureCity = `What people typed into the "city" box:
+  New York
+  new york
+  NY
+  N.Y.
+  New York City
+  new york city`;
+
+const FigureAges = `ages typed into a form:   17  -4  16  999  18  0  17  15
+
+average of every entry          134.8
+average of the possible ones     16.6`;
+
+const FigureSurvey = `A survey of how students get to school.
+  Collected through:  a form on the school website
+  Missing:            anyone without internet at home`;
+
+const FigureMore = `A survey of how students get to school.
+  Collected through:  a form on the school website
+  Missing:            anyone without internet at home
+
+Collect ten times as many responses.
+  Still missing:      the same students`;
+
+const FigureToLower = `string shout = "PePPeRoNi";
+Console.WriteLine(shout.ToLower());
+Console.WriteLine(shout);`;
+
+const FigureToLowerOut = `pepperoni
+PePPeRoNi`;
+
+const PizzaTask = `string[] votes = { "Pepperoni", "pepperoni", "Cheese", "PEPPERONI", "pep", "cheese", "Peperoni", "plain cheese", "Pepperoni", "Mushroom" };
+string[] spellings = { "pepperoni", "pep", "peperoni", "cheese", "plain cheese", "mushroom" };
+string[] standards = { "Pepperoni", "Pepperoni", "Pepperoni", "Cheese", "Cheese", "Mushroom" };
+string[] cleaned = new string[votes.Length];
+
+for (int i = 0; i < votes.Length; i++)
+{
+    cleaned[i] = Clean(votes[i]);
+    Console.WriteLine($"{votes[i]}  ->  {cleaned[i]}");
+}
+
+Console.WriteLine();
+CountVotes("Pepperoni");
+CountVotes("Cheese");
+
+string Clean(string vote)
+{
+    string lower = vote.ToLower();
+
+    for (int i = 0; i < spellings.Length; i++)
+    {
+        if (lower == spellings[i])
+        {
+            return standards[i];
+        }
+    }
+
+    return vote;
+}
+
+void CountVotes(string topping)
+{
+    int before = 0;
+    int after = 0;
+
+    for (int i = 0; i < votes.Length; i++)
+    {
+        if (votes[i] == topping)
+        {
+            before = before + 1;
+        }
+
+        if (cleaned[i] == topping)
+        {
+            after = after + 1;
+        }
+    }
+
+    Console.WriteLine($"{topping}: {before} before cleaning, {after} after");
+}`;
+
+const PizzaOutput = `Pepperoni  ->  Pepperoni
+pepperoni  ->  Pepperoni
+Cheese  ->  Cheese
+PEPPERONI  ->  Pepperoni
+pep  ->  Pepperoni
+cheese  ->  Cheese
+Peperoni  ->  Pepperoni
+plain cheese  ->  Cheese
+Pepperoni  ->  Pepperoni
+Mushroom  ->  Mushroom
+
+Pepperoni: 2 before cleaning, 6 after
+Cheese: 1 before cleaning, 3 after`;
 //#endregion
 ---
+
 
 <Layout>
   <div class="container my-4">
@@ -197,7 +252,7 @@ After stripping the places:
           <i class="si-arrow-left"></i> Back
         </a>
 
-        <h1>Activity 2.18: Information, Metadata, and Correlation</h1>
+        <h1>Activity 2.18: Information, Metadata, Correlation, Cleaning, and Bias</h1>
         <Divider variant="8" classes="mb-5" />
 
         <!-- Launch / Concept -->
@@ -205,17 +260,17 @@ After stripping the places:
           <Presentation>
             <section>
               <h2>Activity 2.18</h2>
-              <h3 class="text-sn-theme">Information, Metadata, and Correlation</h3>
+              <h3 class="text-sn-theme">Information, Metadata, Correlation, Cleaning, and Bias</h3>
             </section>
 
             <section>
               <h2>Key Concepts</h2>
               <p>Data Is Not Yet Information</p>
-              <p>One Source Is Often Not Enough</p>
               <p>Metadata</p>
               <p>Moving Together Is Not Causing</p>
+              <p>Cleaning Without Changing the Meaning</p>
+              <p>Bias Comes From How Data Is Collected</p>
             </section>
-
             <section>
               <h2>Activities 2.14 to 2.17 Were About Storing Data</h2>
               <p>
@@ -229,7 +284,6 @@ After stripping the places:
                 people draw from data.
               </p>
             </section>
-
             <section data-auto-animate data-auto-animate-restart>
               <h2>Data Is Not Yet Information</h2>
               <p>
@@ -244,7 +298,6 @@ After stripping the places:
                 showLineNumbers={false}
               />
             </section>
-
             <section data-auto-animate>
               <h2>Data Is Not Yet Information</h2>
               <Code
@@ -260,7 +313,6 @@ After stripping the places:
                 The sentence took work.
               </p>
             </section>
-
             <section>
               <h2>You Already Know What That Work Looks Like</h2>
               <p>
@@ -273,7 +325,6 @@ After stripping the places:
                 you one. Someone has to decide which question to ask of it.
               </p>
             </section>
-
             <section>
               <h2>One Source Is Often Not Enough</h2>
               <p>
@@ -287,7 +338,6 @@ After stripping the places:
                 means combining this data with another source.
               </p>
             </section>
-
             <section data-auto-animate data-auto-animate-restart>
               <h2>Data About Data</h2>
               <p>
@@ -303,7 +353,6 @@ After stripping the places:
                 class="fragment"
               />
             </section>
-
             <section data-auto-animate>
               <h2>Data About Data</h2>
               <p>
@@ -324,7 +373,6 @@ After stripping the places:
                 </li>
               </ul>
             </section>
-
             <section>
               <h2>Changing the Label Does Not Change the Song</h2>
               <p>
@@ -338,7 +386,6 @@ After stripping the places:
                 worth saying twice.
               </p>
             </section>
-
             <section data-auto-animate data-auto-animate-restart>
               <h2>Two Columns That Agree</h2>
               <p>
@@ -357,7 +404,6 @@ After stripping the places:
                 <b>correlation</b>: two things that move together.
               </p>
             </section>
-
             <section data-auto-animate>
               <h2>Two Columns That Agree</h2>
               <p><b>So does ice cream cause drowning?</b></p>
@@ -366,7 +412,6 @@ After stripping the places:
                 <b>Something causes both, and it is in neither column.</b>
               </p>
             </section>
-
             <section>
               <h2>Say It the Careful Way</h2>
               <p>
@@ -381,14 +426,180 @@ After stripping the places:
                 anything is still a person&#39;s job.
               </p>
             </section>
-
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Open Boxes Make a Mess</h2>
+              <p>
+                A form asked people which city they live in, and gave them a box to
+                type into. <b>How many cities are in this list?</b>
+              </p>
+              <Code
+                code={FigureCity}
+                frame="code"
+                title="Value Trace"
+                lang="txt"
+                showLineNumbers={false}
+              />
+            </section>
+            <section data-auto-animate>
+              <h2>Open Boxes Make a Mess</h2>
+              <p>
+                <b>Six spellings, one city.</b> Nobody did anything wrong. People
+                abbreviate, spell and capitalize differently, and an open box lets
+                them.
+              </p>
+              <p class="fragment">
+                To a program, <code>"NY"</code> and <code>"New York"</code> are as
+                different as <code>"NY"</code> and <code>"Boston"</code>. Count the
+                New Yorkers with <code>==</code> and you find one.
+              </p>
+            </section>
+            <section>
+              <h2>Cleaning Has Two Halves</h2>
+              <p>
+                The College Board: cleaning data <b>makes the data uniform without
+                changing its meaning</b>.
+              </p>
+              <p class="fragment">
+                <b>Uniform:</b> all six become exactly <code>New York</code>.
+              </p>
+              <p class="fragment">
+                <b>Without changing its meaning:</b> turning <code>Newark</code>{" "}
+                into <code>New York</code> because they look alike is not cleaning.
+                It is damage, and it looks just as tidy.
+              </p>
+            </section>
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>One New Tool: ToLower</h2>
+              <p>
+                Capital letters are the commonest mess, so C# has a fix built in.{" "}
+                <code>ToLower()</code> hands back a <b>copy</b> of a string with
+                every letter lowercase. <b>Predict both lines.</b>
+              </p>
+              <Code
+                code={FigureToLower}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                showLineNumbers={false}
+                class="mb-2"
+              />
+              <Code
+                code={FigureToLowerOut}
+                frame="terminal"
+                lang="txt"
+                title="Demo"
+                showLineNumbers={false}
+                class="fragment"
+              />
+            </section>
+            <section data-auto-animate>
+              <h2>One New Tool: ToLower</h2>
+              <p>
+                The second line shows the original is untouched.{" "}
+                <code>ToLower()</code> is a method that belongs to the string, so
+                it is written after the string with a dot, the way{" "}
+                <code>numbers.Length</code> belongs to an array.
+              </p>
+              <p class="fragment">
+                <b>Lowercase both sides before comparing</b> and capitals stop
+                mattering, without destroying anyone&#39;s answer.
+              </p>
+            </section>
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Some Data Is Just Wrong</h2>
+              <p>
+                <b>Invalid data</b> is an entry that cannot be true, whatever the
+                form says. <b>Predict how far three bad entries can move an
+                average.</b>
+              </p>
+              <Code
+                code={FigureAges}
+                frame="code"
+                title="Value Trace"
+                lang="txt"
+                showLineNumbers={false}
+                class="fragment"
+              />
+            </section>
+            <section data-auto-animate>
+              <h2>Some Data Is Just Wrong</h2>
+              <p>
+                Three bad entries out of eight moved the average by{" "}
+                <b>118 years</b>. Nothing crashed and nothing warned anyone.
+              </p>
+              <p class="fragment">
+                <b>But dropping entries is a decision.</b> You chose which ages are
+                possible; someone else&#39;s range would give a different answer. So
+                whenever you drop data, <b>say what you dropped and why</b>.
+              </p>
+            </section>
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Now the One Code Cannot Fix</h2>
+              <Code
+                code={FigureSurvey}
+                frame="code"
+                title="Value Trace"
+                lang="txt"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                Every answer the survey got is accurate.{" "}
+                <b>The problem is the answers it never got.</b> The students it
+                missed may well travel to school differently.
+              </p>
+            </section>
+            <section data-auto-animate>
+              <h2>Now the One Code Cannot Fix</h2>
+              <Code
+                code={FigureMore}
+                frame="code"
+                title="Value Trace"
+                lang="txt"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                The College Board: <b>bias is often created by the type or source
+                of the data collected</b>, and <b>bias is not eliminated by simply
+                collecting more data</b>. Ten times as much of the same gap is the
+                same gap.
+              </p>
+            </section>
+            <section>
+              <h2>You Have Seen This Before</h2>
+              <p>
+                <code>mcq-12</code>&#39;s Question 6: a hiring tool trained on a
+                company&#39;s past hiring records.
+              </p>
+              <p class="fragment">
+                The records were accurate. <b>The pattern in them was the
+                problem</b>, and ten more years of records would have taught the
+                tool the same pattern more firmly. The fix is in{" "}
+                <i>how</i> data is collected, not how much.
+              </p>
+            </section>
+            <section>
+              <h2>Size Changes What You Can Learn</h2>
+              <p>
+                The College Board: <b>the size of a dataset affects how much
+                information can be extracted from it</b>. Six survey answers
+                cannot show a pattern that six thousand can.
+              </p>
+              <p class="fragment">
+                But a dataset can grow too large for one computer to process. Then
+                the work is shared across many computers at once, a{" "}
+                <b>parallel system</b>. <b>Scalability</b> is whether a system keeps
+                up as its data grows. Quarter 3 covers parallel computing
+                properly.
+              </p>
+            </section>
             <section>
               <h2>Today&#39;s Objectives</h2>
               <ul>
-                <li>Extracting information from data with totals, averages and counts</li>
-                <li>Explaining why one source of data is often not enough</li>
+                <li>Explaining the difference between data and the information extracted from it</li>
                 <li>Using metadata to find data, and explaining that changing it leaves the data alone</li>
                 <li>Explaining why a correlation does not show a cause</li>
+                <li>Cleaning data so it is uniform without changing its meaning</li>
+                <li>Explaining why more data does not remove bias</li>
               </ul>
             </section>
 
@@ -399,15 +610,15 @@ After stripping the places:
                   <dt>Information</dt>
                   <dd>The collection of facts and patterns extracted from data.</dd>
                   <dt>Metadata</dt>
-                  <dd>
-                    Data about data, used for finding, organizing and managing
-                    information.
-                  </dd>
+                  <dd>Data about data, used for finding, organizing and managing information.</dd>
                   <dt>Correlation</dt>
-                  <dd>
-                    Two things that move together. On its own, not evidence that one
-                    causes the other.
-                  </dd>
+                  <dd>Two things that move together. On its own, not evidence that one causes the other.</dd>
+                  <dt>Cleaning data</dt>
+                  <dd>Making data uniform without changing its meaning.</dd>
+                  <dt>Invalid data</dt>
+                  <dd>An entry that cannot be true, whatever the source says.</dd>
+                  <dt>Bias</dt>
+                  <dd>A problem created by the type or source of the data collected. Collecting more of it does not fix it.</dd>
                 </dl>
               </div>
             </section>
@@ -421,8 +632,8 @@ After stripping the places:
           <h2>Build</h2>
 
           <p>
-            Three short programs today, each a different job a data analyst gets
-            asked to do. Each task is its own program, so start a new file for
+            Three short programs and one written task, each a different job a data
+            analyst gets asked to do. Each program is new, so start a new file for
             each one.
           </p>
 
@@ -441,35 +652,7 @@ After stripping the places:
 
           <hr class="my-4" />
 
-          <h3>Task 1: The Taco Truck&#39;s Week</h3>
-          <ul>
-            <li>
-              A taco truck owner has sent you a week of sales and asked one
-              question: <i>what should I do differently?</i> Write{" "}
-              <b class="text-sn-theme">2-18-taco-truck</b> and run it.
-            </li>
-            <li>
-              <code>Summarize</code> is four loops you already know: a total, a
-              busiest day, an average, and a count above the average.{" "}
-              <code>total / 7.0</code> divides by a <code>double</code> so the
-              average keeps its decimal.
-            </li>
-            <li>
-              The four printed lines are data. <b>Write one sentence the owner
-              could act on.</b> Not a number: a sentence, such as when to bring
-              extra staff. That sentence is the information.
-            </li>
-            <li>
-              Add one more finding of your own to <code>Summarize</code> that
-              supports your sentence, and say why you chose it.
-            </li>
-          </ul>
-
-          <Code code={Task1} frame="code" lang="csharp" title="2-18-taco-truck" />
-
-          <hr class="my-4" />
-
-          <h3>Task 2: Gaming Grows Feet?</h3>
+          <h3>Task 1: Gaming Grows Feet?</h3>
           <ul>
             <li>
               A survey of six young gamers recorded how many hours a week each one
@@ -496,10 +679,6 @@ After stripping the places:
               Now <b>write the real explanation</b>, naming the thing that causes
               both. Which of the deck&#39;s ideas did adding a second source show?
             </li>
-            <li>
-              Finally: what survey would you run to find out whether gaming
-              hours and shoe size have anything to do with each other at all?
-            </li>
           </ul>
 
           <Code
@@ -512,7 +691,7 @@ After stripping the places:
 
           <hr class="my-4" />
 
-          <h3>Task 3: The Screenshot Gallery</h3>
+          <h3>Task 2: The Screenshot Gallery</h3>
           <ul>
             <li>
               A game lets players share screenshots. <code>images</code> holds
@@ -529,11 +708,10 @@ After stripping the places:
               place, the way a careful app does before sharing.
             </li>
             <li>
-              Answer three questions. <b>(a)</b> Compare the two Lava Cave
-              printouts. What changed, and what did not? <b>(b)</b> Name two
-              things this metadata lets the game do that a folder of images with
-              no metadata could not. <b>(c)</b> Stripping places protects whom,
-              and what can the game no longer do afterward?
+              Answer two questions. <b>(a)</b> Compare the two Lava Cave
+              printouts. What changed, and what did not? <b>(b)</b> Stripping
+              places protects whom, and what can the game no longer do
+              afterward?
             </li>
           </ul>
 
@@ -541,17 +719,68 @@ After stripping the places:
 
           <hr class="my-4" />
 
-          <h3>Challenge (Optional): Organizing</h3>
+          <h3>Task 3: The Pizza Poll</h3>
           <ul>
             <li>
-              In <b>2-18-screenshots</b>, write{" "}
-              <code>int CountLevel(string level)</code> that returns how many
-              screenshots were taken in that level. Use it to print a count for
-              each of the three levels.
+              The student council asked students to type their favorite pizza
+              topping into an open box, and the pizza order depends on the count.
+              Write <b class="text-sn-theme">2-18-pizza-poll</b> and run it.
             </li>
             <li>
-              Which search from Activity 2.9 or 2.10 does it use, and why could it
-              not use the other one?
+              <code>spellings</code> and <code>standards</code> are parallel
+              arrays, like Activity 1.26&#39;s: <code>spellings[2]</code> is a
+              lowercase way people wrote a topping, and <code>standards[2]</code>{" "}
+              is the clean name it stands for. <code>Clean</code> lowercases a
+              vote, looks it up, and returns the clean name. A vote it does not
+              recognize comes back as it was typed.
+            </li>
+            <li>
+              Pepperoni goes from 2 votes to 6. <b>Nothing was miscounted
+              before.</b> Explain what was wrong with the first count.
+            </li>
+            <li>
+              Add the vote <code>"Peppironi"</code> to <code>votes</code> and run
+              it. It is not cleaned. <b>Fix it without touching{" "}
+              <code>Clean</code></b>, and say which two arrays you changed.
+              Then explain why adding <code>"pepper"</code> to the pepperoni
+              spellings would be damage, not cleaning.
+            </li>
+          </ul>
+
+          <Code code={PizzaTask} frame="code" lang="csharp" title="2-18-pizza-poll" />
+
+          <hr class="my-4" />
+
+          <h3>Task 4: The Survey You Cannot Code Away</h3>
+          <ul>
+            <li>
+              <b>No code for this one.</b> A game studio wants to know how hard to
+              make its next game, so it posts a survey in its own chat server and
+              collects 400 answers.
+            </li>
+            <li>
+              <b>(a)</b> List at least three groups of players whose answers would
+              be missing or under-counted, and say why for each.{" "}
+              <b>(b)</b> The studio collects 4,000 answers the same way. Why does
+              that not fix it?{" "}
+              <b>(c)</b> Describe one change to <i>how</i> the data is collected
+              that would actually help. Not more data: different collection.
+            </li>
+          </ul>
+
+          <hr class="my-4" />
+
+          <h3>Challenge (Optional): Spaces Count Too</h3>
+          <ul>
+            <li>
+              Add the vote <code>" cheese "</code>, with a space at each end. It is
+              not cleaned, and it is hard to see why.
+            </li>
+            <li>
+              C# has <code>Trim()</code>, which works like <code>ToLower()</code>{" "}
+              but hands back a copy with spaces removed from both ends. Use it in{" "}
+              <code>Clean</code> so the vote cleans, and explain why an invisible
+              difference is the hardest kind of mess to spot.
             </li>
           </ul>
         </section>
@@ -562,30 +791,30 @@ After stripping the places:
         <section id="checkpoint">
           <h2>Checkpoint</h2>
 
-          <p>Task 1, before your own finding, prints exactly this.</p>
-
-          <Code
-            code={Output1}
-            frame="terminal"
-            lang="txt"
-            showLineNumbers={false}
-            title="Task 1"
-          />
-
-          <p class="mt-4">Task 2, before adding ages, prints exactly this.</p>
+          <p>Task 1, before adding ages, prints exactly this.</p>
 
           <Code
             code={Output2}
             frame="terminal"
             lang="txt"
             showLineNumbers={false}
-            title="Task 2"
+            title="Task 1"
           />
 
-          <p class="mt-4">And Task 3 prints exactly this.</p>
+          <p class="mt-4">Task 2 prints exactly this.</p>
 
           <Code
             code={Output3}
+            frame="terminal"
+            lang="txt"
+            showLineNumbers={false}
+            title="Task 2"
+          />
+
+          <p class="mt-4">And Task 3, before you add any votes, prints exactly this.</p>
+
+          <Code
+            code={PizzaOutput}
             frame="terminal"
             lang="txt"
             showLineNumbers={false}
@@ -593,9 +822,10 @@ After stripping the places:
           />
 
           <ul class="mt-4">
-            <li>You wrote one sentence the taco truck owner could act on, and added a finding</li>
             <li>You wrote the headline, then the real explanation once ages were added</li>
-            <li>You answered Task 3&#39;s three questions</li>
+            <li>You answered Task 2&#39;s two questions</li>
+            <li>Peppironi cleans to Pepperoni, and <code>Clean</code> is unchanged</li>
+            <li>You answered all three parts of Task 4, and part (c) changes how, not how much</li>
           </ul>
         </section>
 
@@ -609,16 +839,16 @@ After stripping the places:
 
           <ol>
             <li>
-              Task 1 printed four numbers and you wrote one sentence. Which of
-              those is the information, and what did the numbers give you?
+              Gaming hours and shoe size agreed at every single step. Explain why
+              perfect agreement still does not prove a cause.
             </li>
             <li>
               Stripping the places left every image identical. Explain why it was
               still worth doing.
             </li>
             <li>
-              Gaming hours and shoe size agreed at every single step. Explain why
-              perfect agreement still does not prove a cause.
+              More data fixes a dataset that is too small. It does not fix one that
+              is biased. Explain the difference between those two problems.
             </li>
           </ol>
         </section>
@@ -633,12 +863,12 @@ After stripping the places:
 
           <ol>
             <li>
-              Your <b class="text-sn-theme">2-18-taco-truck</b>,{" "}
-              <b class="text-sn-theme">2-18-big-feet</b> and{" "}
-              <b class="text-sn-theme">2-18-screenshots</b> program files.
+              Your <b class="text-sn-theme">2-18-big-feet</b>,{" "}
+              <b class="text-sn-theme">2-18-screenshots</b> and{" "}
+              <b class="text-sn-theme">2-18-pizza-poll</b> program files.
             </li>
-            <li>Your sentence for the owner, and why you chose your extra finding.</li>
-            <li>Your headline, the real explanation, and your survey idea, and your Task 3 answers.</li>
+            <li>Your headline and real explanation, and your Task 2 answers.</li>
+            <li>Your Task 3 answers and your three Task 4 answers.</li>
             <li>Your three reflection answers.</li>
           </ol>
 

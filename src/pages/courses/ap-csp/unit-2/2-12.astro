@@ -111,58 +111,6 @@ int SortByTime(bool show)
     return comparisons;
 }`;
 
-const Task2 = `string[] racers = { "Zippy", "Blaze", "Comet", "Rocket", "Nova", "Turbo" };
-int[] times = { 94, 87, 102, 79, 91, 85 };
-
-int comparisons = SortByTime(true);
-Console.WriteLine($"Comparisons: {comparisons}");
-Console.WriteLine($"Winner: {racers[0]} in {times[0]} seconds");
-
-Console.WriteLine("Sorting the sorted results again:");
-Console.WriteLine($"Comparisons: {SortByTime(true)}");
-
-int SortByTime(bool show)
-{
-    int comparisons = 0;
-
-    for (int i = 0; i < times.Length - 1; i++)
-    {
-        int fastest = i;
-
-        for (int j = i + 1; j < times.Length; j++)
-        {
-            comparisons = comparisons + 1;
-
-            if (times[j] < times[fastest])
-            {
-                fastest = j;
-            }
-        }
-
-        int tempTime = times[i];
-        times[i] = times[fastest];
-        times[fastest] = tempTime;
-
-        string tempName = racers[i];
-        racers[i] = racers[fastest];
-        racers[fastest] = tempName;
-
-        if (show)
-        {
-            Console.Write($"After pass {i + 1}:");
-
-            for (int k = 0; k < times.Length; k++)
-            {
-                Console.Write($" {times[k]}");
-            }
-
-            Console.WriteLine();
-        }
-    }
-
-    return comparisons;
-}`;
-
 const Task3 = `string[] racers = { "Zippy", "Blaze", "Comet", "Rocket", "Nova", "Turbo" };
 int[] times = { 94, 87, 102, 79, 91, 85 };
 
@@ -343,8 +291,97 @@ REPEAT UNTIL(i > n)
     }
     i ← i + 1
 }`;
+
+const FigureOrders = `stops    orders to try
+5        120
+10       3628800
+15       1307674368000
+20       2432902008176640000`;
+
+const FigureVanRoute = `Depot -> Chen      2 blocks
+Chen  -> Alvarez   6 blocks
+Alvarez -> Boyd    4 blocks
+Boyd  -> Emeka     4 blocks
+Emeka -> Diaz     12 blocks   the only stop left
+Diaz  -> Depot     8 blocks   the trip home
+Total: 36 blocks`;
+
+const FigureVanBest = `Best possible route:  24 blocks
+The nearest-stop rule: 36 blocks
+Half as long again, found instantly.`;
+
+const FigureHalting = `bool WillItStop(string program)
+{
+    // true if the program eventually finishes
+    // false if it runs forever
+}`;
+
+const ParkTask = `string[] rides = { "Gate", "Carousel", "Ferris Wheel", "Coaster", "Log Flume", "Bumper Cars", "Haunted Mine" };
+int[] xs = { 0, 0, 0, 3, 7, 4, 9 };
+int[] ys = { 0, 4, 7, 0, 2, 7, 9 };
+
+NearestRoute();
+
+int Steps(int a, int b)
+{
+    int dx = xs[a] - xs[b];
+    int dy = ys[a] - ys[b];
+
+    if (dx < 0)
+    {
+        dx = -dx;
+    }
+
+    if (dy < 0)
+    {
+        dy = -dy;
+    }
+
+    return dx + dy;
+}
+
+int NearestRoute()
+{
+    bool[] visited = new bool[rides.Length];
+    visited[0] = true;
+    int current = 0;
+    int total = 0;
+
+    for (int stop = 1; stop < rides.Length; stop++)
+    {
+        int best = -1;
+
+        for (int i = 0; i < rides.Length; i++)
+        {
+            if (!visited[i] && (best == -1 || Steps(current, i) < Steps(current, best)))
+            {
+                best = i;
+            }
+        }
+
+        Console.WriteLine($"  to the {rides[best]}: {Steps(current, best)} steps");
+        total = total + Steps(current, best);
+        visited[best] = true;
+        current = best;
+    }
+
+    Console.WriteLine($"  back to the Gate: {Steps(current, 0)} steps");
+    total = total + Steps(current, 0);
+    Console.WriteLine($"Total: {total} steps");
+    return total;
+}`;
+
+const ParkOutput = `  to the Coaster: 3 steps
+  to the Log Flume: 6 steps
+  to the Bumper Cars: 8 steps
+  to the Ferris Wheel: 4 steps
+  to the Carousel: 3 steps
+  to the Haunted Mine: 14 steps
+  back to the Gate: 18 steps
+Total: 56 steps`;
 //#endregion
 ---
+
 
 <Layout>
   <div class="container my-4">
@@ -354,7 +391,7 @@ REPEAT UNTIL(i > n)
           <i class="si-arrow-left"></i> Back
         </a>
 
-        <h1>Activity 2.12: Sorting and Algorithmic Efficiency</h1>
+        <h1>Activity 2.12: Efficiency, Heuristics, and Undecidability</h1>
         <Divider variant="8" classes="mb-5" />
 
         <!-- Launch / Concept -->
@@ -362,16 +399,16 @@ REPEAT UNTIL(i > n)
           <Presentation>
             <section>
               <h2>Activity 2.12</h2>
-              <h3 class="text-sn-theme">Sorting and Algorithmic Efficiency</h3>
+              <h3 class="text-sn-theme">Efficiency, Heuristics, and Undecidability</h3>
             </section>
 
             <section>
               <h2>Key Concepts</h2>
-              <p>Sorting Has a Cost</p>
               <p>Counting Steps as the Input Grows</p>
               <p>Reasonable and Unreasonable Time</p>
+              <p>Heuristics: Good Enough, Fast</p>
+              <p>Problems No Algorithm Can Solve</p>
             </section>
-
             <section>
               <h2>Binary Search Left a Bill on the Table</h2>
               <p>
@@ -384,7 +421,6 @@ REPEAT UNTIL(i > n)
                 number to compare every algorithm you have met this unit.
               </p>
             </section>
-
             <section>
               <h2>Many Ways to Sort, One Finished Order</h2>
               <p>
@@ -400,7 +436,6 @@ REPEAT UNTIL(i > n)
                 algorithms by how much work they do.
               </p>
             </section>
-
             <section data-auto-animate data-auto-animate-restart>
               <h2>Selection Sort Picks the Smallest, Again and Again</h2>
               <p>
@@ -416,7 +451,6 @@ REPEAT UNTIL(i > n)
                 showLineNumbers={false}
               />
             </section>
-
             <section data-auto-animate>
               <h2>Selection Sort Picks the Smallest, Again and Again</h2>
               <p>
@@ -434,7 +468,6 @@ REPEAT UNTIL(i > n)
                 smallest into place, you need to know <i>where</i> it was.
               </p>
             </section>
-
             <section data-auto-animate data-auto-animate-restart>
               <h2>A Swap Needs Three Lines</h2>
               <p>
@@ -458,7 +491,6 @@ REPEAT UNTIL(i > n)
                 class="fragment"
               />
             </section>
-
             <section data-auto-animate>
               <h2>A Swap Needs Three Lines</h2>
               <p>
@@ -482,22 +514,6 @@ REPEAT UNTIL(i > n)
                 class="fragment"
               />
             </section>
-
-            <section>
-              <h2>Selection Sort Cannot Tell When It Is Done</h2>
-              <p>
-                Some passes change nothing, because the smallest remaining
-                element is already in place. The array can be completely sorted
-                with passes still left to run, and <b>selection sort has no way
-                to notice</b>: it runs every pass regardless.
-              </p>
-              <p class="fragment">
-                So an already-sorted array costs exactly as much as a scrambled
-                one. <b>There is no best case.</b> Linear search got faster when
-                it got lucky; this does not.
-              </p>
-            </section>
-
             <section>
               <h2>Count Steps, Not Seconds</h2>
               <p>
@@ -513,7 +529,6 @@ REPEAT UNTIL(i > n)
                 grows.
               </p>
             </section>
-
             <section data-auto-animate data-auto-animate-restart>
               <h2>Every Algorithm From This Unit, Side by Side</h2>
               <p>
@@ -522,7 +537,6 @@ REPEAT UNTIL(i > n)
                 worst-case step count. <b>Predict the bottom row first.</b>
               </p>
             </section>
-
             <section data-auto-animate>
               <h2>Every Algorithm From This Unit, Side by Side</h2>
               <Code
@@ -538,7 +552,6 @@ REPEAT UNTIL(i > n)
                 selection sort nearly <b>500 billion</b>.
               </p>
             </section>
-
             <section>
               <h2>The Shape Matters More Than the Numbers</h2>
               <Code
@@ -555,7 +568,6 @@ REPEAT UNTIL(i > n)
                 the size multiplied by itself.
               </p>
             </section>
-
             <section data-auto-animate data-auto-animate-restart>
               <h2>Then There Is Doubling</h2>
               <p>
@@ -571,7 +583,6 @@ REPEAT UNTIL(i > n)
                 showLineNumbers={false}
               />
             </section>
-
             <section data-auto-animate>
               <h2>Then There Is Doubling</h2>
               <p>
@@ -580,7 +591,6 @@ REPEAT UNTIL(i > n)
                 little for the time to become impossible.
               </p>
             </section>
-
             <section>
               <h2>Reasonable Time and Unreasonable Time</h2>
               <p>
@@ -600,14 +610,187 @@ REPEAT UNTIL(i > n)
                 one.
               </p>
             </section>
-
+            <section>
+              <h2>Two Words Before We Start</h2>
+              <p>
+                A <b>problem</b> is a general description of a task. An{" "}
+                <b>instance</b> of it includes specific input.
+              </p>
+              <p class="fragment">
+                The College Board&#39;s own example: <i>sorting</i> is a
+                problem; <i>sorting the list (2, 3, 1, 7)</i> is an instance of
+                it. Keep both words &mdash; the end of the session needs them.
+              </p>
+            </section>
+            <section>
+              <h2>Some Problems Ask Yes or No; Some Ask for the Best</h2>
+              <p>
+                A <b>decision problem</b> has a yes-or-no answer: <i>is there a
+                delivery route under 30 blocks?</i>
+              </p>
+              <p class="fragment">
+                An <b>optimization problem</b> looks for the best solution among
+                many: <i>what is the shortest delivery route?</i>
+              </p>
+            </section>
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>The Shortest Route Means Trying Every Order</h2>
+              <p>
+                A delivery van has to visit every stop and return to the depot.
+                The sure way to find the shortest route is to try every order the
+                stops could come in and keep the best.
+              </p>
+              <p>
+                <b>Predict</b> how many orders there are for 20 stops.
+              </p>
+            </section>
+            <section data-auto-animate>
+              <h2>The Shortest Route Means Trying Every Order</h2>
+              <Code
+                code={FigureOrders}
+                frame="code"
+                title="Value Trace"
+                lang="txt"
+                showLineNumbers={false}
+                class="fragment"
+              />
+              <p class="fragment">
+                Each new stop multiplies the count by the new number of stops.
+                That is <b>factorial</b> growth &mdash; unreasonable time. At a
+                million orders a second, twenty stops takes about{" "}
+                <b>77,000 years</b>.
+              </p>
+            </section>
+            <section>
+              <h2>So Stop Insisting on the Best</h2>
+              <p>
+                A <b>heuristic</b> is an approach that produces a solution{" "}
+                <b>not guaranteed to be optimal</b>, used when a technique that
+                always finds the optimal one is <i>impractical</i>.
+              </p>
+              <p class="fragment">
+                Impractical, not impossible. The best route exists; nobody can
+                wait 77,000 years for it. A heuristic trades the guarantee for an
+                answer you can actually get.
+              </p>
+            </section>
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>A Very Simple Rule</h2>
+              <p>
+                <b>Always drive to the nearest stop you have not visited
+                yet.</b> Five stops means five decisions, not 120 orders to try.{" "}
+                <b>Predict</b> whether it finds a good route.
+              </p>
+            </section>
+            <section data-auto-animate>
+              <h2>A Very Simple Rule</h2>
+              <Code
+                code={FigureVanRoute}
+                frame="code"
+                title="Value Trace"
+                lang="txt"
+                showLineNumbers={false}
+                class="mb-2"
+              />
+              <Code
+                code={FigureVanBest}
+                frame="code"
+                title="Value Trace"
+                lang="txt"
+                showLineNumbers={false}
+                class="fragment"
+              />
+            </section>
+            <section>
+              <h2>Every Step Was Nearest, and the Route Was Not</h2>
+              <p>
+                Each step took the closest option available, and it still
+                stranded Diaz out at the far edge, to be fetched on a long trip at
+                the very end.
+              </p>
+              <p class="fragment">
+                That is what a heuristic is: sensible at every step, with no
+                guarantee about the whole. Routing apps, seating charts and
+                packing delivery trucks all run on heuristics. <b>Which specific
+                heuristic</b> is not exam content; the idea is.
+              </p>
+            </section>
+            <section>
+              <h2>A Decidable Problem Can Always Be Answered</h2>
+              <p>
+                A <b>decidable problem</b> is a decision problem for which an
+                algorithm can be written that gives a correct output for{" "}
+                <b>all</b> inputs. The College Board&#39;s example: <i>is the
+                number even?</i>
+              </p>
+              <p class="fragment">
+                Almost everything you have written this year is one. Is the
+                ghost in this house? Is 67 in this array? Always answerable.
+              </p>
+            </section>
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Write Me This Method</h2>
+              <p>
+                Given <b>any</b> program, decide whether it eventually finishes or
+                runs forever. Yes or no &mdash; another decision problem, and one
+                every programmer would love to have.
+              </p>
+              <Code
+                code={FigureHalting}
+                frame="code"
+                title="Demo"
+                lang="csharp"
+                showLineNumbers={false}
+              />
+            </section>
+            <section data-auto-animate>
+              <h2>Write Me This Method</h2>
+              <p>
+                <b>It cannot be written.</b> Not &ldquo;nobody has managed
+                yet&rdquo;: Alan Turing proved in 1936 that no such method can
+                exist. This is the <b>halting problem</b>.
+              </p>
+              <p class="fragment">
+                An <b>undecidable problem</b> is one for which no algorithm can
+                be constructed that is <b>always</b> capable of giving a correct
+                yes-or-no answer. Not slow. Not unsolved. Impossible.
+              </p>
+            </section>
+            <section>
+              <h2>Read the Word Always Carefully</h2>
+              <p>
+                An undecidable problem <b>can still have instances you can
+                solve</b>. Some programs obviously finish; some obviously loop
+                forever, like Activity 1.17&#39;s.
+              </p>
+              <p class="fragment">
+                What cannot exist is <b>one algorithm that handles every
+                instance</b>. That is the difference the word <i>instance</i> was
+                saved for.
+              </p>
+            </section>
+            <section>
+              <h2>Three Walls, and Only One Has a Workaround</h2>
+              <p>
+                <b>Reasonable time:</b> write the algorithm.
+              </p>
+              <p class="fragment">
+                <b>Unreasonable time:</b> solvable, but not at real sizes. A
+                heuristic gives a good-enough answer.
+              </p>
+              <p class="fragment">
+                <b>Undecidable:</b> no algorithm exists for all instances, and a
+                heuristic does nothing for it. <b>Do not merge the last two</b>
+                &mdash; the exam checks whether you can tell them apart.
+              </p>
+            </section>
             <section>
               <h2>Today&#39;s Objectives</h2>
               <ul>
-                <li>Describing selection sort, and why a swap needs three assignments</li>
-                <li>Measuring an algorithm by counting how many times a statement runs</li>
-                <li>Showing that two correct algorithms for one problem can cost differently</li>
-                <li>Telling reasonable running time from unreasonable</li>
+                <li>Counting the steps an algorithm takes as its input grows</li>
+                <li>Telling reasonable time from unreasonable time</li>
+                <li>Using a heuristic when the best answer is out of reach, and judging it</li>
+                <li>Explaining what makes a problem undecidable</li>
               </ul>
             </section>
 
@@ -615,10 +798,6 @@ REPEAT UNTIL(i > n)
               <h2>Key Terms</h2>
               <div class="text-start">
                 <dl>
-                  <dt>Selection sort</dt>
-                  <dd>Repeatedly selecting the smallest remaining element and putting it next.</dd>
-                  <dt>Swap</dt>
-                  <dd>Exchanging two values, using a third variable so neither is lost.</dd>
                   <dt>Efficiency</dt>
                   <dd>
                     An estimate of the computational resources an algorithm uses,
@@ -628,6 +807,28 @@ REPEAT UNTIL(i > n)
                   <dd>Polynomial efficiency or lower: constant, halving, linear, square, cube.</dd>
                   <dt>Unreasonable time</dt>
                   <dd>Exponential or factorial efficiency.</dd>
+                </dl>
+              </div>
+            </section>
+
+            <section>
+              <h2>Key Terms, Continued</h2>
+              <div class="text-start">
+                <dl>
+                  <dt>Problem and instance</dt>
+                  <dd>A general task, and that task with specific input.</dd>
+                  <dt>Decision and optimization problems</dt>
+                  <dd>One has a yes-or-no answer; the other looks for the best solution among many.</dd>
+                  <dt>Heuristic</dt>
+                  <dd>
+                    An approach giving a solution not guaranteed to be optimal,
+                    used when finding the optimal one is impractical.
+                  </dd>
+                  <dt>Undecidable problem</dt>
+                  <dd>
+                    A problem for which no algorithm can always give a correct
+                    yes-or-no answer.
+                  </dd>
                 </dl>
               </div>
             </section>
@@ -641,11 +842,12 @@ REPEAT UNTIL(i > n)
           <h2>Build</h2>
 
           <p>
-            The go-kart race is over, in a new program named{" "}
-            <b class="text-sn-theme">2-12-race-results</b>, and the results
-            board is in the order people crossed the timing mat, not the order
-            they finished. <b>Your job is to sort it</b> &mdash; and then to find
-            out how much work sorting a bigger race would take.
+            Two short programs today. First the go-kart race is over, in a new
+            program named <b class="text-sn-theme">2-12-race-results</b>: the
+            results board is in the order people crossed the timing mat, not the
+            order they finished. <b>You sort it</b>, then find out how much work
+            sorting a bigger race would take. Then you plan a route around a theme
+            park, where the best answer is out of reach and a heuristic has to do.
           </p>
 
           <div class="alert alert-secondary" role="note">
@@ -692,42 +894,22 @@ REPEAT UNTIL(i > n)
 
           <hr class="my-4" />
 
-          <h3>Task 2: Sort It Again</h3>
+          <h3>Task 2: Sort It Again, Then Bigger Races</h3>
           <ul>
             <li>
-              Add lines 8&ndash;9, which sort the results a second time &mdash;
-              now that they are already in order.
+              Lines 8&ndash;9 sort the results a second time, now that they are
+              already in order. <b>Before you run it, predict that comparison
+              count.</b> Linear search got faster when it got lucky; say why this
+              sort does not.
             </li>
-            <li>
-              <b>Before you run it, predict the comparison count.</b> Then run it
-              and record it. Linear search got faster when it got lucky; say why
-              this sort does not.
-            </li>
-          </ul>
-
-          <Code
-            code={Task2}
-            frame="code"
-            lang="csharp"
-            title="2-12-race-results"
-            ins={{ range: "8-9" }}
-          />
-
-          <hr class="my-4" />
-
-          <h3>Task 3: Bigger Races</h3>
-          <ul>
             <li>
               The new loop builds races of 8, 16, 32 and 64 racers with random
               times between 60 and 180 seconds, and sorts each one with{" "}
-              <code>show</code> set to <code>false</code> &mdash; nobody wants
-              to read 63 passes.
-            </li>
-            <li>
-              It works because <code>SortByTime</code> reads <code>times</code>{" "}
-              and <code>racers</code> from the main program, and line 15 and 16
-              point those names at new, bigger arrays (Activity 2.5: a method
-              sees outward).
+              <code>show</code> set to <code>false</code>. It works because{" "}
+              <code>SortByTime</code> reads <code>times</code> and{" "}
+              <code>racers</code> from the main program, and lines 15 and 16
+              point those names at new, bigger arrays (Activity 2.5: a method sees
+              outward).
             </li>
             <li>
               Run it and record the four counts.{" "}
@@ -742,12 +924,12 @@ REPEAT UNTIL(i > n)
             frame="code"
             lang="csharp"
             title="2-12-race-results"
-            ins={{ range: "11, 13-16, 18-22, 24-25" }}
+            ins={{ range: "8-9, 11, 13-16, 18-22, 24-25" }}
           />
 
           <hr class="my-4" />
 
-          <h3>Task 4: Put a Time on It</h3>
+          <h3>Task 3: Put a Time on It</h3>
           <ul>
             <li>
               A computer does about a billion steps a second. <b>Work out roughly
@@ -782,16 +964,48 @@ REPEAT UNTIL(i > n)
 
           <hr class="my-4" />
 
-          <h3>Challenge (Optional): Stop When It Is Done</h3>
+          <h3>Task 4: Nearest Ride Next</h3>
           <ul>
             <li>
-              Selection sort cannot tell it has finished. Describe in words what
-              a sort would have to check on each pass to notice the array is
-              already in order.
+              You have one afternoon at a theme park, in a second program named{" "}
+              <b class="text-sn-theme">2-12-theme-park</b>. Six rides, a gate you
+              enter and leave by, and paths on a grid. <b>You want to ride
+              everything and walk as little as possible</b>, and the deck showed
+              why trying every order is hopeless.
             </li>
             <li>
-              Then make <code>SortByTime</code> count how many passes actually
-              swapped two <i>different</i> positions, and print that count too.
+              The park is three parallel arrays: ride names and grid positions.{" "}
+              <code>Steps</code> counts the steps between two places along the
+              paths, across plus up or down, never diagonally.{" "}
+              <code>NearestRoute</code> always walks to the nearest ride it has not
+              ridden yet, using a <code>bool</code> array the way Raylib Lab 6
+              remembered which invaders were hit.
+            </li>
+            <li>
+              Run it, then answer three questions. <b>(a)</b> The best possible
+              route for this park is <b>36 steps</b>. Find the leg of yours that
+              cost the most, and explain why the rule walked into it.{" "}
+              <b>(b)</b> Write a <b>different rule</b> for choosing the next ride.
+              It does not have to be better; it has to be a rule a computer could
+              follow. <b>(c)</b> Could you check every order by hand for six
+              rides? For twenty? What changed?
+            </li>
+          </ul>
+
+          <Code code={ParkTask} frame="code" lang="csharp" title="2-12-theme-park" />
+
+          <hr class="my-4" />
+
+          <h3>Challenge (Optional): Try Every Starting Point</h3>
+          <ul>
+            <li>
+              Give <code>NearestRoute</code> a parameter for the ride it starts
+              from, and run the rule from all seven places. Print each total and
+              the best.
+            </li>
+            <li>
+              The best of the seven matches the best possible route. Is the
+              program still using a heuristic? Explain.
             </li>
           </ul>
         </section>
@@ -869,23 +1083,35 @@ REPEAT UNTIL(i > n)
             frame="terminal"
             lang="txt"
             showLineNumbers={false}
-            title="Example Output"
+            title="Task 1"
           />
+
+          <p class="mt-4">And Task 4 prints exactly this.</p>
+
+          <Code
+            code={ParkOutput}
+            frame="terminal"
+            lang="txt"
+            showLineNumbers={false}
+            title="Task 4"
+          />
+
+          <p class="mt-3">
+            <b>56 is the right answer for this heuristic.</b> It is also the wrong
+            answer for the problem, and knowing the difference is the point.
+          </p>
 
           <ul class="mt-4">
             <li>
-              <code>SortByTime</code> swaps the times and the racers together, so
-              Rocket wins in 79 seconds
+              Rocket wins in 79 seconds, and you recorded the pass that changed
+              nothing and the wrong winner with the name swap removed
             </li>
+            <li>You recorded the sorted-again count and the four race-size counts, with how they grow</li>
             <li>
-              You recorded the pass that changed nothing, the wrong winner with
-              the name swap removed, and the count for the sorted array
-            </li>
-            <li>You recorded the four race-size counts and how they grow</li>
-            <li>
-              You estimated all four Task 4 times, and explained what{" "}
+              You estimated all four Task 3 times, and explained what{" "}
               <code>Doubling(64)</code> printed
             </li>
+            <li>You answered Task 4&#39;s three questions</li>
           </ul>
         </section>
 
@@ -903,12 +1129,14 @@ REPEAT UNTIL(i > n)
               takes about three. When is it worth paying the 15?
             </li>
             <li>
-              Deleting the name swap gave the wrong winner with no error. Why
-              could C# not catch that mistake?
+              The rule chose the nearest ride every time and finished more than
+              half as long again as the best route. Explain how both can be true
+              at once.
             </li>
             <li>
-              Your computer gets a thousand times faster overnight. Which kind of
-              algorithm from the deck benefits least, and why?
+              A slow problem and an undecidable problem both leave you without an
+              answer. Why is it still worth having two different words for them?
+              Use the word <i>instance</i> in your answer.
             </li>
           </ol>
         </section>
@@ -923,16 +1151,16 @@ REPEAT UNTIL(i > n)
 
           <ol>
             <li>
-              Your <b class="text-sn-theme">2-12-race-results</b> program file.
+              Your <b class="text-sn-theme">2-12-race-results</b> and{" "}
+              <b class="text-sn-theme">2-12-theme-park</b> program files.
             </li>
             <li>
-              The pass that changed nothing, the wrong winner, and your Task 2
-              prediction and count.
+              The pass that changed nothing, the wrong winner, your sorted-again
+              prediction and count, and your four race-size counts.
             </li>
             <li>
-              Your four Task 3 counts with how they grow, your four Task 4
-              estimates, and what <code>Doubling</code> printed with your
-              explanation.
+              Your four Task 3 estimates, what <code>Doubling</code> printed with
+              your explanation, and your Task 4 answers.
             </li>
             <li>Your three reflection answers.</li>
           </ol>
