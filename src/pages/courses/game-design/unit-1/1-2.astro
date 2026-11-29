@@ -11,6 +11,9 @@ import BackgroundInspector from "../../../../assets/courses/game-design/unit-1/1
 import BackgroundGame from "../../../../assets/courses/game-design/unit-1/1-2-background-game.png";
 import GroundInspector from "../../../../assets/courses/game-design/unit-1/1-2-ground-inspector.png";
 import GroundGame from "../../../../assets/courses/game-design/unit-1/1-2-ground-game.png";
+import GroundImport from "../../../../assets/courses/game-design/unit-1/1-2-ground-import.png";
+import GroundWarning from "../../../../assets/courses/game-design/unit-1/1-2-ground-warning.png";
+import FilterCompare from "../../../../assets/courses/game-design/unit-1/1-2-filter-compare.png";
 import CrateOriginGame from "../../../../assets/courses/game-design/unit-1/1-2-crate-origin-game.png";
 import CrateOriginScene from "../../../../assets/courses/game-design/unit-1/1-2-crate-origin-scene.png";
 import CratePlacedGame from "../../../../assets/courses/game-design/unit-1/1-2-crate-placed-game.png";
@@ -33,8 +36,9 @@ import Coordinates from "../../../../assets/courses/game-design/unit-1/1-2-unity
         <h2 class="h5">Objectives</h2>
         <ul>
           <li>Describe a game world as objects, each built from parts that do one job.</li>
-          <li>Bring images into Unity as sprites at the right size.</li>
-          <li>Place objects with a Transform's position and scale, using 2D coordinates.</li>
+          <li>Bring pixel art into Unity as sprites at the right size, and keep it sharp.</li>
+          <li>Place objects with a Transform's position, using 2D coordinates.</li>
+          <li>Fill a long floor by tiling one small picture instead of stretching it.</li>
           <li>Decide which picture is drawn in front of which.</li>
         </ul>
 
@@ -67,8 +71,8 @@ import Coordinates from "../../../../assets/courses/game-design/unit-1/1-2-unity
 
             <section data-auto-animate>
               <h2>Every Game Is a Pile of Objects</h2>
-              <Image src={FinalGame} alt="The Junkyard scene: a sky with hills, a stone floor, and three wooden crates stacked in a pyramid" width={720} class="img-fluid" />
-              <p class="fragment">Five objects: a sky, a floor, three crates.</p>
+              <Image src={FinalGame} alt="The Junkyard scene: a scrapyard at sunset with a crane, a gravel floor, and three wooden crates stacked in a pyramid" width={720} class="img-fluid" />
+              <p class="fragment">Five objects: the yard, a floor, three crates.</p>
             </section>
 
             <section data-auto-animate data-auto-animate-restart>
@@ -87,6 +91,24 @@ import Coordinates from "../../../../assets/courses/game-design/unit-1/1-2-unity
               <p class="fragment">
                 Transform: where it is and how big. Sprite Renderer: what it
                 looks like. Nothing here makes it fall.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Pixel Art Needs Sharp Edges</h2>
+              <p>
+                Unity smooths every image it imports. On a photo you never
+                notice. On pixel art, where every pixel was placed on purpose,
+                it smears the edges.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Pixel Art Needs Sharp Edges</h2>
+              <Image src={FilterCompare} alt="The same three crates, close up, twice: on the left blurred by Unity's default smoothing, on the right with sharp, square pixels" width={760} class="img-fluid" />
+              <p class="fragment">
+                Left: Unity's default. Right:{" "}
+                <b class="text-sn-theme">Point (no filter)</b>. One setting.
               </p>
             </section>
 
@@ -116,27 +138,28 @@ import Coordinates from "../../../../assets/courses/game-design/unit-1/1-2-unity
             </section>
 
             <section data-auto-animate data-auto-animate-restart>
-              <h2>Scale Stretches the Picture</h2>
+              <h2>Tiling Repeats the Picture</h2>
               <p>
-                The floor is a small stone block, stretched 12.5 times wider and
-                squashed to half its height. No new art needed.
+                The floor art is one strip of dirt, 64 pixels wide. Stretch it
+                to fill the screen and every pixel turns into a smeared block.
+                Tile it, and Unity lays copies side by side, 25 units across.
               </p>
             </section>
 
             <section data-auto-animate>
-              <h2>Scale Stretches the Picture</h2>
-              <Image src={GroundGame} alt="The stone block stretched into a long gray floor across the bottom of the Game view" width={720} class="img-fluid" />
+              <h2>Tiling Repeats the Picture</h2>
+              <Image src={GroundGame} alt="The dirt strip repeated into a long gravel floor across the bottom of the Game view" width={720} class="img-fluid" />
             </section>
 
             <section data-auto-animate data-auto-animate-restart>
-              <h2>The Sky Goes Behind Everything</h2>
+              <h2>The Yard Goes Behind Everything</h2>
               <p>
                 When two pictures overlap, one has to be drawn on top. Forget to
-                choose, and the sky can cover your crates.
+                choose, and the junkyard picture can cover your crates.
               </p>
               <p class="fragment">
                 <b class="text-sn-theme">Order in Layer</b>: lower numbers are
-                drawn first, further back. The sky gets <b>-10</b>.
+                drawn first, further back. The yard gets <b>-10</b>.
               </p>
             </section>
 
@@ -158,7 +181,7 @@ import Coordinates from "../../../../assets/courses/game-design/unit-1/1-2-unity
           <h2>Build</h2>
 
           <p>
-            Today Junkyard gets a sky, a floor and three crates. Everything is
+            Today Junkyard gets its yard, a floor and three crates. Everything is
             done in the editor, with no code.
           </p>
 
@@ -180,10 +203,21 @@ import Coordinates from "../../../../assets/courses/game-design/unit-1/1-2-unity
             A <b class="text-sn-theme">sprite</b> is a 2D picture a game can
             place and move, like Mario or a coin. Unity measures its world in{" "}
             <b class="text-sn-theme">units</b>, not pixels, so every image needs
-            a setting that says how many pixels make one unit. The crate is 70
-            pixels wide, so 70 pixels per unit makes one crate exactly one unit:
+            a setting that says how many pixels make one unit. The crate is 26
+            pixels wide, so 26 pixels per unit makes one crate exactly one unit:
             easy numbers for everything that follows.
           </p>
+
+          <p>
+            Junkyard's art is <b class="text-sn-theme">pixel art</b>: small
+            pictures where every pixel was placed on purpose. Unity smooths
+            images as it imports them, which blurs pixel art, so two more
+            settings keep it sharp. <b>Filter Mode</b> set to Point draws each
+            pixel as a crisp square, and <b>Compression</b> set to None keeps
+            every color exactly as it was drawn.
+          </p>
+
+          <Image src={FilterCompare} alt="The same three crates, close up, twice: on the left blurred by Unity's default settings, on the right with sharp, square pixels" width={760} class="img-fluid my-3" />
 
           <ol>
             <li>
@@ -201,23 +235,31 @@ import Coordinates from "../../../../assets/courses/game-design/unit-1/1-2-unity
             <li>
               In the <b>Inspector</b>, set <b>Sprite Mode</b> to{" "}
               <b class="text-sn-theme">Single</b> and <b>Pixels Per Unit</b>{" "}
-              to <b class="text-sn-theme">70</b>.
+              to <b class="text-sn-theme">26</b>.
             </li>
-            <li>Scroll to the bottom of the Inspector and click <b>Apply</b>.</li>
+            <li>
+              Set <b>Filter Mode</b> to{" "}
+              <b class="text-sn-theme">Point (no filter)</b>.
+            </li>
+            <li>
+              Lower down, on the <b>Default</b> tab, set <b>Compression</b> to{" "}
+              <b class="text-sn-theme">None</b>.
+            </li>
+            <li>Click <b>Apply</b>, below the Default tab.</li>
           </ol>
 
-          <Image src={ProjectSprites} alt="The Project window with Assets, Sprites open, showing six images: background, ball, crate, crate-alt, explosive and stone-block" width={1100} class="img-fluid my-3" />
+          <Image src={ProjectSprites} alt="The Project window with Assets, Sprites open, showing six images: background, ball, barrel-explosive, crate, crate-heavy and ground" width={500} class="img-fluid my-3" />
 
           <p>
             <b>Check it:</b> click <b>crate</b> on its own. The Inspector should
-            read Single and 70.
+            read Single, 26, Point (no filter) and None.
           </p>
 
-          <Image src={CrateImport} alt="Import settings for crate: Texture Type Sprite (2D and UI), Sprite Mode Single, Pixels Per Unit 70, both outlined in red" width={453} class="img-fluid my-3" />
+          <Image src={CrateImport} alt="Import settings for crate: Sprite Mode Single and Pixels Per Unit 26, Filter Mode Point (no filter), and Compression None, each outlined in red" width={452} class="img-fluid my-3" />
 
           <hr class="my-4" />
 
-          <h3>Task 2: Hang the sky</h3>
+          <h3>Task 2: Lay out the yard</h3>
 
           <p>
             Dragging a sprite into the <b>Hierarchy</b> (the list of everything
@@ -236,52 +278,84 @@ import Coordinates from "../../../../assets/courses/game-design/unit-1/1-2-unity
               <b class="text-sn-theme">Background</b>.
             </li>
             <li>In the Inspector, under Transform, set <b>Position</b> to X <b>0</b>, Y <b>0.6</b>.</li>
-            <li>Set <b>Scale</b> to X <b>1.7</b>, Y <b>1.7</b>.</li>
             <li>
               Under Sprite Renderer, open <b>Additional Settings</b> and set{" "}
               <b>Order in Layer</b> to <b class="text-sn-theme">-10</b>.
             </li>
           </ol>
 
-          <Image src={BackgroundInspector} alt="The Inspector for Background with its name, Position 0, 0.6, 0, Scale 1.7, 1.7, 1, and Order in Layer -10 outlined in red" width={453} class="img-fluid my-3" />
+          <Image src={BackgroundInspector} alt="The Inspector for Background with its name, Position 0, 0.6, 0, and Order in Layer -10 outlined in red" width={452} class="img-fluid my-3" />
 
           <p>
             <b class="text-sn-theme">Order in Layer</b> decides which picture
             is drawn on top when two overlap. Lower numbers are drawn first, so
-            they end up behind. The sky goes far back at -10 so nothing you add
+            they end up behind. The yard goes far back at -10 so nothing you add
             later ends up behind it.
           </p>
 
           <p>
             Click the <b>Game</b> tab above the scene. It shows what the
-            player's camera sees. You should see sky and hills filling the
-            whole view:
+            player's camera sees. You should see the junkyard at sunset filling
+            the whole view:
           </p>
 
-          <Image src={BackgroundGame} alt="The Game view filled with a pale blue sky, white clouds and green hills" width={720} class="img-fluid my-3" />
+          <Image src={BackgroundGame} alt="The Game view filled with a scrapyard at sunset: mountains, a crane, a scrap heap, a fence and an old car" width={720} class="img-fluid my-3" />
 
           <hr class="my-4" />
 
-          <h3>Task 3: Lay down the floor</h3>
+          <h3>Task 3: Tile the floor</h3>
 
           <p>
-            Scale multiplies an object's size. The stone block is 140 pixels, so
-            at 70 pixels per unit it is 2 units square. A scale of 12.5 across
-            makes it 25 units wide, and 0.5 tall makes it 1 unit thick: a long
-            floor from one small picture.
+            The ground image is a strip of gravel and dirt only 64 pixels wide,
+            about 2.5 units. A Sprite Renderer's <b>Draw Mode</b> decides how it
+            fills the space you give it. <b class="text-sn-theme">Tiled</b>{" "}
+            repeats the picture side by side instead of stretching it, so a
+            25-unit floor is ten copies of one small strip, each pixel still
+            square.
           </p>
 
           <ol>
-            <li>Drag <b>stone-block</b> into the Hierarchy and rename it <b class="text-sn-theme">Ground</b>.</li>
-            <li>Set its <b>Position</b> to X <b>0</b>, Y <b>-4.5</b>.</li>
-            <li>Set its <b>Scale</b> to X <b>12.5</b>, Y <b>0.5</b>.</li>
+            <li>Drag <b>ground</b> into the Hierarchy and rename it <b class="text-sn-theme">Ground</b>.</li>
+            <li>
+              In the Inspector, under Sprite Renderer, set <b>Draw Mode</b> to{" "}
+              <b class="text-sn-theme">Tiled</b>. A yellow warning appears
+              under it.
+            </li>
           </ol>
 
-          <Image src={GroundInspector} alt="The Inspector for Ground with its name, Position 0, -4.5, 0 and Scale 12.5, 0.5, 1 outlined in red" width={453} class="img-fluid my-3" />
+          <Image src={GroundWarning} alt="Draw Mode set to Tiled, with a yellow warning under it: Sprite Tiling might not appear correctly because the Sprite used is not generated with Full Rect" width={452} class="img-fluid my-3" />
 
-          <p>In the Game view, a gray stone floor runs along the bottom edge:</p>
+          <p>
+            Read a warning before you click past it; this one says exactly what
+            to fix. Tiling needs the image's <b>Mesh Type</b> set to Full Rect,
+            a plain rectangle Unity can repeat.
+          </p>
 
-          <Image src={GroundGame} alt="The Game view with the sky and a long gray stone floor across the bottom" width={720} class="img-fluid my-3" />
+          <ol start="3">
+            <li>In the Project window, click the <b>ground</b> image.</li>
+            <li>
+              In the Inspector, set <b>Mesh Type</b> to{" "}
+              <b class="text-sn-theme">Full Rect</b> and click <b>Apply</b>.
+            </li>
+          </ol>
+
+          <Image src={GroundImport} alt="Import settings for ground with Mesh Type set to Full Rect, outlined in red" width={452} class="img-fluid my-3" />
+
+          <ol start="5">
+            <li>Click <b>Ground</b> in the Hierarchy again. The warning is gone.</li>
+            <li>Under <b>Size</b>, set Width <b>25</b> and Height <b>2</b>.</li>
+            <li>Set its <b>Position</b> to X <b>0</b>, Y <b>-5</b>.</li>
+          </ol>
+
+          <Image src={GroundInspector} alt="The Inspector for Ground with its name, Position 0, -5, 0, and Draw Mode Tiled with Size 25 by 2 outlined in red" width={452} class="img-fluid my-3" />
+
+          <p>
+            In the Game view, a gravel floor runs along the bottom edge. The
+            image is 52 pixels tall, so at 26 pixels per unit the floor is
+            exactly 2 units thick:
+          </p>
+
+          <Image src={GroundGame} alt="The Game view with the junkyard and a long gravel floor across the bottom" width={720} class="img-fluid my-3" />
 
           <hr class="my-4" />
 
@@ -303,20 +377,21 @@ import Coordinates from "../../../../assets/courses/game-design/unit-1/1-2-unity
 
           <p>The crate sits in the exact center of the Game view:</p>
 
-          <Image src={CrateOriginGame} alt="The crate at 0, 0, in the center of the Game view, floating in the sky" width={720} class="img-fluid my-3" />
+          <Image src={CrateOriginGame} alt="The crate at 0, 0, in the center of the Game view, floating in front of the crane" width={720} class="img-fluid my-3" />
 
           <p>
             In the <b>Scene</b> view, the selected crate shows two arrows. The{" "}
             <b>red</b> arrow points along +X and the <b>green</b> arrow along
-            +Y. (The camera's icon sits on top of the crate, because the camera
-            is at (0, 0) too.)
+            +Y. (An icon sits on top of the crate: the scene's light is at
+            (0, 0) too.)
           </p>
 
-          <Image src={CrateOriginScene} alt="The Scene view with the crate selected at the origin: a red arrow points right along X and a green arrow points up along Y" width={1100} class="img-fluid my-3" />
+          <Image src={CrateOriginScene} alt="The Scene view with the crate selected at the origin: a red arrow points right along X and a green arrow points up along Y" width={474} class="img-fluid my-3" />
 
           <p>
             The camera shows 5 units above the origin and 5 below. A position
-            is the object's <b>center</b>. The floor's top edge is at -4, and
+            is the object's <b>center</b>. The floor is 2 units thick with its
+            center at -5, so its top edge is at -4, and
             the crate is 1 unit tall, so its center has to be at -3.5 for it to
             sit on the floor:
           </p>
@@ -329,7 +404,7 @@ import Coordinates from "../../../../assets/courses/game-design/unit-1/1-2-unity
 
           <p>The crate now sits on the floor, right of center:</p>
 
-          <Image src={CratePlacedGame} alt="The crate resting on the stone floor to the right of center" width={720} class="img-fluid my-3" />
+          <Image src={CratePlacedGame} alt="The crate resting on the gravel floor to the right of center" width={720} class="img-fluid my-3" />
 
           <hr class="my-4" />
 
@@ -357,7 +432,7 @@ import Coordinates from "../../../../assets/courses/game-design/unit-1/1-2-unity
             That is correct: nothing has weight yet. Press Play again to stop.
           </p>
 
-          <Image src={FinalGame} alt="The finished scene: three crates stacked in a pyramid on the right side of the stone floor, with the sky behind" width={720} class="img-fluid my-3" />
+          <Image src={FinalGame} alt="The finished scene: three crates stacked in a pyramid on the right side of the gravel floor, with the junkyard behind" width={720} class="img-fluid my-3" />
 
           <hr class="my-4" />
 
@@ -435,6 +510,10 @@ import Coordinates from "../../../../assets/courses/game-design/unit-1/1-2-unity
             <dd>The point (0, 0), where X and Y are both zero.</dd>
             <dt>draw order</dt>
             <dd>Which picture is drawn first when two overlap; the one drawn last appears in front.</dd>
+            <dt>pixel art</dt>
+            <dd>Small pictures where every pixel is placed on purpose, so they need to stay sharp.</dd>
+            <dt>tiling</dt>
+            <dd>Filling a space by repeating one picture side by side instead of stretching it.</dd>
           </dl>
 
           <h3 class="h5 mt-4">Unity terms</h3>
@@ -453,6 +532,10 @@ import Coordinates from "../../../../assets/courses/game-design/unit-1/1-2-unity
             <dd>Unity's measure of distance; in Junkyard, one crate is one unit.</dd>
             <dt>Pixels Per Unit</dt>
             <dd>An image setting saying how many of its pixels make one unit.</dd>
+            <dt>Filter Mode</dt>
+            <dd>An image setting; Point (no filter) keeps pixel art sharp instead of smoothing it.</dd>
+            <dt>Draw Mode</dt>
+            <dd>A Sprite Renderer setting; Tiled repeats the sprite to fill the Size you set.</dd>
             <dt>Order in Layer</dt>
             <dd>A Sprite Renderer setting; lower numbers are drawn further back.</dd>
             <dt>Hierarchy</dt>

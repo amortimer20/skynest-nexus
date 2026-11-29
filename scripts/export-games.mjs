@@ -85,7 +85,11 @@ function exportGame(slug) {
     throw new Error(`${slug}: no web build at ${build}. Build it in Unity first.`);
   }
 
-  const built = statSync(loader).mtimeMs;
+  // The newest file in Build/, not the loader: an incremental build rewrites
+  // only what changed, often just Web.data, and leaves the loader's date old.
+  const built = Math.max(
+    ...readdirSync(path.join(build, "Build")).map((f) => statSync(path.join(build, "Build", f)).mtimeMs),
+  );
   const newest = newestAssetSave(project);
   if (built < newest.time) {
     throw new Error(
