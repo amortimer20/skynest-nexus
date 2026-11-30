@@ -31,7 +31,8 @@ const PUBLIC = path.join(REPO, "public", "games");
 
 // Slug -> project folder in unity-game-projects.
 const GAMES = {
-  junkyard: "junkyard",
+  // Junkyard's Play page shows the showcase: 1.11 plus DLCs and a hand-built level.
+  junkyard: "junkyard-showcase",
   shooter: "shooter",
   platformer: "platformer",
 };
