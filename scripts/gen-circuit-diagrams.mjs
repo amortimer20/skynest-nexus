@@ -909,7 +909,9 @@ emit("led-array-alarm-off", arrayFrame([], "between beeps: all off", { channels:
 // same column, at row a above the channel or row j below it.
 // Board pins come down from the header above. 3V3 and GND reach the bottom
 // rails through two bridges at the right end, so VCC and the driver's GND
-// take short jumpers. The battery feeds VM directly, never a rail.
+// take short jumpers. VM takes the board's 5V pin directly, never a rail:
+// the kit's AA pack plugs into the board's barrel jack, so over USB or on
+// batteries the motors run from the board's 5V (SparkFun SIK Circuit 5A).
 export const DRIVER = {
   c0: 11,
   top: ["PWMA", "AIN2", "AIN1", "STBY", "BIN1", "BIN2", "PWMB", "GND"],
@@ -959,11 +961,10 @@ function driverBuild({ both = false } = {}) {
   // Bridges: top rails to bottom rails at the right end.
   parts.push(wire(colX(30), RAIL.topMinus, colX(30), RAIL.botMinus, BLACK));
   parts.push(wire(colX(29), RAIL.topPlus, colX(29), RAIL.botPlus, RED));
-  // Battery: + straight to VM, − into the bottom − rail.
+  // Motor power: a wire from the board's 5V pin straight to VM.
   const vm = colX(driverCol("bottom", "VM"));
-  parts.push(wire(vm, rowY("j"), 330, OFF_Y, RED), offLabel(330, "battery +", RED));
-  parts.push(wire(40, RAIL.botMinus, colX(2), RAIL.botMinus, BLACK));
-  parts.push(`<text x="36" y="${RAIL.botMinus + 30}" fill="white" font-size="15" font-weight="bold" ${FONT}>battery −</text>`);
+  const FIVE = "rgb(255,140,0)";
+  parts.push(wire(vm, rowY("j"), 330, OFF_Y, FIVE), offLabel(330, "to 5V", FIVE));
   // Logic power, standby, and ground.
   const vcc = driverCol("bottom", "VCC");
   parts.push(wire(colX(vcc), rowY("j"), colX(vcc), RAIL.botPlus, RED));

@@ -274,7 +274,7 @@ stop()
               <p>
                 A <b class="text-sn-theme">motor driver</b> sits between your
                 board and the motors. Your pins tell it what to do; the
-                battery provides the muscle.
+                board&#39;s 5V supply provides the muscle.
               </p>
               <p class="fragment">
                 This is a genuinely new arrangement. Everything else this unit
@@ -351,7 +351,7 @@ stop()
               <div class="text-start">
                 <dl>
                   <dt>Motor Driver</dt>
-                  <dd>A chip that takes low-power instructions from your pins and switches high-power current from a battery.</dd>
+                  <dd>A chip that takes low-power instructions from your pins and switches high-power current from a power supply.</dd>
                   <dt>Duty Cycle</dt>
                   <dd>The fraction of time a PWM signal is on. More on-time means more power.</dd>
                   <dt>Differential Steering</dt>
@@ -393,15 +393,16 @@ stop()
 
           <p>
             Two connections cause almost every failure here. <code>STBY</code>{" "}
-            must be HIGH or the driver ignores you completely and silently. And
-            the battery&#39;s minus must share a ground with the board, or the
-            driver has no common reference and behaves erratically.
+            must be HIGH or the driver ignores you completely and silently. And{" "}
+            <code>VM</code> must come from the <code>5V</code> pin, not the{" "}
+            <code>3V3</code> rail, or the motor twitches and stalls in a way
+            that looks like a code bug and is not.
           </p>
 
           <Image src={Tb6612DriverCircuitDiagram} alt="Hookup diagram for the TB6612FNG motor driver showing board pins PWMA, AIN2, AIN1, STBY, BIN1, BIN2 and PWMB on the left and VM, VCC, GND and the four motor outputs on the right" width={560} class="my-3" />
 
           <p>
-            With the USB cable unplugged and the battery pack switched off,
+            With the USB cable unplugged and the battery pack out of the board,
             push the driver into an empty breadboard so it straddles the
             center channel, like the button did in 2.7. Its pin names are
             printed beside each pin; <code>PWMA</code> and <code>VM</code>{" "}
@@ -424,21 +425,23 @@ stop()
               <tr><td>Jumper</td><td>a14 (<code>STBY</code>) to the top + rail</td></tr>
               <tr><td>Jumper</td><td>j12 (<code>VCC</code>) to the bottom + rail</td></tr>
               <tr><td>Jumper</td><td>j18 (<code>GND</code>) to the bottom &minus; rail</td></tr>
-              <tr><td>Battery pack&#39;s red lead</td><td>j11 (<code>VM</code>), and nowhere else</td></tr>
-              <tr><td>Battery pack&#39;s black lead</td><td>Bottom &minus; rail</td></tr>
+              <tr><td>Wire from the <code>5V</code> pin</td><td>j11 (<code>VM</code>), and nowhere else</td></tr>
               <tr><td>Right motor&#39;s two leads</td><td>j14 and j15 (<code>A01</code>, <code>A02</code>), either way round</td></tr>
             </tbody>
           </table>
 
           <div class="diagram-layers my-3">
             <Image src={Breadboard} alt="A breadboard" />
-            <Image src={BuildDriverA} alt="The TB6612FNG driver straddling the center channel in columns 11 to 18. GPIO 33, 32 and 31 run to a11, a12 and a13; a14 (STBY) jumps to the top + rail; j12 (VCC) and j18 (GND) jump to the bottom rails, which are bridged to the top rails at columns 29 and 30. The battery's + lead goes to j11 (VM), its minus lead to the bottom minus rail, and the right motor's two leads to j14 and j15." />
+            <Image src={BuildDriverA} alt="The TB6612FNG driver straddling the center channel in columns 11 to 18. GPIO 33, 32 and 31 run to a11, a12 and a13; a14 (STBY) jumps to the top + rail; j12 (VCC) and j18 (GND) jump to the bottom rails, which are bridged to the top rails at columns 29 and 30. A wire from the board's 5V pin goes to j11 (VM), and the right motor's two leads to j14 and j15." />
           </div>
 
           <p>
             Either lead of the motor can go in either hole: swapping them only
             swaps which way counts as forward. Check every row of the table,
-            then switch the battery pack on and plug in the USB cable.
+            then plug in the USB cable. Over USB the motors run from the
+            computer&#39;s 5V. The battery pack is for later: when the robot
+            drives without the cable, its plug goes into the board&#39;s round
+            barrel jack, never into the breadboard.
           </p>
 
           <Code code={Task1} frame="code" lang="python" title="Motors and the Driver" mark={{ range: "4-7,11-13" }} />
@@ -484,7 +487,7 @@ stop()
             you to deal with.
           </p>
 
-          <p>Switch the battery pack off and unplug the USB cable, then add four connections:</p>
+          <p>Unplug the USB cable, then add four connections:</p>
 
           <table class="table table-dark table-sm my-3">
             <thead>
