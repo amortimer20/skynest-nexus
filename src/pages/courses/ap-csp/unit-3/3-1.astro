@@ -1,0 +1,588 @@
+---
+import Presentation from "../../../../components/Presentation.astro";
+import Divider from "../../../../components/ui/Divider.astro";
+import Layout from "../../../../layouts/Layout.astro";
+import { Code } from "astro-expressive-code/components";
+
+//#region CodeSnippets
+const SixRows = `WHAT YOU SUBMIT                              earns 2 points
+
+  Video ............................. 0-1
+  Program Requirements .............. 0-1
+
+WHAT YOU WRITE ON EXAM DAY                   earns 4 points
+
+  Written Response 1 ................ 0-1
+  Written Response 2(a) ............. 0-1
+  Written Response 2(b) ............. 0-1
+  Written Response 2(c) ............. 0-1
+
+                                     TOTAL   6`;
+
+const FourPrompts = `WR1     Name an expected user of your program.
+        Describe one way your design meets that user's needs.
+
+WR2(a)  Find the FIRST loop in your Procedure segment.
+        How many times does its body run?
+        Describe a condition or error that would make it loop forever.
+
+WR2(b)  Find the procedure in your Procedure (i) segment.
+        Describe a change that would cause a RUN-TIME error,
+        and explain why.
+
+WR2(c)  You are given isEqual(value1, value2).
+        Using YOUR list, explain in detailed steps an algorithm
+        that counts how many elements equal a certain value.`;
+
+const NotYours = `while (!Raylib.WindowShouldClose())     the main program      NOT yours
+{
+    if (Raylib.IsKeyPressed(...))       a key check in it     NOT yours
+    ...
+}
+
+void DrawTree(int x, int y, int size)   a method you wrote    YOURS
+{
+    ...
+}`;
+
+const Attribution = `// This method was provided as starter code by my teacher.
+void Shuffle(int times)
+{
+    ...
+}`;
+
+const Spec = `Program: ..........................................
+What it does, in two sentences:
+  ..................................................
+  ..................................................
+Who would use it, and what they need from it:
+  ..................................................
+
+Input:      what you ask for, or which keys ..........
+Array:      its name, what is in it ..................
+            and why the program breaks without it ....
+Method:     its name, and its parameter ..............
+            what changes when the parameter changes ..
+Inside it:  the loop ................................
+            the decision ............................
+Output:     what comes out, and what it depends on ..`;
+
+const NineLines = `Something WORKING at the end of every session.
+Not "keep going" -- something you could show me.
+
+  51  ............................................
+  52  ............................................
+  53  ............................................
+  54  ............................................
+  55  ............................................
+  56  ............................................
+  57  ............................................
+  58  ............................................
+  59  ............................................
+  60  the Project Reference
+  61  the video, and submit
+
+First thing I cut if I run out of time:
+  ..............................................`;
+
+const Incremental = `INCREMENTAL                    ALL AT ONCE
+
+51  array + print it            51  write everything
+52  the method, called          52  write everything
+53  the loop inside it          53  write everything
+54  the decision                54  write everything
+55  input                       55  nothing runs yet
+56  output tidy                 56  still nothing runs
+57  a second feature            57  panic
+58  test the edges              58  panic
+59  polish                      59  panic
+
+Working at 9 checkpoints.       Working at 0.`;
+
+const PurposeTest = `Say your program's purpose out loud in one sentence.
+
+  Does it name a PERSON?           yes / no
+  Does it name what they NEED?     yes / no
+
+If either is no, you cannot answer Written Response 1,
+and Written Response 1 is one of your six points.`;
+
+const TestData = `Three inputs, written BEFORE you build:
+
+  a normal one ........  input ______  expected ______
+  the smallest one ....  input ______  expected ______
+  one just past the
+  edge ...............  input ______  expected ______
+
+The last one is where programs break.`;
+//#endregion
+---
+
+<Layout>
+  <div class="container my-4">
+    <div class="row justify-content-center">
+      <div class="col-sm-12 col-md-10">
+        <a href="/courses/ap-csp/" class="btn btn-sm btn-outline-light mb-3">
+          <i class="si-arrow-left"></i> Back
+        </a>
+
+        <h1>Activity 3.1: The Create Task &mdash; The Rules, Then Your Plan</h1>
+        <Divider variant="8" classes="mb-5" />
+
+        <!-- Where You Are -->
+        <section id="where">
+          <h2>Where You Are</h2>
+
+          <p>
+            The Create Performance Task is <b>30% of your AP exam grade</b>. You
+            have twelve sessions: <b>today</b> to learn the rules and plan, then{" "}
+            <b>eleven</b> to build and submit.
+          </p>
+
+          <p>
+            You have done this twice already. Build 1 taught you how big a thing you
+            can make; Build 2 taught you how to keep one going for days. The
+            requirements are the same six. <b>What is different is that this one
+            counts, and that from session 51 your teacher cannot help you.</b>
+          </p>
+
+          <p>
+            <b>So today is the last day anyone can tell you your plan is too big.</b>{" "}
+            The first twenty minutes are the rules; the rest is your plan, approved
+            before you leave.
+          </p>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Launch -->
+        <section id="launch">
+          <Presentation>
+            <section>
+              <h2>Activity 3.1</h2>
+              <h3 class="text-sn-theme">The Create Task &mdash; The Rules, Then Your Plan</h3>
+            </section>
+
+            <section>
+              <h2>Key Concepts</h2>
+              <p>Six Points, and Where They Come From</p>
+              <p>What Counts as Yours</p>
+              <p>The Rules That Cost Everything</p>
+              <p>A Plan You Can Build Piece by Piece</p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>It Is Scored Out of Six</h2>
+              <p>
+                <b>Before the breakdown appears:</b> guess how many of the six points
+                come from the program you submit.
+              </p>
+              <Code
+                code={SixRows}
+                frame="code"
+                title="The Rubric"
+                lang="txt"
+                showLineNumbers={false}
+                class="fragment"
+              />
+            </section>
+
+            <section data-auto-animate>
+              <h2>It Is Scored Out of Six</h2>
+              <p>
+                <b>Two points come from what you submit. Four come from what you write
+                on exam day</b>, about your own program, from memory, with only four
+                code segments in front of you.
+              </p>
+              <p class="fragment">
+                So the program is worth two points directly, and it is the subject of
+                the other four. <b>A program you cannot explain scores 2 out of 6</b>,
+                however good it is.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>The Four Questions</h2>
+              <p>
+                These are the written-response prompts. You answer them in May with
+                your Project Reference and nothing else.
+              </p>
+              <Code
+                code={FourPrompts}
+                frame="code"
+                title="Written Responses"
+                lang="txt"
+                showLineNumbers={false}
+              />
+            </section>
+
+            <section data-auto-animate>
+              <h2>The Four Questions</h2>
+              <p>
+                <b>You have practiced three of them.</b> WR2(a) is a trace, like every{" "}
+                <code>pc-</code> page. WR2(b) is a debug challenge in reverse. WR2(c) is
+                planning in words, which you have done since Quarter 1.
+              </p>
+              <p class="fragment">
+                <b>WR2(a) asks about the first loop inside your method.</b> If your
+                method has no loop, there is nothing to answer, and that is a lost exam
+                point on a question you cannot skip. That is why requirement 4 has been
+                checked at both builds.
+              </p>
+            </section>
+
+            <section>
+              <h2>What Counts as Yours</h2>
+              <Code
+                code={NotYours}
+                frame="code"
+                title="Student-developed or not"
+                lang="txt"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                The College Board does not count <b>the main program or event
+                handlers</b> as student-developed. Your method must be one you wrote,
+                called from the main program.
+              </p>
+            </section>
+
+            <section>
+              <h2>You Cannot Submit Build 2</h2>
+              <p>
+                The College Board: you may not submit work from <b>practice performance
+                tasks</b>. Build 1 and Build 2 were practice performance tasks.
+              </p>
+              <p class="fragment"><b>Start something new.</b> Not Build 2 with features added.</p>
+            </section>
+
+            <section>
+              <h2>Two Ways to Score Zero</h2>
+              <p>
+                <b>1.</b> Comments left in the Project Reference.{" "}
+                <b>2.</b> Code you did not write, uncredited.
+              </p>
+              <p class="fragment">
+                Not zero on that row: <b>zero on the whole task, including the four
+                written responses.</b>
+              </p>
+            </section>
+
+            <section>
+              <h2>On AI</h2>
+              <p>
+                <b>Not in this course. You write your own code.</b> The College Board
+                allows AI help with credit; this class does not allow it at all.
+              </p>
+              <p class="fragment">
+                And here is the part that is not about rules: four of your six points
+                are you explaining your own loop, from memory, in May.
+              </p>
+            </section>
+
+            <section>
+              <h2>Credit What Is Not Yours</h2>
+              <Code
+                code={Attribution}
+                frame="code"
+                title="Attribution"
+                lang="csharp"
+                showLineNumbers={false}
+              />
+              <p class="fragment">
+                Starter code, a library, anything from a website: say where it came
+                from, in a comment in your program. Existing code must be{" "}
+                <b>extended</b>, added to, not just handed in.
+              </p>
+            </section>
+
+            <section>
+              <h2>You May Work Together, Up to a Line</h2>
+              <p>
+                <b>On the program code</b>, you may share ideas, build, debug and test
+                together.
+              </p>
+              <p class="fragment">
+                <b>Not on the video. Not on the Project Reference.</b> Those two are
+                yours alone, and that is a College Board rule.
+              </p>
+            </section>
+
+            <section>
+              <h2>Today, Then Silence</h2>
+              <p>
+                <b>Session 50, today: preparation.</b> Ask anything: ideas, scope,
+                whether your plan is any good.
+              </p>
+              <p class="fragment">
+                <b>Sessions 51 to 61: the official task.</b> Your teacher cannot give
+                you feedback, not on your code, your plan or your writing. They can fix
+                a broken computer and show you how to make a PDF. That is the whole
+                list.
+              </p>
+            </section>
+
+            <section>
+              <h2>A Plan Is a Specification</h2>
+              <p>
+                A <b>specification</b> is a written statement of what a program must
+                do. The Build 1 and Build 2 gate sheets were specifications.
+              </p>
+              <p class="fragment">
+                It starts with <b>investigation</b>: finding out what is needed before
+                you build. Surveys, interviews, watching someone try. You have three
+                minutes, so ask one person.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Two Ways to Build Nine Sessions</h2>
+              <Code
+                code={Incremental}
+                frame="code"
+                title="Incremental, or all at once"
+                lang="txt"
+                showLineNumbers={false}
+              />
+            </section>
+
+            <section data-auto-animate>
+              <h2>Two Ways to Build Nine Sessions</h2>
+              <p>
+                The left column is <b>incremental development</b>: break the problem into
+                pieces and make each one work before adding the next. It is the only way
+                to have something to submit if session 58 goes badly.
+              </p>
+              <p class="fragment">
+                <b>Iterative development</b> means going back: revising an earlier
+                decision because testing or feedback told you to. Your plan will be wrong
+                somewhere. A plan you change is navigation; no plan is drifting.
+              </p>
+            </section>
+
+            <section>
+              <h2>Keep a Journal</h2>
+              <p>
+                One line at the end of every session: what you did, and what you were in
+                the middle of. <b>It is graded on whether it is there</b>, never on
+                whether it is good, because judging it would be feedback.
+              </p>
+              <p class="fragment">
+                It is also where Written Response 1 comes from: your design decisions,
+                written down while you still remember why.
+              </p>
+            </section>
+
+            <section>
+              <h2>Today&#39;s Objectives</h2>
+              <ul>
+                <li>Naming the six rubric rows and where each point comes from</li>
+                <li>Identifying which methods in a program are student-developed</li>
+                <li>Stating the collaboration limits and the attribution rule</li>
+                <li>Writing a specification that names a user and their need</li>
+                <li>Planning nine sessions incrementally, with something working at each</li>
+              </ul>
+            </section>
+
+            <section>
+              <h2>Key Terms</h2>
+              <div class="text-start">
+                <dl>
+                  <dt>Student-developed</dt>
+                  <dd>Written by you, alone or with a partner. Library calls, the main program and event handlers do not count.</dd>
+                  <dt>Personalized Project Reference</dt>
+                  <dd>Four code segments you take into the exam, with every comment removed.</dd>
+                  <dt>Specification</dt>
+                  <dd>A statement of the requirements for a program.</dd>
+                  <dt>Incremental and iterative development</dt>
+                  <dd>Building in pieces that each work; and revising earlier work because of testing or feedback.</dd>
+                </dl>
+              </div>
+            </section>
+          </Presentation>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Rubric -->
+        <section id="rubric">
+          <h2>The Six Rows, in Detail</h2>
+
+          <p>
+            This is the whole rubric. There is no partial credit inside a row: each
+            one is one point or nothing.
+          </p>
+
+          <div class="table-responsive">
+            <table class="table table-dark table-striped align-middle">
+              <thead>
+                <tr><th>Row</th><th>Earns the point when&hellip;</th><th class="text-end">Pts</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Video</td><td>The video shows the program running, with input, functionality and output. Screenshots do not count.</td><td class="text-end">1</td></tr>
+                <tr><td>Program Requirements</td><td>The code has a list, a procedure, a call to it, selection and iteration.</td><td class="text-end">1</td></tr>
+                <tr><td>Written Response 1</td><td>You name an expected user <b>and</b> describe one way the design meets that user&#39;s needs.</td><td class="text-end">1</td></tr>
+                <tr><td>Written Response 2(a)</td><td>You state how many times the loop body runs <b>and</b> describe what would make it loop forever.</td><td class="text-end">1</td></tr>
+                <tr><td>Written Response 2(b)</td><td>You describe a change causing a run-time error <b>and</b> explain why.</td><td class="text-end">1</td></tr>
+                <tr><td>Written Response 2(c)</td><td>You explain an algorithm counting matching list elements, in enough detail that someone else could code it.</td><td class="text-end">1</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>
+            <b>Three things lose the Program Requirements point:</b> an array with one
+            element; an array that is never used, or whose use does not matter; and
+            selection or iteration that is trivial, meaning it does not change what the
+            program does.
+          </p>
+
+          <p>
+            <b>Notice the word <i>and</i> in three of those rows.</b> Half an answer
+            earns nothing: Written Response 1 with a user named and no design described
+            is worth the same as a blank page.
+          </p>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Build -->
+        <section id="build">
+          <h2>Today&#39;s Work: The Proposal Gate</h2>
+
+          <p>
+            <b>No code until your plan is approved</b>, the same rule as both builds.
+            Approval happens today; from session 51 nobody can approve anything.
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>Task 1: Ask One Person, Then Test Your Purpose</h3>
+          <ul>
+            <li>
+              Describe your idea to someone in the room in two sentences. Ask them:{" "}
+              <b>what would make this actually useful to you?</b> Write down what they
+              said, even if you disagree. That is investigation, and it takes three
+              minutes.
+            </li>
+            <li>
+              Then run the purpose test below. &ldquo;A game&rdquo; fails it, and so
+              does &ldquo;anyone.&rdquo; Fix the sentence until it names somebody and
+              something they need.
+            </li>
+          </ul>
+
+          <Code code={PurposeTest} frame="code" lang="txt" title="The purpose test" showLineNumbers={false} />
+
+          <hr class="my-4" />
+
+          <h3>Task 2: The Specification and the Plan</h3>
+          <ul>
+            <li>
+              Fill in both sheets below and bring them for approval. <b>Plan nine build
+              sessions</b>; sessions 60 and 61 are already spent on the Project
+              Reference and the video.
+            </li>
+            <li>
+              It must be a <b>new program</b>, not Build 2 or any part of it. Read{" "}
+              <a href="/courses/ap-csp/unit-3/ex-sample-project">Sample Project: How
+              Small Is Big Enough</a> again if you have not; it is the size check.
+            </li>
+          </ul>
+
+          <Code code={Spec} frame="code" lang="txt" title="The specification" showLineNumbers={false} />
+          <Code code={NineLines} frame="code" lang="txt" title="The plan" showLineNumbers={false} class="mt-3" />
+
+          <p class="mt-3"><b>The checks your plan has to pass:</b></p>
+          <ol>
+            <li>Can you name the array, and say why the program breaks without it?</li>
+            <li>Can you name the method and its parameter, and say what changes when the parameter changes?</li>
+            <li>Is there a loop and a decision inside that method?</li>
+            <li>Nine lines for nine sessions, each one something that could be checked?</li>
+            <li>What will you cut first?</li>
+            <li>Who is it for, and what do they need from it?</li>
+            <li>Is it a new program?</li>
+          </ol>
+
+          <hr class="my-4" />
+
+          <h3>Task 3: Three Test Inputs</h3>
+          <ul>
+            <li>
+              Write these before any code. Test data invented afterward tends to be
+              data the program already handles.
+            </li>
+          </ul>
+
+          <Code code={TestData} frame="code" lang="txt" title="Test inputs" showLineNumbers={false} />
+
+          <p class="mt-3">
+            <b>Once you are approved, start building.</b> Session 51 is not the start;
+            today is.
+          </p>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Checkpoint -->
+        <section id="checkpoint">
+          <h2>Checkpoint</h2>
+
+          <ul>
+            <li>Your specification is approved and initialed today</li>
+            <li>You have a nine-line plan and a named first cut</li>
+            <li>You have three test inputs with expected results</li>
+            <li>You can say which two components you may not collaborate on, and the two ways to score zero</li>
+          </ul>
+
+          <p>
+            <b>Do not leave unapproved.</b> Session 51 is the first day nobody can help
+            you make a plan.
+          </p>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Reflection -->
+        <section id="reflection">
+          <h2>Reflection</h2>
+
+          <p>Answer the following questions before submitting your work.</p>
+
+          <ol>
+            <li>
+              Four of the six points are earned by explaining your own code from
+              memory. Describe one thing that changes about how you will build, knowing
+              that.
+            </li>
+            <li>
+              What did the person you asked in Task 1 say, and did it change your plan?
+              &ldquo;No&rdquo; is a fine answer if you say why.
+            </li>
+            <li>
+              Explain the difference between incremental and iterative development, in
+              your own words, using your own plan as the example.
+            </li>
+          </ol>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Submit -->
+        <section id="submit">
+          <h2>Submit</h2>
+
+          <p>
+            Your initialed specification, your nine-line plan with its first cut, your
+            three test inputs, and your three reflection answers.
+          </p>
+
+          <h1
+            class="text-center mt-5 text-sn-theme border border-primary slow-flash"
+          >
+            Activity Complete
+          </h1>
+        </section>
+      </div>
+    </div>
+  </div>
+</Layout>
