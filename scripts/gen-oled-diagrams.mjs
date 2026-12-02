@@ -143,3 +143,5 @@ emit("redboard-qwiic-oled", qwiicPicture());
 emit("oled-screen-armed", screen("ARMED", "23.4C", "armed: the beam is clear"));
 emit("oled-screen-triggered", screen("TRIGGERED", "23.6C", "after the beam breaks: it stays"));
 emit("oled-screen-distance", screen("Distance", "24 cm", "2.13: the reading follows your hand"));
+emit("oled-screen-driving", screen("Driving", "clear", "2.14: open space, nothing in range"));
+emit("oled-screen-blocked", screen("BLOCKED", "14 cm", "2.14: closer than STOP_CM, backing away"));

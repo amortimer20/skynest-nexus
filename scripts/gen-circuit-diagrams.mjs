@@ -972,7 +972,7 @@ function sensorParts() {
   parts.push(wire(colX(driverCol("bottom", "VM")), rowY("i"), colX(c), rowY("i"), FIVE, { arc: 22 }));
   parts.push(wire(colX(c + 3), rowY("i"), colX(c + 3), RAIL.botMinus, BLACK));
   // Trig and Echo from the header, down across the channel to row f.
-  for (const [col, pin, lx] of [[c + 1, 22, 760], [c + 2, 20, 830]]) {
+  for (const [col, pin, lx] of [[c + 1, 22, 785], [c + 2, 20, 852]]) {
     parts.push(wire(lx, 30, colX(col), rowY("f"), PIN_WIRE[pin]));
     parts.push(`<text x="${lx}" y="18" text-anchor="middle" fill="${PIN_WIRE[pin]}" font-size="15" font-weight="bold" ${FONT}>GPIO ${pin}</text>`);
   }
@@ -990,7 +990,28 @@ function sensorParts() {
   return parts;
 }
 
-function driverBuild({ both = false, sensor = false } = {}) {
+// 2.14's start button: 2.7's circuit again, moved right into columns the
+// rover leaves free. It straddles the gap at e20, e22, f20 and f22. GPIO 28's
+// wire lands in a20, a jumper takes a22 up to the + rail (3V3), and the 10K
+// pull-down runs right from c20 to c24, with a24 jumping up to the − rail.
+// Pin at 20, 3V3 at 22, GND at 24: nothing crosses.
+export const START = { legs: [20, 22], pin: "a20", v3: "a22", pull: ["c20", "c24"], gnd: "a24" };
+
+function startParts() {
+  const [c1, c2] = START.legs;
+  const x1 = colX(c1) - 12, x2 = colX(c2) + 12, y1 = rowY("e") - 12, y2 = rowY("f") + 12;
+  return [
+    wire(hx(START.v3), RAIL.topPlus, hx(START.v3), hy(START.v3), RED),
+    pinWireAt(Number(START.pin.slice(1)), 28, 716),
+    resistor(Number(START.pull[0].slice(1)), Number(START.pull[1].slice(1)), hy(START.pull[0]), 10000),
+    wire(hx(START.gnd), hy(START.gnd), hx(START.gnd), RAIL.topMinus, "rgb(30,30,30)"),
+    `<rect x="${x1}" y="${y1}" width="${x2 - x1}" height="${y2 - y1}" rx="4" fill="rgb(60,60,65)" stroke="rgb(30,30,30)" stroke-width="2" />`,
+    ...[c1, c2].flatMap((c) => ["e", "f"].map((r) => `<circle cx="${colX(c)}" cy="${rowY(r)}" r="4" fill="rgb(160,160,160)" />`)),
+    `<circle cx="${(x1 + x2) / 2}" cy="${(y1 + y2) / 2}" r="20" fill="rgb(25,25,25)" stroke="rgb(110,110,110)" stroke-width="2" />`,
+  ];
+}
+
+function driverBuild({ both = false, sensor = false, start = false } = {}) {
   const BLACK = "rgb(30,30,30)";
   const parts = [gndWire(), v3Wire()];
   // Bridges: top rails to bottom rails at the right end.
@@ -1023,6 +1044,7 @@ function driverBuild({ both = false, sensor = false } = {}) {
     parts.push(offLabel(572, "left motor", "white"));
   }
   if (sensor) parts.push(...sensorParts());
+  if (start) parts.push(...startParts());
   parts.push(driverChip());
   return svg(BB_W, BB_H, parts.join("\n  "));
 }
@@ -1030,3 +1052,4 @@ function driverBuild({ both = false, sensor = false } = {}) {
 emit("breadboard-build-driver-a", driverBuild());
 emit("breadboard-build-driver", driverBuild({ both: true }));
 emit("breadboard-build-sensor", driverBuild({ both: true, sensor: true }));
+emit("breadboard-build-start", driverBuild({ both: true, sensor: true, start: true }));

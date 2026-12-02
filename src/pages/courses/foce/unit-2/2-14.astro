@@ -1,8 +1,15 @@
 ---
+import { Image } from "astro:assets";
 import Presentation from "../../../../components/Presentation.astro";
 import Divider from "../../../../components/ui/Divider.astro";
 import Layout from "../../../../layouts/Layout.astro";
 import { Code } from "astro-expressive-code/components";
+
+import Breadboard from "../../../../assets/courses/foce/img/breadboard-base.svg";
+import BuildStart from "../../../../assets/courses/foce/img/breadboard-build-start.svg";
+import StopZone from "../../../../assets/courses/foce/img/stop-zone-diagram.svg";
+import ScreenDriving from "../../../../assets/courses/foce/img/oled-screen-driving.svg";
+import ScreenBlocked from "../../../../assets/courses/foce/img/oled-screen-blocked.svg";
 
 //#region CodeSnippets
 const Figure1 = `while True:
@@ -469,7 +476,9 @@ while True:
 
           <p>
             <b>Work on the floor, not the desk.</b> The robot moves on its own
-            from Task 1 onward.
+            from Task 1 onward. Tasks 1 and 2 still run from Thonny with the
+            USB cable plugged in: let the robot drive a short way and follow it
+            with the cable slack. From Task 3 it runs on batteries.
           </p>
 
           <hr class="my-4" />
@@ -488,13 +497,7 @@ while True:
             deliberately, so you have seen it happen.
           </p>
 
-          <!-- PHOTO: rover stopping in front of an obstacle -->
-          <div
-            class="border border-secondary rounded p-4 my-3 text-center text-secondary"
-            style="border-style: dashed !important;"
-          >
-            [PHOTO PLACEHOLDER &mdash; Task 1: Rover Stopping in Front of an Obstacle]
-          </div>
+          <Image src={StopZone} alt="Two pictures of the rover's sensor beam. Top: an obstacle closer than the STOP_CM line reads 14 cm, so the rover stops and backs away. Bottom: nothing in range reads -1, which is also less than STOP_CM, so the guard cm greater than 0 is what keeps it driving." width={560} class="my-3" />
 
           <Code code={Task1} frame="code" lang="python" title="Sense and Decide" mark={{ range: "58-64" }} />
 
@@ -514,8 +517,32 @@ while True:
           <h3>Task 3: Start on a Button Press</h3>
           <ul>
             <li>A robot that drives the instant you plug it in is impossible to work with.</li>
+            <li>Wire a start button on GPIO 28, the same circuit as 2.7&#39;s.</li>
             <li>Wait for a button press before entering the loop.</li>
           </ul>
+
+          <p>
+            With the USB cable unplugged, add the button in columns the rover
+            leaves free. Everything from 2.12 and 2.13 stays where it is.
+          </p>
+
+          <table class="table table-dark table-sm my-3">
+            <thead>
+              <tr><th>Part</th><th>Where it goes</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Push button</td><td>Across the center gap: e20, e22, f20 and f22</td></tr>
+              <tr><td>Wire from <code>GPIO 28</code></td><td>a20</td></tr>
+              <tr><td>Jumper</td><td>a22 to the top + rail</td></tr>
+              <tr><td>10K resistor (brown, black, orange)</td><td>c20 to c24</td></tr>
+              <tr><td>Jumper</td><td>a24 to the top &minus; rail</td></tr>
+            </tbody>
+          </table>
+
+          <div class="diagram-layers my-3">
+            <Image src={Breadboard} alt="A breadboard" />
+            <Image src={BuildStart} alt="The full rover build: the driver, both motors and the distance sensor from 2.12 and 2.13, plus a push button across the center gap at columns 20 and 22. GPIO 28 runs to a20, a22 jumps to the top + rail, a 10K resistor runs from c20 to c24, and a24 jumps to the top minus rail." />
+          </div>
 
           <p>
             The wait is a loop whose body does nothing at all &mdash; the same{" "}
@@ -523,6 +550,21 @@ while True:
           </p>
 
           <Code code={Task3} frame="code" lang="python" title="Sense and Decide" mark={{ range: "70-72" }} ins={{ range: "16,70-72" }} />
+
+          <h4 class="mt-4">Run It Without the Cable</h4>
+          <ol>
+            <li>In Thonny, choose <b>File &rarr; Save as</b>, pick the <b>MicroPython device</b> rather than This computer, and name the file <code>main.py</code>. The board runs <code>main.py</code> by itself every time it powers up.</li>
+            <li>Unplug the USB cable.</li>
+            <li>Plug the battery pack&#39;s round plug into the board&#39;s barrel jack. The board starts, then waits for the button.</li>
+            <li>Set the robot down and press the button. To stop it, pull the battery plug.</li>
+          </ol>
+
+          <p>
+            To change the program, plug the USB cable back in and press{" "}
+            <b>Stop</b> in Thonny: <code>main.py</code> stops and you can edit
+            it again. Save every new version as <code>main.py</code> on the
+            board, or the robot keeps running the old one.
+          </p>
 
           <hr class="my-4" />
 
@@ -535,12 +577,13 @@ while True:
 
           <Code code={Task4} frame="code" lang="python" title="Sense and Decide" mark={{ range: "89-98" }} ins={{ range: "2,25-26,74-80,83,89-92,94,97" }} />
 
-          <!-- PHOTO: rover driving with BLOCKED on the screen -->
-          <div
-            class="border border-secondary rounded p-4 my-3 text-center text-secondary"
-            style="border-style: dashed !important;"
-          >
-            [PHOTO PLACEHOLDER &mdash; Task 4: Rover Driving With Its Status on Screen]
+          <div class="row g-3 my-3">
+            <div class="col-md-6">
+              <Image src={ScreenDriving} alt="The OLED showing Driving on the first line and clear on the second" class="img-fluid" />
+            </div>
+            <div class="col-md-6">
+              <Image src={ScreenBlocked} alt="The OLED showing BLOCKED on the first line and 14 cm on the second" class="img-fluid" />
+            </div>
           </div>
 
           <hr class="my-4" />
