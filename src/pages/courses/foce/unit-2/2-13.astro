@@ -9,15 +9,23 @@ import Hcsr04CircuitDiagram from "../../../../assets/courses/foce/img/hcsr04-cir
 import Breadboard from "../../../../assets/courses/foce/img/breadboard-base.svg";
 import BuildSensor from "../../../../assets/courses/foce/img/breadboard-build-sensor.svg";
 import ScreenDistance from "../../../../assets/courses/foce/img/oled-screen-distance.svg";
+import EchoNear from "../../../../assets/courses/foce/img/echo-trip-near.svg";
+import EchoFar from "../../../../assets/courses/foce/img/echo-trip-far.svg";
+import EchoTimeline from "../../../../assets/courses/foce/img/echo-pin-timeline.svg";
+import EchoLost from "../../../../assets/courses/foce/img/echo-lost.svg";
 
 //#region CodeSnippets
-const Figure1 = `2.7:  ticks_ms()      milliseconds, for human reflexes
-2.13: time_pulse_us() microseconds, for the speed of sound`;
-const Figure2 = `sound travels 0.0343 cm every microsecond
-the echo goes out AND back: 2 cm of travel for every 1 cm away
-so 1 cm away takes 2 / 0.0343 = about 58 microseconds
-
-    cm = microseconds / 58`;
+const Shout = `trigger.value(1)
+time.sleep_us(10)      # a 10-microsecond nudge: "shout now"
+trigger.value(0)`;
+const Listen = `trigger.value(1)
+time.sleep_us(10)      # a 10-microsecond nudge: "shout now"
+trigger.value(0)
+duration = time_pulse_us(echo, 1, 30000)   # how long Echo stayed HIGH`;
+const ListenOut = `1160`;
+const Math1 = `1160 / 29 = 40 cm     # the whole trip: out AND back`;
+const Math2 = `cm = duration // 58    # 29 x 2 = 58, in one step`;
+const Math2Out = `20`;
 const Figure3 = `duration = time_pulse_us(echo, 1, TIMEOUT_US)
 if duration < 0:
     return -1          # nothing came back`;
@@ -216,63 +224,133 @@ nothing in range
             </section>
 
             <section data-auto-animate data-auto-animate-restart>
-              <h2>Your Robot Moves. It Cannot See.</h2>
+              <h2>Your Robot Drives Blind</h2>
               <p>
-                Last session it drove wherever you told it to, straight into
-                whatever was there. Today it gets a way to find out.
+                In 2.12 it drove wherever you told it to &mdash; straight into
+                whatever was in the way.
               </p>
               <p class="fragment">
-                Not with a camera. By <b class="text-sn-theme">shouting and
-                timing the echo</b>, exactly like a bat.
+                Today it gets a way to know something is there.
               </p>
             </section>
 
             <section data-auto-animate data-auto-animate-restart>
-              <h2>Send a Pulse, Time What Comes Back</h2>
+              <h2>It Shouts, Then Listens</h2>
+              <Image src={EchoNear} alt="The sensor sends a sound out to a wall 20 centimeters away and the echo comes back" width={640} />
+              <p class="fragment">
+                A click too high for you to hear, bouncing off whatever is in
+                front of it. Like shouting in a canyon, or a bat finding a moth.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Farther Away, Longer Wait</h2>
+              <Image src={EchoNear} alt="A wall 20 centimeters away: the echo is back after 1,160 microseconds" width={640} />
+              <p>Move the wall three times as far away. What happens to the wait?</p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Farther Away, Longer Wait</h2>
+              <Image src={EchoFar} alt="A wall 60 centimeters away: the echo is back after 3,480 microseconds" width={640} />
+              <p class="fragment">
+                Three times as far, three times as long. <b class="text-sn-theme">The
+                wait is the distance</b>, in disguise.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>The Sensor Only Knows Time</h2>
+              <Image src={EchoTimeline} alt="The Echo pin stays HIGH for 1,160 microseconds when the wall is at 20 centimeters and 3,480 microseconds when it is at 60" width={640} />
+              <p class="fragment">
+                It never tells you centimeters. It holds a pin HIGH while the
+                sound is traveling, and <b class="text-sn-theme">your program
+                does the math</b>.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Two Pins, Two Jobs</h2>
               <p>
-                One pin gives the sensor a brief nudge &mdash; ten microseconds
-                is enough. The sensor emits a chirp too high to hear, then
-                holds a second pin HIGH for exactly as long as the echo takes
-                to return.
+                <code>Trig</code> is you saying <i>shout now</i>.{" "}
+                <code>Echo</code> is the sensor answering <i>this is how long it
+                took</i>.
+              </p>
+              <Code code={Shout} frame="code" lang="python" showLineNumbers={false} />
+            </section>
+
+            <section data-auto-animate>
+              <h2>Two Pins, Two Jobs</h2>
+              <Code code={Listen} frame="code" lang="python" showLineNumbers={false} mark={{ range: "4" }} />
+              <div class="fragment">
+                <Code code={ListenOut} frame="terminal" lang="txt" showLineNumbers={false} />
+              </div>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Microseconds Are Tiny</h2>
+              <p>
+                A microsecond is a <b class="text-sn-theme">millionth</b> of a
+                second. 2.7 timed your reactions in milliseconds &mdash;
+                thousandths.
               </p>
               <p class="fragment">
-                So the distance is not measured. It is{" "}
-                <b class="text-sn-theme">timed</b>.
+                Sound crosses a desk in about one millisecond. To tell 20 cm
+                from 21 cm, you need a clock a thousand times finer.
               </p>
             </section>
 
             <section data-auto-animate data-auto-animate-restart>
-              <h2>You Have Timed Something Before</h2>
-              <Code code={Figure1} frame="code" lang="python" showLineNumbers={false} />
+              <h2>1,160 Microseconds. How Far?</h2>
+              <p>
+                Sound moves about <b class="text-sn-theme">1 cm every 29
+                microseconds</b>.
+              </p>
+              <p class="fragment">So 1,160 &divide; 29 = 40 cm. Done?</p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>1,160 Microseconds. How Far?</h2>
+              <Code code={Math1} frame="terminal" lang="txt" showLineNumbers={false} />
               <p class="fragment">
-                A reaction time was a couple of hundred milliseconds. An echo
-                from across the room takes about three thousand{" "}
-                <i>micro</i>seconds &mdash; a thousand times finer, so it needs
-                a finer clock.
+                Not quite. The sound went there <i>and back</i>, so the wall is
+                half of that: 40 &divide; 2 = <b class="text-sn-theme">20 cm</b>.
               </p>
             </section>
 
-            <section data-auto-animate data-auto-animate-restart>
-              <h2>Microseconds Into Centimeters</h2>
-              <Code code={Figure2} frame="terminal" lang="txt" showLineNumbers={false} />
-              <p class="fragment">
-                The same shape as Activity 2.9: a raw number that means nothing
-                until you convert it. There the datasheet gave you the rule.
-                Here <b class="text-sn-theme">physics does</b>.
-              </p>
+            <section data-auto-animate>
+              <h2>1,160 Microseconds. How Far?</h2>
+              <Code code={Math2} frame="code" lang="python" showLineNumbers={false} />
+              <p>Divide by 29, then by 2 &mdash; or by 58, once.</p>
+              <div class="fragment">
+                <Code code={Math2Out} frame="terminal" lang="txt" showLineNumbers={false} />
+              </div>
             </section>
 
             <section data-auto-animate data-auto-animate-restart>
               <h2>Sometimes Nothing Comes Back</h2>
+              <Image src={EchoLost} alt="The sound hits a tilted surface and bounces away, so no echo returns to the sensor" width={640} />
+              <p class="fragment">
+                Too far, too soft, or tilted. After 30,000 microseconds the timer
+                gives up and hands back a negative number.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Sometimes Nothing Comes Back</h2>
               <Code code={Figure3} frame="code" lang="python" showLineNumbers={false} />
               <p class="fragment">
-                Too far away, or angled so the echo bounces off sideways. The
-                sensor simply never answers, and the timer gives up.
+                <code>-1</code> means <i>nothing came back</i>. It can never be
+                mistaken for a real distance, because a real distance is never
+                negative. That kind of value has a name: a{" "}
+                <b class="text-sn-theme">sentinel</b>.
               </p>
-              <p class="fragment">
-                A negative <b class="text-sn-theme">sentinel</b> &mdash; a
-                value that can never be a real answer, because a real distance
-                is never negative.
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>It Can See. It Still Drives Into Things.</h2>
+              <p>
+                Today the robot gets a number. Tomorrow, in 2.14, that number
+                starts deciding what the motors do.
               </p>
             </section>
 
@@ -377,7 +455,8 @@ nothing in range
 
           <p>
             Work out where 58 comes from before you accept it. Sound covers
-            0.0343cm per microsecond, and the echo travels the distance twice.
+            0.0343cm per microsecond (about 1cm every 29 microseconds), and the echo
+            travels the distance twice.
           </p>
 
           <Code code={Task2} frame="code" lang="python" title="Ultrasonic Distance" mark={{ range: "14" }} ins={{ range: "14" }} />
