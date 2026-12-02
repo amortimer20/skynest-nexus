@@ -6,6 +6,9 @@ import Layout from "../../../../layouts/Layout.astro";
 import { Code } from "astro-expressive-code/components";
 
 import Hcsr04CircuitDiagram from "../../../../assets/courses/foce/img/hcsr04-circuit-diagram.svg";
+import Breadboard from "../../../../assets/courses/foce/img/breadboard-base.svg";
+import BuildSensor from "../../../../assets/courses/foce/img/breadboard-build-sensor.svg";
+import ScreenDistance from "../../../../assets/courses/foce/img/oled-screen-distance.svg";
 
 //#region CodeSnippets
 const Figure1 = `2.7:  ticks_ms()      milliseconds, for human reflexes
@@ -316,26 +319,50 @@ nothing in range
 
           <h3>Task 1: Time the Echo</h3>
           <ul>
-            <li>Wire the sensor: <code>VCC</code> to <code>3V3</code>, <code>GND</code> to <code>GND</code>, <code>Trig</code> to GPIO 22, <code>Echo</code> to GPIO 20.</li>
+            <li>Wire the sensor: <code>VCC</code> to <code>5V</code>, <code>GND</code> to <code>GND</code>, <code>Trig</code> to GPIO 22, <code>Echo</code> to GPIO 20.</li>
             <li>Send a 10-microsecond pulse on <code>Trig</code>, then time how long <code>Echo</code> stays HIGH.</li>
             <li>Print the raw number of microseconds and move your hand towards and away from the sensor.</li>
           </ul>
 
           <p>
-            Power it from <code>3V3</code> rather than <code>5V</code>. These
-            GPIO pins expect 3.3V signals, and the <code>Echo</code> pin
-            answers at whatever voltage the sensor runs on.
+            Power it from <code>5V</code>, the same as SparkFun&#39;s own
+            robot: the sensor needs 5V to work. Its <code>Echo</code> pin then
+            answers at 5V, and GPIO 20 is one of the board&#39;s pins built to
+            take that safely while the board is on.
           </p>
 
           <Image src={Hcsr04CircuitDiagram} alt="Hookup diagram for the HC-SR04 ultrasonic sensor showing VCC to 3V3, Trig to GPIO 22, Echo to GPIO 20, and GND to ground" width={560} class="my-3" />
 
-          <!-- PHOTO: ultrasonic sensor mounted facing forward -->
-          <div
-            class="border border-secondary rounded p-4 my-3 text-center text-secondary"
-            style="border-style: dashed !important;"
-          >
-            [PHOTO PLACEHOLDER &mdash; Task 1: Ultrasonic Sensor Mounted Facing Forward]
+          <p>
+            With the USB cable unplugged, keep the driver and both motors from
+            2.12 exactly as they are. Stand the sensor up in row j, columns 24
+            to 27, with its two silver cylinders facing out over the edge of
+            the breadboard, then add four connections:
+          </p>
+
+          <table class="table table-dark table-sm my-3">
+            <thead>
+              <tr><th>Part</th><th>Where it goes</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Sensor&#39;s four pins</td><td>j24 (<code>VCC</code>), j25 (<code>Trig</code>), j26 (<code>Echo</code>), j27 (<code>GND</code>)</td></tr>
+              <tr><td>Jumper</td><td>i11 to i24 &mdash; column 11 already carries 5V from the <code>VM</code> wire</td></tr>
+              <tr><td>Wire from <code>GPIO 22</code></td><td>f25 (<code>Trig</code>)</td></tr>
+              <tr><td>Wire from <code>GPIO 20</code></td><td>f26 (<code>Echo</code>)</td></tr>
+              <tr><td>Jumper</td><td>i27 (<code>GND</code>) to the bottom &minus; rail</td></tr>
+            </tbody>
+          </table>
+
+          <div class="diagram-layers my-3">
+            <Image src={Breadboard} alt="A breadboard" />
+            <Image src={BuildSensor} alt="2.12's driver and both motors, unchanged, plus the HC-SR04 standing in j24 to j27 with its two cylinders facing out past the bottom edge. A jumper runs from i11, the 5V column, to i24 (VCC); GPIO 22 runs to f25 (Trig) and GPIO 20 to f26 (Echo); i27 (GND) jumps to the bottom minus rail." />
           </div>
+
+          <p>
+            The pin names are printed beside the pins: <code>VCC</code> must
+            land in j24, the end nearer the driver. Check every row, then plug
+            in the USB cable.
+          </p>
 
           <Code code={Task1} frame="code" lang="python" title="Ultrasonic Distance" mark={{ range: "8-12,13" }} />
 
@@ -358,7 +385,7 @@ nothing in range
 
           <h3>Task 3: When Nothing Comes Back</h3>
           <ul>
-            <li>Point the sensor at the ceiling. The reading will be nonsense or the program will stall.</li>
+            <li>Point the sensor at the ceiling. You will see a negative number of centimeters &mdash; nonsense.</li>
             <li>Move the whole measurement into <code>read_distance()</code>, and return <code>-1</code> when the timer gives up.</li>
             <li>Print a readable message instead of a meaningless number.</li>
           </ul>
@@ -392,13 +419,7 @@ nothing in range
 
           <Code code={Task5} frame="code" lang="python" title="Ultrasonic Distance" mark={{ range: "52-55" }} ins={{ range: "2,10-11,40-46,52,54" }} />
 
-          <!-- PHOTO: OLED showing a live distance reading -->
-          <div
-            class="border border-secondary rounded p-4 my-3 text-center text-secondary"
-            style="border-style: dashed !important;"
-          >
-            [PHOTO PLACEHOLDER &mdash; Task 5: OLED Showing a Live Distance Reading]
-          </div>
+          <Image src={ScreenDistance} alt="The OLED showing Distance on the first line and 24 cm on the second" width={480} class="my-3" />
 
           <hr class="my-4" />
 

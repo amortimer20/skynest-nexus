@@ -955,7 +955,42 @@ function driverChip() {
   return parts.join("\n  ");
 }
 
-function driverBuild({ both = false } = {}) {
+// 2.13 adds the HC-SR04 at j24-j27 (VCC, Trig, Echo, GND), standing upright
+// and facing off the bottom edge, as in SparkFun SIK Circuit 5C. It runs on
+// 5V like SparkFun's: a jumper from i11, the VM column the 5V wire feeds,
+// to i24. Trig and Echo come from the header to f25 and f26 (GPIO 20 is one
+// of the RP2350's 5V-tolerant pins), and i27 goes to the bottom − rail.
+export const SENSOR = { c0: 24, pins: ["VCC", "Trig", "Echo", "GND"] };
+PIN_WIRE[22] = "rgb(255,105,180)";
+PIN_WIRE[20] = "rgb(150,230,120)";
+
+function sensorParts() {
+  const BLACK = "rgb(30,30,30)", FIVE = "rgb(255,140,0)";
+  const c = SENSOR.c0;
+  const parts = [];
+  // 5V from the VM column, and ground to the bottom rail.
+  parts.push(wire(colX(driverCol("bottom", "VM")), rowY("i"), colX(c), rowY("i"), FIVE, { arc: 22 }));
+  parts.push(wire(colX(c + 3), rowY("i"), colX(c + 3), RAIL.botMinus, BLACK));
+  // Trig and Echo from the header, down across the channel to row f.
+  for (const [col, pin, lx] of [[c + 1, 22, 760], [c + 2, 20, 830]]) {
+    parts.push(wire(lx, 30, colX(col), rowY("f"), PIN_WIRE[pin]));
+    parts.push(`<text x="${lx}" y="18" text-anchor="middle" fill="${PIN_WIRE[pin]}" font-size="15" font-weight="bold" ${FONT}>GPIO ${pin}</text>`);
+  }
+  // The sensor, seen from above: its board edge-on along row j, the two
+  // transducers pointing out past the bottom edge.
+  const x1 = colX(c) - 40, x2 = colX(c + 3) + 40, y = rowY("j") + 10;
+  parts.push(`<rect x="${x1}" y="${y}" width="${x2 - x1}" height="12" rx="3" fill="rgb(30,90,170)" stroke="rgb(15,50,110)" stroke-width="2" />`);
+  for (const tx of [x1 + 18, x2 - 66]) {
+    parts.push(`<rect x="${tx}" y="${y + 12}" width="48" height="40" rx="6" fill="rgb(200,200,205)" stroke="rgb(120,120,125)" stroke-width="2" />`);
+  }
+  SENSOR.pins.forEach((name, i) => {
+    parts.push(`<circle cx="${colX(c + i)}" cy="${rowY("j")}" r="4.5" fill="rgb(200,170,60)" />`);
+  });
+  parts.push(offLabel((x1 + x2) / 2, "distance sensor", "white"));
+  return parts;
+}
+
+function driverBuild({ both = false, sensor = false } = {}) {
   const BLACK = "rgb(30,30,30)";
   const parts = [gndWire(), v3Wire()];
   // Bridges: top rails to bottom rails at the right end.
@@ -987,9 +1022,11 @@ function driverBuild({ both = false } = {}) {
     parts.push(wire(colX(driverCol("bottom", "B01")), rowY("j"), 584, OFF_Y, MOTOR));
     parts.push(offLabel(572, "left motor", "white"));
   }
+  if (sensor) parts.push(...sensorParts());
   parts.push(driverChip());
   return svg(BB_W, BB_H, parts.join("\n  "));
 }
 
 emit("breadboard-build-driver-a", driverBuild());
 emit("breadboard-build-driver", driverBuild({ both: true }));
+emit("breadboard-build-sensor", driverBuild({ both: true, sensor: true }));
