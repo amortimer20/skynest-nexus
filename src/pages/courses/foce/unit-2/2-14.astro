@@ -5,91 +5,40 @@ import Divider from "../../../../components/ui/Divider.astro";
 import Layout from "../../../../layouts/Layout.astro";
 import { Code } from "astro-expressive-code/components";
 
-import Breadboard from "../../../../assets/courses/foce/img/breadboard-base.svg";
-import BuildStart from "../../../../assets/courses/foce/img/breadboard-build-start.svg";
+import RoverStep1 from "../../../../assets/courses/foce/img/rover-step-1.svg";
+import RoverStep2 from "../../../../assets/courses/foce/img/rover-step-2.svg";
+import RoverStep3 from "../../../../assets/courses/foce/img/rover-step-3.svg";
+import RoverStep4 from "../../../../assets/courses/foce/img/rover-step-4.svg";
+import RoverStep5 from "../../../../assets/courses/foce/img/rover-step-5.svg";
+import RoverFull from "../../../../assets/courses/foce/img/rover-full.svg";
 import StopZone from "../../../../assets/courses/foce/img/stop-zone-diagram.svg";
 import ScreenDriving from "../../../../assets/courses/foce/img/oled-screen-driving.svg";
 import ScreenBlocked from "../../../../assets/courses/foce/img/oled-screen-blocked.svg";
 
 //#region CodeSnippets
 const Figure1 = `while True:
-    cm = read_distance()      # SENSE
-    if cm < STOP_CM:          # DECIDE
-        stop()                # ACT
+    cm = read_distance()      # sense
+    if cm < STOP_CM:          # decide
+        stop()                # act
     else:
-        drive(SPEED, SPEED)`;
-const Figure2 = `cm = -1        # nothing in range
-
--1 < 20        # True. Which is not what you meant.`;
-const Figure3 = `if cm > 0 and cm < STOP_CM:`;
-const Task1 = `from machine import Pin, PWM, time_pulse_us
-import time
-
-a_in1 = Pin(31, Pin.OUT)
-a_in2 = Pin(32, Pin.OUT)
-a_pwm = PWM(Pin(33))
-a_pwm.freq(1000)
-
-b_in1 = Pin(21, Pin.OUT)
-b_in2 = Pin(35, Pin.OUT)
-b_pwm = PWM(Pin(34))
-b_pwm.freq(1000)
-
-trigger = Pin(22, Pin.OUT)
-echo = Pin(20, Pin.IN)
-
-SPEED = 40000
-STOP_CM = 20
-TIMEOUT_US = 30000
-
-
-def motor(in1, in2, pwm, speed):
-    if speed > 0:
-        in1.value(1)
-        in2.value(0)
-        pwm.duty_u16(speed)
-    elif speed < 0:
-        in1.value(0)
-        in2.value(1)
-        pwm.duty_u16(-speed)
-    else:
-        in1.value(0)
-        in2.value(0)
-        pwm.duty_u16(0)
-
-
-def drive(left, right):
-    motor(b_in1, b_in2, b_pwm, left)
-    motor(a_in1, a_in2, a_pwm, right)
-
-
-def stop():
-    drive(0, 0)
-
-
-def read_distance():
-    trigger.value(0)
-    time.sleep_us(2)
-    trigger.value(1)
-    time.sleep_us(10)
-    trigger.value(0)
-    duration = time_pulse_us(echo, 1, TIMEOUT_US)
-    if duration < 0:
-        return -1
-    return duration // 58
-
-
-while True:
-    cm = read_distance()
-    if cm > 0 and cm < STOP_CM:
-        stop()
-    else:
-        drive(SPEED, SPEED)
-    time.sleep(0.05)
-`;
+        drive(SPEED, SPEED)   # act`;
+const Figure2 = `cm = -1          # 2.13: no echo came back
+cm < STOP_CM     # is -1 less than 20?`;
+const Figure3 = `if duration < 0:
+    return FAR_AWAY    # 400 cm: farther than it can see`;
+const Figure4 = `while button.value() == 0:
+    pass`;
+const Figure5 = `def back_away():
+    stop()
+    time.sleep(0.2)
+    drive(-SPEED, -SPEED)     # back up
+    time.sleep(BACK_TIME)
+    drive(SPEED, -SPEED)      # spin in place
+    time.sleep(TURN_TIME)`;
 const Task2 = `from machine import Pin, PWM, time_pulse_us
 import time
 
+# Motor driver: three wires for each motor
 a_in1 = Pin(31, Pin.OUT)
 a_in2 = Pin(32, Pin.OUT)
 a_pwm = PWM(Pin(33))
@@ -100,14 +49,10 @@ b_in2 = Pin(35, Pin.OUT)
 b_pwm = PWM(Pin(34))
 b_pwm.freq(1000)
 
-trigger = Pin(22, Pin.OUT)
-echo = Pin(20, Pin.IN)
+# Start button
+button = Pin(28, Pin.IN, Pin.PULL_DOWN)
 
 SPEED = 40000
-STOP_CM = 20
-BACK_TIME = 0.4
-TURN_TIME = 0.5
-TIMEOUT_US = 30000
 
 
 def motor(in1, in2, pwm, speed):
@@ -134,38 +79,18 @@ def stop():
     drive(0, 0)
 
 
-def read_distance():
-    trigger.value(0)
-    time.sleep_us(2)
-    trigger.value(1)
-    time.sleep_us(10)
-    trigger.value(0)
-    duration = time_pulse_us(echo, 1, TIMEOUT_US)
-    if duration < 0:
-        return -1
-    return duration // 58
+print("Press the start button.")
+while button.value() == 0:
+    pass
 
-
-def back_away():
-    stop()
-    time.sleep(0.2)
-    drive(-SPEED, -SPEED)
-    time.sleep(BACK_TIME)
-    drive(SPEED, -SPEED)
-    time.sleep(TURN_TIME)
-
-
-while True:
-    cm = read_distance()
-    if cm > 0 and cm < STOP_CM:
-        back_away()
-    else:
-        drive(SPEED, SPEED)
-    time.sleep(0.05)
-`;
+print("Go!")
+drive(SPEED, SPEED)
+time.sleep(1)
+stop()`;
 const Task3 = `from machine import Pin, PWM, time_pulse_us
 import time
 
+# Motor driver: three wires for each motor
 a_in1 = Pin(31, Pin.OUT)
 a_in2 = Pin(32, Pin.OUT)
 a_pwm = PWM(Pin(33))
@@ -176,14 +101,16 @@ b_in2 = Pin(35, Pin.OUT)
 b_pwm = PWM(Pin(34))
 b_pwm.freq(1000)
 
+# Distance sensor
 trigger = Pin(22, Pin.OUT)
 echo = Pin(20, Pin.IN)
+
+# Start button
 button = Pin(28, Pin.IN, Pin.PULL_DOWN)
 
 SPEED = 40000
 STOP_CM = 20
-BACK_TIME = 0.4
-TURN_TIME = 0.5
+FAR_AWAY = 400
 TIMEOUT_US = 30000
 
 
@@ -219,35 +146,25 @@ def read_distance():
     trigger.value(0)
     duration = time_pulse_us(echo, 1, TIMEOUT_US)
     if duration < 0:
-        return -1
+        return FAR_AWAY
     return duration // 58
 
 
-def back_away():
-    stop()
-    time.sleep(0.2)
-    drive(-SPEED, -SPEED)
-    time.sleep(BACK_TIME)
-    drive(SPEED, -SPEED)
-    time.sleep(TURN_TIME)
-
-
-print("Press the button to start.")
+print("Press the start button.")
 while button.value() == 0:
     pass
 
 while True:
-    cm = read_distance()
-    if cm > 0 and cm < STOP_CM:
-        back_away()
+    cm = read_distance()      # sense
+    if cm < STOP_CM:          # decide
+        stop()                # act
     else:
-        drive(SPEED, SPEED)
-    time.sleep(0.05)
-`;
+        drive(SPEED, SPEED)   # act
+    time.sleep(0.05)`;
 const Task4 = `from machine import Pin, PWM, time_pulse_us
-from qwiic_oled import QwiicLargeOled
 import time
 
+# Motor driver: three wires for each motor
 a_in1 = Pin(31, Pin.OUT)
 a_in2 = Pin(32, Pin.OUT)
 a_pwm = PWM(Pin(33))
@@ -258,18 +175,19 @@ b_in2 = Pin(35, Pin.OUT)
 b_pwm = PWM(Pin(34))
 b_pwm.freq(1000)
 
+# Distance sensor
 trigger = Pin(22, Pin.OUT)
 echo = Pin(20, Pin.IN)
+
+# Start button
 button = Pin(28, Pin.IN, Pin.PULL_DOWN)
 
 SPEED = 40000
 STOP_CM = 20
+FAR_AWAY = 400
+TIMEOUT_US = 30000
 BACK_TIME = 0.4
 TURN_TIME = 0.5
-TIMEOUT_US = 30000
-
-oled = QwiicLargeOled()
-oled.begin()
 
 
 def motor(in1, in2, pwm, speed):
@@ -304,7 +222,97 @@ def read_distance():
     trigger.value(0)
     duration = time_pulse_us(echo, 1, TIMEOUT_US)
     if duration < 0:
-        return -1
+        return FAR_AWAY
+    return duration // 58
+
+
+def back_away():
+    stop()
+    time.sleep(0.2)
+    drive(-SPEED, -SPEED)
+    time.sleep(BACK_TIME)
+    drive(SPEED, -SPEED)
+    time.sleep(TURN_TIME)
+
+
+print("Press the start button.")
+while button.value() == 0:
+    pass
+
+while True:
+    cm = read_distance()      # sense
+    if cm < STOP_CM:          # decide
+        back_away()           # act
+    else:
+        drive(SPEED, SPEED)   # act
+    time.sleep(0.05)`;
+const Oled = `from machine import Pin, PWM, time_pulse_us
+from qwiic_oled import QwiicLargeOled
+import time
+
+# Motor driver: three wires for each motor
+a_in1 = Pin(31, Pin.OUT)
+a_in2 = Pin(32, Pin.OUT)
+a_pwm = PWM(Pin(33))
+a_pwm.freq(1000)
+
+b_in1 = Pin(21, Pin.OUT)
+b_in2 = Pin(35, Pin.OUT)
+b_pwm = PWM(Pin(34))
+b_pwm.freq(1000)
+
+# Distance sensor
+trigger = Pin(22, Pin.OUT)
+echo = Pin(20, Pin.IN)
+
+# Start button
+button = Pin(28, Pin.IN, Pin.PULL_DOWN)
+
+# Screen
+oled = QwiicLargeOled()
+oled.begin()
+
+SPEED = 40000
+STOP_CM = 20
+FAR_AWAY = 400
+TIMEOUT_US = 30000
+BACK_TIME = 0.4
+TURN_TIME = 0.5
+
+
+def motor(in1, in2, pwm, speed):
+    if speed > 0:
+        in1.value(1)
+        in2.value(0)
+        pwm.duty_u16(speed)
+    elif speed < 0:
+        in1.value(0)
+        in2.value(1)
+        pwm.duty_u16(-speed)
+    else:
+        in1.value(0)
+        in2.value(0)
+        pwm.duty_u16(0)
+
+
+def drive(left, right):
+    motor(b_in1, b_in2, b_pwm, left)
+    motor(a_in1, a_in2, a_pwm, right)
+
+
+def stop():
+    drive(0, 0)
+
+
+def read_distance():
+    trigger.value(0)
+    time.sleep_us(2)
+    trigger.value(1)
+    time.sleep_us(10)
+    trigger.value(0)
+    duration = time_pulse_us(echo, 1, TIMEOUT_US)
+    if duration < 0:
+        return FAR_AWAY
     return duration // 58
 
 
@@ -332,18 +340,17 @@ while button.value() == 0:
 
 while True:
     cm = read_distance()
-    if cm < 0:
+    if cm == FAR_AWAY:
         reading = "clear"
     else:
         reading = f"{cm} cm"
-    if cm > 0 and cm < STOP_CM:
+    if cm < STOP_CM:
         show(oled, "BLOCKED", reading)
         back_away()
     else:
         show(oled, "Driving", reading)
         drive(SPEED, SPEED)
-    time.sleep(0.05)
-`;
+    time.sleep(0.05)`;
 //#endregion
 ---
 
@@ -367,81 +374,130 @@ while True:
               <h3 class="text-sn-theme">Sense and Decide</h3>
             </section>
 
-            <section>
-              <h2>Key Concepts</h2>
-              <p>The Control Loop</p>
-              <p>Tuning by Testing</p>
-              <p>Guarding a Sentinel</p>
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>It Can See. It Still Drives Into Things.</h2>
+              <p>
+                In 2.13 the rover learned to measure how far away things are.
+                Nothing used the number.
+              </p>
+              <p class="fragment">
+                Today that number decides what the wheels do, and nobody
+                steers.
+              </p>
             </section>
 
             <section data-auto-animate data-auto-animate-restart>
-              <h2>Nothing New Today</h2>
+              <h2>Press, Set It Down, Let Go</h2>
               <p>
-                No new components. No new functions from the library. Every
-                piece of this activity you have already built.
+                By the end of today: you press the start button, put the rover
+                on the floor, and take your hands away.
               </p>
               <p class="fragment">
-                Today you <b class="text-sn-theme">join</b> them &mdash; and
-                that turns a machine that obeys into one that{" "}
-                <b class="text-sn-theme">decides</b>.
+                It drives until something gets close, backs up, turns, and
+                tries a new direction. On its own.
               </p>
             </section>
 
             <section data-auto-animate data-auto-animate-restart>
               <h2>Three Steps, Forever</h2>
+              <p>
+                Measure the distance. Decide whether that is too close. Drive
+                or stop. Then do it all again, twenty times a second.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Three Steps, Forever</h2>
               <Code code={Figure1} frame="code" lang="python" showLineNumbers={false} />
               <p class="fragment">
-                Sense, decide, act. Round and round, many times a second. This
-                shape runs thermostats, cruise control, elevators, and every
-                robot you have ever seen.
+                Sense, decide, act. Thermostats, elevators and self-driving
+                cars all run this same loop.
               </p>
             </section>
 
             <section data-auto-animate data-auto-animate-restart>
-              <h2>Look at That Code Again</h2>
+              <h2>Sometimes Nothing Comes Back</h2>
               <p>
-                It has a bug. Not a typo &mdash; a <i>reasoning</i> bug, and it
-                comes from something you built deliberately last session.
+                Point the sensor down an empty hallway and no echo returns. In
+                2.13, <code>read_distance()</code> handed back{" "}
+                <code>-1</code> when that happened.
               </p>
-              <Code code={Figure2} frame="terminal" lang="txt" showLineNumbers={false} />
+            </section>
+
+            <section data-auto-animate>
+              <h2>Sometimes Nothing Comes Back</h2>
+              <Code code={Figure2} frame="code" lang="python" showLineNumbers={false} />
               <p class="fragment">
-                <code>-1</code> means <i>nothing in range</i>. An empty
-                corridor. And <code>-1</code> is less than 20, so the robot
-                stops dead in front of wide open space.
+                <code>True</code>. The rover thinks something is right in
+                front of it, and stops in an empty room.
               </p>
             </section>
 
             <section data-auto-animate data-auto-animate-restart>
-              <h2>Guard the Sentinel</h2>
-              <Code code={Figure3} frame="code" lang="python" showLineNumbers={false} />
-              <p class="fragment">
-                A sentinel value is only safe while every comparison remembers
-                it exists. Yours is negative for exactly this reason &mdash;
-                one extra test separates <i>close</i> from{" "}
-                <i>unknown</i>.
-              </p>
-            </section>
-
-            <section data-auto-animate data-auto-animate-restart>
-              <h2>Then There Are the Numbers</h2>
+              <h2>No Echo Means Far Away</h2>
               <p>
-                How close is too close? How long should it reverse? How far
+                No echo comes back when nothing is close. So say exactly that.
+              </p>
+              <Code code={Figure3} frame="code" lang="python" showLineNumbers={false} class="fragment" />
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>It Starts the Moment It Gets Power</h2>
+              <p>
+                On batteries, the board runs your program as soon as you plug
+                it in, while the rover is still in your hand.
+              </p>
+              <p class="fragment">
+                So the first thing the program does is wait for the start
+                button.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>It Starts the Moment It Gets Power</h2>
+              <Code code={Figure4} frame="code" lang="python" showLineNumbers={false} />
+              <p class="fragment">
+                The pin reads <code>0</code> until you press. The loop does
+                nothing, over and over, until then.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Stopping Is Not Enough</h2>
+              <p>
+                A rover that only stops sits there forever, nose to the wall.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Stopping Is Not Enough</h2>
+              <Code code={Figure5} frame="code" lang="python" showLineNumbers={false} />
+              <p class="fragment">
+                Back up, spin, try again. One wheel forward and one backward
+                turns it in place.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Nobody Can Give You the Numbers</h2>
+              <p>
+                How close is too close? How long should it back up? How far
                 should it turn?
               </p>
               <p class="fragment">
-                Nothing tells you. You pick something, run the robot, watch it
-                fail, and change it &mdash; the same method you used to choose
-                a threshold in 2.10, now with four numbers instead of one.
+                Guess, run it, watch it fail, change one number. The same way
+                you picked a light threshold in 2.10.
               </p>
             </section>
 
             <section>
               <h2>Today&#39;s Objectives</h2>
               <ul>
+                <li>Rebuilding the rover from a wiring diagram, with every power wire on the correct rail</li>
+                <li>Explaining what each part of the rover does</li>
                 <li>Combining a sensor reading and a motor command in one loop</li>
                 <li>Writing an obstacle-avoidance behavior</li>
-                <li>Guarding against an out-of-range reading</li>
-                <li>Tuning thresholds and timings by testing rather than guessing</li>
+                <li>Tuning numbers by testing rather than guessing</li>
               </ul>
             </section>
 
@@ -450,13 +506,11 @@ while True:
               <div class="text-start">
                 <dl>
                   <dt>Control Loop</dt>
-                  <dd>Sense, decide, act, repeated indefinitely. The basic shape of every automatic machine.</dd>
+                  <dd>Sense, decide, act, repeated forever. The basic shape of every automatic machine.</dd>
                   <dt>Autonomous</dt>
                   <dd>Choosing what to do from its own sensor readings, with nobody steering.</dd>
                   <dt>Tuning</dt>
-                  <dd>Adjusting numbers by testing, because no reference tells you the right values.</dd>
-                  <dt>Guarding</dt>
-                  <dd>Checking a value is real before comparing it, so a sentinel is not mistaken for a measurement.</dd>
+                  <dd>Adjusting numbers by testing, because nothing tells you the right values ahead of time.</dd>
                 </dl>
               </div>
             </section>
@@ -470,60 +524,197 @@ while True:
           <h2>Build</h2>
 
           <p>
-            Everything stays wired from 2.12 and 2.13. Create a new MicroPython
-            program named <b class="text-sn-theme">2-14-rover</b>.
+            <b class="text-sn-theme">Today&#39;s job:</b> turn the rover from
+            2.12 and 2.13 into one that drives itself. When you are done, you
+            press the start button, set the rover on the floor, and let go. It
+            drives forward, and when something gets within about 20 cm it
+            backs up, turns, and tries a new direction.
           </p>
 
+          <p>You will get there in six tasks:</p>
+
+          <ol>
+            <li>Rebuild the board on a new layout with more room.</li>
+            <li>Make the program wait for the start button.</li>
+            <li>Stop when something is close.</li>
+            <li>Back up and turn instead of just stopping.</li>
+            <li>Run it on batteries, with no laptop.</li>
+            <li>Tune the numbers until it drives well.</li>
+          </ol>
+
           <p>
-            <b>Work on the floor, not the desk.</b> The robot moves on its own
-            from Task 1 onward. Tasks 1 and 2 still run from Thonny with the
-            USB cable plugged in: let the robot drive a short way and follow it
-            with the cable slack. From Task 3 it runs on batteries.
+            Create a new MicroPython program named{" "}
+            <b class="text-sn-theme">2-14-rover</b>. Every code block on this
+            page is the <b>whole program</b>, from line 1. The highlighted
+            lines are the ones that are new.
           </p>
+
+          <h3 class="mt-4">What Each Part Does</h3>
+
+          <table class="table table-dark table-sm my-3">
+            <thead>
+              <tr><th>Part</th><th>Its job</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>RedBoard</td><td>The brain. It runs your program and sends signals out of its GPIO pins.</td></tr>
+              <tr><td>Motor driver</td><td>The muscle. A GPIO pin can only give a tiny current, far too little to turn a motor. The driver takes the pin&#39;s small on and off signals and switches the motor&#39;s much bigger current for it.</td></tr>
+              <tr><td>Two motors</td><td>Turn the wheels. One forward and one backward spins the rover in place.</td></tr>
+              <tr><td>Distance sensor</td><td>The eyes. It sends out a click of sound too high to hear and times the echo, which tells you how far away the nearest thing is.</td></tr>
+              <tr><td>Start button</td><td>The &quot;go&quot; button. On batteries, your program starts the moment the board gets power, while the rover is still in your hand. The program waits for this button, so the rover moves only when you are ready.</td></tr>
+              <tr><td>10K resistor</td><td>Holds the button&#39;s pin at <code>0</code> while nobody is pressing it, the same job it did in 2.7.</td></tr>
+              <tr><td>Battery pack</td><td>Power without a laptop. It plugs into the board&#39;s round barrel jack, never into the breadboard.</td></tr>
+            </tbody>
+          </table>
 
           <hr class="my-4" />
 
-          <h3>Task 1: Sense and Stop</h3>
-          <ul>
-            <li>Bring your <code>drive()</code>, <code>stop()</code> and <code>read_distance()</code> functions into one script.</li>
-            <li>Drive forward while the way is clear, and stop when something is closer than <code>STOP_CM</code>.</li>
-            <li>Walk toward the robot and watch it stop.</li>
-          </ul>
+          <h3>Task 1: Rebuild the Board</h3>
 
           <p>
-            Note the <code>cm &gt; 0</code> in the condition. Without it, an
-            out-of-range reading of <code>-1</code> counts as "too close" and
-            the robot refuses to move in an empty room. Try removing it once,
-            deliberately, so you have seen it happen.
+            In 2.12 and 2.13 the parts were packed into the middle of the
+            board, with wires crossing over each other. Today everything moves
+            into the holes SparkFun uses for its own robot (SIK Circuit 5C),
+            which spreads it out and leaves room for a start button. It is a
+            full rebuild, so take it in five small steps and check each one
+            against its picture before you go on.
           </p>
 
-          <Image src={StopZone} alt="Two pictures of the rover's sensor beam. Top: an obstacle closer than the STOP_CM line reads 14 cm, so the rover stops and backs away. Bottom: nothing in range reads -1, which is also less than STOP_CM, so the guard cm greater than 0 is what keeps it driving." width={560} class="my-3" />
-
-          <Code code={Task1} frame="code" lang="python" title="Sense and Decide" mark={{ range: "58-64" }} />
-
-          <hr class="my-4" />
-
-          <h3>Task 2: Back Away and Turn</h3>
-          <ul>
-            <li>Stopping is not enough &mdash; it just sits there. Write <code>back_away()</code> that reverses briefly, then spins.</li>
-            <li>Put the reverse and turn durations in named constants so they are easy to change.</li>
-            <li>Set the robot down in a corner and let it work its way out.</li>
-          </ul>
-
-          <Code code={Task2} frame="code" lang="python" title="Sense and Decide" mark={{ range: "60-66" }} ins={{ range: "19-20,60-66,72" }} />
-
-          <hr class="my-4" />
-
-          <h3>Task 3: Start on a Button Press</h3>
-          <ul>
-            <li>A robot that drives the instant you plug it in is impossible to work with.</li>
-            <li>Wire a start button on GPIO 28, the same circuit as 2.7&#39;s.</li>
-            <li>Wait for a button press before entering the loop.</li>
-          </ul>
+          <ol>
+            <li><b>Unplug the USB cable and the battery pack first.</b> Never wire a board that has power.</li>
+            <li>Pull every wire and part off the breadboard. The motors stay on the chassis; only their leads come out.</li>
+            <li>Hold the board upright, the way it sits on the rover: column 1 at the top and the RedBoard off to the right.</li>
+          </ol>
 
           <p>
-            With the USB cable unplugged, add the button in columns the rover
-            leaves free. Everything from 2.12 and 2.13 stays where it is.
+            In each picture, the parts you add in that step are bright and the
+            parts from earlier steps are faded.
+          </p>
+
+          <h4 class="mt-4">Step 1: Power the Rails</h4>
+
+          <p>
+            Each long edge of the board has two power rails: one{" "}
+            <b>+</b> rail and one <b>&minus;</b> rail.{" "}
+            <b class="text-sn-theme">The + rail is always the left rail of
+            the pair.</b> On the left edge that is the outside rail; on the
+            right edge it is the inside one. A <b>+</b> or <b>&minus;</b> is
+            printed at both ends of every rail, beside a red or blue line.
+            Read it before you plug in any power wire: power in the wrong rail
+            can short the board.
+          </p>
+
+          <table class="table table-dark table-sm my-3">
+            <thead>
+              <tr><th>Part</th><th>From</th><th>To</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Red wire</td><td>RedBoard <code>3V3</code></td><td>Right <b>+</b> rail (the inside one), at the top</td></tr>
+              <tr><td>Black wire</td><td>RedBoard <code>GND</code></td><td>Right <b>&minus;</b> rail (the outside one), at the top</td></tr>
+              <tr><td>Red jumper</td><td>Left <b>+</b> rail, beside 29</td><td>Right <b>+</b> rail, beside 29</td></tr>
+              <tr><td>Black jumper</td><td>Left <b>&minus;</b> rail, beside 30</td><td>Right <b>&minus;</b> rail, beside 30</td></tr>
+            </tbody>
+          </table>
+
+          <p>
+            The two jumpers at the bottom join the left rails to the right
+            ones, so both edges of the board have 3.3V and ground. Red joins{" "}
+            <b>+</b> to <b>+</b>, black joins <b>&minus;</b> to{" "}
+            <b>&minus;</b>. A jumper from a <b>+</b> rail to a{" "}
+            <b>&minus;</b> rail is a short circuit.
+          </p>
+
+          <Image src={RoverStep1} alt="The breadboard standing upright with column 1 at the top. The left edge has the + rail on the outside and the minus rail inside it; the right edge has the + rail on the inside and the minus rail on the outside. A red wire from the RedBoard's 3V3 pin enters the right + rail at the top, and a black wire from GND enters the right minus rail. At the bottom, a red jumper joins the left + rail to the right + rail beside 29, and a black jumper joins the two minus rails beside 30." width={640} class="my-3 img-fluid" />
+
+          <h4 class="mt-4">Step 2: The Motor Driver and Motors</h4>
+
+          <p>
+            The driver goes at the top, across the center gap. Its left side
+            is power and motors (<code>VM</code> is the top pin); its right
+            side is the control pins the RedBoard talks to (<code>PWMA</code>{" "}
+            is the top pin).
+          </p>
+
+          <table class="table table-dark table-sm my-3">
+            <thead>
+              <tr><th>Part</th><th>Where it goes</th><th>What it is for</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Motor driver</td><td>c1&ndash;c8 and g1&ndash;g8, with <code>VM</code> in c1</td><td></td></tr>
+              <tr><td>Orange wire</td><td>RedBoard <code>5V</code> to a1</td><td><code>VM</code>: power for the motors</td></tr>
+              <tr><td>Red jumper</td><td>a2 to the left <b>+</b> rail</td><td><code>VCC</code>: power for the driver&#39;s own chip</td></tr>
+              <tr><td>Black jumper</td><td>a3 to the left <b>&minus;</b> rail</td><td><code>GND</code>: ground</td></tr>
+              <tr><td>Red jumper</td><td>j4 to the right <b>+</b> rail</td><td><code>STBY</code>: keeps the driver switched on</td></tr>
+              <tr><td>Right motor</td><td>Red lead in a4, black lead in a5</td><td>Driven by the <code>A</code> pins</td></tr>
+              <tr><td>Left motor</td><td>Black lead in a6, red lead in a7</td><td>Driven by the <code>B</code> pins</td></tr>
+            </tbody>
+          </table>
+
+          <p>
+            <b>The 5V wire goes straight into a1, never into a rail.</b> The
+            rails carry 3.3V for the chips; only the motors (and, in Step 4,
+            the distance sensor) need the board&#39;s 5V.
+          </p>
+
+          <Image src={RoverStep2} alt="Step 2 on the upright board. The motor driver sits at the top across the center gap, its VM, VCC, GND, A01, A02, B02, B01 and GND pins in c1 to c8 and its PWMA, AIN2, AIN1, STBY, BIN1, BIN2, PWMB and GND pins in g1 to g8. An orange wire from the RedBoard's 5V pin goes into a1. A red jumper runs from a2 to the left + rail, a black jumper from a3 to the left minus rail, and a red jumper from j4 to the right + rail. The right motor's red and black leads go into a4 and a5, and the left motor's black and red leads into a6 and a7." width={640} class="my-3 img-fluid" />
+
+          <h4 class="mt-4">Step 3: The Control Wires</h4>
+
+          <p>
+            Six wires carry your program&#39;s commands, three for each motor:
+            two pick the direction and one sets the speed. They use the same
+            GPIO pins as 2.12, so your code does not change.
+          </p>
+
+          <table class="table table-dark table-sm my-3">
+            <thead>
+              <tr><th>From the RedBoard</th><th>To</th><th>Driver pin</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>GPIO 33</td><td>j1</td><td><code>PWMA</code>: right motor speed</td></tr>
+              <tr><td>GPIO 32</td><td>j2</td><td><code>AIN2</code>: right motor direction</td></tr>
+              <tr><td>GPIO 31</td><td>j3</td><td><code>AIN1</code>: right motor direction</td></tr>
+              <tr><td>GPIO 21</td><td>j5</td><td><code>BIN1</code>: left motor direction</td></tr>
+              <tr><td>GPIO 35</td><td>j6</td><td><code>BIN2</code>: left motor direction</td></tr>
+              <tr><td>GPIO 34</td><td>j7</td><td><code>PWMB</code>: left motor speed</td></tr>
+            </tbody>
+          </table>
+
+          <Image src={RoverStep3} alt="Step 3 on the upright board. Six wires come in from the RedBoard on the right: GPIO 33 to j1, GPIO 32 to j2, GPIO 31 to j3, GPIO 21 to j5, GPIO 35 to j6 and GPIO 34 to j7." width={640} class="my-3 img-fluid" />
+
+          <h4 class="mt-4">Step 4: The Distance Sensor</h4>
+
+          <p>
+            The sensor stands up in a14&ndash;a17, with its two round
+            speakers facing out past the left edge. <b>That edge is the front
+            of the rover.</b> Keep wires out of the space in front of the
+            speakers, or the sensor measures the wire.
+          </p>
+
+          <table class="table table-dark table-sm my-3">
+            <thead>
+              <tr><th>Part</th><th>Where it goes</th><th>What it is for</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Distance sensor</td><td>a14 (<code>VCC</code>), a15 (<code>Trig</code>), a16 (<code>Echo</code>), a17 (<code>GND</code>)</td><td></td></tr>
+              <tr><td>Orange jumper</td><td>b1 to b14</td><td>5V for the sensor, from a1&#39;s strip</td></tr>
+              <tr><td>Wire from GPIO 22</td><td>e15</td><td><code>Trig</code>: tells the sensor to click</td></tr>
+              <tr><td>Wire from GPIO 20</td><td>e16</td><td><code>Echo</code>: reports how long the echo took</td></tr>
+              <tr><td>Black jumper</td><td>e17 to the right <b>&minus;</b> rail</td><td><code>GND</code>: ground</td></tr>
+            </tbody>
+          </table>
+
+          <p>
+            b1 sits in the same strip as a1, so it already carries the 5V from
+            Step 2. The orange jumper carries it down the board to the sensor.
+          </p>
+
+          <Image src={RoverStep4} alt="Step 4 on the upright board. The distance sensor stands in a14 to a17, VCC, Trig, Echo and GND from top to bottom, its two round speakers sticking out past the left edge. An orange jumper runs down row b from b1 to b14. GPIO 22 comes in from the RedBoard to e15 and GPIO 20 to e16, and a black jumper runs from e17 across the board to the right minus rail." width={640} class="my-3 img-fluid" />
+
+          <h4 class="mt-4">Step 5: The Start Button</h4>
+
+          <p>
+            The button sits across the center gap in e25, e27, f25 and f27.
+            Pressing it connects 25 to 27.
           </p>
 
           <table class="table table-dark table-sm my-3">
@@ -531,51 +722,179 @@ while True:
               <tr><th>Part</th><th>Where it goes</th></tr>
             </thead>
             <tbody>
-              <tr><td>Push button</td><td>Across the center gap: e20, e22, f20 and f22</td></tr>
-              <tr><td>Wire from <code>GPIO 28</code></td><td>a20</td></tr>
-              <tr><td>Jumper</td><td>a22 to the top + rail</td></tr>
-              <tr><td>10K resistor (brown, black, orange)</td><td>c20 to c24</td></tr>
-              <tr><td>Jumper</td><td>a24 to the top &minus; rail</td></tr>
+              <tr><td>Push button</td><td>e25, e27, f25 and f27</td></tr>
+              <tr><td>Wire from GPIO 28</td><td>j25</td></tr>
+              <tr><td>Red jumper</td><td>j27 to the right <b>+</b> rail</td></tr>
+              <tr><td>10K resistor (brown, black, orange)</td><td>b25 to b28</td></tr>
+              <tr><td>Black jumper</td><td>a28 to the left <b>&minus;</b> rail</td></tr>
             </tbody>
           </table>
 
-          <div class="diagram-layers my-3">
-            <Image src={Breadboard} alt="A breadboard" />
-            <Image src={BuildStart} alt="The full rover build: the driver, both motors and the distance sensor from 2.12 and 2.13, plus a push button across the center gap at columns 20 and 22. GPIO 28 runs to a20, a22 jumps to the top + rail, a 10K resistor runs from c20 to c24, and a24 jumps to the top minus rail." />
-          </div>
-
           <p>
-            The wait is a loop whose body does nothing at all &mdash; the same{" "}
-            <code>pass</code> trick you used to wait for a reaction in 2.7.
+            The button&#39;s two legs in 25 are joined inside it, so GPIO 28
+            in j25 and the resistor in b25 are connected. Press the button and
+            25 joins 27, which carries 3.3V, so the pin reads <code>1</code>.
+            Let go, and the 10K resistor connects the pin to ground, so it
+            reads <code>0</code>. Without the resistor, a pin nobody is
+            pressing reads random values, as you saw in 2.7.
           </p>
 
-          <Code code={Task3} frame="code" lang="python" title="Sense and Decide" mark={{ range: "70-72" }} ins={{ range: "16,70-72" }} />
+          <Image src={RoverStep5} alt="Step 5 on the upright board. A push button sits across the center gap in e25, e27, f25 and f27. GPIO 28 comes in from the RedBoard to j25, a red jumper runs from j27 to the right + rail, a 10K resistor runs down row b from b25 to b28, and a black jumper runs from a28 to the left minus rail." width={640} class="my-3 img-fluid" />
 
-          <h4 class="mt-4">Run It Without the Cable</h4>
+          <h4 class="mt-4">Check Before You Plug In</h4>
+
+          <ul>
+            <li>Every red power wire ends in a rail marked <b>+</b>, and every black one in a rail marked <b>&minus;</b>.</li>
+            <li>The orange 5V wire goes into a1, not into a rail.</li>
+            <li>The two bottom jumpers join <b>+</b> to <b>+</b> and <b>&minus;</b> to <b>&minus;</b>.</li>
+            <li>Your board matches the finished picture below, hole by hole.</li>
+          </ul>
+
+          <Image src={RoverFull} alt="The finished rover board, upright: power wires at the top right, the motor driver across the top with both motors' leads leaving the left edge, six control wires from the RedBoard on the right, the distance sensor in a14 to a17 facing out the left edge, the start button in e25 to f27 with its 10K resistor in b25 to b28, and the two rail jumpers across the bottom." width={640} class="my-3 img-fluid" />
+
+          <hr class="my-4" />
+
+          <h3>Task 2: Wait for the Start Button</h3>
+
+          <p>
+            Start with the setup and the motor functions from 2.12, then make
+            the program wait for the button before anything moves. The waiting
+            loop does nothing at all, over and over, until the button reads{" "}
+            <code>1</code>: the same <code>pass</code> trick you used in 2.7.
+          </p>
+
+          <Code code={Task2} frame="code" lang="python" title="2-14-rover" mark={{ range: "45-47" }} />
+
+          <ol>
+            <li>Plug in the USB cable.</li>
+            <li>Hold the rover with its wheels off the table, and click <b>Run</b>.</li>
+            <li>Nothing should move until you press the button. Then both wheels spin forward for one second and stop.</li>
+          </ol>
+
+          <p>
+            If a wheel spins backward, swap that motor&#39;s two leads. If
+            nothing happens when you press, check the button against Step 5.
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>Task 3: Stop Before It Hits Something</h3>
+
+          <p>
+            Now the loop that lets the rover decide for itself. It does three
+            things, forever: <b>sense</b> (measure the distance),{" "}
+            <b>decide</b> (is that closer than <code>STOP_CM</code>?), and{" "}
+            <b>act</b> (stop, or drive).
+          </p>
+
+          <p>
+            Copy <code>read_distance()</code> from your 2.13 program and
+            change one line, line 60. In 2.13, when no echo came back it
+            returned <code>-1</code>. That breaks the loop: <code>-1</code> is
+            less than 20, so the rover would think something was right in
+            front of it and stop in an empty room. No echo comes back when
+            nothing is close, so now it returns <code>FAR_AWAY</code>, 400 cm,
+            which is farther than the sensor can see. The rover reads that as
+            a clear path and keeps driving.
+          </p>
+
+          <Image src={StopZone} alt="Two pictures of the rover's sensor beam. Top: an obstacle closer than the STOP_CM line reads 14 cm, so the rover stops and backs away. Bottom: nothing in range, so read_distance returns FAR_AWAY, 400 cm, and the rover keeps driving." width={560} class="my-3 img-fluid" />
+
+          <p>
+            The four test lines at the end of Task 2 come out, and the program
+            grows from 52 lines to 74.
+          </p>
+
+          <Code code={Task3} frame="code" lang="python" title="2-14-rover" ins={{ range: "15-17,23-25,52-61,68-74" }} />
+
+          <ol>
+            <li>Put the rover on the floor, with the USB cable still plugged in.</li>
+            <li>Click <b>Run</b>, then press the start button.</li>
+            <li>Walk toward the rover holding a book flat, facing it. It should stop when the book gets within about 20 cm, and drive again when you step back.</li>
+            <li>Click <b>Stop</b> in Thonny to end the run.</li>
+          </ol>
+
+          <hr class="my-4" />
+
+          <h3>Task 4: Back Up and Turn</h3>
+
+          <p>
+            Stopping is not enough: the rover just sits there, nose to the
+            wall. Write <code>back_away()</code>, which stops, backs up for{" "}
+            <code>BACK_TIME</code> seconds, then spins for{" "}
+            <code>TURN_TIME</code> seconds. Spinning means one wheel forward
+            and one backward, so the rover turns in place. In the loop, call{" "}
+            <code>back_away()</code> where Task 3 called <code>stop()</code>.
+          </p>
+
+          <Code code={Task4} frame="code" lang="python" title="2-14-rover" ins={{ range: "26-27,66-72,82" }} />
+
+          <p>
+            Set the rover down facing a wall and press the button. It should
+            drive up to the wall, back off, turn, and drive somewhere new.
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>Task 5: Run It Without the Laptop</h3>
+
+          <p>
+            No new code. This is where the start button earns its place: from
+            now on, the program starts the moment the battery is plugged in.
+          </p>
+
           <ol>
             <li>In Thonny, choose <b>File &rarr; Save as</b>, pick the <b>MicroPython device</b> rather than This computer, and name the file <code>main.py</code>. The board runs <code>main.py</code> by itself every time it powers up.</li>
             <li>Unplug the USB cable.</li>
             <li>Plug the battery pack&#39;s round plug into the board&#39;s barrel jack. The board starts, then waits for the button.</li>
-            <li>Set the robot down and press the button. To stop it, pull the battery plug.</li>
+            <li>Set the rover down and press the button. To stop it, pull the battery plug.</li>
           </ol>
 
           <p>
             To change the program, plug the USB cable back in and press{" "}
             <b>Stop</b> in Thonny: <code>main.py</code> stops and you can edit
             it again. Save every new version as <code>main.py</code> on the
-            board, or the robot keeps running the old one.
+            board, or the rover keeps running the old one.
           </p>
 
           <hr class="my-4" />
 
-          <h3>Task 4: Say What It Is Thinking</h3>
+          <h3>Task 6: Tune It</h3>
+
+          <p>
+            Nothing tells you the right values for <code>STOP_CM</code>,{" "}
+            <code>BACK_TIME</code>, <code>TURN_TIME</code> and{" "}
+            <code>SPEED</code>. You find them by testing: run the rover at an
+            obstacle, watch what goes wrong, change one number, and run it
+            again. Record every try in the table on your assignment sheet.
+          </p>
+
+          <table class="table table-dark table-sm my-3">
+            <thead>
+              <tr><th>If the rover&hellip;</th><th>Try&hellip;</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Bumps the obstacle before it stops</td><td>A bigger <code>STOP_CM</code>, or a smaller <code>SPEED</code></td></tr>
+              <tr><td>Backs into something behind it</td><td>A smaller <code>BACK_TIME</code></td></tr>
+              <tr><td>Turns back toward the same wall</td><td>A bigger <code>TURN_TIME</code></td></tr>
+            </tbody>
+          </table>
+
+          <p>
+            <b>Change only one number at a time.</b> If you change two and it
+            gets better, you cannot tell which one helped.
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>Challenge (Optional): Show What It Is Thinking</h3>
           <ul>
-            <li>Put the OLED back in and show the state and the current distance.</li>
-            <li>Translate <code>-1</code> into something a human wants to read. Nobody should see the sentinel.</li>
-            <li>Now you can debug the robot while it drives, without a laptop.</li>
+            <li>Plug the OLED screen from 2.11 into the RedBoard&#39;s Qwiic port. It needs no breadboard holes.</li>
+            <li>Show whether the rover is driving or blocked, and the distance it just measured.</li>
+            <li>When nothing comes back, show <code>clear</code> instead of 400.</li>
           </ul>
 
-          <Code code={Task4} frame="code" lang="python" title="Sense and Decide" mark={{ range: "89-98" }} ins={{ range: "2,25-26,74-80,83,89-92,94,97" }} />
+          <Code code={Oled} frame="code" lang="python" title="2-14-rover" ins={{ range: "2,23-25,80-86,89,94-96,98-104" }} />
 
           <div class="row g-3 my-3">
             <div class="col-md-6">
@@ -588,18 +907,9 @@ while True:
 
           <hr class="my-4" />
 
-          <h3>Task 5: Tune It</h3>
-          <ul>
-            <li>No new code. Run the robot at an obstacle repeatedly and change one constant at a time.</li>
-            <li>Find a <code>STOP_CM</code> that stops without bumping, and a <code>TURN_TIME</code> that reliably faces somewhere new.</li>
-            <li>Record what you tried and what happened. Changing two things at once teaches you nothing.</li>
-          </ul>
-
-          <hr class="my-4" />
-
           <h3>Challenge (Optional): Look Both Ways</h3>
           <ul>
-            <li>Instead of always turning the same direction, back up, turn a little each way, measure, and go whichever is clearer.</li>
+            <li>Instead of always turning the same direction, back up, turn a little each way, measure, and go whichever way is clearer.</li>
             <li>This is the difference between escaping a corner by luck and escaping it on purpose.</li>
           </ul>
         </section>
@@ -611,11 +921,12 @@ while True:
           <h2>Checkpoint</h2>
 
           <ul>
-            <li>The robot sits still until the button is pressed</li>
+            <li>Every power wire matches the <b>+</b> or <b>&minus;</b> printed on its rail</li>
+            <li>The rover sits still until the start button is pressed</li>
             <li>It drives forward in open space and does not stop for nothing</li>
-            <li>It stops before touching an obstacle, then reverses and turns</li>
-            <li>Placed in a corner, it gets itself out within a few attempts</li>
-            <li>The screen shows what it is doing and never displays <code>-1</code></li>
+            <li>It stops before touching an obstacle, then backs up and turns</li>
+            <li>It runs from <code>main.py</code> on batteries, with no cable</li>
+            <li>Placed in a corner, it gets itself out within a few tries</li>
           </ul>
         </section>
 
@@ -629,7 +940,7 @@ while True:
 
           <ol>
             <li>Describe the sense&ndash;decide&ndash;act loop in your own words, naming which line of your program does each part. Why does it have to repeat rather than run once?</li>
-            <li>Leaving out <code>cm &gt; 0</code> makes the robot refuse to move in an empty room. Explain how a value you invented on purpose in 2.13 became a bug in 2.14, and what that suggests about using special values.</li>
+            <li>In 2.13, <code>read_distance()</code> returned <code>-1</code> when no echo came back. Explain what the rover would do in an empty room if it still did, and why returning <code>FAR_AWAY</code> fixes it.</li>
             <li>Nothing told you what <code>STOP_CM</code> or <code>TURN_TIME</code> should be. Describe how you found yours, and why changing one number at a time mattered.</li>
           </ol>
         </section>
@@ -640,7 +951,7 @@ while True:
         <section id="submit">
           <h2>Submit</h2>
 
-          <p>Submit the required files to the appropriate dropbox.</p>
+          <p>Submit your <code>2-14-rover</code> program, your tuning table, and your reflection to the appropriate dropbox.</p>
 
           <h1
             class="text-center mt-5 text-sn-theme border border-primary slow-flash"
