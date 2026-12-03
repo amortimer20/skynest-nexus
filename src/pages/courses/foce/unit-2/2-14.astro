@@ -5,11 +5,6 @@ import Divider from "../../../../components/ui/Divider.astro";
 import Layout from "../../../../layouts/Layout.astro";
 import { Code } from "astro-expressive-code/components";
 
-import RoverStep1 from "../../../../assets/courses/foce/img/rover-step-1.svg";
-import RoverStep2 from "../../../../assets/courses/foce/img/rover-step-2.svg";
-import RoverStep3 from "../../../../assets/courses/foce/img/rover-step-3.svg";
-import RoverStep4 from "../../../../assets/courses/foce/img/rover-step-4.svg";
-import RoverStep5 from "../../../../assets/courses/foce/img/rover-step-5.svg";
 import RoverFull from "../../../../assets/courses/foce/img/rover-full.svg";
 import StopZone from "../../../../assets/courses/foce/img/stop-zone-diagram.svg";
 import ScreenDriving from "../../../../assets/courses/foce/img/oled-screen-driving.svg";
@@ -574,23 +569,15 @@ while True:
             In 2.12 and 2.13 the parts were packed into the middle of the
             board, with wires crossing over each other. Today everything moves
             into the holes SparkFun uses for its own robot (SIK Circuit 5C),
-            which spreads it out and leaves room for a start button. It is a
-            full rebuild, so take it in five small steps and check each one
-            against its picture before you go on.
+            which spreads it out and leaves room for a start button.
           </p>
 
           <ol>
             <li><b>Unplug the USB cable and the battery pack first.</b> Never wire a board that has power.</li>
             <li>Pull every wire and part off the breadboard. The motors stay on the chassis; only their leads come out.</li>
             <li>Hold the board upright, the way it sits on the rover: column 1 at the top and the RedBoard off to the right.</li>
+            <li>Wire it to match the picture and the table below.</li>
           </ol>
-
-          <p>
-            In each picture, the parts you add in that step are bright and the
-            parts from earlier steps are faded.
-          </p>
-
-          <h4 class="mt-4">Step 1: Power the Rails</h4>
 
           <p>
             Each long edge of the board has two power rails: one{" "}
@@ -603,42 +590,19 @@ while True:
             can short the board.
           </p>
 
-          <table class="table table-dark table-sm my-3">
-            <thead>
-              <tr><th>Part</th><th>From</th><th>To</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>Red wire</td><td>RedBoard <code>3V3</code></td><td>Right <b>+</b> rail (the inside one), at the top</td></tr>
-              <tr><td>Black wire</td><td>RedBoard <code>GND</code></td><td>Right <b>&minus;</b> rail (the outside one), at the top</td></tr>
-              <tr><td>Red jumper</td><td>Left <b>+</b> rail, beside 29</td><td>Right <b>+</b> rail, beside 29</td></tr>
-              <tr><td>Black jumper</td><td>Left <b>&minus;</b> rail, beside 30</td><td>Right <b>&minus;</b> rail, beside 30</td></tr>
-            </tbody>
-          </table>
-
-          <p>
-            The two jumpers at the bottom join the left rails to the right
-            ones, so both edges of the board have 3.3V and ground. Red joins{" "}
-            <b>+</b> to <b>+</b>, black joins <b>&minus;</b> to{" "}
-            <b>&minus;</b>. A jumper from a <b>+</b> rail to a{" "}
-            <b>&minus;</b> rail is a short circuit.
-          </p>
-
-          <Image src={RoverStep1} alt="The breadboard standing upright with column 1 at the top. The left edge has the + rail on the outside and the minus rail inside it; the right edge has the + rail on the inside and the minus rail on the outside. A red wire from the RedBoard's 3V3 pin enters the right + rail at the top, and a black wire from GND enters the right minus rail. At the bottom, a red jumper joins the left + rail to the right + rail beside 29, and a black jumper joins the two minus rails beside 30." width={640} class="my-3 img-fluid" />
-
-          <h4 class="mt-4">Step 2: The Motor Driver and Motors</h4>
-
-          <p>
-            The driver goes at the top, across the center gap. Its left side
-            is power and motors (<code>VM</code> is the top pin); its right
-            side is the control pins the RedBoard talks to (<code>PWMA</code>{" "}
-            is the top pin).
-          </p>
+          <Image src={RoverFull} alt="The finished rover board, standing upright with column 1 at the top. The left edge has the + rail on the outside and the minus rail inside it; the right edge has the + rail on the inside and the minus rail on the outside. Red and black wires from the RedBoard's 3V3 and GND enter the right + and minus rails at the top, and two jumpers at the bottom join the left rails to the right ones, + to + beside 29 and minus to minus beside 30. The motor driver sits across the top in c1 to c8 and g1 to g8, with an orange 5V wire into a1, jumpers from a2 to the left + rail, a3 to the left minus rail and j4 to the right + rail, and both motors' leads in a4 to a7 leaving the left edge. Six control wires come in from the RedBoard to j1, j2, j3, j5, j6 and j7. The distance sensor stands in a14 to a17 facing out the left edge, with an orange jumper from b1 to b14, GPIO 22 to e15, GPIO 20 to e16, and a black jumper from e17 to the right minus rail. The start button sits in e25, e27, f25 and f27, with GPIO 28 to j25, a red jumper from j27 to the right + rail, a 10K resistor from b25 to b28, and a black jumper from a28 to the left minus rail." width={720} class="my-3 img-fluid" />
 
           <table class="table table-dark table-sm my-3">
             <thead>
               <tr><th>Part</th><th>Where it goes</th><th>What it is for</th></tr>
             </thead>
             <tbody>
+              <tr><th colspan="3" class="text-sn-theme">Power</th></tr>
+              <tr><td>Red wire</td><td>RedBoard <code>3V3</code> to the right <b>+</b> rail, at the top</td><td>3.3V for the chips</td></tr>
+              <tr><td>Black wire</td><td>RedBoard <code>GND</code> to the right <b>&minus;</b> rail, at the top</td><td>Ground</td></tr>
+              <tr><td>Red jumper</td><td>Left <b>+</b> rail to right <b>+</b> rail, beside 29</td><td>3.3V on both edges</td></tr>
+              <tr><td>Black jumper</td><td>Left <b>&minus;</b> rail to right <b>&minus;</b> rail, beside 30</td><td>Ground on both edges</td></tr>
+              <tr><th colspan="3" class="text-sn-theme">Motor driver and motors</th></tr>
               <tr><td>Motor driver</td><td>c1&ndash;c8 and g1&ndash;g8, with <code>VM</code> in c1</td><td></td></tr>
               <tr><td>Orange wire</td><td>RedBoard <code>5V</code> to a1</td><td><code>VM</code>: power for the motors</td></tr>
               <tr><td>Red jumper</td><td>a2 to the left <b>+</b> rail</td><td><code>VCC</code>: power for the driver&#39;s own chip</td></tr>
@@ -646,111 +610,43 @@ while True:
               <tr><td>Red jumper</td><td>j4 to the right <b>+</b> rail</td><td><code>STBY</code>: keeps the driver switched on</td></tr>
               <tr><td>Right motor</td><td>Red lead in a4, black lead in a5</td><td>Driven by the <code>A</code> pins</td></tr>
               <tr><td>Left motor</td><td>Black lead in a6, red lead in a7</td><td>Driven by the <code>B</code> pins</td></tr>
-            </tbody>
-          </table>
-
-          <p>
-            <b>The 5V wire goes straight into a1, never into a rail.</b> The
-            rails carry 3.3V for the chips; only the motors (and, in Step 4,
-            the distance sensor) need the board&#39;s 5V.
-          </p>
-
-          <Image src={RoverStep2} alt="Step 2 on the upright board. The motor driver sits at the top across the center gap, its VM, VCC, GND, A01, A02, B02, B01 and GND pins in c1 to c8 and its PWMA, AIN2, AIN1, STBY, BIN1, BIN2, PWMB and GND pins in g1 to g8. An orange wire from the RedBoard's 5V pin goes into a1. A red jumper runs from a2 to the left + rail, a black jumper from a3 to the left minus rail, and a red jumper from j4 to the right + rail. The right motor's red and black leads go into a4 and a5, and the left motor's black and red leads into a6 and a7." width={640} class="my-3 img-fluid" />
-
-          <h4 class="mt-4">Step 3: The Control Wires</h4>
-
-          <p>
-            Six wires carry your program&#39;s commands, three for each motor:
-            two pick the direction and one sets the speed. They use the same
-            GPIO pins as 2.12, so your code does not change.
-          </p>
-
-          <table class="table table-dark table-sm my-3">
-            <thead>
-              <tr><th>From the RedBoard</th><th>To</th><th>Driver pin</th></tr>
-            </thead>
-            <tbody>
+              <tr><th colspan="3" class="text-sn-theme">Control wires (same GPIO pins as 2.12)</th></tr>
               <tr><td>GPIO 33</td><td>j1</td><td><code>PWMA</code>: right motor speed</td></tr>
               <tr><td>GPIO 32</td><td>j2</td><td><code>AIN2</code>: right motor direction</td></tr>
               <tr><td>GPIO 31</td><td>j3</td><td><code>AIN1</code>: right motor direction</td></tr>
               <tr><td>GPIO 21</td><td>j5</td><td><code>BIN1</code>: left motor direction</td></tr>
               <tr><td>GPIO 35</td><td>j6</td><td><code>BIN2</code>: left motor direction</td></tr>
               <tr><td>GPIO 34</td><td>j7</td><td><code>PWMB</code>: left motor speed</td></tr>
-            </tbody>
-          </table>
-
-          <Image src={RoverStep3} alt="Step 3 on the upright board. Six wires come in from the RedBoard on the right: GPIO 33 to j1, GPIO 32 to j2, GPIO 31 to j3, GPIO 21 to j5, GPIO 35 to j6 and GPIO 34 to j7." width={640} class="my-3 img-fluid" />
-
-          <h4 class="mt-4">Step 4: The Distance Sensor</h4>
-
-          <p>
-            The sensor stands up in a14&ndash;a17, with its two round
-            speakers facing out past the left edge. <b>That edge is the front
-            of the rover.</b> Keep wires out of the space in front of the
-            speakers, or the sensor measures the wire.
-          </p>
-
-          <table class="table table-dark table-sm my-3">
-            <thead>
-              <tr><th>Part</th><th>Where it goes</th><th>What it is for</th></tr>
-            </thead>
-            <tbody>
+              <tr><th colspan="3" class="text-sn-theme">Distance sensor (speakers face out the left edge)</th></tr>
               <tr><td>Distance sensor</td><td>a14 (<code>VCC</code>), a15 (<code>Trig</code>), a16 (<code>Echo</code>), a17 (<code>GND</code>)</td><td></td></tr>
               <tr><td>Orange jumper</td><td>b1 to b14</td><td>5V for the sensor, from a1&#39;s strip</td></tr>
-              <tr><td>Wire from GPIO 22</td><td>e15</td><td><code>Trig</code>: tells the sensor to click</td></tr>
-              <tr><td>Wire from GPIO 20</td><td>e16</td><td><code>Echo</code>: reports how long the echo took</td></tr>
+              <tr><td>GPIO 22</td><td>e15</td><td><code>Trig</code>: tells the sensor to click</td></tr>
+              <tr><td>GPIO 20</td><td>e16</td><td><code>Echo</code>: reports how long the echo took</td></tr>
               <tr><td>Black jumper</td><td>e17 to the right <b>&minus;</b> rail</td><td><code>GND</code>: ground</td></tr>
+              <tr><th colspan="3" class="text-sn-theme">Start button</th></tr>
+              <tr><td>Push button</td><td>e25, e27, f25 and f27</td><td>Pressing it joins 25 to 27</td></tr>
+              <tr><td>GPIO 28</td><td>j25</td><td>Reads the button</td></tr>
+              <tr><td>Red jumper</td><td>j27 to the right <b>+</b> rail</td><td>3.3V: the pin reads <code>1</code> when pressed</td></tr>
+              <tr><td>10K resistor (brown, black, orange)</td><td>b25 to b28</td><td>Holds the pin at <code>0</code> when not pressed</td></tr>
+              <tr><td>Black jumper</td><td>a28 to the left <b>&minus;</b> rail</td><td>Ground for the resistor</td></tr>
             </tbody>
           </table>
 
           <p>
-            b1 sits in the same strip as a1, so it already carries the 5V from
-            Step 2. The orange jumper carries it down the board to the sensor.
+            The sensor&#39;s side of the board is the front of the rover. Keep
+            wires out of the space in front of its speakers, or it measures
+            the wire.
           </p>
-
-          <Image src={RoverStep4} alt="Step 4 on the upright board. The distance sensor stands in a14 to a17, VCC, Trig, Echo and GND from top to bottom, its two round speakers sticking out past the left edge. An orange jumper runs down row b from b1 to b14. GPIO 22 comes in from the RedBoard to e15 and GPIO 20 to e16, and a black jumper runs from e17 across the board to the right minus rail." width={640} class="my-3 img-fluid" />
-
-          <h4 class="mt-4">Step 5: The Start Button</h4>
-
-          <p>
-            The button sits across the center gap in e25, e27, f25 and f27.
-            Pressing it connects 25 to 27.
-          </p>
-
-          <table class="table table-dark table-sm my-3">
-            <thead>
-              <tr><th>Part</th><th>Where it goes</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>Push button</td><td>e25, e27, f25 and f27</td></tr>
-              <tr><td>Wire from GPIO 28</td><td>j25</td></tr>
-              <tr><td>Red jumper</td><td>j27 to the right <b>+</b> rail</td></tr>
-              <tr><td>10K resistor (brown, black, orange)</td><td>b25 to b28</td></tr>
-              <tr><td>Black jumper</td><td>a28 to the left <b>&minus;</b> rail</td></tr>
-            </tbody>
-          </table>
-
-          <p>
-            The button&#39;s two legs in 25 are joined inside it, so GPIO 28
-            in j25 and the resistor in b25 are connected. Press the button and
-            25 joins 27, which carries 3.3V, so the pin reads <code>1</code>.
-            Let go, and the 10K resistor connects the pin to ground, so it
-            reads <code>0</code>. Without the resistor, a pin nobody is
-            pressing reads random values, as you saw in 2.7.
-          </p>
-
-          <Image src={RoverStep5} alt="Step 5 on the upright board. A push button sits across the center gap in e25, e27, f25 and f27. GPIO 28 comes in from the RedBoard to j25, a red jumper runs from j27 to the right + rail, a 10K resistor runs down row b from b25 to b28, and a black jumper runs from a28 to the left minus rail." width={640} class="my-3 img-fluid" />
 
           <h4 class="mt-4">Check Before You Plug In</h4>
 
           <ul>
             <li>Every red power wire ends in a rail marked <b>+</b>, and every black one in a rail marked <b>&minus;</b>.</li>
-            <li>The orange 5V wire goes into a1, not into a rail.</li>
-            <li>The two bottom jumpers join <b>+</b> to <b>+</b> and <b>&minus;</b> to <b>&minus;</b>.</li>
-            <li>Your board matches the finished picture below, hole by hole.</li>
+            <li><b>The orange 5V wire goes into a1, never into a rail.</b> The rails carry 3.3V; only the motors and the sensor get 5V.</li>
+            <li>The two bottom jumpers join <b>+</b> to <b>+</b> and <b>&minus;</b> to <b>&minus;</b>. A jumper from <b>+</b> to <b>&minus;</b> is a short circuit.</li>
+            <li>The driver&#39;s <code>VM</code> pin is in c1, and the sensor&#39;s speakers face out, not into the board.</li>
+            <li>Your board matches the picture, hole by hole.</li>
           </ul>
-
-          <Image src={RoverFull} alt="The finished rover board, upright: power wires at the top right, the motor driver across the top with both motors' leads leaving the left edge, six control wires from the RedBoard on the right, the distance sensor in a14 to a17 facing out the left edge, the start button in e25 to f27 with its 10K resistor in b25 to b28, and the two rail jumpers across the bottom." width={640} class="my-3 img-fluid" />
 
           <hr class="my-4" />
 
@@ -773,7 +669,7 @@ while True:
 
           <p>
             If a wheel spins backward, swap that motor&#39;s two leads. If
-            nothing happens when you press, check the button against Step 5.
+            nothing happens when you press, check the button&#39;s holes against the picture in Task 1.
           </p>
 
           <hr class="my-4" />

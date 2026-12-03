@@ -14,9 +14,9 @@
  * 3.3V on the rails, a separate 5V wire for the motors (VM) and the distance
  * sensor, and a pull-down start button on GPIO 28 instead of 5C's switch.
  *
- * One figure per build step. A step's new parts are drawn at full strength
- * and everything placed in earlier steps is faded, so the picture says what
- * to add now. rover-full.svg is the finished board.
+ * One figure, rover-full.svg: the finished board. (Per-step figures with
+ * earlier parts faded were tried and dropped, 2026-12-03: by 2.14 students
+ * can wire from a single diagram.)
  *
  * Usage:
  *   node scripts/gen-rover-diagrams.mjs
@@ -239,9 +239,10 @@ function motor(holes, label) {
   return parts.join("\n  ");
 }
 
-// ---------------------------------------------------------------- the steps
+// ---------------------------------------------------------------- the parts
 
-const STEPS = [
+// Grouped by part, in the order the page's wiring table lists them.
+const GROUPS = [
   // 1. Power: 3V3 and GND into the right rails, then bridged to the left.
   () => [
     powerWire([626, 60], rail("rightPlus", 2), RED, "3V3", "end"),
@@ -284,14 +285,9 @@ const STEPS = [
   ],
 ];
 
-// Draw step `n` (1-based) with earlier steps faded; 0 draws the whole board.
-function figure(n) {
+function figure() {
   const parts = [`<rect x="0" y="0" width="${W}" height="${H}" fill="rgb(27,23,40)" />`, ...board()];
-  STEPS.forEach((step, i) => {
-    if (n && i + 1 > n) return;
-    const faded = n && i + 1 < n;
-    parts.push(faded ? `<g opacity="0.3">` : `<g>`, ...step(), `</g>`);
-  });
+  for (const group of GROUPS) parts.push(...group());
   return svg(parts.join("\n  "));
 }
 
@@ -329,5 +325,4 @@ function emit(name, content) {
   console.log(`wrote ${name}.svg`);
 }
 
-for (let n = 1; n <= STEPS.length; n++) emit(`rover-step-${n}`, figure(n));
-emit("rover-full", figure(0));
+emit("rover-full", figure());
