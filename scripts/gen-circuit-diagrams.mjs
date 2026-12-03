@@ -31,6 +31,13 @@ const FONT = 'font-family="sans-serif"';
 
 // A 30-column board: rows a-e above the center channel, f-j below, and two
 // power rails along each long edge. Rail holes come in groups of five.
+//
+// The rail order follows the SparkFun breadboard (PRT-12002). Stood upright
+// with column 1 at the top, the + rail is the left one of each pair. Laid on
+// its side with row a at the top, that puts the + rail on the outer edge
+// above row a, and on the inner side below row j. (Corrected 2026-12-03: the
+// top pair was drawn the other way round, so a student matching the picture
+// put 3V3 into the rail the board prints as -.)
 const P = 24; // hole pitch
 const X0 = 150; // x of column 1
 const colX = (c) => X0 + (c - 1) * P;
@@ -39,7 +46,7 @@ const rowY = (r) => {
   const i = ROWS.indexOf(r);
   return i < 5 ? 150 + i * P : 294 + (i - 5) * P;
 };
-const RAIL = { topMinus: 70, topPlus: 94, botPlus: 446, botMinus: 470 };
+const RAIL = { topPlus: 70, topMinus: 94, botPlus: 446, botMinus: 470 };
 const RAIL_COLS = [2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 14, 15, 16, 17, 18, 20, 21, 22, 23, 24, 26, 27, 28, 29, 30];
 const BB_W = 900;
 const BB_H = 540;
@@ -52,9 +59,11 @@ function breadboardBase() {
   // Center channel
   parts.push(`<rect x="124" y="${rowY("e") + 12}" width="748" height="${rowY("f") - rowY("e") - 24}" fill="rgb(205,205,198)" />`);
   // Rail stripes and signs
-  for (const [y, color, sign] of [
-    [RAIL.topMinus - 14, BLUE, "−"], [RAIL.topPlus + 14, RED, "+"],
-    [RAIL.botPlus - 14, RED, "+"], [RAIL.botMinus + 14, BLUE, "−"],
+  // Each stripe sits on the side of its rail away from the rail's partner,
+  // as printed on the board.
+  for (const [y, color] of [
+    [RAIL.topPlus - 14, RED], [RAIL.topMinus + 14, BLUE],
+    [RAIL.botPlus - 14, RED], [RAIL.botMinus + 14, BLUE],
   ]) {
     parts.push(`<line x1="${colX(2) - 10}" y1="${y}" x2="${colX(30) + 10}" y2="${y}" stroke="${color}" stroke-width="2.5" />`);
   }
@@ -197,7 +206,7 @@ const railCol = (c) => (RAIL_COLS.includes(c) ? c : [...RAIL_COLS].reverse().fin
 
 const gndWire = () => [
   wire(40, RAIL.topMinus, colX(2), RAIL.topMinus, "rgb(30,30,30)"),
-  `<text x="36" y="${RAIL.topMinus - 14}" fill="white" font-size="15" font-weight="bold" ${FONT}>to GND</text>`,
+  `<text x="36" y="${RAIL.topMinus + 28}" fill="white" font-size="15" font-weight="bold" ${FONT}>to GND</text>`,
 ].join("\n  ");
 
 // One LED channel, six columns wide starting at c0: the GPIO wire drops in
@@ -268,7 +277,7 @@ function arrayChannel({ col, pin, color }) {
 // it from there with a short jumper.
 const v3Wire = () => [
   wire(40, RAIL.topPlus, colX(2), RAIL.topPlus, RED),
-  `<text x="36" y="${RAIL.topPlus + 28}" fill="${RED}" font-size="15" font-weight="bold" ${FONT}>to 3V3</text>`,
+  `<text x="36" y="${RAIL.topPlus - 14}" fill="${RED}" font-size="15" font-weight="bold" ${FONT}>to 3V3</text>`,
 ].join("\n  ");
 
 // 2.7's push button straddles the gap at e9, e11, f9 and f11. A button only
@@ -425,7 +434,7 @@ function build({ reversed = false, source = "3v3", gnd = true, callout = true } 
   if (source === "3v3") {
     const b = BUILD;
     parts.push(wire(40, RAIL.topPlus, colX(2), RAIL.topPlus, RED));
-    parts.push(`<text x="36" y="${RAIL.topPlus + 28}" fill="${RED}" font-size="15" font-weight="bold" ${FONT}>to 3V3</text>`);
+    parts.push(`<text x="36" y="${RAIL.topPlus - 14}" fill="${RED}" font-size="15" font-weight="bold" ${FONT}>to 3V3</text>`);
     parts.push(wire(colX(b.plusJumper.rail), RAIL.topPlus, hx(b.plusJumper.hole), hy(b.plusJumper.hole), RED));
     parts.push(wire(hx(b.minusJumper.hole), hy(b.minusJumper.hole), colX(b.minusJumper.rail), RAIL.topMinus, "rgb(30,30,30)", { arc: 30 }));
     parts.push(resistor(Number(b.resistor[0].slice(1)), Number(b.resistor[1].slice(1)), hy(b.resistor[0])));
