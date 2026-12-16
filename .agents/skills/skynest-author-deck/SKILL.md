@@ -13,14 +13,14 @@ description: >-
 
 Draft or revise the `<Presentation>` deck in a v3 `.astro` page. This is the v3 adaptation of v4's skill of the same name.
 
-**Never touch `src/pages/courses/_archives/`.**
+**Never touch `src/pages/courses/_archives/` or the legacy `src/pages/courses/ap-csp-js/`**, and never use either as a style reference.
 
 ## Workflow
 
 1. **Read the sources.** The page the deck sits in, then the `Presentation.astro` and Voice sections of `docs/authoring-conventions.md`. For Game Design, also the Decks section of `docs/game-design-conventions.md`.
 2. **Pick the register from the course** (Voice → Two registers):
    - **Lean** (`foce/`, `game-design/`, `eng-design-fab/` unit 1, `get-the-edge/`): the instructor narrates. One short sentence, two to four bullets, a diagram or a code block per slide. The page holds the full explanation.
-   - **Fuller** (`ap-csp*/`, `eng-design-fab/` unit 2): students read the deck alone. Explain each idea in a plain sentence or two, reveal the answer to every prediction on the next click (a fragment or the next slide), and name what any callback refers to ("In Activity 1.7…", never "last time"). Split an idea across slides rather than crowding one.
+   - **Fuller** (`ap-csp/`, `eng-design-fab/` unit 2): students read the deck alone. Explain each idea in a plain sentence or two, reveal the answer to every prediction on the next click (a fragment or the next slide), and name what any callback refers to ("In Activity 1.7…", never "last time"). Split an idea across slides rather than crowding one.
    - Never a paragraph on a slide in either register.
 3. **Build the choreography.**
    - Concept slide: `<section data-auto-animate data-auto-animate-restart>`, an `<h2>`, one or two sentences.

@@ -18,7 +18,7 @@ with its own GitHub remote, each listed in `.gitignore` here on purpose:
 
 | Directory | What it is | Why it's gitignored here |
 |---|---|---|
-| `course-docs/` | Instructor-facing material: answer keys, lecture guides, quizzes, rubrics, schedules, grading | Nothing in it may ship with the public site — there is no path from a built page to an answer key |
+| `course-docs/` | **Being retired (2026-12).** Instructor-facing material: answer keys, lecture guides, quizzes, rubrics, schedules, grading. Ignore it: don't read it, write to it, or keep anything in step with it | Nothing in it may ship with the public site — there is no path from a built page to an answer key |
 | `course-qa/` | **Retired 2026-10-16.** The user's personal QA notes and old cross-machine handoffs | Private; kept on disk and on GitHub in case it returns. Do not read it or write to it unless asked |
 | `unity-game-projects/` | Unity reference projects the Game Design course's activities are cut from, one tag per activity | Students download its tags as zips; web builds of it are generated into `public/games/`, never committed |
 | `game-design-projects/` | **Retired 2026-11-25** when Game Design moved from Godot to Unity. The old Godot reference builds | Same as above; kept until the user decides whether to archive or delete it |
@@ -36,14 +36,10 @@ repos, plus what's specific to this one.
 
 ## Picking work back up
 
-There are no handoff files. Orient from `git log` in this repo and in
-`course-docs`, then the permanent plans: `course-docs/schedules/<course>/` and
-`course-docs/schedules/ap-csp/port-notes.md`, which also holds the AP CSP
-authoring rules learned the hard way. Do not copy instructor material or
-answer-key details into this public repository.
+There are no handoff files. Orient from `git log` in this repo. Do not put
+instructor material or answer-key details into this public repository.
 
-**`course-qa/handoffs/` is retired and stale** (last updated 2026-09-29). Its
-durable rules now live in `port-notes.md`.
+**`course-qa/handoffs/` is retired and stale** (last updated 2026-09-29).
 
 **Deferred, not urgent:** about 37.5 MB of this repo's 55 MB `.git` is
 republished workspace ZIPs, because `public/workspaces/csharp-workspace.zip`
@@ -98,6 +94,9 @@ These apply wherever code or course content is written, not just under
   source itself. **Both directions have shipped undetected, and a scan that
   checks only one misses half of them.** Against `dist/`, `[a-zA-Z,.]<code`
   finds the break-before kind and `</code>[a-zA-Z]{2,}` the break-after kind.
+- **`src/pages/courses/ap-csp-js/` is a legacy course, to be removed soon.**
+  Treat it like `_archives/`: don't fix, revoice or QA it, and don't use it
+  as a style reference.
 - **`src/pages/courses/_archives/` is legacy, pending deletion.** Never fix,
   refactor, or QA anything under it, and never use it as a style reference
   for new content — it predates current conventions and isn't representative
@@ -119,8 +118,7 @@ These apply wherever code or course content is written, not just under
   own demo under a repeated `<h2>`, output arriving as a fragment). Only the
   register differs: FoCE and Game Design decks are lean because the
   instructor narrates live; AP CSP and Eng Design unit 2 decks explain more
-  because students read them alone. Reflection questions are mirrored in
-  `course-docs`, so change them only together with their copies there.
+  because students read them alone.
   **Read the Voice section of
   [`docs/authoring-conventions.md`](docs/authoring-conventions.md) before
   writing or revising any page, deck or reflection.**
@@ -130,7 +128,7 @@ These apply wherever code or course content is written, not just under
 
 ## Git
 
-**Commit and push freely** in this repo and in `course-docs`. Force-push,
+**Commit and push freely** in this repo. Force-push,
 rebasing already-pushed commits, and any other history rewrite still need to
 be raised first.
 

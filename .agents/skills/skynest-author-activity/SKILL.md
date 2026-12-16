@@ -13,7 +13,7 @@ description: >-
 
 Draft or revise `.astro` activity pages under `src/pages/courses/<course>/`. This is the v3 adaptation of v4's skill of the same name: the voice is the same, the page mechanics are v3's.
 
-**Never touch `src/pages/courses/_archives/`**, and never use it as a style reference.
+**Never touch `src/pages/courses/_archives/` or the legacy `src/pages/courses/ap-csp-js/`**, and never use either as a style reference.
 
 ## Workflow
 
@@ -44,7 +44,6 @@ Follow the Voice section of `docs/authoring-conventions.md`. In short:
 ## Pre-finish checklist
 
 - [ ] Every step, output block and instruction checked against what really happens.
-- [ ] Reflection questions changed only together with their copies in `course-docs`, and `check-reflections.py` run. If `course-docs/` isn't cloned at the repo root, leave existing reflection questions as they are and list proposed rewrites instead.
 - [ ] American spelling: `grep -rniE "\b(colour|behaviour|centre|grey|favourite|neighbour|towards|travelling|modelling|labelled|metre)\w*|organis|recognis" <changed files>` finds nothing except Unity's `MonoBehaviour` and official IB MYP criterion titles (`Inquiring and Analysing`), which stay as written.
 - [ ] Allman braces in every brace-language example (one-liners and empty `{}` stay on one line).
 - [ ] Every `<img>` has alt text saying what it shows.

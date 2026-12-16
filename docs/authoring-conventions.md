@@ -144,7 +144,7 @@ who reads it:
 | Course | Deck register | Why |
 |---|---|---|
 | `foce/`, `game-design/`, `eng-design-fab/` unit 1, `get-the-edge/` | Lean: one sentence, a few bullets, a diagram or code per slide | The instructor narrates live; the page holds the full explanation. |
-| `ap-csp*/` | Fuller: each idea explained in a plain sentence or two | Students review these decks alone, outside class. |
+| `ap-csp/` | Fuller: each idea explained in a plain sentence or two | Students review these decks alone, outside class. |
 | `eng-design-fab/` unit 2 | Fuller | Self-teaching (instructor's rule, 2026-11-03): a student must be able to learn the session from the deck and page alone. Every new idea gets a plain explanation, a concrete example and the reason it matters before it is used. |
 
 In a fuller deck, every prediction has its answer on the next click (a fragment or the next slide) and every
@@ -162,12 +162,6 @@ A voice pass edits wording: headings, explanations, slide text, callouts,
 quiz explanations, the wording of objectives, and reflection questions. It
 never changes code snippets, checkpoint or sample output, or what an
 objective or a reflection question asks for.
-
-**Reflection questions are mirrored** into the answer key and assignment
-sheet in `course-docs` and validated by
-`course-docs/scripts/check-reflections.py`. Change a reflection question
-only when `course-docs` is cloned, update its copies in the same pass, run
-the check, and commit both repos.
 
 ## Multi-task activities
 
@@ -244,7 +238,8 @@ Question sets use `templates/question-set-template.astro`. They are short,
 cumulative, timed, and completed without running code. Across the year they
 must practice single-select, multi-select, and shared-reading-passage formats.
 Never reproduce licensed question-bank or commercial-prep items. Verify exam
-format and timing claims against `course-docs/reference/` before publishing.
+format and timing claims against the College Board's current published
+course and exam description before publishing.
 
 Optional practice quizzes use `PracticeQuiz.svelte` for immediate-feedback,
 ungraded retrieval at the end of an instructional section. Keep them visibly

@@ -13,7 +13,7 @@ description: >-
 
 Run a second-pass editorial audit on pages under `src/pages/courses/`. This is the v3 adaptation of v4's skill of the same name. The voice rules apply to every course.
 
-**Never touch `src/pages/courses/_archives/`.**
+**Never touch `src/pages/courses/_archives/` or the legacy `src/pages/courses/ap-csp-js/`**, and never use either as a style reference.
 
 ## Role & stance
 
@@ -23,7 +23,6 @@ Act as a practical technical editor for a high school lab manual. Cut and simpli
 
 - **Yes:** headings, explanations, slide text, callouts, practice-quiz explanations (`answerDetail` in the page's `public/json/*.json` bank, not the `.astro` file), the wording of objectives, and reflection questions.
 - **Never:** code snippets, checkpoint or sample output, or what an objective or reflection question asks for.
-- **Reflection questions** are mirrored into the answer key and assignment sheet in `course-docs`. Edit one only if `course-docs/` is cloned at the repo root: update its copies in the same pass, run `course-docs/scripts/check-reflections.py`, and commit both repos. If `course-docs/` is missing, list the proposed reflection rewrites instead of applying them.
 - **Structure** (section skeleton, `Task N` headings, Objectives and Key Terms slides, the submit banner) is out of scope for a voice pass. Report a missing morph pair or fragment as Minor Polish, never Must Fix.
 
 ## Audit passes

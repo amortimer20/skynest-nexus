@@ -2,7 +2,7 @@
 
 For writing the Game Design course on this site during 2026–27, so it moves to the new site (v4) over summer 2027 with as little rework as possible. The new site shows activities as steps; this site shows them as one long page. Everything else (the order, the voice, how tasks and code are written) is the same on both, on purpose.
 
-Read this before writing any Game Design activity, deck or course-index change. Where it disagrees with [`authoring-conventions.md`](authoring-conventions.md), this file wins for Game Design. The course plan is `course-docs/schedules/game-design/course-plan.md`.
+Read this before writing any Game Design activity, deck or course-index change. Where it disagrees with [`authoring-conventions.md`](authoring-conventions.md), this file wins for Game Design.
 
 > **Adapted to Unity 6.7 and C# on 2026-11-25.** The source text was written for Godot. Engine-specific words, panel names, file names and examples were swapped for their Unity equivalents; the structure and rules are unchanged.
 
@@ -19,7 +19,7 @@ Sections are `<section>` blocks separated by `<Divider>`s:
 1. Header: back link, `<h1>Activity 1.3: Title</h1>`, a line naming the activity kind and game ("Lesson · Junkyard"), then an Objectives list. **The first objective is the design idea**, true in any engine; the Unity skill comes second.
 2. Launch: the `<Presentation>` deck, if there is one.
 3. Build: the tasks, one `<h3>` each.
-4. Wrap up: an optional practice quiz, then reflection questions, then what to submit. **The reflection sits in its own `<section id="reflection">` inside Wrap up**, or `course-docs/scripts/check-reflections.py` cannot find it.
+4. Wrap up: an optional practice quiz, then reflection questions, then what to submit. The reflection sits in its own `<section id="reflection">` inside Wrap up.
 5. Key terms: every term the page explained, with its definition, split under two headings: **Design terms** (true in any engine) and **Unity terms**.
 
 Activity 1.2 (`unit-1/1-2.astro`) is the reference page for all of this.
@@ -103,7 +103,7 @@ Voice follows the **Voice** section of [`authoring-conventions.md`](authoring-co
 - A still by default; a clip only when motion is the point, always with a text description under it.
 - Placeholders carry their own shot spec: `[STILL — the Inspector with Speed set to 5 · from tag junkyard/1-3]`. Tags are the `unity-game-projects` tags, `<game>/<activity>`.
 - Every image has alt text saying what it shows.
-- Editor figures are real captures from the pinned editor, never mock-ups, with changed fields marked by red boxes. How they are made: the course plan's *Media* section.
+- Editor figures are real captures from the pinned editor, never mock-ups, with changed fields marked by red boxes.
 - Names: activity number, then what it shows (`1-3-inspector-speed.png`). One folder per unit: `src/assets/courses/game-design/unit-1/`.
 - Formats: `.png` screenshots, `.jpg` photos, `.svg` diagrams, short `.webm` or `.mp4` clips.
 - `PlayableGame.astro` embeds a web build (Unity's web export, once the build pipeline is rewritten); use it where playing the finished feature teaches more than describing it.
