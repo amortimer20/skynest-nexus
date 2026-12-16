@@ -34,118 +34,140 @@ Props-free reveal.js wrapper; slides are raw `<section>` children.
 
 Use fragments to control predictions, explanations, and results, and use
 auto-animate for genuine staged changes rather than treating every slide as an
-unrelated card. Slides carry prose, not headlines — see **Slide voice** below
-before writing any. When a code example
+unrelated card. Read **Voice** below before writing any slide. When a code example
 calculates or displays something, show the result so a beginning student does not
 have to infer unseen behavior. Label internal variable snapshots as a **Value Trace**;
 reserve terminal frames for output the program actually emits. When two block-level
 `Code` components are stacked, give the first a small bottom margin such as
 `class="mb-2"` so their frames do not touch.
 
-## Slide voice
+## Voice
 
-**Read this before writing or revising any `<Presentation>` deck.**
+**Read this before writing or revising any activity page, deck, callout,
+practice quiz or reflection question, in any course.** These rules match the
+new site's (v4) `docs/conventions.md`, so content written now moves over in
+summer 2027 without a second rewrite.
 
-Decks are expressive rather than neutral-textbook. The markers:
+Write for 14- and 15-year-olds with no prior programming or hardware
+experience:
 
-- **Headings assert or instruct; they do not label.** "Every Reading So Far
-  Went to a Laptop", "Somebody Else Wrote the Hard Part", "Wrap It Once" — not
-  "The OLED Display" or "I²C Basics". The heading is usually the point of the
-  slide, sometimes its punchline.
-- **Open by naming what the previous activity could not do.** FoCE 2.11 opens
-  on `print()` needing a USB cable: *"A robot on wheels cannot drag a laptop
-  behind it."* That is the hook — a concrete limitation the student already
-  felt.
-- **Every claim carries its consequence.** Not "the buffer holds a copy" but
-  "the first two lines only change a copy in memory — and forgetting the third
-  is the classic way to get a blank screen and no error."
-- **Name the failure mode, concretely.** "unplugged cable, wrong port, dead
-  board" beats "a device may be unavailable".
-- **Write prose, not bullet fragments.** A deck averaging well under ten words
-  per `<p>` has usually been compressed into note form.
-- **Predict before revealing.** Set up the question on one slide, answer it on
-  the next. `data-auto-animate` across the pair keeps the code in place while
-  the answer arrives.
-- **Close on what is still unsolved**, so the next activity has a reason to
-  exist.
+- **Plain explanations.** Two to four matter-of-fact sentences saying what
+  something does and why the task needs it. Explain a technical word in plain
+  words the first time it appears.
+- **One name per thing.** Pick one word for a concept and repeat it. Don't
+  rotate "variable", "container" and "label" in one explanation.
+- **Examples from their world:** phones, games, headphones, school.
+- **Concrete failure modes.** "unplugged cable, wrong port, dead board" beats
+  "a device may be unavailable".
+- **Literal, active verbs.** "Python stops with an error", not "Python
+  complains". Code doesn't remember, want or get confused.
+- **Matter-of-fact feedback** in callouts and quizzes: say what happens and
+  why. No cheerleading ("Great job!") and no scolding.
+- **Name a tool only where the step needs it.** In ordinary programming
+  tasks, say "your code editor" and "run your program", and skip editor-only
+  shortcuts. Where the step depends on one tool (a setup page for the class
+  VS Code workspace, Thonny in FoCE unit 2, Unity in Game Design, CAD in Eng
+  Design), name it and its menus exactly as they appear.
 
-### Reveal choreography carries as much as the prose
+### Patterns to cut
 
-This is the part a flat deck misses first, and the clearest difference between
-these decks and a plain slide dump. The pattern, straight from
+These read as machine-written. Cut them wherever they appear: headings, slide
+bodies, task text, callouts, quiz feedback and reflection questions.
+
+- **Punchline and riddle headings.** "We Are Leaving This Broken", "It Can
+  See. It Still Drives Into Things.", "Somebody Else Wrote the Hard Part". A
+  heading is a topic ("The OLED Display"), an action ("Wrap the Display Code
+  in a Function"), or a plain factual claim ("RAM Is Erased When the Power Goes
+  Off", "The Screen Stays Blank Until You Call `show()`").
+- **Short dramatic sentence pairs and aphorisms.** "Neither is wrong. One of
+  them looks like a form.", "The Final Project will thank you.", "Where you
+  were wrong is where the learning is."
+- **Decorative "X, not Y".** "Fast, not smart." A contrast that corrects a
+  real misconception is fine when it states a fact: "`=` stores a value. It
+  does not test whether two values are equal."
+- **Forced openings and cliffhangers.** Opening on something the previous
+  activity really could not do is good teaching when said plainly ("Your
+  rover can't drag a laptop behind it, so this program has to run without
+  one."). Don't manufacture a hook for every deck or end every deck on what is
+  still unsolved.
+- **Rhetorical filler questions.** "So what happens when…?", "Ever wondered
+  why…?"
+- **Dash- and colon-stacked sentences** where two short sentences or a list
+  are clearer.
+- **Trailing "-ing" clauses that add no fact.** "…, ensuring your code stays
+  clean".
+- **Inflated words.** Cut "delve", "crucial", "pivotal", "enhance",
+  "foster", "showcase", "underscore", "landscape". Write "use" for
+  "utilize"/"leverage", "is"/"has" for "serves as"/"boasts", "to" for "in
+  order to". Delete "It is important to note that".
+- **Padding:** forced lists of three, fake "from X to Y" scales, decorative
+  emojis, `<b>Label:</b>` lead-ins that restate the sentence.
+- **The same three-sentence paragraph shape** in every section.
+
+Remove the patterns and keep the explanation: the concrete example and the
+full sentence. A clipped, telegraphic page is its own failure. Don't swap plain
+words for formal ones either: keep contractions ("don't", "it's") and
+everyday verbs ("works out", "decides", "prints") over "evaluates",
+"determines", "displays".
+
+### Reveal choreography
+
+Reveal choreography is the same in every course. The pattern, from
 `foce/unit-1/1-8`:
 
-1. **Concept slide** — `<section data-auto-animate data-auto-animate-restart>`,
-   an `<h2>` naming the idea, and a sentence or two of prose.
-2. **Demo slide** — `<section data-auto-animate>` repeating **the same `<h2>`
-   verbatim**, with the prose replaced by a `<Code>` block.
-3. **The result arrives on click** — the terminal frame or Value Trace under it
+1. **Concept slide**: `<section data-auto-animate data-auto-animate-restart>`,
+   an `<h2>` naming the idea, and a sentence or two.
+2. **Demo slide**: `<section data-auto-animate>` repeating **the same `<h2>`
+   word for word**, with the sentence replaced by a `<Code>` block.
+3. **The result arrives on click**: the terminal frame or Value Trace under it
    carries `class="fragment"`.
 
-The repeated heading is what makes it work: reveal.js morphs the title in place
-while the body changes underneath, so the concept visibly turns into its own
-demonstration. `data-auto-animate-restart` on the first slide of each new
-concept stops the morph dragging across unrelated ideas.
-
-Two rules that follow from it:
+reveal.js morphs the heading in place while the body changes underneath, so
+the concept visibly turns into its own demonstration.
+`data-auto-animate-restart` on the first slide of each new concept stops the
+morph dragging across unrelated ideas.
 
 - **Never show code and its output at the same time.** The output is always a
-  fragment. That gap is where the student predicts, and it costs one attribute.
-- **Build a snippet up across slides** rather than presenting it finished —
-  same heading, same `<Code>` block, one more line or one more `mark` each
-  time.
+  fragment. That gap is where the student predicts.
+- **Build a snippet up across slides**: same heading, same `<Code>` block, one
+  more line or one more `mark` each time.
+- **Predict, then reveal.** Ask on one slide, answer on the next.
 
-A deck can be well written and still fall flat if every slide is an unrelated
-finished card. Choreography is not decoration here; it is most of what makes
-these decks work without a narrator.
+Many existing decks use only part of this. Add it when you are rebuilding a
+deck anyway; a voice pass doesn't restructure a deck that works.
 
-### Two registers, on purpose
+### Two registers
 
-| Course | Prose | Choreography | Why |
-|---|---|---|---|
-| `foce/` | Lean | Full | The instructor narrates live and does not read from the slides, so the deck carries beats and reveals, not explanation. |
-| `ap-csp*/` | Fuller | Full | Students review these decks alone, outside class, so each slide has to explain itself too. |
-| `eng-design-fab/` unit 2 | Fuller | Full | **Self-teaching** (instructor's rule, 2026-11-03): a student must be able to learn the session from the deck and the page alone. Every new idea gets a plain explanation, a concrete example, and the reason it matters before it is used. Every task opens with what it does and why, before its steps. More substance, not more text per slide: split an idea across slides rather than crowd one. |
+The voice rules are the same everywhere. How much a deck explains depends on
+who reads it:
 
-The choreography is the same in both. The prose is not, and that is the
-intended difference — FoCE is expressive **without overtalking** because a
-teacher supplies what the slides leave out.
+| Course | Deck register | Why |
+|---|---|---|
+| `foce/`, `game-design/`, `eng-design-fab/` unit 1, `get-the-edge/` | Lean: one sentence, a few bullets, a diagram or code per slide | The instructor narrates live; the page holds the full explanation. |
+| `ap-csp*/` | Fuller: each idea explained in a plain sentence or two | Students review these decks alone, outside class. |
+| `eng-design-fab/` unit 2 | Fuller | Self-teaching (instructor's rule, 2026-11-03): a student must be able to learn the session from the deck and page alone. Every new idea gets a plain explanation, a concrete example and the reason it matters before it is used. |
 
-Because AP CSP decks are read without a teacher present, every prediction needs
-its answer revealed on the following slide and every callback has to name what
-it refers to ("In Activity 1.7…", never "last time"). FoCE needs neither and
-should not grow them.
+In a fuller deck, every prediction has its answer on the next click (a fragment or the next slide) and every
+callback names what it refers to ("In Activity 1.7…", never "last time").
+Split an idea across slides rather than crowd one; never put a paragraph on a
+slide in either register. A voice pass on a fuller deck removes the
+patterns above and keeps the explanations.
 
-**Do not expand, revoice, or otherwise "bring FoCE into line."** Its decks are
-deliberately leaner than AP CSP's and are not a defect to fix. The tension
-between the two registers is known and unresolved; the instructor owns that
-call, and no agent should settle it by editing FoCE.
+Don't measure voice by counts (uses of "you", number of fragments). An
+earlier pass on `ap-csp` pushed both up and the decks still read flat.
 
-### AP CSP (C#) is deliberately over-explained for its first run
+### What a voice pass may change
 
-2026–27 is the first time this version of the course is taught, and the
-instructor has asked for **more explanation rather than less** while that is
-true. Err toward the extra sentence in an AP CSP deck.
+A voice pass edits wording: headings, explanations, slide text, callouts,
+quiz explanations, the wording of objectives, and reflection questions. It
+never changes code snippets, checkpoint or sample output, or what an
+objective or a reflection question asks for.
 
-Trimming happens on the second run, once it is clear from teaching it which
-explanations students never needed. **That is a deliberate later pass and the
-instructor's call — do not pre-emptively tighten these decks, and do not treat
-their length as a defect against FoCE's.**
-
-### Do not use counts as the target
-
-An earlier pass on `ap-csp` treated second-person density and fragment
-count as the measure of voice and pushed both well above FoCE's own numbers —
-FoCE's median deck uses `you`/`your` about four times and four fragments.
-Reveal machinery is not voice: those decks had plenty of both while still
-reading flat. Counts diagnose a suspected problem; they never define the goal.
-
-### Revoicing edits prose only
-
-Never let a voice pass change code snippets, checkpoint values, reflection
-questions, or objectives — reflection text is mirrored into the answer key and
-assignment sheet and is validated by `check-reflections.py`. Rewrite the
-narration around them, not them.
+**Reflection questions are mirrored** into the answer key and assignment
+sheet in `course-docs` and validated by
+`course-docs/scripts/check-reflections.py`. Change a reflection question
+only when `course-docs` is cloned, update its copies in the same pass, run
+the check, and commit both repos.
 
 ## Multi-task activities
 

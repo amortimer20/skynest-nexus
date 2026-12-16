@@ -102,7 +102,7 @@ These apply wherever code or course content is written, not just under
   refactor, or QA anything under it, and never use it as a style reference
   for new content — it predates current conventions and isn't representative
   of them.
-- **Page structure, code-snippet conventions, slide voice, and index-page
+- **Page structure, code-snippet conventions, voice, and index-page
   layout** are documented in
   [`docs/authoring-conventions.md`](docs/authoring-conventions.md) — read it
   before writing or revising an activity page, a slide deck, a code challenge,
@@ -112,20 +112,21 @@ These apply wherever code or course content is written, not just under
   any Game Design content. It adapts the new site's (v4) conventions so the
   course migrates in summer 2027 with little rework, and where it disagrees
   with `authoring-conventions.md`, it wins for Game Design.
-- **Slide decks are expressive, not neutral-textbook** — headings that assert
-  rather than label, claims that carry their consequence, a hook naming what
-  the last activity could not do. Just as important, **the reveal
-  choreography**: a concept slide morphing into its own demo under a repeated
-  `<h2>`, and output that arrives on click as a fragment rather than sitting
-  there already answered. A deck of finished, unrelated cards is the failure
-  mode. Fundamentals of Computer Engineering is the reference, and **FoCE
-  decks are not to be expanded or revoiced** — they are lean on purpose
-  because the instructor narrates live. AP CSP decks carry fuller explanation
-  because students review them alone, and **AP CSP (C#) is deliberately
-  over-explained for its first run — err toward the extra sentence and do not
-  pre-emptively trim.** **Read the Slide voice section of
+- **Voice is the same in every course** and matches the new site's (v4)
+  `docs/conventions.md`: plain explanations, one name per thing, no
+  punchline headings, dramatic sentence pairs, cliffhangers or inflated
+  words. Decks keep the reveal choreography (a concept slide morphing into its
+  own demo under a repeated `<h2>`, output arriving as a fragment). Only the
+  register differs: FoCE and Game Design decks are lean because the
+  instructor narrates live; AP CSP and Eng Design unit 2 decks explain more
+  because students read them alone. Reflection questions are mirrored in
+  `course-docs`, so change them only together with their copies there.
+  **Read the Voice section of
   [`docs/authoring-conventions.md`](docs/authoring-conventions.md) before
-  writing deck content.**
+  writing or revising any page, deck or reflection.**
+- **Authoring skills** live in `.agents/skills/`: `skynest-author-activity`,
+  `skynest-author-deck` and `skynest-review-de-ai`. They adapt the v4 skills
+  of the same names to this site's `.astro` pages.
 
 ## Git
 

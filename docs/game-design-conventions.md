@@ -91,12 +91,12 @@ Choreography:
 - `data-auto-animate-restart` on the first slide of each new idea.
 - No Objectives, Key Concepts or Key Terms slides.
 
-Voice:
-- Headings make a claim or give an instruction ("Every Frame Is a Fresh Drawing", not "The Game Loop").
-- Open on what the previous activity couldn't do.
-- Every claim carries its consequence ("multiply by `Time.deltaTime`, or your game runs twice as fast on a faster computer").
+Voice follows the **Voice** section of [`authoring-conventions.md`](authoring-conventions.md), the same as every course:
+- Headings are a topic, an action, or a plain factual claim ("Every Frame Is a Fresh Drawing" is fine; "The Player Has Other Plans" is not).
+- Open on what the previous activity couldn't do only when that limitation is real, and say it plainly.
+- Say what happens and why ("multiply by `Time.deltaTime`, or your game runs twice as fast on a faster computer").
 - Name the failure concretely ("the player falls through the floor").
-- Close on what's still unsolved.
+- End when the demonstration is done. No cliffhangers, punchlines or short dramatic sentence pairs.
 
 ## Images and media
 
