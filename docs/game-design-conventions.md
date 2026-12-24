@@ -106,7 +106,7 @@ Voice follows the **Voice** section of [`authoring-conventions.md`](authoring-co
 - Editor figures are real captures from the pinned editor, never mock-ups, with changed fields marked by red boxes.
 - Names: activity number, then what it shows (`1-3-inspector-speed.png`). One folder per unit: `src/assets/courses/game-design/unit-1/`.
 - Formats: `.png` screenshots, `.jpg` photos, `.svg` diagrams, short `.webm` or `.mp4` clips.
-- `PlayableGame.astro` embeds a web build (Unity's web export, once the build pipeline is rewritten); use it where playing the finished feature teaches more than describing it.
+- `PlayableGame.astro` embeds a Unity web build copied in by `scripts/export-games.mjs`; use it where playing the finished feature teaches more than describing it.
 
 ## Project names
 
@@ -125,4 +125,4 @@ Activity number, then a short name (`1-3-platformer`). If one game is built acro
 - `PracticeQuiz` questions become `<CheckYourself>`.
 - The Key Terms list becomes `glossary.yaml` entries, with `<Term>` on first use.
 - The unit image folder becomes `src/content/game-design/unit-1/img/`; diagrams get redrawn as theme-following SVGs.
-- `PlayableGame.astro` has no equivalent on the new site yet; raise it when migrating.
+- `<PlayableGame slug="…">` becomes the new site's component of the same name, which loads the build only when a student clicks Launch.

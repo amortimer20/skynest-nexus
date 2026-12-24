@@ -28,9 +28,10 @@ Props-free reveal.js wrapper; slides are raw `<section>` children.
 - `data-auto-animate` / `data-auto-animate-restart` — morph code across
   slides to build up a demo incrementally
 - `class="fragment"` — click-to-reveal
-- Code snippets are always hoisted into named template-literal consts in a
-  `//#region CodeSnippets` frontmatter block and referenced by variable in
-  `<Code code={X}>` — **never inlined as raw strings in markup.**
+- Block code snippets are always hoisted into named template-literal consts in
+  a `//#region CodeSnippets` frontmatter block and referenced by variable in
+  `<Code code={X}>` — **never inlined as raw strings in markup.** A short
+  inline snippet (`<CodeSnippet code="public" inline />`) is fine as it is.
 
 Use fragments to control predictions, explanations, and results, and use
 auto-animate for genuine staged changes rather than treating every slide as an
@@ -162,6 +163,32 @@ A voice pass edits wording: headings, explanations, slide text, callouts,
 quiz explanations, the wording of objectives, and reflection questions. It
 never changes code snippets, checkpoint or sample output, or what an
 objective or a reflection question asks for.
+
+## Checks before finishing
+
+- Every step, output block and instruction matches what really happens.
+- `npm run build` passes.
+- Spaces survived next to inline tags. On each changed page in `dist/`, both
+  of these find nothing (the first finds a break before a tag, the second a
+  break after). Fix a hit with `{" "}` on the side where the line breaks.
+
+  ```sh
+  grep -nE "[a-zA-Z,.]<(code|b|i)[ >]" <built page>
+  grep -nE "</(code|b|i)>[a-zA-Z]{2,}" <built page>
+  ```
+
+- American spelling. On the changed source files this finds nothing except
+  Unity's `MonoBehaviour` and official IB MYP criterion titles (`Inquiring and
+  Analysing`), which stay as written:
+
+  ```sh
+  grep -niE "\b(colour|behaviour|centre|grey|favourite|neighbour|towards|travelling|modelling|labelled|metre)\w*|organis|recognis|analys(ed|ing)" <changed files>
+  ```
+
+- Line ranges in code props are `{{ range: "8-13" }}`, never `mark="8-13"` or
+  `mark={8-13}`.
+- Allman braces in every brace-language example.
+- Every `<img>` has alt text saying what it shows.
 
 ## Multi-task activities
 
@@ -313,4 +340,4 @@ component itself in favor of terser reference pages — that reads as
 time-pressure simplification near a school year's end, not a deliberate
 style shift. Default to the polished early/mid-course conventions above, not
 the late-course drifted-simplified versions, unless asked for something
-lighter. `_archives` itself is otherwise off-limits — see `CLAUDE.md`.
+lighter. `_archives` itself is otherwise off-limits — see `AGENTS.md`.
