@@ -1,0 +1,396 @@
+---
+import Presentation from "../../../../components/Presentation.astro";
+import Divider from "../../../../components/ui/Divider.astro";
+import Layout from "../../../../layouts/Layout.astro";
+import { Code } from "astro-expressive-code/components";
+
+//#region CodeSnippets
+const FigureJob = `First, a 10-second part that can't be split.
+
+Then three independent tasks:
+  30 seconds, 20 seconds, 20 seconds
+
+There are two processors.`;
+
+const FigureJobWork = `Part that can't be split:  10
+
+Processor 1:  30
+Processor 2:  20 + 20 = 40    <- the longer total
+
+Parallel time:    10 + 40 = 50 seconds
+Sequential time:  10 + 30 + 20 + 20 = 80 seconds
+Speedup:          80 / 50 = 1.60`;
+
+const Network = `           Q
+      80 /   \\ 30
+        /     \\      100      70
+       P       S --------- T ------ U
+        \\     /
+      60 \\   / 50
+           R`;
+
+const Packets = `Sent:      packet 1, packet 2, packet 3, packet 4
+
+Received:  packet 3, packet 1, packet 4`;
+
+const Tutoring = `string[] students = { "Ana", "Ben", "Cleo", "Dev" };
+int[] homeMinutes = { 120, 0, 90, 15 };
+int[] quizScores = { 92, 61, 88, 64 };
+
+for (int i = 0; i < students.Length; i++)
+{
+    if (homeMinutes[i] >= 60)
+    {
+        Console.WriteLine($"{students[i]}: offer tutoring");
+    }
+    else
+    {
+        Console.WriteLine($"{students[i]}: no offer");
+    }
+}`;
+//#endregion
+---
+
+<Layout>
+  <div class="container my-4">
+    <div class="row justify-content-center">
+      <div class="col-sm-12 col-md-10">
+        <a href="/courses/ap-csp/" class="btn btn-sm btn-outline-light mb-3">
+          <i class="si-arrow-left"></i> Back
+        </a>
+
+        <h1>Activity 3.19: Quarter 3 Review</h1>
+        <Divider variant="8" classes="mb-5" />
+
+        <!-- Brief -->
+        <section id="brief">
+          <h2>Session 73: Review, Then the Checkpoint</h2>
+
+          <p>Today covers Activities 3.6 to 3.18: computer systems and networks, and the impact of computing. The Create task isn't part of this review, because you have already submitted it.</p>
+
+          <p>You will work through five practice problems, then a checklist that shows you what to study. The quarter checkpoint comes after that.</p>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Launch / Concept -->
+        <section id="launch">
+          <Presentation>
+            <section>
+              <h2>Activity 3.19</h2>
+              <h3 class="text-sn-theme">Quarter 3 Review</h3>
+            </section>
+
+            <section>
+              <h2>Key Concepts</h2>
+              <p>Computer Systems and Networks</p>
+              <p>Impact of Computing</p>
+              <p>Terms That Are Easy to Mix Up</p>
+            </section>
+
+            <section>
+              <h2>How Much of the Exam This Is</h2>
+              <p>About how much of the multiple-choice section comes from these two topics?</p>
+              <p class="fragment"><b>Computer Systems and Networks:</b> 11 to 15%.</p>
+              <p class="fragment"><b>Impact of Computing:</b> 21 to 26%.</p>
+              <p class="fragment">Together, that is about a third of the multiple-choice section. Most of these questions ask you to use a term correctly, so exact definitions matter.</p>
+            </section>
+
+            <section>
+              <h2>Path and Routing</h2>
+              <p>What is the difference between a path and routing?</p>
+              <p class="fragment">A <b>path</b> is a sequence of directly connected devices, from the sender to the receiver.</p>
+              <p class="fragment"><b>Routing</b> is the process of finding a path.</p>
+            </section>
+
+            <section>
+              <h2>The Internet and the World Wide Web</h2>
+              <p>You send an email from one mail server to another. Did it use the internet, the Web, or both?</p>
+              <p class="fragment"><b>The internet.</b> It is the network that carries the data.</p>
+              <p class="fragment">The <b>World Wide Web</b> is a system of linked pages, programs and files. The Web uses the internet, and so do other things, such as email between servers.</p>
+            </section>
+
+            <section>
+              <h2>Redundancy and Fault Tolerance</h2>
+              <p>A network has two separate paths between an office and its server. One path fails, and the office can still reach the server. Which part is redundancy, and which is fault tolerance?</p>
+              <p class="fragment"><b>Redundancy</b> is having the extra path.</p>
+              <p class="fragment"><b>Fault tolerance</b> is being able to keep working after the failure. The redundancy makes it possible.</p>
+            </section>
+
+            <section>
+              <h2>Parallel and Distributed Computing</h2>
+              <p>One laptop uses four processors to edit a video. A research project splits its work across 500 computers. Which is which?</p>
+              <p class="fragment"><b>The laptop: parallel.</b> Several processors work at the same time in one computer.</p>
+              <p class="fragment"><b>The research project: distributed.</b> The program runs on more than one device.</p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Parallel Time With Two Processors</h2>
+              <p>Add the time for the part that can't be split to the longest processor total.</p>
+              <p class="fragment">If every task has its own processor, the longest total is just the longest task. With fewer processors than tasks, you have to decide which processor runs each task.</p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Parallel Time With Two Processors</h2>
+              <Code code={FigureJob} frame="code" lang="txt" title="The Job" showLineNumbers={false} class="mb-2" />
+              <p>Work out the shortest parallel time and the speedup.</p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Parallel Time With Two Processors</h2>
+              <Code code={FigureJobWork} frame="code" lang="txt" title="The Work" showLineNumbers={false} class="mb-2" />
+              <p class="fragment">Splitting the tasks as 30 + 20 and 20 gives a longest total of 50, so the job would take 60 seconds. The split above is better.</p>
+            </section>
+
+            <section>
+              <h2>What, Who, and Why</h2>
+              <p>"Video calls are good for society." What is missing from this description of an effect?</p>
+              <p class="fragment">It doesn't say what the effect is, who it helps, or why.</p>
+              <p class="fragment"><b>Complete:</b> "Video calls let people see a doctor from home. This helps patients who live far from a hospital, because they don't have to travel for a short appointment."</p>
+            </section>
+
+            <section>
+              <h2>The Digital Divide</h2>
+              <p>The <b>digital divide</b> is differing access to computing devices and the internet. Which three kinds of characteristics is it based on?</p>
+              <p class="fragment"><b>Socioeconomic, geographic and demographic.</b></p>
+              <p class="fragment">It can affect whole countries, and it can affect one person in a town where everyone else is connected.</p>
+            </section>
+
+            <section>
+              <h2>Two Sources of Bias</h2>
+              <p>A voice assistant was trained on recordings of hundreds of adults and no children. It often misunderstands children. Would training it on a thousand more adults fix that?</p>
+              <p class="fragment"><b>No.</b> The new data has the same gap as the old data. It needs recordings of children.</p>
+              <p class="fragment">Bias can come from the <b>data</b>, as it does here, or from the <b>algorithm</b>.</p>
+            </section>
+
+            <section>
+              <h2>Permission and Credit</h2>
+              <p>A song's Creative Commons license lets you use it in a video. Do you still need to name the artist?</p>
+              <p class="fragment"><b>Yes.</b> The license gives you <b>permission</b>. Naming the artist gives <b>credit</b>. You should always cite work that someone else created.</p>
+            </section>
+
+            <section>
+              <h2>Counting Authentication Factors</h2>
+              <p>One site asks for a password and a PIN. Another asks for a password and a fingerprint. Which one uses multifactor authentication?</p>
+              <p class="fragment"><b>The second one.</b> A password is something you know, and a fingerprint is something you are.</p>
+              <p class="fragment">A password and a PIN are both things you know, so the first site uses one factor.</p>
+            </section>
+
+            <section>
+              <h2>Public Key Encryption</h2>
+              <p>You want to send Sam a secret message using public key encryption. Which key do you use, and which key does Sam use?</p>
+              <p class="fragment"><b>You encrypt with Sam's public key.</b></p>
+              <p class="fragment"><b>Sam decrypts with Sam's private key.</b></p>
+            </section>
+
+            <section>
+              <h2>Malware and Viruses</h2>
+              <p>Is every virus malware? Is all malware a virus?</p>
+              <p class="fragment"><b>Every virus is malware.</b></p>
+              <p class="fragment"><b>Not all malware is a virus.</b> A virus can copy itself. Some malware can't.</p>
+            </section>
+
+            <section>
+              <h2>Adding More Doesn't Always Help</h2>
+              <p>Two topics from this quarter share an idea.</p>
+              <p class="fragment"><b>Processors:</b> adding more can't make a job shorter than the part that can't be split.</p>
+              <p class="fragment"><b>Data:</b> collecting more from the same group doesn't remove bias.</p>
+              <p class="fragment">In both cases, first find out what is causing the limit or the problem.</p>
+            </section>
+
+            <section>
+              <h2>What Comes Next</h2>
+              <p>Quarter 4 is exam practice. You will answer multiple-choice questions from the whole course, and practice the written responses about your Create task program.</p>
+              <p class="fragment">Four of the six Create task points come from those written responses. You will have your Project Reference on exam day, but not your full program, so you will practice explaining your own code.</p>
+            </section>
+
+            <section>
+              <h2>Today's Objectives</h2>
+              <ul>
+                <li>Finding paths, bandwidth and weak points in a network</li>
+                <li>Calculating parallel time and speedup</li>
+                <li>Finding the source of bias in a program that has no errors</li>
+                <li>Describing effects of a computing innovation, including effects on privacy</li>
+                <li>Listing the topics you need to study again</li>
+              </ul>
+            </section>
+          </Presentation>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Practice -->
+        <section id="practice">
+          <h2>Practice: Five Problems</h2>
+
+          <p>Work on paper and don't run anything. Try each problem before you look at your notes, and put a star next to any part you had to look up.</p>
+
+          <hr class="my-4" />
+
+          <h3>Problem 1: A New Network</h3>
+
+          <p>Each number is the bandwidth of that link in megabits per second.</p>
+
+          <Code code={Network} frame="code" lang="txt" title="Six Devices" showLineNumbers={false} class="mb-3" />
+
+          <ol>
+            <li>List every path from P to U that doesn't visit a device twice.</li>
+            <li>Which path has the higher bandwidth? Give its bandwidth and explain how you know.</li>
+            <li>Device R fails. Can P still reach U? Explain.</li>
+            <li>Q, R, S and T are the devices between P and U. Which of them would cut P off from U if it failed on its own?</li>
+            <li>Add one new link so that P can still reach U if any one of those four devices fails. There is more than one correct answer. Say which two devices your link connects.</li>
+          </ol>
+
+          <hr class="my-4" />
+
+          <h3>Problem 2: Parallel Time and Speedup</h3>
+
+          <p>A job starts with a 20-second part that can't be split. Then it has three independent tasks that take 40, 30 and 10 seconds. Each processor runs one task at a time.</p>
+
+          <ol>
+            <li>How long does the job take sequentially?</li>
+            <li>What is the shortest time with two processors? Show which processor runs each task.</li>
+            <li>What is the speedup with two processors? Give two decimal places.</li>
+            <li>What is the shortest time with three processors? Explain what changed or didn't change, and why.</li>
+          </ol>
+
+          <hr class="my-4" />
+
+          <h3>Problem 3: A Missing Packet</h3>
+
+          <p>A photo is sent as four packets. This is what the receiving device gets.</p>
+
+          <Code code={Packets} frame="code" lang="txt" title="One Photo" showLineNumbers={false} class="mb-3" />
+
+          <ol>
+            <li>Why might packet 3 arrive before packet 1?</li>
+            <li>How does the receiving device put the packets back in order?</li>
+            <li>What happens next if the photo was sent with TCP? What happens if it was sent with UDP?</li>
+            <li>Which of the two protocols fits a photo better? Give a reason.</li>
+          </ol>
+
+          <hr class="my-4" />
+
+          <h3>Problem 4: Who Gets Tutoring?</h3>
+
+          <p>A school has free tutoring for students who need help in math. This program decides who is offered a place. <code>homeMinutes</code> is how long each student used the school's website at home last week, and <code>quizScores</code> is each student's last math quiz score. Ben has no internet connection at home.</p>
+
+          <Code code={Tutoring} frame="code" lang="csharp" title="Tutoring Offers" class="mb-3" />
+
+          <ol>
+            <li>Write what the program prints.</li>
+            <li>The program runs without errors and does what its author planned. Explain why its result is unfair to Ben.</li>
+            <li>Line 7 decides who gets an offer. Is the source of the bias the data or the algorithm? Give a reason.</li>
+            <li>The school adds up a whole month of minutes instead of one week. Does that make the program fair to Ben? Explain.</li>
+            <li>Rewrite line 7 so that the program offers tutoring to students who scored below 70 on the quiz. Who gets an offer now?</li>
+          </ol>
+
+          <hr class="my-4" />
+
+          <h3>Problem 5: The Parking App</h3>
+
+          <p>A town replaces all its parking meters with a phone app. Drivers enter their license plate and pay by card. The app saves the plate, the place and the time for every visit.</p>
+
+          <ol>
+            <li>Describe one beneficial effect of the app. Say what the effect is, who it helps and why.</li>
+            <li>Describe one harmful effect that is connected to the digital divide. Include the same three parts.</li>
+            <li>Someone gets a copy of one driver's parking history for a year. What could they learn that a single visit wouldn't show? What is the term for combining data like this?</li>
+            <li>A driver gets a text message: "Unpaid parking fee. Pay in the next hour or your car will be towed." It has a link. What kind of attack might this be, and what should the driver do instead of using the link?</li>
+          </ol>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Checklist -->
+        <section id="checklist">
+          <h2>Before the Checkpoint</h2>
+
+          <p>Mark anything on this list that you can't do without looking it up. Then go back to the activity in parentheses and study those topics first.</p>
+
+          <h4 class="mt-4">Computer Systems and Networks</h4>
+          <ul>
+            <li>Tell a computing device, a computing system and a computer network apart (3.6)</li>
+            <li>Define path, routing and bandwidth, and give the units of bandwidth (3.6)</li>
+            <li>Explain what an open protocol is and how it helps the internet scale (3.6)</li>
+            <li>Name the two jobs of a packet's metadata (3.8)</li>
+            <li>Name three things that can happen as packets arrive (3.8)</li>
+            <li>Choose between TCP and UDP and give a reason (3.8)</li>
+            <li>Tell the internet and the World Wide Web apart (3.8)</li>
+            <li>Define redundancy and fault tolerance (3.8)</li>
+            <li>Find a single point of failure in a network diagram (3.8)</li>
+            <li>Tell sequential, parallel and distributed computing apart (3.10)</li>
+            <li>Calculate sequential time, parallel time and speedup, including when there are fewer processors than tasks (3.10)</li>
+            <li>Explain why adding processors eventually stops helping (3.10)</li>
+          </ul>
+
+          <h4 class="mt-4">Impact of Computing</h4>
+          <ul>
+            <li>Decide whether something is a computing innovation (3.11)</li>
+            <li>Describe an effect with what, who and why (3.11)</li>
+            <li>Explain how one effect can be both beneficial and harmful (3.11)</li>
+            <li>Explain how an innovation can have effects its creators didn't plan, especially when many people use it (3.11)</li>
+            <li>Define the digital divide, with all three kinds of characteristics (3.12)</li>
+            <li>Name the two sources of bias, and explain how a program without errors can be biased (3.13)</li>
+            <li>Define crowdsourcing and citizen science, and decide whether a task suits a crowd (3.14)</li>
+            <li>Tell permission and credit apart (3.15)</li>
+            <li>Tell Creative Commons, open source and open access apart (3.15)</li>
+            <li>Tell a legal concern and an ethical concern apart (3.15)</li>
+            <li>Define PII, and explain what aggregation can show about a person (3.16)</li>
+            <li>Explain what makes a password strong, and count authentication factors (3.17)</li>
+            <li>Tell symmetric key and public key encryption apart, and say which key does what (3.17)</li>
+            <li>Explain what a digital certificate confirms (3.17)</li>
+            <li>Tell malware and viruses apart (3.18)</li>
+            <li>Define phishing, keylogging and rogue access point (3.18)</li>
+            <li>Explain what can happen to data on a public network (3.18)</li>
+            <li>Explain why regular updates matter, and match a defense to an attack (3.18)</li>
+          </ul>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Checkpoint -->
+        <section id="checkpoint">
+          <h2>The Quarter Checkpoint</h2>
+
+          <p>The checkpoint comes after the practice and the checklist. It is on paper, with closed notes, and it is worth <b>40 points</b>.</p>
+
+          <ul>
+            <li>It covers Activities 3.6 to 3.18. It doesn't cover the Create task.</li>
+            <li>Some questions ask for calculations, so practice parallel time and speedup.</li>
+            <li>Some answers are written. When you describe an effect, say what it is, who it helps or harms, and why.</li>
+          </ul>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Reflection -->
+        <section id="reflection">
+          <h2>Reflection</h2>
+
+          <p>Answer these after the checkpoint.</p>
+
+          <ol>
+            <li>Which topic from this quarter do you need to study most before the exam? Name one thing you will do to practice it.</li>
+            <li>Choose an app or device you use often. Describe one way that something you learned this quarter could change how you use it.</li>
+            <li>The four written responses are about your program's purpose and design, its algorithm, errors and testing, and its list and method. Which one do you want to practice first, and why?</li>
+          </ol>
+
+          <p>Your answer to question 3 helps your teacher plan Quarter 4.</p>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Submit -->
+        <section id="submit">
+          <h2>Submit</h2>
+
+          <p>Submit your five practice problems, your marked checklist and your reflection.</p>
+
+          <h1 class="text-center mt-5 text-sn-theme border border-primary slow-flash">
+            Quarter Complete
+          </h1>
+        </section>
+      </div>
+    </div>
+  </div>
+</Layout>
