@@ -1,0 +1,146 @@
+---
+import Divider from "../../../../components/ui/Divider.astro";
+import Layout from "../../../../layouts/Layout.astro";
+import { Code } from "astro-expressive-code/components";
+
+//#region CodeSnippets
+const Program = `string[] names = { "Ade", "Bianca", "Cyrus", "Dara", "Elian",
+                   "Farah", "Gus", "Hana", "Ivo", "Jo" };
+int[] grade = { 11, 11, 11, 12, 12, 11, 12, 11, 12, 11 };
+string[] homeroom = { "B", "B", "C", "A", "A", "B", "A", "C", "A", "B" };
+string[] birthMonth = { "Mar", "Sep", "Mar", "Jul", "Mar",
+                        "Sep", "Nov", "Jul", "Jul", "Mar" };
+string[] club = { "Chess", "Chess", "Robotics", "Robotics", "Chess",
+                  "Debate", "Robotics", "Debate", "Chess", "Robotics" };
+
+Publish();
+
+void Publish()
+{
+    Console.WriteLine("grade, homeroom, birth month, club");
+
+    for (int i = 0; i < names.Length; i++)
+    {
+        Console.WriteLine($"{grade[i]}, {homeroom[i]}, {birthMonth[i]}, {club[i]}");
+    }
+}`;
+
+const Output = `grade, homeroom, birth month, club
+11, B, Mar, Chess
+11, B, Sep, Chess
+11, C, Mar, Robotics
+12, A, Jul, Robotics
+12, A, Mar, Chess
+11, B, Sep, Debate
+12, A, Nov, Robotics
+11, C, Jul, Debate
+12, A, Jul, Chess
+11, B, Mar, Robotics`;
+//#endregion
+---
+
+<Layout>
+  <div class="container my-4">
+    <div class="row justify-content-center">
+      <div class="col-sm-12 col-md-10">
+        <a href="/courses/ap-csp/" class="btn btn-sm btn-outline-light mb-3">
+          <i class="si-arrow-left"></i> Back
+        </a>
+
+        <h1>Debug Challenge: The Anonymous Data</h1>
+
+        <h4 class="text-sn-theme">
+          No code errors &middot; one false claim &middot; on paper
+        </h4>
+
+        <Divider variant="8" classes="mb-5" />
+
+        <section id="objective">
+          <h2>Objective</h2>
+
+          <p>A school wants to show which clubs are popular without showing who joined what. Someone wrote this program, left the names out of the output, and published the result.</p>
+
+          <p>They said: <b>"The names are removed, so the data is anonymous."</b> The program does what it was written to do. Your job is to test that claim and choose a safer way to publish.</p>
+
+          <p>Work on paper. Use what you learned about aggregation in Activity 3.16. All the students are made up.</p>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <section id="program">
+          <h2>The Program</h2>
+
+          <p>Only the output is published. The program and its list of names stay at the school.</p>
+
+          <Code code={Program} frame="code" lang="csharp" title="Club Sign-Ups" class="mb-4" />
+
+          <h3>What It Publishes</h3>
+
+          <Code code={Output} frame="terminal" lang="txt" title="Output" showLineNumbers={false} />
+
+          <h3 class="mt-4">What a Reader Might Already Know</h3>
+
+          <p>Homeroom lists are posted in the hallway, and the school announces birthdays every morning. So a reader could already know a student's grade, homeroom and birth month.</p>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <section id="questions">
+          <h2>The Questions</h2>
+
+          <h3>Part 1: Test the Claim</h3>
+
+          <ol>
+            <li>Find every row whose combination of <b>grade, homeroom and birth month</b> appears only once. Write those rows down.</li>
+            <li>How many of the ten students can be identified this way?</li>
+            <li>Use the list of names in the program to check. Name each student you found, and say what a reader has now learned about them.</li>
+            <li>Which students can't be matched to a single row? Explain what protects them.</li>
+          </ol>
+
+          <h3 class="mt-4">Part 2: Explain the Problem</h3>
+
+          <ol>
+            <li>Most of the students you found can be identified only by combining columns. What is the word for combining data to learn something new about a person?</li>
+            <li>Is a birth month PII? Use the definition from Activity 3.16 in your answer.</li>
+            <li>Does the program have a syntax error, a run-time error or a logic error? Explain what is wrong instead.</li>
+          </ol>
+
+          <h3 class="mt-4">Part 3: Choose a Safer Way</h3>
+
+          <p>Assume the reader knows every student's grade, homeroom and birth month, but doesn't know anyone's club or the order of the rows. Work out each number by hand.</p>
+
+          <table class="table table-sm align-middle mt-3">
+            <thead><tr><th>Option</th><th>How many students can still be matched to a single row?</th><th>What can the school no longer show?</th></tr></thead>
+            <tbody>
+              <tr><td>A. Remove the birth month column</td><td></td><td></td></tr>
+              <tr><td>B. Put birth month back and remove the homeroom column</td><td></td><td></td></tr>
+              <tr><td>C. Publish only the total for each club</td><td></td><td></td></tr>
+              <tr><td>D. Publish a row only if at least three students share its grade, homeroom and birth month</td><td></td><td></td></tr>
+            </tbody>
+          </table>
+
+          <ol>
+            <li>Look at how many rows option D publishes. Would it be useful for this school? Explain.</li>
+            <li>Which option would you choose, and why?</li>
+            <li>With option A, only Cyrus and Hana are in grade 11, homeroom C. Hana knows her own club and reads the published data. What can Hana work out about Cyrus?</li>
+            <li>Write one check that anyone should make before they publish data about people.</li>
+          </ol>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <section id="submit">
+          <h2>Submit</h2>
+
+          <p>Submit your answers to all three parts, including the completed table.</p>
+
+          <p>It is collected as <b>Homework 9</b>, together with Question Set 23. <b>The drop is worth 5 points</b> for everything in it, graded on completion.</p>
+        </section>
+
+        <h1 class="text-center mt-5 text-sn-theme border border-primary slow-flash">
+          Commence Challenge
+        </h1>
+      </div>
+    </div>
+  </div>
+</Layout>
