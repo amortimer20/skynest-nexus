@@ -1,0 +1,530 @@
+---
+import Presentation from "../../../../components/Presentation.astro";
+import Divider from "../../../../components/ui/Divider.astro";
+import Layout from "../../../../layouts/Layout.astro";
+import { Code } from "astro-expressive-code/components";
+
+//#region CodeSnippets
+const FigureRating = `Console.WriteLine($"Ari: {Rating(82, true)}");
+Console.WriteLine($"Sam: {Rating(82, false)}");
+
+int Rating(int skill, bool travelTeam)
+{
+    if (travelTeam)
+    {
+        return skill + 10;
+    }
+
+    return skill;
+}`;
+
+const FigureRatingOut = `Ari: 92
+Sam: 82`;
+
+const Task1 = `string[] names = { "Applicant A", "Applicant B", "Applicant C", "Applicant D" };
+int[] priorPay = { 52000, 41000, 55000, 38000 };
+int[] years = { 5, 5, 6, 6 };
+
+for (int i = 0; i < names.Length; i++)
+{
+    int offer = OfferFor(i);
+    Console.WriteLine($"{names[i]}: {years[i]} years, offer {offer} dollars");
+}
+
+int OfferFor(int i)
+{
+    int offer = priorPay[i] + priorPay[i] / 10;
+
+    if (years[i] >= 6)
+    {
+        offer = offer + 2000;
+    }
+
+    return offer;
+}`;
+
+const Task3 = `string[] names = { "Applicant A", "Applicant B", "Applicant C", "Applicant D" };
+int basePay = 48000;
+int[] years = { 5, 5, 6, 6 };
+
+for (int i = 0; i < names.Length; i++)
+{
+    int offer = OfferFor(i);
+    Console.WriteLine($"{names[i]}: {years[i]} years, offer {offer} dollars");
+}
+
+int OfferFor(int i)
+{
+    int offer = basePay;
+
+    if (years[i] >= 6)
+    {
+        offer = offer + 2000;
+    }
+
+    return offer;
+}`;
+
+const Output1 = `Applicant A: 5 years, offer 57200 dollars
+Applicant B: 5 years, offer 45100 dollars
+Applicant C: 6 years, offer 62500 dollars
+Applicant D: 6 years, offer 43800 dollars`;
+
+const Output3 = `Applicant A: 5 years, offer 48000 dollars
+Applicant B: 5 years, offer 48000 dollars
+Applicant C: 6 years, offer 50000 dollars
+Applicant D: 6 years, offer 50000 dollars`;
+//#endregion
+---
+
+<Layout>
+  <div class="container my-4">
+    <div class="row justify-content-center">
+      <div class="col-sm-12 col-md-10">
+        <a href="/courses/ap-csp/" class="btn btn-sm btn-outline-light mb-3">
+          <i class="si-arrow-left"></i> Back
+        </a>
+
+        <h1>Activity 3.13: Computing Bias</h1>
+        <Divider variant="8" classes="mb-5" />
+
+        <!-- Brief -->
+        <section id="brief">
+          <h2>Session 67: Bias in Data and in Algorithms</h2>
+
+          <p>
+            In Activity 2.18, you saw a survey give biased results because of who
+            answered it. Data is one source of bias. The rules in an algorithm are
+            the other, and the exam expects you to know both.
+          </p>
+
+          <p>
+            Today you run a short C# program that works exactly as written and still
+            treats people unfairly. Then you change it and decide what your change
+            did and didn't fix.
+          </p>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Launch / Concept -->
+        <section id="launch">
+          <Presentation>
+            <section>
+              <h2>Activity 3.13</h2>
+              <h3 class="text-sn-theme">Computing Bias</h3>
+            </section>
+
+            <section>
+              <h2>Key Concepts</h2>
+              <p>Two Sources of Bias: Data and Algorithms</p>
+              <p>A Program Without Errors Can Be Biased</p>
+              <p>Checking a Variable Against Its Use</p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Two Sources of Bias</h2>
+              <p>
+                <b>Computing bias</b> is when a computing innovation reflects unfair
+                human preferences or assumptions. It can come from two places.
+              </p>
+              <p class="fragment">
+                <b>The data:</b> what was collected, and who it came from.
+              </p>
+              <p class="fragment">
+                <b>The algorithm:</b> the rules someone wrote.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Two Sources of Bias</h2>
+              <p>
+                A phone unlocks by recognizing its owner's face. It was trained
+                almost entirely on photos of adults, and it often fails for children.
+                Which source is this?
+              </p>
+              <p class="fragment">
+                <b>The data.</b> Very few of the photos showed children, so the program had
+                little to learn their faces from.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>A Rule Can Be Biased</h2>
+              <p>
+                A coach's program rates players for a school team. It starts with a
+                skill score, then adds 10 points for anyone who has played on a travel
+                team.
+              </p>
+              <p class="fragment">
+                Travel teams charge fees, so some good players can't join one.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>A Rule Can Be Biased</h2>
+              <Code code={FigureRating} frame="code" lang="csharp" title="Player Ratings" class="mb-2" />
+              <p>Ari and Sam have the same skill score. Predict both ratings.</p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>A Rule Can Be Biased</h2>
+              <Code
+                code={FigureRating}
+                frame="code"
+                lang="csharp"
+                title="Player Ratings"
+                mark={{ range: "6-9" }}
+                class="mb-2"
+              />
+              <Code
+                code={FigureRatingOut}
+                frame="terminal"
+                lang="txt"
+                title="Output"
+                showLineNumbers={false}
+              />
+            </section>
+
+            <section>
+              <h2>Where the 10 Points Came From</h2>
+              <p>
+                The players have equal skill scores. Only their travel team history is
+                different, and the rule on lines 6 to 9 turns that into 10 extra points.
+              </p>
+              <p class="fragment">
+                <b>The source is the algorithm.</b> The rule gives extra points to
+                players whose families could pay for a travel team.
+              </p>
+            </section>
+
+            <section>
+              <h2>A Program Without Errors Can Be Biased</h2>
+              <p>
+                The rating program has no syntax error, run-time error or logic
+                error. It does what the coach asked for.
+              </p>
+              <p class="fragment">
+                Testing whether the output matches the instructions won't find this
+                problem. Someone has to ask whether the instructions are fair.
+              </p>
+            </section>
+
+            <section>
+              <h2>Bias Can Be Unintentional</h2>
+              <p>
+                The coach may have added the rule to reward experience, without
+                thinking about the fees.
+              </p>
+              <p class="fragment">
+                Sam still gets the lower rating. The effect on Sam is the same
+                whether or not the coach meant it.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Bias Can Enter at Any Stage</h2>
+              <p>
+                The exam says biases can be embedded at <b>all levels of software
+                development</b>. That includes the work before and after the code is
+                written.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Bias Can Enter at Any Stage</h2>
+              <p>For the coach's program:</p>
+              <ul>
+                <li class="fragment"><b>Planning:</b> only current travel players are asked what makes a good player.</li>
+                <li class="fragment"><b>Collecting data:</b> skill is scored at one practice, on a day some players work.</li>
+                <li class="fragment"><b>Writing rules:</b> travel team players get 10 extra points.</li>
+                <li class="fragment"><b>Testing:</b> nobody compares ratings for players with equal skill.</li>
+              </ul>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Check a Variable Against Its Use</h2>
+              <p>
+                Using a variable can be fair for one decision and unfair for another.
+                Ask what the program uses it to decide.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Check a Variable Against Its Use</h2>
+              <p>
+                A school program stores each student's home address. Is it fair to use
+                the address to plan bus routes? To choose who gets into an advanced
+                class?
+              </p>
+              <p class="fragment">
+                <b>Bus routes: fair.</b> The bus has to go to where students live.
+              </p>
+              <p class="fragment">
+                <b>Advanced class: unfair.</b> An address doesn't show whether a
+                student is ready for the class.
+              </p>
+            </section>
+
+            <section>
+              <h2>One Variable Can Stand In for Another</h2>
+              <p>
+                A program doesn't store family income, but it does store ZIP code.
+                Average income is higher in some ZIP codes than in others, so a program
+                that favors those ZIP codes favors wealthier families overall.
+              </p>
+              <p class="fragment">
+                A variable that stands in for another is called a <b>proxy</b>.
+                Deleting the income variable doesn't remove the bias if a proxy for it
+                is still there.
+              </p>
+              <p class="fragment">
+                After removing a variable, check whether another one still affects the
+                decision in the same way.
+              </p>
+            </section>
+
+            <section>
+              <h2>Take Action to Reduce Bias</h2>
+              <p>
+                The exam says programmers should take action to reduce bias in
+                algorithms, as a way of combating bias people already have. They can:
+              </p>
+              <ul>
+                <li class="fragment">ask what each variable is for, and remove the ones that don't fit</li>
+                <li class="fragment">compare results for people who should be treated the same</li>
+                <li class="fragment">change who the data is collected from</li>
+                <li class="fragment">include people with different backgrounds on the team</li>
+              </ul>
+            </section>
+
+            <section>
+              <h2>Today's Objectives</h2>
+              <ul>
+                <li>Naming both sources of bias in computing innovations</li>
+                <li>Explaining how a program without errors can produce a biased result</li>
+                <li>Explaining that bias can enter at any stage of development</li>
+                <li>Judging whether a variable fits the decision it is used for</li>
+                <li>Describing actions that reduce bias</li>
+              </ul>
+            </section>
+
+            <section>
+              <h2>Key Terms</h2>
+              <div class="text-start">
+                <dl>
+                  <dt>Computing bias</dt>
+                  <dd>Unfair human preferences or assumptions reflected in a computing innovation, through its data or its algorithms.</dd>
+                  <dt>Unintentional bias</dt>
+                  <dd>Bias that nobody meant to create.</dd>
+                  <dt>Proxy</dt>
+                  <dd>A variable that stands in for another one because the two are closely related.</dd>
+                </dl>
+              </div>
+            </section>
+          </Presentation>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Build -->
+        <section id="build">
+          <h2>Build</h2>
+
+          <p>
+            Create a new <b>C#</b> program named{" "}
+            <b class="text-sn-theme">3-13-offers</b>. Write your answers to the
+            numbered questions on paper.
+          </p>
+
+          <div class="alert alert-secondary" role="note">
+            <p class="mb-2">
+              <b class="text-sn-theme">How to read the code blocks.</b> Each code
+              block shows the <b>whole program, from line 1</b>.
+            </p>
+            <p class="mb-0">
+              In Task 3, the green lines marked with a <b>+</b> replace lines you
+              already have. Do not type the <b>+</b> sign.
+            </p>
+          </div>
+
+          <hr class="my-4" />
+
+          <h3>Task 1: Predict and Run the Offers</h3>
+
+          <p>
+            A company uses this program to decide how much pay to offer each job
+            applicant. It starts with what the applicant earned at their last job,
+            adds 10%, and adds 2,000 dollars for six or more years of experience. All
+            four are applying for the same job.
+          </p>
+
+          <Code code={Task1} frame="code" lang="csharp" title="3-13-offers" />
+
+          <ol class="mt-3">
+            <li>Before you run it, work out all four offers by hand.</li>
+            <li>Type the program and run it. Correct any offer you got wrong.</li>
+            <li>
+              Applicants A and B have the same experience. Find the difference between
+              their <b>prior pay</b>, then the difference between their <b>offers</b>.
+              Which is larger?
+            </li>
+            <li>Compare applicants B and D. Who has more experience, and who gets the higher offer?</li>
+          </ol>
+
+          <hr class="my-4" />
+
+          <h3>Task 2: Find the Source of the Bias</h3>
+
+          <ol>
+            <li>Does the program have a syntax error, a run-time error or a logic error? Explain how you know.</li>
+            <li>Copy the one line in <code>OfferFor</code> that carries old pay differences into the new offers.</li>
+            <li>Explain how that line makes the <b>algorithm</b> a source of bias.</li>
+            <li>
+              Suppose applicant B's last employer underpaid them. Explain how the{" "}
+              <b>data</b> in <code>priorPay</code> is also a source of bias, even if
+              every number in it is accurate.
+            </li>
+          </ol>
+
+          <hr class="my-4" />
+
+          <h3>Task 3: Change the Rule</h3>
+
+          <p>
+            The company decides to start everyone at the same pay for the same job.{" "}
+            <b>This task replaces two lines</b>: line 2, and the first line inside{" "}
+            <code>OfferFor</code>. The program had 21 lines before, and it still has
+            21.
+          </p>
+
+          <Code
+            code={Task3}
+            frame="code"
+            lang="csharp"
+            title="3-13-offers"
+            ins={{ range: "2,13" }}
+          />
+
+          <ol class="mt-3">
+            <li>Run it. What happened to the difference between applicants A and B?</li>
+            <li>
+              Applicants C and D earn the same as each other now. Explain why they
+              still get more than A and B, and whether you think that is fair.
+            </li>
+            <li>
+              Name one unfair result this version could still produce. Think about
+              what <code>years</code> counts and who might have fewer of them.
+            </li>
+            <li>
+              Who should decide which rule the company uses? Name at least two people
+              or groups, and say what each would know that the programmer might not.
+            </li>
+          </ol>
+
+          <hr class="my-4" />
+
+          <h3>Task 4: Does the Variable Fit the Decision?</h3>
+
+          <p>
+            Copy the table. For each row, say whether using the variable is fair for
+            that decision, and give a reason.
+          </p>
+
+          <table class="table table-sm align-middle mt-3">
+            <thead><tr><th>Variable</th><th>Used to decide</th><th>Fair?</th><th>Why</th></tr></thead>
+            <tbody>
+              <tr><td>Age</td><td>which rides a child may go on alone</td><td></td><td></td></tr>
+              <tr><td>Age</td><td>which adults get a job interview</td><td></td><td></td></tr>
+              <tr><td>Typing speed</td><td>who to hire for typing records into a computer</td><td></td><td></td></tr>
+              <tr><td>High school attended</td><td>who to hire as a store manager</td><td></td><td></td></tr>
+            </tbody>
+          </table>
+
+          <ul>
+            <li>Age appears twice. Use those two rows to explain why "Is age a biased variable?" can't be answered with yes or no.</li>
+            <li>Explain how the high school someone attended could be a <b>proxy</b> for something else.</li>
+          </ul>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Checkpoint -->
+        <section id="checkpoint">
+          <h2>Checkpoint</h2>
+
+          <p>Task 1 prints exactly this.</p>
+
+          <Code
+            code={Output1}
+            frame="terminal"
+            lang="txt"
+            showLineNumbers={false}
+            title="Task 1"
+          />
+
+          <p class="mt-4">Task 3 prints exactly this.</p>
+
+          <Code
+            code={Output3}
+            frame="terminal"
+            lang="txt"
+            showLineNumbers={false}
+            title="Task 3"
+          />
+
+          <p class="mt-4">Check that you can answer these without looking back.</p>
+
+          <ul>
+            <li>What are the two sources of bias in computing innovations?</li>
+            <li>Can a program without errors be biased?</li>
+            <li>At which stages of development can bias enter?</li>
+          </ul>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Reflection -->
+        <section id="reflection">
+          <h2>Reflection</h2>
+
+          <p>Answer these before submitting your work.</p>
+
+          <ol>
+            <li>
+              In Task 1, the gap between applicants A and B grew. Use their prior
+              pay to explain why adding 10% made the gap larger.
+            </li>
+            <li>
+              In Activity 2.18, collecting more data didn't remove bias. Explain why
+              adding a thousand more applicants to the Task 1 program wouldn't remove
+              its bias either.
+            </li>
+            <li>
+              The exam says programmers should take action to reduce bias. Describe one
+              action you could take while planning a program, before writing any code.
+            </li>
+          </ol>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Submit -->
+        <section id="submit">
+          <h2>Submit</h2>
+
+          <p>
+            Submit your <b class="text-sn-theme">3-13-offers</b> program from Task 3,
+            your written answers and your reflection.
+          </p>
+
+          <h1
+            class="text-center mt-5 text-sn-theme border border-primary slow-flash"
+          >
+            Activity Complete
+          </h1>
+        </section>
+      </div>
+    </div>
+  </div>
+</Layout>
