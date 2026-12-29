@@ -1,0 +1,323 @@
+---
+import Divider from "../../../../components/ui/Divider.astro";
+import Layout from "../../../../layouts/Layout.astro";
+import { Code } from "astro-expressive-code/components";
+
+//#region CodeSnippets
+const Method = `int DaysAtGoal(int[] log, int target)
+{
+    int count = 0;
+
+    for (int i = 0; i < log.Length; i++)
+    {
+        if (log[i] >= target)
+        {
+            count = count + 1;
+        }
+    }
+
+    return count;
+}`;
+
+const FiveAnswers = `A  WR1
+   "The user is a runner. The design uses an array to
+   store the steps."
+
+B  WR2(a)
+   "The first loop runs 7 times because the array has
+   7 elements."
+
+C  WR2(b)
+   "Change  >=  to  >  and the procedure returns the
+   wrong count, so it is a run-time error."
+
+D  WR2(b)
+   "Change  return count  to  return counts. There is
+   no variable named counts, so it is a run-time error."
+
+E  WR2(c)
+   "Set count to 0. Go through steps and call isEqual on
+   each element with the target. When isEqual returns
+   true, add 1 to count, stop, and return count."`;
+
+const NewPrompts = `WR1     Identify an invalid or unexpected input to your
+        program and describe what the program does after
+        it receives that input (or explain why your
+        program cannot receive unexpected input).
+
+WR2(a)  Identify the condition in the first if statement
+        in your Procedure section. Give a specific value
+        that makes it true, and explain why it does.
+
+WR2(b)  Describe a change to your procedure that would
+        cause a logic error. Describe how the behavior of
+        the procedure would change.
+
+WR2(c)  Another programmer adds several elements to the
+        end of your list. Explain how the code that uses
+        the list would need to change, or why it would
+        not.`;
+//#endregion
+---
+
+<Layout>
+  <div class="container my-4">
+    <div class="row justify-content-center">
+      <div class="col-sm-12 col-md-10">
+        <a href="/courses/ap-csp/" class="btn btn-sm btn-outline-light mb-3">
+          <i class="si-arrow-left"></i> Back
+        </a>
+
+        <h1>Activity 4.4: Marking the Written Responses</h1>
+        <Divider variant="8" classes="mb-5" />
+
+        <!-- Brief -->
+        <section id="brief">
+          <h2>Mark Your Responses with a Rubric</h2>
+
+          <p>
+            In May, a trained reader scores your written responses with a rubric: a list
+            of what each response must include to earn its point. Today you use a rubric
+            on your own responses from Activity 4.3, then on a partner's.
+          </p>
+
+          <p>
+            Marking shows you which parts you tend to leave out, so you can check for
+            them before you finish on exam day.
+          </p>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- The rubric -->
+        <section id="rubric">
+          <h2>The Rubric for the Practice Set</h2>
+
+          <p>
+            This rubric matches the four prompts in Activity 4.3. Each row is worth 1
+            point or 0. A response has to include <b>everything</b> in its row.
+          </p>
+
+          <div class="table-responsive">
+            <table class="table table-dark table-striped align-middle">
+              <thead>
+                <tr><th>Response</th><th>To earn the point, the response</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><b>WR1</b><br />Program Design, Function, and Purpose</td>
+                  <td>
+                    <ul class="mb-0">
+                      <li>identifies an expected user of the program</li>
+                      <li><b>and</b> describes one way the design meets that user's needs</li>
+                    </ul>
+                  </td>
+                </tr>
+                <tr>
+                  <td><b>WR2(a)</b><br />Algorithm Development</td>
+                  <td>
+                    <ul class="mb-0">
+                      <li>gives the number of times the body of the first loop runs</li>
+                      <li><b>and</b> describes a condition or error that would make that loop infinite (or a change that would make it loop forever if no existing condition does)</li>
+                    </ul>
+                  </td>
+                </tr>
+                <tr>
+                  <td><b>WR2(b)</b><br />Errors and Testing</td>
+                  <td>
+                    <ul class="mb-0">
+                      <li>describes a change to the procedure that causes a run-time error</li>
+                      <li><b>and</b> explains why the change causes a run-time error</li>
+                    </ul>
+                  </td>
+                </tr>
+                <tr>
+                  <td><b>WR2(c)</b><br />Data and Procedural Abstraction</td>
+                  <td>
+                    Explains an algorithm, in enough detail to code from, that:
+                    <ul class="mb-0">
+                      <li>goes through every element of the list</li>
+                      <li><b>and</b> calls <code>isEqual</code> on each element</li>
+                      <li><b>and</b> keeps a running count</li>
+                      <li><b>and</b> stores, returns, or displays the count</li>
+                    </ul>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>
+            <b class="text-sn-theme">This rubric only fits these four prompts.</b> The
+            categories stay the same each year, but the questions change, and the rubric
+            changes with them. On exam day, make your own checklist from the parts of the
+            prompt you are given.
+          </p>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- How to mark -->
+        <section id="how">
+          <h2>How to Mark a Response</h2>
+
+          <ol>
+            <li>Read one row of the rubric.</li>
+            <li>Underline the words in the response that meet the first requirement.</li>
+            <li>Do the same for each of the other requirements in that row.</li>
+            <li>Check what you underlined against the code. A statement that is wrong about the code doesn't count.</li>
+            <li>If every requirement has something correct underlined, the response earns 1. If not, it earns 0.</li>
+          </ol>
+
+          <p>
+            Mark only what is written. If you find yourself thinking &quot;they
+            probably meant&hellip;&quot;, that requirement isn't met. A reader can't ask
+            you what you meant.
+          </p>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Practice marking -->
+        <section id="examples">
+          <h2>Five Answers That Earn 0</h2>
+
+          <p>
+            These answers are about <code>DaysAtGoal</code>, the practice procedure from
+            Activities 4.1 and 4.2. It is called with <code>steps</code>, an array of 7
+            step counts.
+          </p>
+
+          <Code code={Method} frame="code" lang="csharp" title="Procedure (i)" class="mb-4" />
+
+          <p>
+            Find the problem in each answer before you open the explanations.
+          </p>
+
+          <Code code={FiveAnswers} frame="code" lang="txt" title="Answers to the Practice Set" showLineNumbers={false} class="mb-4" />
+
+          <details>
+            <summary>Show why each answer earns 0</summary>
+            <ul class="mt-3">
+              <li>
+                <b>A</b> names a user and a part of the design, but doesn't say what the
+                runner needs or how the array helps.
+              </li>
+              <li>
+                <b>B</b> gives the correct count and leaves out the infinite loop.
+              </li>
+              <li>
+                <b>C</b> describes a logic error. The program still runs to the end, so
+                nothing stops it at run time.
+              </li>
+              <li>
+                <b>D</b> describes a compile error. C# finds the unknown name before the
+                program starts, so the program never runs.
+              </li>
+              <li>
+                <b>E</b> stops at the first match. It doesn't check every element, so its
+                count can never be more than 1.
+              </li>
+            </ul>
+          </details>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Mark -->
+        <section id="mark">
+          <h2>Mark the Practice Set</h2>
+
+          <h3>Task 1: Mark Your Own Responses</h3>
+          <ul>
+            <li>Take out your four responses from Activity 4.3 and your Project Reference.</li>
+            <li>Mark each response with the steps above, recording your scores and notes on a separate sheet so your copy stays clean for your partner.</li>
+            <li>For every 0, write one sentence that says what is missing or wrong.</li>
+          </ul>
+
+          <hr class="my-4" />
+
+          <h3>Task 2: Mark a Partner's Responses</h3>
+          <ul>
+            <li>Swap clean copies of your responses and Project References. Keep your own scores hidden until both of you finish.</li>
+            <li>Mark your partner's four responses with the same rubric.</li>
+            <li>
+              Compare the two sets of marks. Where they are different, find the exact
+              words in the response that decide it.
+            </li>
+          </ul>
+
+          <p>
+            Your partner's marks are useful because your partner doesn't know what you
+            meant to write. A reader in May won't know either.
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>Task 3: Rewrite One Response</h3>
+          <ul>
+            <li>Choose a response that earned 0. If all four earned 1, choose the one that was hardest to mark.</li>
+            <li>Rewrite it so that every requirement in its row is met.</li>
+            <li>Ask your partner to mark the new version.</li>
+          </ul>
+
+          <p>
+            For 2(b), describe one change and explain it well. In the 2025 scoring
+            guidelines, a response that gave several changes had to explain every one
+            of them correctly.
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>Task 4: Make a Checklist for a New Prompt</h3>
+
+          <p>
+            These prompts are like the ones on the 2025 exam. The categories are the
+            same as in your practice set, but the rubric above doesn't fit them.
+          </p>
+
+          <Code code={NewPrompts} frame="code" lang="txt" title="2025-Style Questions" showLineNumbers={false} class="mb-4" />
+
+          <ol>
+            <li>Choose the prompt you feel least sure about.</li>
+            <li>Write a checklist with one line for each thing it asks for.</li>
+            <li>Answer the prompt about your own program.</li>
+            <li>Swap with your partner and mark each other's answers with your checklists.</li>
+          </ol>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Checkpoint -->
+        <section id="checkpoint">
+          <h2>Checkpoint</h2>
+
+          <ul>
+            <li>What score does a response get if it meets one of its two requirements?</li>
+            <li>Why is a misspelled variable name not a run-time error in C#?</li>
+            <li>Why can't you use today's rubric on every 2(b) question?</li>
+            <li>What will you do on exam day to make sure you answered every part of a prompt?</li>
+          </ul>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Submit -->
+        <section id="submit">
+          <h2>Submit</h2>
+
+          <p>
+            Your four responses with your marks and your partner's marks, your rewritten
+            response with its new mark, and your Task 4 checklist and answer.
+          </p>
+
+          <h1
+            class="text-center mt-5 text-sn-theme border border-primary slow-flash"
+          >
+            Activity Complete
+          </h1>
+        </section>
+      </div>
+    </div>
+  </div>
+</Layout>

@@ -1,0 +1,596 @@
+---
+import Presentation from "../../../../components/Presentation.astro";
+import Divider from "../../../../components/ui/Divider.astro";
+import Layout from "../../../../layouts/Layout.astro";
+import { Code } from "astro-expressive-code/components";
+
+//#region CodeSnippets
+const Program = `int[] steps = { 8200, 4500, 8000, 8200, 3000, 12500, 7600 };
+
+Console.Write("Daily step goal: ");
+int goal = int.Parse(Console.ReadLine());
+
+int hit = DaysAtGoal(steps, goal);
+Console.WriteLine($"You hit your goal on {hit} of {steps.Length} days.");
+
+int DaysAtGoal(int[] log, int target)
+{
+    int count = 0;
+
+    for (int i = 0; i < log.Length; i++)
+    {
+        if (log[i] >= target)
+        {
+            count = count + 1;
+        }
+    }
+
+    return count;
+}`;
+
+const ProgramOut = `Daily step goal: 8000
+You hit your goal on 4 of 7 days.`;
+
+const Method = `int DaysAtGoal(int[] log, int target)
+{
+    int count = 0;
+
+    for (int i = 0; i < log.Length; i++)
+    {
+        if (log[i] >= target)
+        {
+            count = count + 1;
+        }
+    }
+
+    return count;
+}`;
+
+const MethodRunTime = Method.replace("i < log.Length", "i <= log.Length");
+const MethodLogic = Method.replace(">= target", "> target");
+
+const StepsLine = `int[] steps = { 8200, 4500, 8000, 8200, 3000, 12500, 7600 };`;
+
+const RunTimeOut = `Unhandled exception. System.IndexOutOfRangeException:
+Index was outside the bounds of the array.`;
+
+const LogicOut = `Daily step goal: 8000
+You hit your goal on 3 of 7 days.`;
+
+const Categories = `WR1     Program Design, Function, and Purpose
+
+WR2(a)  Algorithm Development
+
+WR2(b)  Errors and Testing
+
+WR2(c)  Data and Procedural Abstraction`;
+
+const ErrorKinds = `COMPILE ERROR     the program does not build,
+                  so it never runs
+
+RUN-TIME ERROR    the program stops while running
+
+LOGIC ERROR       the program runs but behaves wrong
+                  (usually finishing with a wrong answer;
+                  some rubrics also accept a crash when
+                  it makes the output or behavior wrong)`;
+
+const PromptA = `WRITTEN RESPONSE 2(a): Algorithm Development
+
+  Find the first iteration statement (loop) in the
+  Procedure section of your Project Reference.
+
+  Identify the number of times its body will execute.
+
+  AND describe a condition or error that would cause
+  it to be an infinite loop (or a change that would
+  make it loop forever if no existing condition does).`;
+
+const WorkedA = `The first loop in my procedure is
+for (int i = 0; i < log.Length; i++). The body runs once
+for each element of log. In my program log is the steps
+array, which has 7 elements, so the body runs 7 times.
+
+If i++ were deleted, i would stay at 0. The condition
+i < log.Length would always be true, so the loop would
+never end.`;
+
+const PromptAIf = `2025-STYLE QUESTION: 2(a)
+
+  Find the first if statement in the Procedure section
+  of your Project Reference.
+
+  Identify its condition (its Boolean expression).
+  Give a specific value that makes the condition true.
+  Explain why that value makes it true.`;
+
+const WorkedAIf = `The condition is log[i] >= target. If target is 8000, a
+log[i] value of 8200 makes the condition true, because
+8200 is greater than 8000.`;
+
+const PromptB = `WRITTEN RESPONSE 2(b): Errors and Testing
+
+  Find the procedure in part (i) of the Procedure
+  section of your Project Reference.
+
+  Describe a change to the procedure that will result
+  in a RUN-TIME error.
+
+  AND explain why the change will result in a
+  run-time error.`;
+
+const WorkedB = `In DaysAtGoal, change the loop condition from
+i < log.Length to i <= log.Length.
+
+The array has 7 elements, at indexes 0 to 6. The loop
+would now run one extra time, with i equal to 7. The
+program would try to read log[7], which does not exist,
+so it would stop with an IndexOutOfRangeException while
+it was running.`;
+
+const PromptBLogic = `2025-STYLE QUESTION: 2(b)
+
+  Describe a change another programmer could make to
+  the procedure that would cause a LOGIC error.
+
+  Describe how the behavior of the procedure would
+  change because of that error.`;
+
+const WorkedBLogic = `In DaysAtGoal, change log[i] >= target to
+log[i] > target.
+
+The procedure would no longer count days that match the
+goal exactly. With a goal of 8000, the day with 8000
+steps would be left out, so the procedure would return 3
+instead of 4. The program would still run to the end.`;
+//#endregion
+---
+
+<Layout>
+  <div class="container my-4">
+    <div class="row justify-content-center">
+      <div class="col-sm-12 col-md-10">
+        <a href="/courses/ap-csp/" class="btn btn-sm btn-outline-light mb-3">
+          <i class="si-arrow-left"></i> Back
+        </a>
+
+        <h1>Activity 4.1: Written Responses 2(a) and 2(b)</h1>
+        <Divider variant="8" classes="mb-5" />
+
+        <!-- Brief -->
+        <section id="brief">
+          <h2>Two of Your Six Create Task Points</h2>
+
+          <p>
+            In May you answer four written-response prompts about your own
+            program in 60 minutes. You will have your Project Reference in front
+            of you, but not your full program. Each prompt is worth one of the
+            six Create task points.
+          </p>
+
+          <p>
+            This activity covers two of them. <b>Written Response 2(a)</b> is about
+            an algorithm in your procedure, and <b>Written Response 2(b)</b> is
+            about errors and testing. The exam says <b>procedure</b> for what C#
+            calls a method, and <b>list</b> for what you built as an array.
+          </p>
+
+          <p>
+            You practiced both on somebody else's code in{" "}
+            <a href="/courses/ap-csp/unit-3/wr-loop">The Loop</a> and{" "}
+            <a href="/courses/ap-csp/unit-3/wr-runtime">The Run-Time Error</a>. Here
+            you read worked answers first, then write answers about your own code.
+          </p>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Launch -->
+        <section id="launch">
+          <Presentation>
+            <section>
+              <h2>Activity 4.1</h2>
+              <h3 class="text-sn-theme">Written Responses 2(a) and 2(b)</h3>
+            </section>
+
+            <section>
+              <h2>Key Concepts</h2>
+              <p>Same Categories, Different Questions</p>
+              <p>Loops and Conditions in Your Procedure</p>
+              <p>Compile, Run-Time, and Logic Errors</p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>The Questions Change Every Year</h2>
+              <p>
+                There are always four written responses, and each one always covers
+                the same <b>category</b>.
+              </p>
+              <Code code={Categories} frame="code" lang="txt" title="The four categories" showLineNumbers={false} />
+            </section>
+
+            <section data-auto-animate>
+              <h2>The Questions Change Every Year</h2>
+              <p>
+                The <b>question inside each category</b> is different from year to
+                year. The College Board's sample for 2(a) asks about a loop. The 2025
+                exam asked about an <code>if</code> statement.
+              </p>
+              <p class="fragment">
+                So a memorized answer may not fit your question. Read the prompt
+                first, then look at your code.
+              </p>
+            </section>
+
+            <section>
+              <h2>Answer Every Part</h2>
+              <p>
+                Each prompt asks for more than one thing. The sample for 2(a) asks
+                for a number <b>and</b> a cause of an infinite loop.
+              </p>
+              <p class="fragment">
+                Each response earns 1 point or 0. A correct number with no
+                infinite-loop answer earns 0.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>A Procedure to Practice On</h2>
+              <p>
+                A made-up step tracker stores one week of step counts in an array.
+                The user types a daily goal, and <code>DaysAtGoal</code> counts the
+                days that reached it.
+              </p>
+              <Code code={StepsLine} frame="code" lang="csharp" title="The array" showLineNumbers={false} />
+            </section>
+
+            <section data-auto-animate>
+              <h2>A Procedure to Practice On</h2>
+              <Code code={Method} frame="code" lang="csharp" title="Procedure (i)" showLineNumbers={false} />
+              <p class="fragment">With a goal of 8000, it returns <b>4</b>.</p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Sample 2(a): The First Loop</h2>
+              <p><b>How many times does the loop body run</b> for the 7 step counts?</p>
+              <Code code={Method} frame="code" lang="csharp" title="Procedure (i)" showLineNumbers={false} mark={{ range: "5" }} />
+            </section>
+
+            <section data-auto-animate>
+              <h2>Sample 2(a): The First Loop</h2>
+              <p>
+                <b>7 times.</b> The body runs once for each element, whether or not
+                the <code>if</code> inside it is true.
+              </p>
+              <p class="fragment">
+                The second part asks what would make the loop infinite. Deleting{" "}
+                <code>i++</code> does. <code>i</code> stays at 0, so{" "}
+                <code>i &lt; log.Length</code> is always true.
+              </p>
+            </section>
+
+            <section>
+              <h2>A Broken Loop Isn't Always Infinite</h2>
+              <p>
+                Someone changes <code>i++</code> to <code>i--</code>. Does this loop
+                run forever?
+              </p>
+              <p class="fragment">
+                <b>No.</b> On the second pass <code>i</code> is -1. The program tries
+                to read <code>log[-1]</code> and stops with a run-time error.
+              </p>
+              <p class="fragment">
+                Check that the condition stays true <b>and</b> that nothing in the
+                body stops the program.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>2025-Style 2(a): The First If Statement</h2>
+              <p>
+                The 2025 exam asked for the condition in the first{" "}
+                <code>if</code> statement. The exam calls a condition a{" "}
+                <b>Boolean expression</b>.
+              </p>
+              <p class="fragment">
+                One version asked for a value that makes it <b>true</b>. Another
+                version asked for a value that makes it <b>false</b>.
+              </p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>2025-Style 2(a): The First If Statement</h2>
+              <p>
+                The condition is <code>log[i] &gt;= target</code>, and{" "}
+                <code>target</code> is 8000. Name a value of <code>log[i]</code> that
+                makes it true, and one that makes it false.
+              </p>
+              <p class="fragment"><b>8200</b> makes it true, because 8200 is greater than 8000.</p>
+              <p class="fragment"><b>4500</b> makes it false, because 4500 is less than 8000.</p>
+              <p class="fragment">8000 makes it true, because <code>&gt;=</code> includes equal values.</p>
+            </section>
+
+            <section>
+              <h2>Three Kinds of Error</h2>
+              <Code code={ErrorKinds} frame="code" lang="txt" title="When each one shows up" showLineNumbers={false} />
+              <p class="fragment">
+                The College Board's sample for 2(b) asks for a run-time error. The
+                2025 exam asked for a logic error. <b>Check which one your prompt
+                names.</b>
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Causing a Run-Time Error</h2>
+              <p>The loop condition now uses <code>&lt;=</code>. What happens when <code>i</code> reaches 7?</p>
+              <Code code={MethodRunTime} frame="code" lang="csharp" title="One change" showLineNumbers={false} mark={{ range: "5" }} />
+            </section>
+
+            <section data-auto-animate>
+              <h2>Causing a Run-Time Error</h2>
+              <p>
+                The array has 7 elements, at indexes 0 to 6. The program tries to read{" "}
+                <code>log[7]</code>, which doesn't exist.
+              </p>
+              <div class="fragment">
+                <Code code={RunTimeOut} frame="terminal" lang="txt" title="Terminal" showLineNumbers={false} />
+                <p>The program builds and starts. Then it stops partway through.</p>
+              </div>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Causing a Logic Error</h2>
+              <p>Now <code>&gt;=</code> is <code>&gt;</code>. What does it return for a goal of 8000?</p>
+              <Code code={MethodLogic} frame="code" lang="csharp" title="One change" showLineNumbers={false} mark={{ range: "7" }} />
+            </section>
+
+            <section data-auto-animate>
+              <h2>Causing a Logic Error</h2>
+              <p>
+                It returns <b>3</b> instead of 4. The day with exactly 8000 steps is no
+                longer counted.
+              </p>
+              <div class="fragment">
+                <Code code={LogicOut} frame="terminal" lang="txt" title="Terminal" showLineNumbers={false} />
+                <p>The program runs to the end and prints a wrong answer.</p>
+              </div>
+            </section>
+
+            <section>
+              <h2>A Misspelled Variable Name</h2>
+              <p>
+                Someone changes <code>return count;</code> to{" "}
+                <code>return counts;</code>. Which kind of error is that?
+              </p>
+              <p class="fragment">
+                A <b>compile error</b>. No variable is named <code>counts</code>, so
+                the program doesn't build and never runs.
+              </p>
+              <p class="fragment">
+                It can't be your answer to a run-time error question, because a
+                run-time error happens while the program is running.
+              </p>
+            </section>
+
+            <section>
+              <h2>Today's Objectives</h2>
+              <ul>
+                <li>Stating how many times the first loop in your procedure runs, and what would make it infinite</li>
+                <li>Naming the condition in your first <code>if</code>, with values that make it true and false</li>
+                <li>Describing a change that causes a run-time error, and why</li>
+                <li>Describing a change that causes a logic error, and its effect</li>
+              </ul>
+            </section>
+
+            <section>
+              <h2>Key Terms</h2>
+              <div class="text-start">
+                <dl>
+                  <dt>Infinite loop</dt>
+                  <dd>A loop that never ends because its condition never becomes false.</dd>
+                  <dt>Boolean expression</dt>
+                  <dd>An expression that is either true or false, such as the condition in an if statement.</dd>
+                  <dt>Run-time error</dt>
+                  <dd>A mistake that stops the program while it is running.</dd>
+                  <dt>Logic error</dt>
+                  <dd>A mistake that makes the program behave incorrectly or unexpectedly.</dd>
+                </dl>
+              </div>
+            </section>
+          </Presentation>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Program -->
+        <section id="program">
+          <h2>The Practice Program</h2>
+
+          <p>
+            All the worked answers on this page are about this made-up program. It
+            stores a week of step counts, asks for a daily goal, and counts the days
+            that reached the goal.
+          </p>
+
+          <Code code={Program} frame="code" lang="csharp" title="Step Goal" class="mb-4" />
+
+          <p>When the user types 8000:</p>
+          <Code code={ProgramOut} frame="terminal" lang="txt" title="Terminal" showLineNumbers={false} />
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Worked: WR2(a) -->
+        <section id="wr2a">
+          <h2>Worked Example: Written Response 2(a)</h2>
+
+          <h3>The Sample Question: A Loop</h3>
+
+          <Code code={PromptA} frame="code" lang="txt" title="Based on the College Board's Sample" showLineNumbers={false} class="mb-4" />
+
+          <p>This answer earns the point:</p>
+          <Code code={WorkedA} frame="code" lang="txt" title="Answer" showLineNumbers={false} />
+
+          <ul class="mt-3">
+            <li>It gives the number, 7, and says where the number comes from.</li>
+            <li>It names one specific change and explains why the loop would never end.</li>
+          </ul>
+
+          <p>
+            An answer that stops after &quot;7 times&quot; doesn't earn the point,
+            because the second part is missing.
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>A 2025-Style Question: An <code>if</code> Statement</h3>
+
+          <Code code={PromptAIf} frame="code" lang="txt" title="Same Category, Different Question" showLineNumbers={false} class="mb-4" />
+
+          <Code code={WorkedAIf} frame="code" lang="txt" title="Answer" showLineNumbers={false} />
+
+          <p class="mt-3">
+            This prompt has three parts: the condition, a value, and a reason. Another
+            version of the 2025 exam asked for a value that makes the condition{" "}
+            <b>false</b>. For this program, 4500 works, because 4500 is less than
+            8000.
+          </p>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Worked: WR2(b) -->
+        <section id="wr2b">
+          <h2>Worked Example: Written Response 2(b)</h2>
+
+          <Code code={ErrorKinds} frame="code" lang="txt" title="Three Kinds of Error" showLineNumbers={false} class="mb-4" />
+
+          <h3>The Sample Question: A Run-Time Error</h3>
+
+          <Code code={PromptB} frame="code" lang="txt" title="Based on the College Board's Sample" showLineNumbers={false} class="mb-4" />
+
+          <p>This answer earns the point:</p>
+          <Code code={WorkedB} frame="code" lang="txt" title="Answer" showLineNumbers={false} />
+
+          <p class="mt-3">These two changes don't answer this question:</p>
+          <ul>
+            <li>
+              Changing <code>return count;</code> to <code>return counts;</code> is a{" "}
+              <b>compile error</b>. C# checks variable names before the program starts,
+              so this program never runs.
+            </li>
+            <li>
+              Changing <code>&gt;=</code> to <code>&gt;</code> is a <b>logic error</b>.
+              The program runs to the end and prints the wrong number.
+            </li>
+          </ul>
+
+          <hr class="my-4" />
+
+          <h3>A 2025-Style Question: A Logic Error</h3>
+
+          <Code code={PromptBLogic} frame="code" lang="txt" title="Same Category, Different Question" showLineNumbers={false} class="mb-4" />
+
+          <Code code={WorkedBLogic} frame="code" lang="txt" title="Answer" showLineNumbers={false} />
+
+          <p class="mt-3">
+            The change from <code>&gt;=</code> to <code>&gt;</code> is a good answer
+            here, and it was a wrong answer to the sample question. Before you write,
+            find two things in the prompt: <b>which kind of error</b> it asks for, and{" "}
+            <b>which code segment</b> the change has to be in. One version of the 2025
+            exam asked for a change to the List (ii) segment instead of the procedure.
+          </p>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Apply -->
+        <section id="apply">
+          <h2>Your Own Program</h2>
+
+          <p>
+            Open your Project Reference and close your program. Answer in full
+            sentences, using the names from your own code.
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>Task 1: Your 2(a) Answers</h3>
+          <ol>
+            <li>
+              <b>The sample question.</b> Copy the header of the first loop in your
+              Procedure section. Say how many times its body runs, then describe a
+              change that would make it infinite and explain why it would never end. If
+              the count depends on an array, say so and give an example: &quot;once for
+              each element of <code>steps</code>, which is 7 times.&quot;
+            </li>
+            <li>
+              <b>The 2025-style question.</b> Copy the condition of the first{" "}
+              <code>if</code> in your Procedure section. Give one value that makes it
+              true and one that makes it false, with a reason for each.
+            </li>
+          </ol>
+
+          <hr class="my-4" />
+
+          <h3>Task 2: Your 2(b) Answers</h3>
+          <ol>
+            <li>
+              <b>The sample question.</b> Describe a change to your procedure that
+              causes a run-time error. Explain what the program would try to do that it
+              can't.
+            </li>
+            <li>
+              <b>The 2025-style question.</b> Describe a change to your procedure that
+              causes a logic error. Say what the procedure would do differently.
+            </li>
+          </ol>
+
+          <p>
+            Check your run-time error with two questions. Would the program still
+            build? Would it stop while it was running? Both answers must be yes.
+          </p>
+
+          <p>
+            <b class="text-sn-theme">If your Procedure section has no loop or no{" "}
+            <code>if</code>, tell your teacher today.</b> You can't change a Project
+            Reference that was submitted as final, so you need to work out what you can
+            write about.
+          </p>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Checkpoint -->
+        <section id="checkpoint">
+          <h2>Checkpoint</h2>
+
+          <ul>
+            <li>What are the two parts of the sample 2(a) question?</li>
+            <li>Why doesn't changing <code>i++</code> to <code>i--</code> make the practice loop infinite?</li>
+            <li>In C#, why is a misspelled variable name not a run-time error?</li>
+            <li>What two things should you find in a 2(b) prompt before you start writing?</li>
+          </ul>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Submit -->
+        <section id="submit">
+          <h2>Submit</h2>
+
+          <p>
+            Your two 2(a) answers and two 2(b) answers, in full sentences, about your
+            own program.
+          </p>
+
+          <h1
+            class="text-center mt-5 text-sn-theme border border-primary slow-flash"
+          >
+            Activity Complete
+          </h1>
+        </section>
+      </div>
+    </div>
+  </div>
+</Layout>

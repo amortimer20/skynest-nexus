@@ -1,0 +1,260 @@
+---
+import Presentation from "../../../../components/Presentation.astro";
+import Divider from "../../../../components/ui/Divider.astro";
+import Layout from "../../../../layouts/Layout.astro";
+import { Code } from "astro-expressive-code/components";
+
+//#region CodeSnippets
+const FirstItem = `names ← ["Kai", "Liv", "Sam"]
+DISPLAY(names[1])`;
+
+const Scores = `int[] scores = { 6, 4, 9 };
+int total = 0;
+
+for (int i = 0; i < scores.Length; i++)
+{
+    total += scores[i];
+}
+
+Console.WriteLine(total);`;
+
+const Sum = `scores ← [6, 4, 9]
+total ← 0
+i ← 1
+
+REPEAT LENGTH(scores) TIMES
+{
+    total ← total + scores[i]
+    i ← i + 1
+}
+
+DISPLAY(total)`;
+
+const Countdown = `time ← 11
+REPEAT UNTIL(time ≤ 2)
+{
+    DISPLAY(time)
+    time ← time - 3
+}`;
+
+const Shared = `int[] a = { 8, 3 };
+int[] b = a;
+b[0] = 5;
+Console.WriteLine(a[0]);`;
+
+const Copied = `aList ← [8, 3]
+bList ← aList
+bList[1] ← 5
+DISPLAY(aList[1])`;
+
+const Robot = `ROTATE_LEFT()
+MOVE_FORWARD()
+ROTATE_RIGHT()
+MOVE_FORWARD()
+MOVE_FORWARD()
+ROTATE_LEFT()`;
+//#endregion
+---
+
+<Layout>
+  <div class="container my-4">
+    <div class="row justify-content-center">
+      <div class="col-sm-12 col-md-10">
+        <a
+          href="/courses/ap-csp/"
+          class="btn btn-sm btn-outline-light mb-3"
+        >
+          <i class="si-arrow-left"></i> Back
+        </a>
+
+        <h1>Activity 4.5: The Reference Sheet Under Time</h1>
+        <Divider variant="8" classes="mb-5" />
+
+        <section id="launch">
+          <Presentation>
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>List Positions</h2>
+              <p>In C#, <code>names[1]</code> gives you the second name.</p>
+              <p class="fragment">Find the first index under List Operations on the Exam Reference Sheet.</p>
+            </section>
+            <section data-auto-animate>
+              <h2>List Positions</h2>
+              <Code code={FirstItem} lang="txt" frame="code" title="Exam notation" showLineNumbers={false} />
+              <p>Which name does this display?</p>
+              <p class="fragment">Kai. The first index is 1, so Liv is at index 2.</p>
+            </section>
+          </Presentation>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <section id="reference">
+          <h2>Eight Rules for Reading Exam Notation</h2>
+          <p>
+            Open the{" "}
+            <a href="https://apcentral.collegeboard.org/media/pdf/ap-computer-science-principles-exam-reference-sheet.pdf">AP CSP Exam Reference Sheet</a>.
+            Keep it open for the drills. When a line looks familiar, check
+            whether it works the same way in C#.
+          </p>
+          <ol>
+            <li>
+              The first name is <code>names[0]</code> in a C# array and{" "}
+              <code>names[1]</code> on the sheet. On the sheet, an index below
+              1 or above the list length stops the program with an error.
+            </li>
+            <li>
+              On the sheet, <code>5 / 2</code> gives 2.5. In C#, both numbers
+              are integers, so division drops the fractional part and gives 2.
+            </li>
+            <li>
+              <code>aList ← bList</code> copies the list. In C#, after{" "}
+              <code>int[] b = a;</code> both names refer to the same array.
+            </li>
+            <li>
+              A C# <code>while</code> loop runs while its condition is true.{" "}
+              <code>REPEAT UNTIL(condition)</code> checks its condition before
+              each pass: it runs the body while the condition is false and stops
+              when the check is true.
+            </li>
+            <li>
+              The sheet has no indexed <code>for</code> loop. To visit each
+              value, use <code>FOR EACH item IN aList</code>. If you need the
+              position, start a counter at 1 and increase it yourself inside{" "}
+              <code>REPEAT n TIMES</code> or <code>REPEAT UNTIL</code>.
+            </li>
+            <li>
+              To translate C#'s <code>else if</code>, put a second{" "}
+              <code>IF</code> inside the <code>ELSE</code> block.
+            </li>
+            <li>
+              <code>RANDOM(a, b)</code> includes both endpoints. C#'s{" "}
+              <code>Random.Shared.Next(a, b)</code> excludes the upper limit,
+              so a six-sided die needs <code>Next(1, 7)</code>.
+            </li>
+            <li>
+              <code>ROTATE_LEFT()</code> and <code>ROTATE_RIGHT()</code> turn
+              the robot 90° in place relative to the way it faces. If it tries
+              to enter a blocked square or leave the grid, it stays where it
+              is and the program stops.
+            </li>
+          </ol>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <section id="drills">
+          <h2>Five Timed Drills</h2>
+          <p>
+            Give yourself two minutes per drill. Work on paper without running
+            the code. Open each check after you write your answer.
+          </p>
+
+          <h3>1. Translate a Loop</h3>
+          <p>
+            Rewrite this program in exam notation. Keep an index so you can
+            show which positions the loop visits. What total does it print?
+          </p>
+          <Code code={Scores} lang="csharp" frame="code" title="C#" />
+          <details class="mt-3">
+            <summary>Check the translation</summary>
+            <Code code={Sum} lang="txt" frame="code" title="Exam notation" class="my-3" />
+            <p>
+              The loop reads positions 1, 2 and 3. The running total goes
+              from 0 to 6 to 10 to 19. Both programs print 19.
+              The counter reaches 4 after the last read.
+            </p>
+          </details>
+
+          <hr class="my-4" />
+
+          <h3>2. Trace the Stop Condition</h3>
+          <p>Write each value displayed and the value of <code>time</code> when the loop stops.</p>
+          <Code code={Countdown} lang="txt" frame="code" title="Exam notation" />
+          <details class="mt-3">
+            <summary>Check the last pass</summary>
+            <p>
+              The output is <code>11 8 5</code>. Subtracting 3 from 5 leaves
+              2. The condition is now true, so the loop stops before it can
+              display 2.
+            </p>
+          </details>
+
+          <hr class="my-4" />
+
+          <h3>3. Trace an Assignment</h3>
+          <p>What does each program print? Draw the arrays or lists after the third line.</p>
+          <Code code={Shared} lang="csharp" frame="code" title="C#" class="mb-2" />
+          <Code code={Copied} lang="txt" frame="code" title="Exam notation" />
+          <details class="mt-3">
+            <summary>Check which values changed</summary>
+            <p>
+              C# prints 5. Both names refer to one array, now{" "}
+              <code>[5, 3]</code>. The exam program displays 8 because only{" "}
+              <code>bList</code> changed to <code>[5, 3]</code>. The original{" "}
+              <code>aList</code> still holds <code>[8, 3]</code>.
+            </p>
+          </details>
+
+          <hr class="my-4" />
+
+          <h3>4. Divide Before Multiplying</h3>
+          <p>
+            Work out <code>(9 / 2) * 2</code> in C# and in exam notation.
+            Write the value inside the parentheses first.
+          </p>
+          <details>
+            <summary>Check both calculations</summary>
+            <p>
+              C# integer division gives 4, so the result is 8. On the sheet,
+              the quotient is 4.5, so the result is 9.
+            </p>
+          </details>
+
+          <hr class="my-4" />
+
+          <h3>5. Track the Robot</h3>
+          <p>
+            Draw a 3 by 3 grid with every square open. Start in the center
+            facing down. Draw an arrow after each instruction. Where does the
+            robot stop, and which way does it face?
+          </p>
+          <Code code={Robot} lang="txt" frame="code" title="Exam notation" />
+          <details class="mt-3">
+            <summary>Check the route</summary>
+            <p>
+              The robot stops in the bottom right square facing down.
+              Turning left from down points it right. It moves right one
+              square, turns down and moves to the bottom row. Line 5 would
+              take it off the grid, so line 6 never runs.
+            </p>
+          </details>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <section id="checkpoint">
+          <h2>Timed Practice in AP Classroom</h2>
+          <p>
+            Complete the assigned timed practice set in AP Classroom. When
+            you review a missed question, find the first line where your
+            trace went wrong. Write the value you expected and the value the
+            sheet's rule gives you.
+          </p>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <section id="submit">
+          <h2>Submit</h2>
+          <p>
+            Turn in your five drills and any corrections from the practice
+            set. Which rule took you longest to find on the sheet?
+          </p>
+          <h1 class="text-center mt-5 text-sn-theme border border-primary slow-flash">
+            Activity Complete
+          </h1>
+        </section>
+      </div>
+    </div>
+  </div>
+</Layout>

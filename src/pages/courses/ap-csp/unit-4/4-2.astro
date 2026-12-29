@@ -1,0 +1,558 @@
+---
+import Presentation from "../../../../components/Presentation.astro";
+import Divider from "../../../../components/ui/Divider.astro";
+import Layout from "../../../../layouts/Layout.astro";
+import { Code } from "astro-expressive-code/components";
+
+//#region CodeSnippets
+const Program = `int[] steps = { 8200, 4500, 8000, 8200, 3000, 12500, 7600 };
+
+Console.Write("Daily step goal: ");
+int goal = int.Parse(Console.ReadLine());
+
+int hit = DaysAtGoal(steps, goal);
+Console.WriteLine($"You hit your goal on {hit} of {steps.Length} days.");
+
+int DaysAtGoal(int[] log, int target)
+{
+    int count = 0;
+
+    for (int i = 0; i < log.Length; i++)
+    {
+        if (log[i] >= target)
+        {
+            count = count + 1;
+        }
+    }
+
+    return count;
+}`;
+
+const ProgramOut = `Daily step goal: 8000
+You hit your goal on 4 of 7 days.`;
+
+const StepsLine = `int[] steps = { 8200, 4500, 8000, 8200, 3000, 12500, 7600 };`;
+
+const LoopHeader = `for (int i = 0; i < log.Length; i++)`;
+
+const InputLines = `Console.Write("Daily step goal: ");
+int goal = int.Parse(Console.ReadLine());`;
+
+const PromptC = `WRITTEN RESPONSE 2(c): Data and Procedural Abstraction
+
+  You are given the procedure  isEqual(value1, value2),
+  which returns true if the two values are equal and
+  false otherwise.
+
+  Using the list from your Project Reference, explain in
+  detailed steps an algorithm that counts the number of
+  elements equal to a certain value.
+
+  Your explanation must be detailed enough for someone
+  else to write the program code.`;
+
+const ChecklistC = `1  go through EVERY element of the list
+2  call isEqual on each element
+3  keep a running count
+4  produce the count: store it, return it,
+   or display it`;
+
+const WorkedC = `This algorithm uses my list, steps, and counts the
+elements equal to a value called target.
+
+  1. Create a variable named count and set it to 0.
+  2. Start at the first element of steps.
+  3. Call isEqual with the current element and target.
+  4. If isEqual returns true, add 1 to count.
+  5. Move to the next element. Repeat steps 3 and 4
+     until every element of steps has been checked.
+  6. Return count.`;
+
+const PromptCMore = `2025-STYLE QUESTION: 2(c), about your list
+
+  Another programmer adds several new elements to the
+  end of your list. Explain how the code that uses the
+  list would need to change, or explain why it would
+  not need to change.`;
+
+const WorkedCMore = `The code would not need to change. The loop in DaysAtGoal
+runs while i < log.Length, and log.Length is the number
+of elements in the array. If two days were added to
+steps, log.Length would be 9 instead of 7, so the loop
+would check all 9 days.`;
+
+const PromptCMethod = `2025-STYLE QUESTION: 2(c), about your procedure
+
+  Describe what your procedure does. Explain how having
+  that code in a procedure makes the program easier to
+  maintain than it would be without the procedure.`;
+
+const WorkedCMethod = `DaysAtGoal takes an array of step counts and a target. It
+returns the number of days that reached the target.
+
+Keeping that rule in a procedure separates it from input
+and output. If I want to change how a goal day is counted,
+I edit one method instead of hunting through the main
+program, and if I later call DaysAtGoal for a second week
+or a second user, one change updates every call.`;
+
+const PromptOne = `WRITTEN RESPONSE 1: Program Design, Function, and Purpose
+
+  Identify an expected user of your program.
+
+  AND describe one way your program's design meets that
+  user's needs.`;
+
+const WorkedOne = `An expected user is someone who is starting a daily
+walking habit and wants to know if they are keeping it up.
+
+The program lets this user type their own daily goal, then
+prints how many days of the week reached it, such as
+"4 of 7 days." The user can tell how the week went without
+comparing seven step counts to the goal themselves.`;
+
+const WeakOne = `A  "The user is anyone who wants to track steps. The
+    program tracks steps."
+
+B  "It is a helpful fitness app."
+
+C  "The user is a runner. The design uses a loop."`;
+
+const PromptOneInput = `2025-STYLE QUESTION: WR1, about input
+
+  Identify an invalid or unexpected input to your
+  program. Describe what the program does after it
+  receives that input.
+
+  If your program cannot receive an invalid or unexpected
+  input, explain why that is not possible.`;
+
+const WorkedOneInput = `An unexpected input is the words "eight thousand" typed
+for the daily step goal. The program uses int.Parse to
+turn the text into an integer. It cannot do that with
+words, so the program stops with a FormatException and
+never prints the number of days.`;
+
+const NegativeOut = `Daily step goal: -5
+You hit your goal on 7 of 7 days.`;
+
+const PromptOneOutput = `2025-STYLE QUESTION: WR1, about output
+
+  Identify one example of output from your program.
+  Explain how that output shows part of what your
+  program does.`;
+//#endregion
+---
+
+<Layout>
+  <div class="container my-4">
+    <div class="row justify-content-center">
+      <div class="col-sm-12 col-md-10">
+        <a href="/courses/ap-csp/" class="btn btn-sm btn-outline-light mb-3">
+          <i class="si-arrow-left"></i> Back
+        </a>
+
+        <h1>Activity 4.2: Written Responses 2(c) and 1</h1>
+        <Divider variant="8" classes="mb-5" />
+
+        <!-- Brief -->
+        <section id="brief">
+          <h2>The Other Two Written Responses</h2>
+
+          <p>
+            Activity 4.1 covered your algorithm and its errors. This activity covers
+            the other two prompts. <b>Written Response 2(c)</b> is about your list and
+            your procedure, and <b>Written Response 1</b> is about what your program
+            does and who it is for.
+          </p>
+
+          <p>
+            Each one is worth one point. As with 2(a) and 2(b), the category stays the
+            same and <b>the question changes from year to year</b>. You practice the
+            College Board's sample questions first, then questions like the ones on the
+            2025 exam.
+          </p>
+
+          <p>
+            You practiced the sample 2(c) question in{" "}
+            <a href="/courses/ap-csp/unit-3/wr-algorithm">The Algorithm</a>. Have that
+            answer nearby if you kept it. You can compare it with the one you write
+            today.
+          </p>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Launch -->
+        <section id="launch">
+          <Presentation>
+            <section>
+              <h2>Activity 4.2</h2>
+              <h3 class="text-sn-theme">Written Responses 2(c) and 1</h3>
+            </section>
+
+            <section>
+              <h2>Key Concepts</h2>
+              <p>Explaining an Algorithm in Detailed Steps</p>
+              <p>Explaining Why You Used a List and a Procedure</p>
+              <p>Users, Input, and Output</p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Sample 2(c): Count the Matches</h2>
+              <p>
+                The College Board's sample gives you <code>isEqual</code>, a procedure
+                that returns true when two values are equal. You explain an algorithm
+                that counts the elements of your list that equal a certain value.
+              </p>
+              <Code code={StepsLine} frame="code" lang="csharp" title="The practice program's list" showLineNumbers={false} />
+              <p class="fragment">If the value is 8200, the algorithm should produce <b>2</b>.</p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Sample 2(c): Count the Matches</h2>
+              <p>The explanation has to include four things:</p>
+              <Code code={ChecklistC} frame="code" lang="txt" title="What earns the point" showLineNumbers={false} />
+              <p class="fragment">
+                If one is missing, the response earns 0. This checklist is for this
+                question only.
+              </p>
+            </section>
+
+            <section>
+              <h2>Detailed Enough for Someone Else to Code</h2>
+              <p>
+                &quot;Go through the list and count how many match.&quot; What would
+                another programmer still have to work out?
+              </p>
+              <p class="fragment">
+                Where the count starts, how two values are compared, when to add 1, and
+                what happens to the count at the end.
+              </p>
+              <p class="fragment">
+                Write one step for each of those. You may use numbered steps, a
+                paragraph, or code.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>2025-Style 2(c): More Elements in the List</h2>
+              <p>
+                Another programmer adds several elements to the end of your list. Does
+                the code that uses the list have to change?
+              </p>
+              <Code code={LoopHeader} frame="code" lang="csharp" title="The practice program's loop" showLineNumbers={false} />
+            </section>
+
+            <section data-auto-animate>
+              <h2>2025-Style 2(c): More Elements in the List</h2>
+              <p>
+                <b>This loop doesn't have to change.</b> <code>log.Length</code> is the
+                number of elements in the array, so the loop checks the new ones too.
+              </p>
+              <p class="fragment">
+                If the condition were <code>i &lt; 7</code>, the loop would skip every
+                new element. The 7 would have to change.
+              </p>
+              <p class="fragment">Look at your own loop to find out which answer is true for you.</p>
+            </section>
+
+            <section>
+              <h2>2025-Style 2(c): Why Use a Procedure?</h2>
+              <p>
+                Another version asked what your procedure does, and how it makes the
+                program easier to <b>maintain</b>. To maintain a program is to fix it
+                and change it after it is written.
+              </p>
+              <p class="fragment">
+                With a procedure, you change the code in one place. Without one, you
+                find and change every copy.
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>Sample WR1: A User and a Need</h2>
+              <p>
+                The sample asks for an <b>expected user</b> and one way the design meets
+                that user's needs. What is wrong with this answer?
+              </p>
+              <p><i>&quot;The user is a runner. The design uses a loop.&quot;</i></p>
+            </section>
+
+            <section data-auto-animate>
+              <h2>Sample WR1: A User and a Need</h2>
+              <p>
+                It names a user, but it never says what a runner needs or how a loop
+                helps. The two parts aren't connected.
+              </p>
+              <p class="fragment">
+                Describe something the user can see or do. &quot;The program prints how
+                many days reached the goal, so they can tell how the week went.&quot;
+              </p>
+            </section>
+
+            <section data-auto-animate data-auto-animate-restart>
+              <h2>2025-Style WR1: Unexpected Input</h2>
+              <p>
+                One version of the 2025 exam asked for an invalid or unexpected input,
+                and what the program does with it. What happens here if the user types{" "}
+                <code>eight thousand</code>?
+              </p>
+              <Code code={InputLines} frame="code" lang="csharp" title="The practice program's input" showLineNumbers={false} />
+            </section>
+
+            <section data-auto-animate>
+              <h2>2025-Style WR1: Unexpected Input</h2>
+              <p>
+                <code>int.Parse</code> can't turn those words into an integer. The
+                program stops with a <code>FormatException</code>.
+              </p>
+              <p class="fragment">
+                Say what the program does. &quot;It doesn't work&quot; isn't enough
+                detail to earn the point.
+              </p>
+            </section>
+
+            <section>
+              <h2>Your Project Reference Doesn't Show Everything</h2>
+              <p>
+                It holds your procedure and your list. It may not show your input code,
+                your output, or who the program is for.
+              </p>
+              <p class="fragment">
+                Before the exam, know what your program asks for, what it does with bad
+                input, and one example of its output.
+              </p>
+            </section>
+
+            <section>
+              <h2>Today's Objectives</h2>
+              <ul>
+                <li>Explaining a counting algorithm in enough detail to code from</li>
+                <li>Explaining what happens to your code when the list grows</li>
+                <li>Connecting a design feature to a specific user's need</li>
+                <li>Describing how your program handles an unexpected input</li>
+              </ul>
+            </section>
+
+            <section>
+              <h2>Key Terms</h2>
+              <div class="text-start">
+                <dl>
+                  <dt>Data abstraction</dt>
+                  <dd>Using one name, such as an array's name, for a whole collection of data.</dd>
+                  <dt>Procedural abstraction</dt>
+                  <dd>Using a procedure by its name, without needing to know how its code works.</dd>
+                  <dt>Expected user</dt>
+                  <dd>A person the program was designed for.</dd>
+                  <dt>Invalid input</dt>
+                  <dd>Input the program was not written to accept.</dd>
+                </dl>
+              </div>
+            </section>
+          </Presentation>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Program -->
+        <section id="program">
+          <h2>The Practice Program</h2>
+
+          <p>This is the same made-up program as in Activity 4.1.</p>
+
+          <Code code={Program} frame="code" lang="csharp" title="Step Goal" class="mb-4" />
+
+          <p>When the user types 8000:</p>
+          <Code code={ProgramOut} frame="terminal" lang="txt" title="Terminal" showLineNumbers={false} />
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Worked: WR2(c) -->
+        <section id="wr2c">
+          <h2>Worked Example: Written Response 2(c)</h2>
+
+          <h3>The Sample Question: An Algorithm</h3>
+
+          <Code code={PromptC} frame="code" lang="txt" title="Based on the College Board's Sample" showLineNumbers={false} class="mb-4" />
+
+          <Code code={ChecklistC} frame="code" lang="txt" title="What Earns the Point on This Sample" showLineNumbers={false} class="mb-4" />
+
+          <p>This answer earns the point:</p>
+          <Code code={WorkedC} frame="code" lang="txt" title="Answer" showLineNumbers={false} />
+
+          <p class="mt-3">
+            Step 5 says <b>until every element has been checked</b>. Without those
+            words, a reader could think the algorithm stops at the first match.
+          </p>
+
+          <p>
+            This is a new algorithm that uses your list. It isn't a description of the
+            procedure you already wrote. <code>DaysAtGoal</code> counts values that are{" "}
+            <b>at least</b> the target, and this question asks for values{" "}
+            <b>equal</b> to one.
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>A 2025-Style Question: A Longer List</h3>
+
+          <Code code={PromptCMore} frame="code" lang="txt" title="Same Category, Different Question" showLineNumbers={false} class="mb-4" />
+          <Code code={WorkedCMore} frame="code" lang="txt" title="Answer" showLineNumbers={false} />
+
+          <p class="mt-3">
+            &quot;Nothing would change&quot; isn't enough. The answer has to give the
+            reason, which here is <code>log.Length</code>.
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>A 2025-Style Question: Your Procedure</h3>
+
+          <Code code={PromptCMethod} frame="code" lang="txt" title="Same Category, Different Question" showLineNumbers={false} class="mb-4" />
+          <Code code={WorkedCMethod} frame="code" lang="txt" title="Answer" showLineNumbers={false} />
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Worked: WR1 -->
+        <section id="wr1">
+          <h2>Worked Example: Written Response 1</h2>
+
+          <h3>The Sample Question: A User</h3>
+
+          <Code code={PromptOne} frame="code" lang="txt" title="Based on the College Board's Sample" showLineNumbers={false} class="mb-4" />
+
+          <p>This answer earns the point:</p>
+          <Code code={WorkedOne} frame="code" lang="txt" title="Answer" showLineNumbers={false} class="mb-4" />
+
+          <p>These answers are too weak to count on:</p>
+          <Code code={WeakOne} frame="code" lang="txt" title="Three Weak Answers" showLineNumbers={false} />
+
+          <ul class="mt-3">
+            <li><b>A</b> doesn't describe a particular user or a need, and it only repeats what the program is.</li>
+            <li><b>B</b> doesn't name a user or a part of the design.</li>
+            <li><b>C</b> names a user and a piece of code, but doesn't say how the loop helps a runner.</li>
+          </ul>
+
+          <hr class="my-4" />
+
+          <h3>A 2025-Style Question: Unexpected Input</h3>
+
+          <Code code={PromptOneInput} frame="code" lang="txt" title="Same Category, Different Question" showLineNumbers={false} class="mb-4" />
+          <Code code={WorkedOneInput} frame="code" lang="txt" title="Answer" showLineNumbers={false} class="mb-4" />
+
+          <p>
+            Unexpected input doesn't always stop a program. A goal of -5 makes no
+            sense, but it is an integer, so the program accepts it. Every step count is
+            greater than -5, so every day is counted:
+          </p>
+          <Code code={NegativeOut} frame="terminal" lang="txt" title="Terminal" showLineNumbers={false} />
+
+          <p class="mt-3">
+            Either example can earn the point, because each one says exactly what the
+            program does.
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>A 2025-Style Question: Output</h3>
+
+          <p>Another version of the 2025 exam asked about output. You answer this one yourself in Task 2.</p>
+          <Code code={PromptOneOutput} frame="code" lang="txt" title="Same Category, Different Question" showLineNumbers={false} />
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Apply -->
+        <section id="apply">
+          <h2>Your Own Program</h2>
+
+          <p>
+            Use your Project Reference and keep your program closed. Answer in full
+            sentences, using the names from your own code.
+          </p>
+
+          <hr class="my-4" />
+
+          <h3>Task 1: Your 2(c) Answers</h3>
+          <ol>
+            <li>
+              <b>The sample question.</b> Name your list, choose a value it could hold,
+              and explain the counting algorithm in numbered steps. Check your steps
+              against the four-item checklist.
+            </li>
+            <li>
+              <b>The longer-list question.</b> Find the code that uses your list. Decide
+              if it would need to change, and give the reason.
+            </li>
+            <li>
+              <b>The procedure question.</b> Say what your procedure does, then explain
+              how it makes your program easier to maintain.
+            </li>
+          </ol>
+
+          <hr class="my-4" />
+
+          <h3>Task 2: Your WR1 Answers</h3>
+          <ol>
+            <li>
+              <b>The sample question.</b> Name one specific user, say what they need, and
+              describe one part of your design that meets that need.
+            </li>
+            <li>
+              <b>The input question.</b> Name an input your program doesn't expect. It
+              could be typed text, a key press, or a click. Say exactly what the program
+              does next. (If your program cannot receive unexpected input, explain why.)
+              If you don't remember, answer first, then run your program to check.
+            </li>
+            <li>
+              <b>The output question.</b> Give one example of your program's output and
+              explain what it shows about how the program works.
+            </li>
+          </ol>
+
+          <p>
+            <b class="text-sn-theme">Keep these answers to study from.</b> They help you
+            remember your program. Don't memorize them word for word, because your
+            question in May will be different.
+          </p>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Checkpoint -->
+        <section id="checkpoint">
+          <h2>Checkpoint</h2>
+
+          <ul>
+            <li>Name the four things the sample 2(c) algorithm must do.</li>
+            <li>Why is &quot;count how many match&quot; not detailed enough?</li>
+            <li>When would adding elements to a list force you to change the loop?</li>
+            <li>Why doesn't &quot;The user is a runner. The design uses a loop.&quot; earn the point?</li>
+            <li>What does your program do with an input it doesn't expect?</li>
+          </ul>
+        </section>
+
+        <Divider variant="8" classes="my-5" />
+
+        <!-- Submit -->
+        <section id="submit">
+          <h2>Submit</h2>
+
+          <p>
+            Your three 2(c) answers and three WR1 answers, in full sentences, about
+            your own program.
+          </p>
+
+          <h1
+            class="text-center mt-5 text-sn-theme border border-primary slow-flash"
+          >
+            Activity Complete
+          </h1>
+        </section>
+      </div>
+    </div>
+  </div>
+</Layout>
